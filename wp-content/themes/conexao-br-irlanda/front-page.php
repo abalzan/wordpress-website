@@ -26,12 +26,13 @@ $hero_subtitle = get_theme_mod( 'conexao_hero_subtitle', __( 'Guias práticos, n
 // get_template_directory_uri() so they resolve identically in local and
 // production (no Media Library / localhost URL).
 
-// Featured Apoiadores for the Hero carousel. Data-driven from the EXISTING
-// sponsor fields ("Apoiador em destaque" / "Ordem de exibição") via
+// Featured Apoiadores availability. Data-driven from the EXISTING sponsor
+// fields ("Apoiador em destaque" / "Ordem de exibição") via
 // conexao_get_featured_sponsors() — see template-parts/featured-sponsors.php.
-// Checked here so .hero-content can tighten its spacing only when the
-// carousel will actually render (the transient-cached query makes this cheap).
-$hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
+// The banner below the hero renders only when at least one supporter is
+// featured, so no empty band is ever reserved (the transient-cached query
+// makes this check cheap).
+$featured_sponsors_available = ! empty( conexao_get_featured_sponsors() );
 ?>
 
 <main id="primary" class="site-main">
@@ -100,13 +101,10 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 	</div>
 
 	<div class="site-container">
-		<!-- Two-column Hero composition (CSS in assets/css/main.css): hero copy
-		     left, Featured Apoiadores right at every breakpoint — including
-		     mobile (≤768px), where both zones share the full-bleed photo with
-		     mobile-tuned proportions (~55/45, ~58/42 on small phones). Without
-		     featured sponsors the modifier class is omitted and the hero stays
-		     single-column. -->
-		<div class="hero-content<?php echo $hero_has_sponsors ? ' hero-content--with-sponsors' : ''; ?>">
+		<!-- Hero copy: Badge → Heading → Description → CTAs. Single column by
+		     design — the copy never shares its line box with the photograph or
+		     the Apoiadores banner, which both live in their own bands. -->
+		<div class="hero-content">
 			<!-- Left column: Badge → Heading → Description → CTAs. Content and
 			     links unchanged; only wrapped for the two-column layout. -->
 			<div class="hero-copy">
@@ -129,16 +127,6 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 					</a>
 				</div>
 			</div>
-			<?php if ( $hero_has_sponsors ) : ?>
-			<!-- Right column: Featured Apoiadores carousel — the SAME working
-			     component moved into its own layout wrapper (query, ordering,
-			     links, JS and accessibility untouched). Rendered only when a
-			     supporter is marked "Apoiador em destaque", so no empty column
-			     is reserved otherwise. See template-parts/featured-sponsors.php. -->
-			<div class="hero-sponsors">
-				<?php get_template_part( 'template-parts/featured-sponsors' ); ?>
-			</div>
-			<?php endif; ?>
 		</div>
 	</div>
 	<?php
@@ -153,6 +141,28 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 	}
 	?>
 </section>
+
+<?php if ( $featured_sponsors_available ) : ?>
+<!-- Featured Apoiadores banner -->
+<?php
+/*
+ * The Apoiadores carousel lives in its OWN band immediately below the hero
+ * cover, before Acesso Rápido — the single, predictable sponsor placement on
+ * the homepage. It is the SAME component (query, ordering, links, arrows, dots,
+ * autoplay, live region and accessibility all untouched): only its container
+ * changed. `$featured_sponsors_available` gates the band, so a site with no
+ * supporter marked "Apoiador em destaque" renders nothing at all.
+ */
+?>
+<section class="featured-sponsors-section" aria-labelledby="featured-sponsors-label">
+	<div class="site-container">
+		<div class="featured-sponsors-card">
+			<p class="featured-sponsors-label" id="featured-sponsors-label"><?php esc_html_e( 'Apoiadores em destaque', 'conexao-br-irlanda' ); ?></p>
+			<?php get_template_part( 'template-parts/featured-sponsors' ); ?>
+		</div>
+	</div>
+</section>
+<?php endif; ?>
 
 <!-- Quick Access Categories -->
 <section class="quick-access-section" aria-labelledby="quick-access-heading">

@@ -382,8 +382,11 @@ summary:focus-visible,
   border-color: var(--ed-green-100);
 }
 
-/* Search: a quiet pill, never a loud field. */
+/* Search: a quiet pill, never a loud field.
+   Overrides header-nav.css's absolute-icon layout so the icon sits inline
+   with the input in a compact pill. */
 .header-search {
+  position: relative;
   display: flex;
   align-items: center;
   padding: 0 10px;
@@ -399,8 +402,19 @@ summary:focus-visible,
 }
 
 .header-search .header-search-icon {
+  position: static;
   flex: none;
   color: var(--ed-muted);
+  margin-inline-end: 6px;
+}
+
+.header-search form {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  border: 0;
+  background: none;
 }
 
 .header-search .search-field {
@@ -1622,10 +1636,29 @@ summary:focus-visible,
 
 /* --- 15a. Breadcrumbs --- */
 .conexao-breadcrumbs {
-  margin: 0;
+  width: min(var(--ed-container), calc(100% - (2 * var(--ed-gutter))));
+  margin-inline: auto;
   padding: 14px 0 0;
   font-size: 0.75rem;
   color: var(--ed-muted);
+}
+
+.conexao-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.conexao-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
 }
 
 .conexao-breadcrumb-link {
@@ -2353,6 +2386,33 @@ textarea::placeholder {
   bottom: 6px;
 }
 
+/* ===== Featured Apoiadores banner (standalone band below the hero) =====
+   The carousel keeps its shared component (scroll-snap, arrows, dots,
+   autoplay, live region) — only its container changed. This band renders
+   immediately below the hero cover, before Quick Access, and only when at
+   least one supporter is marked "Apoiador em destaque". */
+.featured-sponsors-section {
+  margin-block: clamp(24px, 3vw, 40px);
+  padding-block: clamp(20px, 2.5vw, 32px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ed-radius);
+}
+
+.featured-sponsors-card {
+  max-width: min(var(--ed-container), calc(100% - (2 * var(--ed-gutter))));
+  margin-inline: auto;
+}
+
+.featured-sponsors-label {
+  margin: 0 0 clamp(12px, 1.5vw, 18px);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--ed-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ed-muted);
+}
+
 /* ===== 18. RESPONSIVE =====
    Documented breakpoints (docs/frontend.md): 1280 / 1199 / 1024 / 768 / 480,
    plus 600 and 380 where the editorial composition genuinely needs them.
@@ -2506,27 +2566,35 @@ textarea::placeholder {
   }
 
   .hero-section {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-section > .site-container {
+    grid-column: 1;
+    grid-row: 1;
     padding-block: 24px;
     padding-inline: 0 16px;
   }
 
   .hero-content {
-    width: min(100%, calc(100% - 8px));
+    width: 100%;
+    margin-inline: 0;
   }
 
   .hero-background {
-    min-height: 100%;
-    margin-block: 16px;
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    margin-block: 18px 0;
     border-top-left-radius: 64px;
-    border-bottom-left-radius: 16px;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   .hero-background-img {
-    object-position: 48% center;
+    object-position: center;
   }
 
   .hero-badge {
@@ -2566,6 +2634,22 @@ textarea::placeholder {
 
   .hero-sponsors .sponsor-tile {
     aspect-ratio: 16 / 5;
+  }
+
+  .featured-sponsors-section {
+    margin-block: 18px 24px;
+    padding-block: 16px 20px;
+    border-radius: var(--ed-radius-sm);
+  }
+
+  .featured-sponsors-card {
+    max-width: 100%;
+    margin-inline: 0;
+  }
+
+  .featured-sponsors-label {
+    margin-bottom: 10px;
+    font-size: 0.75rem;
   }
 
   .quick-access-section {
