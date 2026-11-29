@@ -300,6 +300,15 @@ python3 tests/browser/verify-frontend-performance-baseline.py --repeats 5 \
 | INP proxy | **16–64 ms** — no interaction work is justified |
 | Transfer per page | **126–415 KB**, 10–19 requests |
 
+The 2026-11-29 editorial redesign re-measurement (3 repeats, local Chromium,
+10 PT/EN routes, desktop and mobile) is recorded in
+[`docs/evidence/2026-11-29-editorial-redesign/perf-baseline.json`](evidence/2026-11-29-editorial-redesign/perf-baseline.json)
+and summarised in
+[`docs/reports/2026-11-29-modern-editorial-redesign.md`](reports/2026-11-29-modern-editorial-redesign.md).
+It is a post-change baseline only; it does not claim a before/after gain.
+Homepage desktop/mobile medians were 3655/3399 ms TTFB and 3820/3528 ms LCP for
+PT, and 1796/1853 ms TTFB and 1964/1996 ms LCP for EN. CLS remained 0.0–0.1.
+
 Two rules follow from that baseline and MUST be respected by any later change:
 
 1. **Do not "optimise" what the numbers show is already fast.** A change to the
@@ -524,4 +533,4 @@ surprises and disables any in-flight CSS animation. The system adds no
 persistent preference, sound, asset request, or animation loop. The cadence and
 bounds above are the contract, asserted by the seasonal theme tests.
 
-_Last verified: 2026-11-28 by the frontend performance baseline (the measured baseline, its procedure and the remaining bottlenecks added; design-token, cache-key and CSS-load-order claims unchanged)_
+_Last verified: 2026-11-29 by the modern editorial redesign re-measurement (the post-change local Chromium medians and evidence path added; the earlier 2026-11-28 baseline and remaining bottlenecks remain unchanged)_

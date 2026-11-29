@@ -2057,4 +2057,3 @@ msgstr "Artigos"
 #: wp-content/themes/conexao-br-irlanda
 msgid "Explorar"
 msgstr "Explorar"
-

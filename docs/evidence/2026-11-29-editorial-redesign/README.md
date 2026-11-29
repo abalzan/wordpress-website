@@ -18,6 +18,37 @@ surface — no horizontal scrolling, no clipped content.
 | 320 x 700 | 320 / 320 | 320 / 320 |
 | 1440 internal pages (5 routes) | 1440 / 1440 | 1440 / 1440 |
 
+## Browser acceptance
+
+The opt-in bilingual journey suite ran against the local Docker site:
+
+| Command | Result |
+|---|---|
+| `python3 tests/browser/verify-bilingual-journeys-browser.py` | **163 passed, 0 failed** |
+| `python3 tests/browser/verify-bilingual-journeys-browser.py --negative-control` | **48 passed, 0 failed** |
+
+The happy path covered PT/EN home, guide archive and jobs archive at 1440x1000
+and 390x844, including canonical/hreflang, real filters, keyboard focus,
+overflow and browser errors. The negative control deliberately injected
+horizontal overflow, a second h1 and a broken switcher and proved those checks
+go red.
+
+## Frontend performance re-measurement
+
+Local Chromium measurement, 3 repeats per route/viewport, wrote
+[`perf-baseline.json`](perf-baseline.json). The route set was `/`, `/en/`,
+`/guias/`, `/en/guias/`, `/empregos/`, `/en/empregos/`, `/eventos/`,
+`/en/eventos/`, `/lazer/` and `/en/lazer/` at 1440x1000 and 390x844.
+
+The homepage medians were 3655/3399 ms TTFB and 3820/3528 ms LCP on desktop/mobile
+for PT; 1796/1853 ms TTFB and 1964/1996 ms LCP for EN. CLS was 0.0 everywhere
+for the homepage. The same run measured the guide, jobs, event and leisure routes;
+all route data is in the JSON file.
+
+These are post-redesign local baselines, not before/after comparisons. The
+existing 2026-11-28 report remains the earlier measured baseline. No Lighthouse
+score or field-INP claim is made.
+
 ## Homepage
 
 | File | Shows |

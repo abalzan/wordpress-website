@@ -143,6 +143,9 @@ Every number below is from a command that ran on this machine today.
 | i18n freshness | inside `--scripts` | `verify-i18n-freshness.py` PASS (3 assertions) |
 | Layout | Playwright/Chromium, 6 widths x 2 themes | `scrollWidth == clientWidth` everywhere: 1440/1440, 1024/1024, 768/768, 390/390, 320/320 (light and dark), plus 5 internal routes at 1440 |
 | Bilingual render | `curl /` and `/en/` | 8 tiles localized (`Housing, Healthcare, Jobs, Documents, Finances, Benefits, Events, See all guides`), footer columns localized (`Explore`, `Community`, `Get in touch`) |
+| Bilingual browser journeys | `python3 tests/browser/verify-bilingual-journeys-browser.py` | **163 passed, 0 failed** across PT/EN home, guides and jobs at 1440 and 390 |
+| Browser negative control | `python3 tests/browser/verify-bilingual-journeys-browser.py --negative-control` | **48 passed, 0 failed**; injected overflow, duplicate h1 and broken switcher were detected |
+| Frontend performance baseline | `python3 tests/browser/verify-frontend-performance-baseline.py --repeats 3 --out docs/evidence/2026-11-29-editorial-redesign/perf-baseline.json` | **60 route/viewport samples usable** (10 routes x 2 viewports x 3 repeats); local-only real Chromium medians recorded |
 
 ### 5.1 Targeted suites, before the full run
 
@@ -179,6 +182,43 @@ rebuilt with `./scripts/build-theme-zip.sh`, after which the gate reports
 **52 passed, 0 failed / versions compared header-vs-manifest: 10**, and the full
 script suite is **21 suites, 21 passed, 0 failed (`ALL TESTS PASSED`)**. CI builds
 its own artifacts, so nothing about this local rebuild ships.
+
+### 5.4 Redesign performance re-measurement
+
+The local Chromium collector ran after the redesign and measured 10
+Portuguese/English routes at 1440x1000 and 390x844 with 3 usable repeats per
+combination. This is a post-change baseline, not a before/after claim: no
+pre-redesign sample set was available for the same machine/dataset.
+
+| Route | Viewport | TTFB | LCP | CLS | INP proxy | Requests | Transfer |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `/` | desktop | 3655 ms | 3820 ms | 0.0 | 152 ms | 13 | 302.3 KB |
+| `/` | mobile | 3399 ms | 3528 ms | 0.0 | 40 ms | 12 | 244.2 KB |
+| `/en/` | desktop | 1796 ms | 1964 ms | 0.0 | 160 ms | 13 | 302.2 KB |
+| `/en/` | mobile | 1852 ms | 1996 ms | 0.0 | 112 ms | 12 | 244.2 KB |
+| `/guias/` | desktop | 295 ms | 656 ms | 0.0 | 120 ms | 12 | 160.1 KB |
+| `/guias/` | mobile | 352 ms | 632 ms | 0.1 | 72 ms | 11 | 140.9 KB |
+| `/en/guias/` | desktop | 381 ms | 752 ms | 0.1 | 96 ms | 12 | 160.3 KB |
+| `/en/guias/` | mobile | 200 ms | 544 ms | 0.1 | 64 ms | 11 | 141.1 KB |
+| `/empregos/` | desktop | 300 ms | 684 ms | 0.0 | 152 ms | 11 | 146.7 KB |
+| `/empregos/` | mobile | 211 ms | 328 ms | 0.0 | 112 ms | 11 | 146.7 KB |
+| `/en/empregos/` | desktop | 305 ms | 664 ms | 0.0 | 160 ms | 11 | 146.3 KB |
+| `/en/empregos/` | mobile | 437 ms | 632 ms | 0.0 | 96 ms | 11 | 146.3 KB |
+| `/eventos/` | desktop | 2368 ms | 2904 ms | 0.0 | 152 ms | 20 | 431.4 KB |
+| `/eventos/` | mobile | 2343 ms | 2708 ms | 0.0 | 88 ms | 17 | 340.8 KB |
+| `/en/eventos/` | desktop | 6187 ms | 6452 ms | 0.0 | 136 ms | 20 | 430.7 KB |
+| `/en/eventos/` | mobile | 6578 ms | 7016 ms | 0.0 | 72 ms | 17 | 340.2 KB |
+| `/lazer/` | desktop | 422 ms | 660 ms | 0.0 | 104 ms | 14 | 175.7 KB |
+| `/lazer/` | mobile | 434 ms | 696 ms | 0.1 | 72 ms | 13 | 156.5 KB |
+| `/en/lazer/` | desktop | 494 ms | 924 ms | 0.0 | 168 ms | 14 | 174.9 KB |
+| `/en/lazer/` | mobile | 501 ms | 668 ms | 0.0 | 72 ms | 13 | 155.7 KB |
+
+The measurements are local, unthrottled Chromium values and are not a
+Lighthouse score or a field-INP result. CLS remained 0.0–0.1. The INP column
+is a deterministic interaction-latency proxy from one theme-toggle activation,
+not real-user INP. No performance optimisation is claimed from this redesign:
+the +1 versioned CSS asset was the only new network asset, and the existing hero
+preload and responsive `<picture>` remained unchanged.
 
 ## 6. The one contract that changed (and why it is not a weakened assertion)
 
