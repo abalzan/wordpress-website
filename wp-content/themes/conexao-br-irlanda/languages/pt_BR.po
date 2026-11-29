@@ -1980,3 +1980,81 @@ msgstr "irlanda"
 #, php-format
 msgid "até %1$d %2$s"
 msgstr "até %1$d %2$s"
+
+# Editorial redesign (2026-11-29): homepage hero, editorial block, newsletter, footer.
+#: wp-content/themes/conexao-br-irlanda
+msgid "Informação, apoio e comunidade para a sua jornada na <span>Irlanda</span>"
+msgstr "Informação, apoio e comunidade para a sua jornada na <span>Irlanda</span>"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda."
+msgstr "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda."
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Brasileiros na Irlanda"
+msgstr "Brasileiros na Irlanda"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Em destaque"
+msgstr "Em destaque"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Mais recentes"
+msgstr "Mais recentes"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Ver todos os guias"
+msgstr "Ver todos os guias"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Receba novidades da Conexão BR Irlanda"
+msgstr "Receba novidades da Conexão BR Irlanda"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Guias, eventos e conteúdos relevantes diretamente no seu e-mail."
+msgstr "Guias, eventos e conteúdos relevantes diretamente no seu e-mail."
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Seu e-mail"
+msgstr "Seu e-mail"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Inscrever-se"
+msgstr "Inscrever-se"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Sem spam. Você pode cancelar quando quiser."
+msgstr "Sem spam. Você pode cancelar quando quiser."
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Comunidade"
+msgstr "Comunidade"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Anuncie aqui"
+msgstr "Anuncie aqui"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Fale com a gente"
+msgstr "Fale com a gente"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Enviar uma mensagem"
+msgstr "Enviar uma mensagem"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Apoiadores que fortalecem a nossa comunidade"
+msgstr "Apoiadores que fortalecem a nossa comunidade"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Informação, apoio e comunidade para brasileiros que vivem na Irlanda. Guias práticos, eventos, cursos e serviços em um só lugar."
+msgstr "Informação, apoio e comunidade para brasileiros que vivem na Irlanda. Guias práticos, eventos, cursos e serviços em um só lugar."
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Artigos"
+msgstr "Artigos"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Explorar"
+msgstr "Explorar"
+

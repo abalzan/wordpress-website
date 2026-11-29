@@ -66,6 +66,19 @@ function conexao_enqueue_scripts() {
 
 	wp_enqueue_style( 'conexao-dark-mode', CONEXAO_THEME_URI . '/assets/css/dark-mode.css', array( $dark_mode_dep ), conexao_asset_version( 'assets/css/dark-mode.css' ) );
 
+	/*
+	 * Editorial layer — the current visual generation.
+	 *
+	 * Loads LAST (it depends on dark-mode.css) and is the only place the
+	 * editorial palette, spacing and component treatments are declared. It
+	 * re-points the shared semantic tokens for BOTH themes through
+	 * `:root:not([data-theme="dark"])` and `:root[data-theme="dark"]`, which
+	 * are more specific than dark-mode.css's `[data-theme="dark"]` block, so
+	 * dark mode stays correct even though this file is later. See the file
+	 * header in assets/css/editorial.css for the full cascade contract.
+	 */
+	wp_enqueue_style( 'conexao-editorial', CONEXAO_THEME_URI . '/assets/css/editorial.css', array( 'conexao-dark-mode' ), conexao_asset_version( 'assets/css/editorial.css' ) );
+
 	// Load main.js with defer to avoid render-blocking.
 	//
 	// Lazer location services (optional proximity ordering): the pure

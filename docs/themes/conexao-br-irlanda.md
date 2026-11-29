@@ -214,18 +214,58 @@ The "Últimas novidades" section (`front-page.php`, between Featured Content and
 - **Mobile ordering**: `.section--latest-news` is slotted after `.help-section` (order 6) in the "Homepage Mobile Hierarchy" block in `main.css`; Jobs/Newsletter/Quote renumber to 7/8/9.
 - **Dark mode / accessibility**: no new CSS surfaces — `.section--gray` and `.post-card` are already themed in `dark-mode.css`; the section uses `<section aria-labelledby>` + `<h2>` and the cards' existing link/focus patterns.
 
-## Homepage "Precisa de ajuda?" Section
+## Editorial presentation layer (`assets/css/editorial.css`)
 
-The "Precisa de ajuda?" section (`front-page.php`, between Featured Content and Últimas Novidades — the position where the removed "Guias em Destaque" section used to sit) is a compact, action-oriented **utility** section answering "what do I need right now?". It is deliberately NOT a second Quick Access grid: Acesso Rápido remains the broad navigation; this section shows only six problem-solving destinations (Moradia, Empregos, Documentos, Saúde, Benefícios, Finanças) as shortcut chips inside a single panel.
+Since 2026-11-29 the theme's visual identity (Premium Minimalist + Editorial
+Magazine) lives in ONE additive stylesheet, `assets/css/editorial.css`, enqueued
+LAST (`conexao-editorial`, depending on `conexao-dark-mode`). It declares the
+editorial palette + spacing/type/radius tokens, re-points the shared semantic
+tokens for BOTH themes (`:root:not([data-theme="dark"])` and
+`:root[data-theme="dark"]`, so it cannot leak across themes), and restyles the
+existing component classes. `main.css`, `header-nav.css`, `dark-mode.css`,
+`design-system.css`, `leisure.css` and `sponsor.css` are **not edited** by it —
+their pins in the UI-convergence suites stay valid. See
+[`docs/frontend.md`](../frontend.md) §"The editorial layer" for the token table,
+the cascade contract and the accent semantics.
 
-- **Single source of truth**: the shortcuts reuse the SAME card definitions the Acesso Rápido grid renders. Each Quick Access card in `front-page.php` carries an inert `key` slug (unused by the Quick Access rendering itself); the section selects an explicit, deliberately small subset via `$help_shortcut_keys` (`moradia`, `empregos`, `documentos`, `saude`, `beneficios`, `financas`). There is no second hard-coded label/icon/URL definition, so the two areas can never drift apart. Do NOT add new/removed destinations here — add/remove them in the Quick Access card array.
-- **Rendering**: `template-parts/help-shortcut-card.php` — one `li.help-shortcut-item` per shortcut with an `a.help-shortcut` (decorative `aria-hidden` SVG icon chip + visible label that provides the accessible name). Destination resolution mirrors `template-parts/quick-access-card.php` using the same helpers (`conexao_get_guides_archive_url()`, `conexao_get_guide_category_url()`, `home_url()`); items without a resolvable destination are skipped. The section renders nothing when no shortcut resolves.
-- **Markup/semantics**: `<section aria-labelledby="help-section-heading">` + `<h2>` "Precisa de ajuda?", a `<nav aria-label>` wrapping a `<ul class="help-shortcuts-grid">`. Static HTML/CSS only — no JavaScript, no extra queries, no dependencies.
-- **Styles**: `main.css` "Precisa de ajuda? utility shortcuts" block — Quick Access visual language (design tokens, icon treatment, radius, borders) with its own `.help-*` class names so no Quick Access behavioural CSS (mobile priority ordering, horizontal shortcut scroll, mobile-only cards) can leak in. Desktop: 3-column chip grid; ≤768px: compact two-column grid (never a forced single row). Visible `:focus-visible` outline on chips.
-- **Mobile ordering**: `.help-section` takes order 5 in the "Homepage Mobile Hierarchy" block in `main.css` (after Featured Content, before Últimas Novidades); Latest News/Jobs/Newsletter/Quote renumber to 6/7/8/9.
-- **Dark mode**: dedicated block in `dark-mode.css` mirroring the Quick Access treatment (background section, surface panel, muted chips, `--conexao-primary-text` green icon glyphs for contrast).
+## Homepage quick access and the retired help panel (2026-11-29)
+
+The homepage now has ONE canonical navigation band of eight tiles, rendered from
+`$quick_access_cards` in `front-page.php` (Moradia, Saúde, Empregos, Documentos,
+Finanças, Benefícios, Eventos, "Ver todos os guias"). The former "Precisa de
+ajuda?" panel is retired: it re-rendered five of those same destinations from the
+same array, so the two surfaces could only ever duplicate each other. The four
+destinations that are no longer tiles (Lazer, Cursos, Apoiadores, Blog) are
+rendered by the footer's **Explore** column, which is fed by the same URL helpers
+(`conexao_lang_url()`, `conexao_get_guides_archive_url()`), so nothing became
+unreachable.
+
+- `template-parts/quick-access-card.php` is unchanged in behaviour; the mobile
+  "priority 4x1" flags are simply not set any more, and the editorial layer
+  neutralises the legacy mobile hide rule so all eight tiles render in a 4x2
+  grid.
+- `template-parts/help-shortcut-card.php` is retained (and still exercised by
+  `tests/test-stage33-bilingual.php`) but no longer used on the homepage.
+- The contract is pinned by `tests/test-homepage-shortcut-consolidation.php`
+  (eight destinations in order, no duplicates, the retired panel stays retired,
+  and the four footer destinations stay reachable).
 
 ## CSS Architecture
+
+8 files, loaded in order via `inc/assets.php`:
+
+1. **Google Fonts** — Inter + Poppins (external, non-render-blocking)
+2. **design-system.css** — Design tokens, typography, buttons, cards, filters, page headers, empty states, focus, responsive, reduced motion
+3. **header-nav.css** — Header layout, primary nav, mobile menu, search
+4. **main.css** — Hero, sections, grids, cards, footer, responsive breakpoints
+5. **leisure.css** — Leisure archive + single layout
+6. **sponsor.css** — Apoiador single layout + contact buttons (per-platform icon accents)
+7. **dark-mode.css** — `[data-theme="dark"]` overrides
+8. **editorial.css** — The current visual generation: editorial tokens (light + dark) and the restyled components. Loads last.
+
+Versioning: `filemtime()` for cache busting (see `conexao_asset_version()` in `inc/assets.php`).
+
+
 
 7 files, loaded in order via `functions.php`:
 
