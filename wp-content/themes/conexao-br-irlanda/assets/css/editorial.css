@@ -1028,6 +1028,10 @@ summary:focus-visible,
   font-size: clamp(1.35rem, 1.9vw, 1.6rem);
 }
 
+.editorial-events-eyebrow {
+  display: none;
+}
+
 /* The orange rule that signs every column heading. */
 .section--editorial .editorial-head .section-title::after {
   content: "";
@@ -2934,6 +2938,71 @@ textarea::placeholder {
 
   .hero-ctas .btn {
     width: 100%;
+  }
+}
+
+/* Homepage mobile section headers. Editorial loads after main.css, so its
+   generic header alignment otherwise wins over main.css's mobile stack. */
+@media (max-width: 768px) {
+  .home .section--latest-news .section-header--home-editorial,
+  .front-page .section--latest-news .section-header--home-editorial,
+  .home .section--jobs .section-header--home-editorial,
+  .front-page .section--jobs .section-header--home-editorial {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    width: 100%;
+  }
+
+  .home .section--latest-news .section-header--home-editorial .section-header-left,
+  .front-page .section--latest-news .section-header--home-editorial .section-header-left,
+  .home .section--jobs .section-header--home-editorial .section-header-left,
+  .front-page .section--jobs .section-header--home-editorial .section-header-left {
+    width: 100%;
+    text-align: left;
+    align-self: flex-start;
+  }
+
+  .home .section--latest-news .section-header--home-editorial .section-eyebrow,
+  .front-page .section--latest-news .section-header--home-editorial .section-eyebrow,
+  .home .section--latest-news .section-header--home-editorial .section-title,
+  .front-page .section--latest-news .section-header--home-editorial .section-title,
+  .home .section--jobs .section-header--home-editorial .section-eyebrow,
+  .front-page .section--jobs .section-header--home-editorial .section-eyebrow,
+  .home .section--jobs .section-header--home-editorial .section-title,
+  .front-page .section--jobs .section-header--home-editorial .section-title {
+    text-align: left;
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+  }
+
+  .home .section--latest-news .section-header--home-editorial .section-link,
+  .front-page .section--latest-news .section-header--home-editorial .section-link,
+  .home .section--jobs .section-header--home-editorial .section-link,
+  .front-page .section--jobs .section-header--home-editorial .section-link {
+    align-self: flex-start;
+  }
+
+  .home .section--editorial .editorial-head--events,
+  .front-page .section--editorial .editorial-head--events {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .home .section--editorial .editorial-head--events .editorial-events-eyebrow,
+  .front-page .section--editorial .editorial-head--events .editorial-events-eyebrow {
+    display: block;
+  }
+
+  .home .section--editorial .editorial-head--events .section-title,
+  .front-page .section--editorial .editorial-head--events .section-title {
+    width: 100%;
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+    text-align: left;
   }
 }
 

@@ -357,7 +357,8 @@ $editorial_query = new WP_Query(
 
 			<!-- Column 3 — Próximos eventos -->
 			<div class="editorial-col editorial-col--events">
-				<div class="editorial-head">
+				<div class="editorial-head editorial-head--events">
+					<span class="section-eyebrow editorial-events-eyebrow"><?php esc_html_e( 'Eventos', 'conexao-br-irlanda' ); ?></span>
 					<h2 class="section-title"><?php esc_html_e( 'Próximos eventos', 'conexao-br-irlanda' ); ?></h2>
 				</div>
 				<?php
@@ -443,7 +444,7 @@ if ( ! empty( $latest_news_ids ) ) :
 	?>
 <section class="section section--gray section--latest-news" aria-labelledby="latest-news-heading">
 	<div class="site-container">
-		<div class="section-header">
+		<div class="section-header section-header--home-editorial">
 			<div class="section-header-left">
 				<span class="section-eyebrow"><?php esc_html_e( 'Blog', 'conexao-br-irlanda' ); ?></span>
 				<h2 class="section-title" id="latest-news-heading"><?php esc_html_e( 'Últimas novidades', 'conexao-br-irlanda' ); ?></h2>
@@ -505,7 +506,7 @@ if ( ! empty( $latest_news_ids ) ) :
 <!-- Job Search Resources (single source of truth: conexao_job_resources(), same data as /empregos/) -->
 <section class="section section--gray section--jobs" aria-labelledby="jobs-home-title">
 	<div class="site-container">
-		<div class="section-header">
+		<div class="section-header section-header--home-editorial">
 			<div class="section-header-left">
 				<span class="section-eyebrow"><?php esc_html_e( 'Oportunidades', 'conexao-br-irlanda' ); ?></span>
 				<h2 class="section-title" id="jobs-home-title"><?php esc_html_e( 'Onde procurar emprego', 'conexao-br-irlanda' ); ?></h2>
