@@ -1367,6 +1367,10 @@ summary:focus-visible,
   transform: translateX(2px);
 }
 
+/* Mobile and tablet keep the CTA under the agenda list. From 1200px up it
+   joins the column's heading row instead — see §18, "Desktop editorial
+   composition" — where it takes the same 13px/underline treatment as the
+   "Ver todos" link in the Mais recentes column. */
 .editorial-more {
   display: inline-flex;
   align-items: center;
@@ -1385,148 +1389,6 @@ summary:focus-visible,
   margin: 0;
   color: var(--ed-muted);
   font-size: 0.875rem;
-}
-
-/* ===== 12. NEWSLETTER — the deep green band ===== */
-.newsletter-section {
-  padding-block: clamp(8px, 1vw, 16px) var(--ed-section-space);
-  background: transparent;
-}
-
-.newsletter-content {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(20px, 3vw, 48px);
-  padding: clamp(28px, 3.4vw, 44px) clamp(24px, 3.4vw, 52px);
-  border-radius: var(--ed-radius-lg);
-  background: var(--ed-green-900);
-  background-image:
-    radial-gradient(120% 140% at 100% 0%, rgba(14, 107, 58, 0.55) 0%, rgba(7, 59, 47, 0) 60%);
-  color: #ffffff;
-}
-
-.newsletter-text {
-  flex: 1 1 320px;
-  min-width: 0;
-  max-width: 30ch;
-}
-
-.newsletter-title {
-  margin: 0 0 8px;
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2vw, 1.85rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.newsletter-description {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-.newsletter-form {
-  flex: 1 1 380px;
-  min-width: 0;
-}
-
-.newsletter-input-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.newsletter-input {
-  flex: 1 1 220px;
-  min-width: 0;
-  height: 52px;
-  padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--ed-radius-sm);
-  background: #ffffff;
-  color: var(--ed-ink);
-  font-size: 0.9375rem;
-}
-
-.newsletter-input::placeholder {
-  color: var(--ed-muted);
-  opacity: 1;
-}
-
-.newsletter-input:focus {
-  outline: 3px solid var(--ed-orange);
-  outline-offset: 2px;
-}
-
-.newsletter-btn {
-  flex: 0 0 auto;
-  min-height: 52px;
-  padding: 0 26px;
-  border: 0;
-  border-radius: var(--ed-radius-sm);
-  background: var(--ed-orange);
-  color: #1B1204;
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background var(--ed-ease), transform var(--ed-ease);
-}
-
-.newsletter-btn:hover {
-  background: #ff9c34;
-}
-
-.newsletter-btn:active {
-  transform: translateY(1px);
-}
-
-.newsletter-privacy {
-  margin: 10px 0 0;
-  color: rgba(255, 255, 255, 0.66);
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
-/* --- Newsletter in the dark theme ---
-   The band is the same deep green in both themes, so the form must not
-   become a second dark box inside it: the input stays a real white field and
-   the helper text keeps its light-on-green contrast. */
-[data-theme="dark"] .newsletter-content {
-  background: var(--ed-green-900);
-  background-image:
-    radial-gradient(120% 140% at 100% 0%, rgba(14, 107, 58, 0.5) 0%, rgba(7, 59, 47, 0) 60%);
-}
-
-[data-theme="dark"] .newsletter-form {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-[data-theme="dark"] .newsletter-content .newsletter-input {
-  background: #ffffff;
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #18251F;
-}
-
-[data-theme="dark"] .newsletter-content .newsletter-input::placeholder {
-  color: #65736B;
-}
-
-[data-theme="dark"] .newsletter-content .newsletter-description {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-[data-theme="dark"] .newsletter-content .newsletter-privacy {
-  color: rgba(255, 255, 255, 0.66);
 }
 
 /* ===== 13. SPONSOR STRIP =====
@@ -2425,6 +2287,70 @@ textarea::placeholder {
   }
 }
 
+/* --- Desktop editorial composition (min-width 1200px)
+   The three columns only sit side by side from 1200px up; below that the
+   editorial grid drops to two tracks and the agenda spans the full width
+   (max-width: 1199px block). Every rule here is therefore desktop-only by
+   construction and can never leak into the tablet or mobile stack.
+   Two corrections:
+     1. Column proportions. The agenda column has to hold "Próximos eventos"
+        and its "Ver todos os eventos" CTA on ONE heading row, which the old
+        1.15 / 0.95 / 0.9 split (346px at 1440px) could not. The eighth of a
+        fraction taken from the feature and the recent list buys the agenda
+        the room it needs without changing the type scale.
+     2. One shared column gap. `3vw` grew the gap to 52px and ate the space
+        the columns needed; 24–36px keeps the seams even and the columns
+        wide at every desktop width. */
+@media (min-width: 1200px) {
+  .section--editorial .editorial-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.88fr) minmax(0, 1.04fr);
+    column-gap: clamp(24px, 2.2vw, 36px);
+  }
+
+  /* The events CTA is lifted into the heading row with grid placement, not
+     with markup: the anchor keeps its position, URL and attributes, so the
+     tablet/mobile column still renders it after the agenda list and no
+     second link exists. Row 1 is heading (left) + CTA (right); the agenda
+     starts in row 2 at the same offset as the other two columns' content
+     because the heading's own bottom margin becomes the row gap. Baseline
+     alignment reproduces the Mais recentes "Ver todos" link geometry. */
+  .section--editorial .editorial-col--events {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 12px;
+    row-gap: clamp(16px, 1.6vw, 22px);
+  }
+
+  .section--editorial .editorial-col--events > .editorial-head--events {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+
+  .section--editorial .editorial-col--events > .editorial-more {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 32px;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    border-bottom: 1px solid transparent;
+    transition: color var(--ed-ease), border-color var(--ed-ease);
+  }
+
+  .section--editorial .editorial-col--events > .editorial-more:hover,
+  .section--editorial .editorial-col--events > .editorial-more:focus-visible {
+    border-bottom-color: currentColor;
+  }
+
+  .section--editorial .editorial-col--events > .editorial-events,
+  .section--editorial .editorial-col--events > .editorial-empty {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: start;
+  }
+}
+
 /* --- Small desktop / laptop --- */
 @media (max-width: 1199px) {
   .quick-access-grid {
@@ -2761,25 +2687,6 @@ textarea::placeholder {
     margin-right: 12px;
   }
 
-  .newsletter-content {
-    padding: 24px 20px;
-    border-radius: var(--ed-radius);
-  }
-
-  .newsletter-text {
-    max-width: none;
-  }
-
-  .newsletter-input,
-  .newsletter-btn {
-    flex: 1 1 100%;
-    width: 100%;
-  }
-
-  .newsletter-btn {
-    min-height: 48px;
-  }
-
   .sponsor-strip {
     gap: 14px;
   }
@@ -2903,11 +2810,6 @@ textarea::placeholder {
   .home .site-main .section--jobs,
   .front-page .site-main .section--jobs {
     order: 5;
-  }
-
-  .home .site-main .newsletter-section,
-  .front-page .site-main .newsletter-section {
-    order: 6;
   }
 
   .home .site-main .section--sponsors,
@@ -3047,7 +2949,6 @@ textarea::placeholder {
 @media print {
   .site-header,
   .site-footer,
-  .newsletter-section,
   .quick-access-section,
   .share-buttons,
   .related-posts,

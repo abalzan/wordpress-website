@@ -1225,43 +1225,6 @@
   cursor: not-allowed;
 }
 
-/* ===== 21. NEWSLETTER ===== */
-/* The newsletter section keeps its green gradient — it's already dark enough. */
-[data-theme="dark"] .newsletter-section {
-  background: linear-gradient(135deg, #073B2F 0%, #0E6B3A 100%);
-}
-
-[data-theme="dark"] .newsletter-form {
-  background: var(--color-surface);
-}
-
-[data-theme="dark"] .newsletter-form-title {
-  color: var(--color-text);
-}
-
-[data-theme="dark"] .newsletter-form-subtitle {
-  color: var(--color-text-secondary);
-}
-
-[data-theme="dark"] .newsletter-input {
-  background: var(--color-surface-muted);
-  border-color: var(--color-border);
-  color: var(--color-text);
-}
-
-[data-theme="dark"] .newsletter-input::placeholder {
-  color: var(--color-text-muted);
-}
-
-[data-theme="dark"] .newsletter-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(46, 158, 99, 0.15);
-}
-
-[data-theme="dark"] .newsletter-privacy {
-  color: var(--color-text-muted);
-}
-
 /* ===== 22. QUOTE SECTION ===== */
 [data-theme="dark"] .quote-section {
   background: var(--color-primary-50);
@@ -1688,8 +1651,6 @@
 [data-theme="dark"] .btn,
 [data-theme="dark"] .header-cta,
 [data-theme="dark"] .theme-toggle,
-[data-theme="dark"] .newsletter-form,
-[data-theme="dark"] .newsletter-input,
 [data-theme="dark"] .single-post-header,
 [data-theme="dark"] .page-header,
 [data-theme="dark"] .share-buttons,
@@ -2597,8 +2558,6 @@
   [data-theme="dark"] .header-cta,
   [data-theme="dark"] .events-filter-link,
   [data-theme="dark"] .theme-toggle,
-  [data-theme="dark"] .newsletter-form,
-  [data-theme="dark"] .newsletter-input,
   [data-theme="dark"] .single-post-header,
   [data-theme="dark"] .page-header,
   [data-theme="dark"] .share-buttons,

@@ -517,8 +517,6 @@ if ( ! empty( $latest_news_ids ) ) :
 	</div>
 </section>
 
-<?php get_template_part( 'template-parts/newsletter-section' ); ?>
-
 <!-- Apoiadores strip -->
 <?php
 /*

@@ -87,7 +87,6 @@
 						<h2 class="footer-column-title" id="footer-community-title"><?php esc_html_e( 'Comunidade', 'conexao-br-irlanda' ); ?></h2>
 						<ul class="footer-links">
 							<li><a href="<?php echo esc_url( conexao_lang_url( '/contato/' ) ); ?>"><?php esc_html_e( 'Contato', 'conexao-br-irlanda' ); ?></a></li>
-							<li><a href="<?php echo esc_url( conexao_lang_url( '/newsletter/' ) ); ?>"><?php esc_html_e( 'Newsletter', 'conexao-br-irlanda' ); ?></a></li>
 							<li><a href="<?php echo esc_url( conexao_lang_url( '/anuncie/' ) ); ?>"><?php esc_html_e( 'Anuncie aqui', 'conexao-br-irlanda' ); ?></a></li>
 						</ul>
 					</nav>

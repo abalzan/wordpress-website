@@ -2596,120 +2596,6 @@ ul, ol {
   justify-content: center;
 }
 
-/* ===== Newsletter ===== */
-.newsletter-section {
-  background: linear-gradient(135deg, var(--conexao-primary-dark) 0%, var(--conexao-primary) 100%);
-  padding: 80px 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.newsletter-section::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -10%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(246, 139, 31, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
-}
-
-.newsletter-content {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.newsletter-text {
-  color: var(--conexao-white);
-}
-
-.newsletter-title {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  color: var(--conexao-white);
-  margin-bottom: 16px;
-}
-
-.newsletter-description {
-  font-size: 1.0625rem;
-  opacity: 0.9;
-  line-height: 1.6;
-}
-
-.newsletter-form {
-  background: var(--conexao-white);
-  border-radius: var(--conexao-radius-lg);
-  padding: 32px;
-  box-shadow: var(--conexao-shadow-xl);
-}
-
-.newsletter-form-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-  color: var(--conexao-dark);
-}
-
-.newsletter-form-subtitle {
-  font-size: 0.875rem;
-  color: var(--conexao-gray-600);
-  margin-bottom: 20px;
-}
-
-.newsletter-input-group {
-  display: flex;
-  gap: 12px;
-}
-
-.newsletter-input {
-  flex: 1;
-  padding: 14px 20px;
-  border: 1px solid var(--conexao-border);
-  border-radius: var(--conexao-radius-full);
-  font-size: 0.9375rem;
-  transition: all var(--conexao-transition);
-}
-
-.newsletter-input:focus {
-  outline: none;
-  border-color: var(--conexao-primary);
-  box-shadow: 0 0 0 4px rgba(14, 107, 58, 0.1);
-}
-
-.newsletter-btn {
-  padding: 14px 28px;
-  background: var(--conexao-primary);
-  color: var(--conexao-white);
-  border: none;
-  border-radius: var(--conexao-radius-full);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  cursor: pointer;
-  transition: all var(--conexao-transition);
-  white-space: nowrap;
-}
-
-.newsletter-btn:hover {
-  background: var(--conexao-primary-dark);
-  transform: translateY(-2px);
-  box-shadow: var(--conexao-shadow-md);
-}
-
-.newsletter-privacy {
-  font-size: 0.75rem;
-  /* T1.13 (audit D3/I13) — gray-500 (#adb5bd) is only 2.07:1 on white and
-     fails WCAG AA for text. gray-600 (#6c757d) is 4.83:1 (AA). This is
-     the same decision already recorded for .featured-article-meta above;
-     dark mode is overridden separately in dark-mode.css. */
-  color: var(--conexao-gray-600);
-  margin-top: 12px;
-}
-
 /* ===== Post Cards ===== */
 /*
  * T1.7 (audit I4) — `.post-card` reconciled with the shared `.card` surface.
@@ -4161,11 +4047,6 @@ input[type="button"] {
     padding: 18px 20px;
   }
 
-  .newsletter-content {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
   .footer-grid {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     gap: 40px;
@@ -4438,7 +4319,6 @@ input[type="button"] {
   .section-link,
   .business-btn,
   .event-card-cta,
-  .newsletter-btn,
   .read-more {
     min-height: 48px;
     align-items: center;
@@ -4510,29 +4390,6 @@ input[type="button"] {
 
   .featured-sidebar {
     grid-template-columns: 1fr;
-  }
-
-  /* Newsletter mobile */
-  .newsletter-section {
-    padding: 48px 0;
-  }
-
-  .newsletter-content {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .newsletter-form {
-    padding: 20px;
-  }
-
-  .newsletter-input-group {
-    flex-direction: column;
-  }
-
-  .newsletter-btn {
-    width: 100%;
-    justify-content: center;
   }
 
   /* Footer mobile */
@@ -5110,7 +4967,6 @@ input[type="button"] {
   .share-buttons,
   .related-posts,
   .comments-area,
-  .newsletter-section,
   .quick-access-section {
     display: none !important;
   }

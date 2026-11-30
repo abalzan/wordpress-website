@@ -81,12 +81,6 @@ assert_true(
 	'R1 the empregos opportunities title carries its documented scoped-exception rationale'
 );
 
-// The deliberate hero-band exception must NOT be swept into the scale.
-assert_true(
-	1 === preg_match( '/\.newsletter-title\s*\{[^}]*clamp\(1\.75rem,\s*3vw,\s*2\.5rem\)/s', $main_css ),
-	'R1 the newsletter hero-band title keeps its deliberate clamp (not section-scale)'
-);
-
 // ---------------------------------------------------------------------------
 // R2 — card CTA 44px target floor.
 // ---------------------------------------------------------------------------

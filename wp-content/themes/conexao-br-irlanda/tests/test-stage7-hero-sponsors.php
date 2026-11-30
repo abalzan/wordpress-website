@@ -40,7 +40,6 @@ if ( is_string( $front_page_source ) ) {
 	$hero_sponsors_position     = strpos( $front_page_source, '<div class="hero-sponsors">' );
 	$quick_access_position      = strpos( $front_page_source, '<section class="quick-access-section"' );
 	$carousel_part_position     = strpos( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" );
-	$newsletter_position        = strpos( $front_page_source, "get_template_part( 'template-parts/newsletter-section' );" );
 	$sponsor_strip_position     = strpos( $front_page_source, '<section class="section section--sponsors"' );
 
 	assert_true(
@@ -64,10 +63,9 @@ if ( is_string( $front_page_source ) ) {
 		'homepage renders one titled hero sponsor panel and no standalone featured band'
 	);
 	assert_true(
-		is_int( $newsletter_position ) && is_int( $sponsor_strip_position ) &&
-		$newsletter_position < $sponsor_strip_position &&
+		is_int( $sponsor_strip_position ) &&
 		1 === substr_count( $front_page_source, 'class="section section--sponsors"' ),
-		'the separate standard sponsor strip remains after the newsletter'
+		'the separate standard sponsor strip remains on the homepage'
 	);
 }
 
