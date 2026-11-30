@@ -712,39 +712,36 @@ suite is not vacuous. Its browserless halves are blocking: the in-process suite
 `wp-content/themes/conexao-br-irlanda/tests/test-sponsor-archive-single-page.php`
 and the `/apoiadores/` rows of `tests/acceptance/matrices/routing.json`.
 
-### The Featured Apoiadores carousel mobile-compactness browser regression
+### The Featured Apoiadores placement and carousel browser regression
 
-`tests/browser/verify-sponsor-carousel-mobile-browser.py` is the fourth opt-in
-layer. It covers the homepage Hero carousel invariants that only exist in a
-rendered document: on a phone the carousel column is only ~135px wide while ten
-24px dot targets need 240px plus padding, so the pre-fix single flex row
-overhung the carousel, crossed the hero copy column and pushed the last dots
-past the viewport where `.hero-section { overflow: hidden }` clipped them.
+`tests/browser/verify-sponsor-carousel-mobile-browser.py` is an opt-in browser
+layer for the standalone homepage band immediately after the hero and before
+Quick Access. It verifies the visual section order at mobile, laptop and desktop
+sizes, confirms the lower sponsors strip remains after the newsletter, and
+checks carousel controls in a real layout engine.
 
 ```bash
 python3 tests/browser/verify-sponsor-carousel-mobile-browser.py                  # happy path
 python3 tests/browser/verify-sponsor-carousel-mobile-browser.py --negative-control
 ```
 
-At **360×800, 375×812, 390×844, 412×915, 430×932 and 768×1024**, for the
-server-rendered carousel AND a production-like ten-dot carousel, it asserts one
-dot per slide, real `<button>` dots, ≥24×24px targets with same-row centres
-≥24px apart, the dot block inside the carousel stage and ≤56px tall, no layout
-height added, every dot in the viewport and hit-testing to itself, no page-level
-horizontal overflow, and no reach into the hero copy column. At **390×844** and
-**1440×1000** it asserts the full accessibility model (group role + name, unique
-per-Apoiador labels, exactly one synced `aria-current`, painted Tab focus ring,
-Arrow/Home/End navigation, the polite "Apoiador N de M" live region, last-dot
-direct navigation, exactly two named arrows). At **1440×1000** it asserts the
-documented desktop presentation is byte-identical (38px block, `6px 10px`
+At **320×740, 360×800, 375×812, 390×844, 412×915, 430×932 and 768×1024**, for
+the server-rendered carousel AND a production-like ten-dot carousel, it asserts
+one dot per slide, real `<button>` dots, ≥24×24px targets with same-row centres
+≥24px apart, the dot block inside the carousel stage and ≤56px tall, every dot
+hit-tests to itself when scrolled into view, and no page-level horizontal
+overflow. At **1280×900** and **1440×1000** it checks section order and overflow.
+At **390×844** and **1440×1000** it asserts the full accessibility model (group
+role + name, unique per-Apoiador labels, exactly one synced `aria-current`,
+painted Tab focus ring, Arrow/Home/End navigation, the polite "Apoiador N de M"
+live region, last-dot direct navigation, exactly two named arrows). At
+**1440×1000** it asserts the desktop dot presentation (38px block, `6px 10px`
 padding, 8px dot, 20×8px active pill, 10px inset, 24px centres).
 
-`--negative-control` re-injects the pre-fix mobile rules (single flex row,
-`padding: 4px 8px`, `left: 50%`, `translateX(-50%)`, 6px/16px visual dots)
-scoped to the same `@media (max-width: 768px)` block and requires the same
-mobile checks to go **red** while desktop stays green — the evidence that the
-suite is not vacuous and the change is scoped to mobile. The carousel's
-browserless half is the blocking in-process suite
+`--negative-control` resets the featured section to mobile flex `order: 0`,
+recreating the old placement regression ahead of the hero. The same mobile order
+checks must go **red** while desktop stays green — evidence the test is not
+vacuous. The carousel's browserless half is the blocking in-process suite
 `wp-content/themes/conexao-br-irlanda/tests/test-stage7-hero-sponsors.php`.
 
 ### The Node unit layer (`tests/js/`)
@@ -1054,4 +1051,4 @@ Documented special handling, never run by default.
 test-plugin-separation.php requires deliberate plugin-activation change.
 *Counting method: suites classified as MANUAL in `scripts/run-tests.sh --list`, excluding the section header line.*
 
-_Last verified: 2026-11-28 by the roadmap completion (the bilingual journey browser suite, the performance baseline collector and the extended write-endpoint gate — computed meta keys and scheduled write paths — documented; the test-layer, isolation and permanent-gate claims re-checked)_
+_Last verified: 2026-11-30 by the Featured Apoiadores placement and header-search correction (the opt-in carousel browser suite contract updated; test layers and isolation claims re-checked)_

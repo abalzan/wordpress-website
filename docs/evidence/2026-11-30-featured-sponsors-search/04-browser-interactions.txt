@@ -1,0 +1,9 @@
+DESKTOP 1440 search visible; form uses WordPress action=[local generated URL] method=get, field=s
+DESKTOP 1440 search icon precedes input text; controls do not overlap
+DESKTOP GET submission: PASS [local generated URL]
+LAPTOP 1280 inline search hidden to preserve responsive header
+TABLET 768: PASS no overflow, compact controls visible: {'width': 768, 'scrollWidth': 768, 'menu': {'x': 710, 'y': 11, 'width': 38, 'height': 38, 'top': 11, 'right': 748, 'bottom': 49, 'left': 710}, 'theme': {'x': 429, 'y': 11, 'width': 38, 'height': 38, 'top': 11, 'right': 467, 'bottom': 49, 'left': 429}, 'language': {'x': 473, 'y': 8, 'width': 82, 'height': 44, 'top': 8, 'right': 555, 'bottom': 52, 'left': 473}}
+MOBILE DRAWER SEARCH 390: PASS single visible field and GET submission [local generated URL]; header language control is separate
+DARK MODE: PASS search surface updated {'theme': 'light', 'searchBg': 'rgb(255, 255, 255)'} -> {'theme': 'dark', 'searchBg': 'rgb(18, 36, 29)'}
+LANGUAGE SWITCH 1440: PASS route /en/, HTTP 200
+LANGUAGE SWITCH 390: PASS route /en/, HTTP 200

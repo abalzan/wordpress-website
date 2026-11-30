@@ -389,41 +389,53 @@ summary:focus-visible,
   position: relative;
   display: flex;
   align-items: center;
-  padding: 0 10px;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0 12px;
   height: 40px;
+  box-sizing: border-box;
   border: 1px solid var(--color-border);
   border-radius: var(--ed-radius-pill);
   background: var(--color-surface);
-  transition: border-color var(--ed-ease);
+  transition: border-color var(--ed-ease), box-shadow var(--ed-ease);
 }
 
 .header-search:focus-within {
   border-color: var(--ed-green-700);
+  box-shadow: 0 0 0 2px rgba(14, 107, 58, 0.12);
 }
 
 .header-search .header-search-icon {
   position: static;
   flex: none;
   color: var(--ed-muted);
-  margin-inline-end: 6px;
 }
 
 .header-search form {
   display: flex;
   align-items: center;
   gap: 0;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
   margin: 0;
   border: 0;
   background: none;
 }
 
-.header-search .search-field {
+.header-search .search-form input[type="search"] {
+  flex: 0 1 140px;
   width: 140px;
+  min-width: 0;
+  max-width: 140px;
   height: 38px;
-  padding: 0 8px;
+  padding: 0;
   border: 0;
-  background: none;
+  background: transparent;
+  box-shadow: none;
   font-size: 0.875rem;
+  font-family: var(--font-body);
   color: var(--color-text);
 }
 
@@ -432,8 +444,31 @@ summary:focus-visible,
   opacity: 1;
 }
 
-.header-search .search-field:focus {
+.header-search:focus-within .search-form .search-field {
   outline: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (min-width: 1281px) {
+  .main-header .site-container {
+    gap: clamp(12px, 0.85vw, 18px);
+  }
+
+  .primary-navigation ul {
+    gap: clamp(4px, 0.4vw, 6px);
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-search .search-form input[type="search"] {
+    flex-basis: 120px;
+    width: 120px;
+    max-width: 120px;
+  }
 }
 
 /* Anuncie Aqui stays the single orange accent in the header. */
@@ -590,13 +625,6 @@ summary:focus-visible,
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-/* Featured Apoiadores inside the hero: a compact white card under the CTAs,
-   still the same carousel component (arrows, dots, autoplay, live region). */
-.hero-sponsors {
-  max-width: 420px;
-  margin-top: clamp(22px, 2.4vw, 32px);
 }
 
 [data-theme="dark"] .hero-title {
@@ -2292,100 +2320,6 @@ textarea::placeholder {
   box-shadow: var(--ed-shadow-2);
 }
 
-/* --- Hero supporters card ---
-   The Featured Apoiadores carousel keeps its component (scroll-snap, arrows,
-   dots, autoplay, live region) but becomes a WIDE card under the CTAs inside
-   the cover's copy column, instead of a portrait tile in a second hero
-   column. The portrait 3:4 ratio belongs to the old full-bleed hero; here the
-   card is landscape, so the copy column never grows a 560px column of logo. */
-.hero-content.hero-content--with-sponsors {
-  display: block;
-  grid-template-columns: none;
-  gap: 0;
-  width: min(620px, calc(100% - var(--ed-gutter)));
-  margin-inline-start: auto;
-  padding: 0;
-}
-
-.hero-content--with-sponsors .hero-copy,
-.hero-content--with-sponsors .hero-sponsors {
-  display: block;
-  padding-bottom: 0;
-}
-
-.hero-content--with-sponsors .hero-badge {
-  align-self: auto;
-}
-
-.hero-content--with-sponsors .hero-ctas {
-  margin-top: 0;
-}
-
-.hero-content--with-sponsors .sponsors-carousel {
-  margin-top: 0;
-}
-
-.hero-content--with-sponsors .hero-title {
-  font-size: clamp(1.85rem, 3.3vw, 3rem);
-}
-
-.hero-sponsors {
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 0;
-  max-width: 100%;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-/* The shared carousel's own mobile block adds framing that can push its
-   stage a few pixels past the copy column. This card is a normal flow
-   element, so it is pinned to its column: no negative margins, no bleed. */
-.hero-sponsors .sponsors-carousel--hero,
-.hero-sponsors .sponsors-carousel-stage,
-.hero-sponsors .sponsors-carousel-viewport {
-  max-width: 100%;
-  margin-inline: 0;
-  box-sizing: border-box;
-}
-
-.hero-sponsors .sponsors-carousel--hero {
-  --sponsor-surface: var(--color-surface-muted);
-  --sponsor-border: var(--color-border);
-  --sponsor-border-hover: var(--ed-green-100);
-  --sponsor-shadow: var(--ed-shadow-1);
-  --sponsor-shadow-hover: var(--ed-shadow-2);
-}
-
-.hero-sponsors .sponsor-tile {
-  aspect-ratio: 16 / 6;
-  border-radius: var(--ed-radius);
-}
-
-.hero-sponsors .sponsor-tile-logo svg {
-  max-width: 46px;
-  max-height: 46px;
-}
-
-.hero-sponsors .sponsors-carousel-arrow {
-  width: 30px;
-  height: 30px;
-}
-
-.hero-sponsors .sponsors-carousel-arrow--prev {
-  left: 8px;
-}
-
-.hero-sponsors .sponsors-carousel-arrow--next {
-  right: 8px;
-}
-
-.hero-sponsors .sponsors-carousel-dots {
-  bottom: 6px;
-}
-
 /* ===== Featured Apoiadores banner (standalone band below the hero) =====
    The carousel keeps its shared component (scroll-snap, arrows, dots,
    autoplay, live region) — only its container changed. This band renders
@@ -2400,8 +2334,49 @@ textarea::placeholder {
 }
 
 .featured-sponsors-card {
-  max-width: min(var(--ed-container), calc(100% - (2 * var(--ed-gutter))));
-  margin-inline: auto;
+  min-width: 0;
+}
+
+.featured-sponsors-section .sponsors-carousel--hero {
+  --sponsor-surface: var(--color-surface-muted);
+  --sponsor-border: var(--color-border);
+  --sponsor-border-hover: var(--ed-green-100);
+  --sponsor-shadow: var(--ed-shadow-1);
+  --sponsor-shadow-hover: var(--ed-shadow-2);
+}
+
+.featured-sponsors-section .sponsors-carousel,
+.featured-sponsors-section .sponsors-carousel-stage,
+.featured-sponsors-section .sponsors-carousel-viewport {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.featured-sponsors-section .sponsor-tile {
+  aspect-ratio: 16 / 6;
+  border-radius: var(--ed-radius);
+}
+
+.featured-sponsors-section .sponsor-tile-logo svg {
+  max-width: 46px;
+  max-height: 46px;
+}
+
+.featured-sponsors-section .sponsors-carousel-arrow {
+  width: 30px;
+  height: 30px;
+}
+
+.featured-sponsors-section .sponsors-carousel-arrow--prev {
+  left: 8px;
+}
+
+.featured-sponsors-section .sponsors-carousel-arrow--next {
+  right: 8px;
+}
+
+.featured-sponsors-section .sponsors-carousel-dots {
+  bottom: 16px;
 }
 
 .featured-sponsors-label {
@@ -2424,9 +2399,11 @@ textarea::placeholder {
   .primary-navigation .nav-link {
     font-size: 0.875rem;
   }
+}
 
-  .header-search .search-field {
-    width: 112px;
+@media (max-width: 1280px) and (min-width: 1025px) {
+  .header-search {
+    display: none;
   }
 }
 
@@ -2628,12 +2605,13 @@ textarea::placeholder {
     font-size: 0.875rem;
   }
 
-  .hero-sponsors {
-    margin-top: 18px;
+  .featured-sponsors-section .sponsor-tile {
+    aspect-ratio: 16 / 5;
   }
 
-  .hero-sponsors .sponsor-tile {
-    aspect-ratio: 16 / 5;
+  .featured-sponsors-section .sponsor-tile-name {
+    font-size: 0.75rem;
+    padding: 8px 10px 18px;
   }
 
   .featured-sponsors-section {
@@ -2644,7 +2622,6 @@ textarea::placeholder {
 
   .featured-sponsors-card {
     max-width: 100%;
-    margin-inline: 0;
   }
 
   .featured-sponsors-label {
@@ -2836,45 +2813,47 @@ textarea::placeholder {
 }
 
 /* --- Homepage section order (mobile) ---
-   main.css reorders the homepage with `order` on a flex <main>, and its list
-   still names the retired help / events / quote sections. The editorial page
-   declares its own order here so every band renders exactly where the design
-   puts it — and so the two NEW bands (`.section--editorial`,
-   `.section--sponsors`) cannot default to `order: 0` and jump to the top. */
+   Keep this as the single mobile order definition: flex items without an
+   explicit order would otherwise jump ahead of the hero. */
 @media (max-width: 768px) {
   .home .site-main .hero-section,
   .front-page .site-main .hero-section {
     order: 1;
   }
 
+  .home .site-main .featured-sponsors-section,
+  .front-page .site-main .featured-sponsors-section {
+    order: 2;
+  }
+
   .home .site-main .quick-access-section,
   .front-page .site-main .quick-access-section {
-    order: 2;
+    order: 3;
   }
 
   .home .site-main .section--editorial,
   .front-page .site-main .section--editorial {
-    order: 3;
+    order: 4;
   }
 
   .home .site-main .section--latest-news,
   .front-page .site-main .section--latest-news {
-    order: 4;
+    order: 5;
   }
 
   .home .site-main .section--jobs,
   .front-page .site-main .section--jobs {
-    order: 5;
+    order: 6;
   }
 
   .home .site-main .newsletter-section,
   .front-page .site-main .newsletter-section {
-    order: 6;
+    order: 7;
   }
 
   .home .site-main .section--sponsors,
   .front-page .site-main .section--sponsors {
-    order: 7;
+    order: 8;
   }
 }
 

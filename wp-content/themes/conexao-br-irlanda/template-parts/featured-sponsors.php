@@ -15,7 +15,8 @@
  * automatically — no code change required.
  *
  * Renders NOTHING when no supporter is marked as featured, so callers can
- * include it unconditionally (e.g. inside the homepage Hero).
+ * include it unconditionally. The homepage wraps it in its own section after
+ * the Hero and before Quick Access.
  *
  * Each slide's artwork is a responsive <img> built in
  * conexao_sponsor_carousel_image() (functions.php) from the Apoiador's single
@@ -27,13 +28,13 @@
  * Markup reuses the shared .sponsors-carousel scroll-snap engine (CSS in
  * assets/css/main.css, behavior in assets/js/main.js — prev/next buttons,
  * pagination dots, keyboard support, swipe, polite live region, adaptive
- * static mode, plus a 2-second autoplay unique to this Hero variant:
+ * static mode, plus a 2-second autoplay unique to this featured variant:
  * one setTimeout chain per carousel, paused on hover/focus/touch/hidden tab,
  * restarted with a full fresh interval after manual navigation or swipe, and
  * disabled entirely under prefers-reduced-motion).
  *
- * The .sponsors-carousel--hero modifier restyles the component for the Hero
- * context: EXACTLY ONE supporter visible at a time as a single large featured
+ * The .sponsors-carousel--hero modifier restyles the component as a standalone
+ * featured banner: EXACTLY ONE supporter visible at a time as a single large
  * image card. The sponsor artwork fills the whole .sponsor-tile surface; the
  * sponsor name is overlaid at the top of the image over a soft scrim, small
  * translucent prev/next arrows are vertically centered INSIDE the image, and

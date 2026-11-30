@@ -29,6 +29,41 @@ $passed = 0;
 $failed = 0;
 $fixture_ids = array();
 
+$front_page_source = file_get_contents( get_template_directory() . '/front-page.php' );
+assert_true( is_string( $front_page_source ), 'homepage template is readable for placement assertions' );
+if ( is_string( $front_page_source ) ) {
+	$hero_position           = strpos( $front_page_source, '<section class="hero-section"' );
+	$featured_position       = strpos( $front_page_source, '<section class="featured-sponsors-section"' );
+	$featured_end_position   = false === $featured_position ? false : strpos( $front_page_source, '</section>', $featured_position );
+	$quick_access_position   = strpos( $front_page_source, '<section class="quick-access-section"' );
+	$carousel_part_position  = strpos( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" );
+	$newsletter_position     = strpos( $front_page_source, "get_template_part( 'template-parts/newsletter-section' );" );
+	$sponsor_strip_position  = strpos( $front_page_source, '<section class="section section--sponsors"' );
+
+	assert_true(
+		is_int( $hero_position ) && is_int( $featured_position ) && is_int( $featured_end_position ) &&
+		is_int( $quick_access_position ) && is_int( $carousel_part_position ) &&
+		$hero_position < $featured_position && $featured_position < $carousel_part_position &&
+		$carousel_part_position < $featured_end_position && $featured_end_position < $quick_access_position,
+		'one featured carousel section follows the hero and precedes Quick Access'
+	);
+	assert_true(
+		1 === substr_count( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" ),
+		'homepage renders the featured carousel template part exactly once'
+	);
+	assert_true(
+		false === strpos( $front_page_source, 'hero-content--with-sponsors' ) &&
+		false === strpos( $front_page_source, 'hero-sponsors' ),
+		'homepage no longer nests featured sponsors in the hero'
+	);
+	assert_true(
+		is_int( $newsletter_position ) && is_int( $sponsor_strip_position ) &&
+		$newsletter_position < $sponsor_strip_position &&
+		1 === substr_count( $front_page_source, 'class="section section--sponsors"' ),
+		'the separate standard sponsor strip remains after the newsletter'
+	);
+}
+
 function s7_set_language( $slug ) {
 	if ( ! function_exists( 'PLL' ) || ! PLL() || ! isset( PLL()->model ) ) {
 		return false;

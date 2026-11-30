@@ -105,8 +105,7 @@ $featured_sponsors_available = ! empty( conexao_get_featured_sponsors() );
 		     design — the copy never shares its line box with the photograph or
 		     the Apoiadores banner, which both live in their own bands. -->
 		<div class="hero-content">
-			<!-- Left column: Badge → Heading → Description → CTAs. Content and
-			     links unchanged; only wrapped for the two-column layout. -->
+			<!-- Hero copy: Badge → Heading → Description → CTAs. -->
 			<div class="hero-copy">
 				<div class="hero-badge">
 					<span class="hero-badge-dot"></span>
@@ -243,8 +242,9 @@ $featured_sponsors_available = ! empty( conexao_get_featured_sponsors() );
  *
  * Content types are deliberately restricted to genuinely editorial records:
  * Guias (guide) and Blog (post). Eventos, Lazer, Apoiadores and Empregos have
- * their own surfaces (this block's third column, /lazer/, the Hero carousel and
- * /empregos/) and must never be duplicated here. Nothing is hard-coded: every
+ * their own surfaces (this block's third column, /lazer/, the Featured
+ * Apoiadores band and /empregos/) and must never be duplicated here. Nothing
+ * is hard-coded: every
  * title, image, category and date comes from the CMS.
  */
 $editorial_query = new WP_Query(
@@ -544,7 +544,7 @@ if ( ! empty( $latest_news_ids ) ) :
 /*
  * Apoiadores strip above the footer.
  *
- * Data comes from the SAME helper the Hero carousel uses
+ * Data comes from the SAME helper the featured carousel uses
  * (conexao_get_featured_sponsors(): published sponsors flagged "Apoiador em
  * destaque", ordered by "Ordem de exibição", transient-cached under the
  * language-scoped `conexao_home_sponsors` key). No new query, no new cache and
