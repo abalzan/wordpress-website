@@ -15,8 +15,8 @@
  * automatically — no code change required.
  *
  * Renders NOTHING when no supporter is marked as featured, so callers can
- * include it unconditionally. The homepage wraps it in its own section after
- * the Hero and before Quick Access.
+ * include it unconditionally. The homepage places it in the hero overlay
+ * above the full-bleed background image.
  *
  * Each slide's artwork is a responsive <img> built in
  * conexao_sponsor_carousel_image() (functions.php) from the Apoiador's single
@@ -33,8 +33,8 @@
  * restarted with a full fresh interval after manual navigation or swipe, and
  * disabled entirely under prefers-reduced-motion).
  *
- * The .sponsors-carousel--hero modifier restyles the component as a standalone
- * featured banner: EXACTLY ONE supporter visible at a time as a single large
+ * The .sponsors-carousel--hero modifier restyles the component as a featured
+ * hero panel: EXACTLY ONE supporter visible at a time as a single large
  * image card. The sponsor artwork fills the whole .sponsor-tile surface; the
  * sponsor name is overlaid at the top of the image over a soft scrim, small
  * translucent prev/next arrows are vertically centered INSIDE the image, and

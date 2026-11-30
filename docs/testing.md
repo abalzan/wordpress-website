@@ -712,13 +712,14 @@ suite is not vacuous. Its browserless halves are blocking: the in-process suite
 `wp-content/themes/conexao-br-irlanda/tests/test-sponsor-archive-single-page.php`
 and the `/apoiadores/` rows of `tests/acceptance/matrices/routing.json`.
 
-### The Featured Apoiadores placement and carousel browser regression
+### The Featured Apoiadores hero-overlay and carousel browser regression
 
 `tests/browser/verify-sponsor-carousel-mobile-browser.py` is an opt-in browser
-layer for the standalone homepage band immediately after the hero and before
-Quick Access. It verifies the visual section order at mobile, laptop and desktop
-sizes, confirms the lower sponsors strip remains after the newsletter, and
-checks carousel controls in a real layout engine.
+layer for the homepage carousel overlay. It verifies that the single carousel
+is inside hero content, outside but overlapping the hero background image, that
+Quick Access follows the hero directly, and that the lower sponsors strip
+remains after the newsletter. It also checks the carousel controls in a real
+layout engine.
 
 ```bash
 python3 tests/browser/verify-sponsor-carousel-mobile-browser.py                  # happy path
@@ -738,10 +739,10 @@ live region, last-dot direct navigation, exactly two named arrows). At
 **1440×1000** it asserts the desktop dot presentation (38px block, `6px 10px`
 padding, 8px dot, 20×8px active pill, 10px inset, 24px centres).
 
-`--negative-control` resets the featured section to mobile flex `order: 0`,
-recreating the old placement regression ahead of the hero. The same mobile order
-checks must go **red** while desktop stays green — evidence the test is not
-vacuous. The carousel's browserless half is the blocking in-process suite
+`--negative-control` moves the sponsor panel below the hero image at mobile
+widths. The same overlay checks must go **red** while desktop stays green —
+evidence the test is not vacuous. The carousel's browserless half is the
+blocking in-process suite
 `wp-content/themes/conexao-br-irlanda/tests/test-stage7-hero-sponsors.php`.
 
 ### The Node unit layer (`tests/js/`)
@@ -1051,4 +1052,4 @@ Documented special handling, never run by default.
 test-plugin-separation.php requires deliberate plugin-activation change.
 *Counting method: suites classified as MANUAL in `scripts/run-tests.sh --list`, excluding the section header line.*
 
-_Last verified: 2026-11-30 by the Featured Apoiadores placement and header-search correction (the opt-in carousel browser suite contract updated; test layers and isolation claims re-checked)_
+_Last verified: 2026-11-30 by the Featured Apoiadores hero-overlay correction (the opt-in carousel browser suite contract updated; test layers and isolation claims re-checked)_

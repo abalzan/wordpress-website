@@ -32,29 +32,36 @@ $fixture_ids = array();
 $front_page_source = file_get_contents( get_template_directory() . '/front-page.php' );
 assert_true( is_string( $front_page_source ), 'homepage template is readable for placement assertions' );
 if ( is_string( $front_page_source ) ) {
-	$hero_position           = strpos( $front_page_source, '<section class="hero-section"' );
-	$featured_position       = strpos( $front_page_source, '<section class="featured-sponsors-section"' );
-	$featured_end_position   = false === $featured_position ? false : strpos( $front_page_source, '</section>', $featured_position );
-	$quick_access_position   = strpos( $front_page_source, '<section class="quick-access-section"' );
-	$carousel_part_position  = strpos( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" );
-	$newsletter_position     = strpos( $front_page_source, "get_template_part( 'template-parts/newsletter-section' );" );
-	$sponsor_strip_position  = strpos( $front_page_source, '<section class="section section--sponsors"' );
+	$hero_position              = strpos( $front_page_source, '<section class="hero-section"' );
+	$hero_end_position          = false === $hero_position ? false : strpos( $front_page_source, '</section>', $hero_position );
+	$hero_background_position   = strpos( $front_page_source, '<div class="hero-background">' );
+	$hero_background_end        = false === $hero_background_position ? false : strpos( $front_page_source, '</div>', $hero_background_position );
+	$hero_content_position      = strpos( $front_page_source, 'hero-content--with-sponsors' );
+	$hero_sponsors_position     = strpos( $front_page_source, '<div class="hero-sponsors">' );
+	$quick_access_position      = strpos( $front_page_source, '<section class="quick-access-section"' );
+	$carousel_part_position     = strpos( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" );
+	$newsletter_position        = strpos( $front_page_source, "get_template_part( 'template-parts/newsletter-section' );" );
+	$sponsor_strip_position     = strpos( $front_page_source, '<section class="section section--sponsors"' );
 
 	assert_true(
-		is_int( $hero_position ) && is_int( $featured_position ) && is_int( $featured_end_position ) &&
-		is_int( $quick_access_position ) && is_int( $carousel_part_position ) &&
-		$hero_position < $featured_position && $featured_position < $carousel_part_position &&
-		$carousel_part_position < $featured_end_position && $featured_end_position < $quick_access_position,
-		'one featured carousel section follows the hero and precedes Quick Access'
+		is_int( $hero_position ) && is_int( $hero_end_position ) &&
+		is_int( $hero_background_position ) && is_int( $hero_background_end ) &&
+		is_int( $hero_content_position ) && is_int( $hero_sponsors_position ) &&
+		is_int( $carousel_part_position ) && is_int( $quick_access_position ) &&
+		$hero_position < $hero_background_position && $hero_background_end < $hero_content_position &&
+		$hero_content_position < $hero_sponsors_position && $hero_sponsors_position < $carousel_part_position &&
+		$carousel_part_position < $hero_end_position && $hero_end_position < $quick_access_position,
+		'the single featured carousel is inside hero content, outside the background, and before Quick Access'
 	);
 	assert_true(
 		1 === substr_count( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" ),
 		'homepage renders the featured carousel template part exactly once'
 	);
 	assert_true(
-		false === strpos( $front_page_source, 'hero-content--with-sponsors' ) &&
-		false === strpos( $front_page_source, 'hero-sponsors' ),
-		'homepage no longer nests featured sponsors in the hero'
+		1 === substr_count( $front_page_source, '<div class="hero-sponsors">' ) &&
+		false === strpos( $front_page_source, 'featured-sponsors-section' ) &&
+		false !== strpos( $front_page_source, "esc_html_e( 'Apoiadores em destaque', 'conexao-br-irlanda' )" ),
+		'homepage renders one titled hero sponsor panel and no standalone featured band'
 	);
 	assert_true(
 		is_int( $newsletter_position ) && is_int( $sponsor_strip_position ) &&

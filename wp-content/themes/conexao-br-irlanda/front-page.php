@@ -17,11 +17,9 @@ $hero_subtitle = get_theme_mod( 'conexao_hero_subtitle', __( 'Guias práticos, n
 //   Mobile (≤768px):  conexaobr_Hero_image_mobile.webp/.png — dedicated
 //                     1.8:1 compositions (WebP 900×500, PNG fallback
 //                     1683×935).
-// The EDITORIAL layer (assets/css/editorial.css) composes this same picture as
-// the right-hand half of the cover — no markup, source or asset change — and
-// crops it with object-position so the castle and family, not the text-safe
-// wash, fill the frame. The markup, the three sources and the LCP attributes
-// are pinned by tests/test-hero-preload-fallback.php.
+// The EDITORIAL layer keeps this picture full-bleed beneath the hero copy and
+// featured-sponsor carousel. The markup, three sources and LCP attributes are
+// pinned by tests/test-hero-preload-fallback.php.
 // All assets are committed project files loaded via
 // get_template_directory_uri() so they resolve identically in local and
 // production (no Media Library / localhost URL).
@@ -29,9 +27,8 @@ $hero_subtitle = get_theme_mod( 'conexao_hero_subtitle', __( 'Guias práticos, n
 // Featured Apoiadores availability. Data-driven from the EXISTING sponsor
 // fields ("Apoiador em destaque" / "Ordem de exibição") via
 // conexao_get_featured_sponsors() — see template-parts/featured-sponsors.php.
-// The banner below the hero renders only when at least one supporter is
-// featured, so no empty band is ever reserved (the transient-cached query
-// makes this check cheap).
+// The hero sponsor panel renders only when at least one supporter is featured,
+// so the hero keeps its single-column copy layout otherwise.
 $featured_sponsors_available = ! empty( conexao_get_featured_sponsors() );
 ?>
 
@@ -101,10 +98,8 @@ $featured_sponsors_available = ! empty( conexao_get_featured_sponsors() );
 	</div>
 
 	<div class="site-container">
-		<!-- Hero copy: Badge → Heading → Description → CTAs. Single column by
-		     design — the copy never shares its line box with the photograph or
-		     the Apoiadores banner, which both live in their own bands. -->
-		<div class="hero-content">
+		<!-- The full-bleed hero image sits behind this copy + sponsor layout. -->
+		<div class="<?php echo esc_attr( $featured_sponsors_available ? 'hero-content hero-content--with-sponsors' : 'hero-content' ); ?>">
 			<!-- Hero copy: Badge → Heading → Description → CTAs. -->
 			<div class="hero-copy">
 				<div class="hero-badge">
@@ -126,6 +121,12 @@ $featured_sponsors_available = ! empty( conexao_get_featured_sponsors() );
 					</a>
 				</div>
 			</div>
+			<?php if ( $featured_sponsors_available ) : ?>
+				<div class="hero-sponsors">
+					<p class="featured-sponsors-label"><?php esc_html_e( 'Apoiadores em destaque', 'conexao-br-irlanda' ); ?></p>
+					<?php get_template_part( 'template-parts/featured-sponsors' ); ?>
+				</div>
+			<?php endif; ?>
 		</div>
 	</div>
 	<?php
@@ -140,28 +141,6 @@ $featured_sponsors_available = ! empty( conexao_get_featured_sponsors() );
 	}
 	?>
 </section>
-
-<?php if ( $featured_sponsors_available ) : ?>
-<!-- Featured Apoiadores banner -->
-<?php
-/*
- * The Apoiadores carousel lives in its OWN band immediately below the hero
- * cover, before Acesso Rápido — the single, predictable sponsor placement on
- * the homepage. It is the SAME component (query, ordering, links, arrows, dots,
- * autoplay, live region and accessibility all untouched): only its container
- * changed. `$featured_sponsors_available` gates the band, so a site with no
- * supporter marked "Apoiador em destaque" renders nothing at all.
- */
-?>
-<section class="featured-sponsors-section" aria-labelledby="featured-sponsors-label">
-	<div class="site-container">
-		<div class="featured-sponsors-card">
-			<p class="featured-sponsors-label" id="featured-sponsors-label"><?php esc_html_e( 'Apoiadores em destaque', 'conexao-br-irlanda' ); ?></p>
-			<?php get_template_part( 'template-parts/featured-sponsors' ); ?>
-		</div>
-	</div>
-</section>
-<?php endif; ?>
 
 <!-- Quick Access Categories -->
 <section class="quick-access-section" aria-labelledby="quick-access-heading">

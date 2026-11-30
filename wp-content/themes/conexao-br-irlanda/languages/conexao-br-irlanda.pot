@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30 09:44+0000\n"
+"POT-Creation-Date: 2026-11-30 10:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -34,7 +34,7 @@ msgid "Guias Práticos"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/404.php:17
 #: wp-content/themes/conexao-br-irlanda/footer.php:77
-#: wp-content/themes/conexao-br-irlanda/front-page.php:205
+#: wp-content/themes/conexao-br-irlanda/front-page.php:184
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:111
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:849
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:431
@@ -65,7 +65,7 @@ msgstr ""
 msgid "Próximos Eventos"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/404.php:108
-#: wp-content/themes/conexao-br-irlanda/front-page.php:434
+#: wp-content/themes/conexao-br-irlanda/front-page.php:413
 msgid "Nenhum evento próximo no momento."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/archive.php:36
@@ -170,7 +170,7 @@ msgstr ""
 msgid "Lazer e turismo"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:80
-#: wp-content/themes/conexao-br-irlanda/front-page.php:201
+#: wp-content/themes/conexao-br-irlanda/front-page.php:180
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:114
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:854
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:432
@@ -228,116 +228,116 @@ msgid ""
 "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros "
 "que vivem na Irlanda."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:41
+#: wp-content/themes/conexao-br-irlanda/front-page.php:38
 msgid "Destaque da Comunidade"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:112
+#: wp-content/themes/conexao-br-irlanda/front-page.php:107
 msgid "Brasileiros na Irlanda"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:122
+#: wp-content/themes/conexao-br-irlanda/front-page.php:117
 msgid "Explorar Guias"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:125
+#: wp-content/themes/conexao-br-irlanda/front-page.php:120
 msgid "Ver Eventos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:159
+#: wp-content/themes/conexao-br-irlanda/front-page.php:126
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:71
 msgid "Apoiadores em destaque"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:169
+#: wp-content/themes/conexao-br-irlanda/front-page.php:148
 msgid "Acesso Rápido"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:199
+#: wp-content/themes/conexao-br-irlanda/front-page.php:178
 msgid "Moradia"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:199
+#: wp-content/themes/conexao-br-irlanda/front-page.php:178
 msgid "Casas e apartamentos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:200
+#: wp-content/themes/conexao-br-irlanda/front-page.php:179
 msgid "Saúde"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:200
+#: wp-content/themes/conexao-br-irlanda/front-page.php:179
 msgid "Acesso à saúde"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:201
+#: wp-content/themes/conexao-br-irlanda/front-page.php:180
 msgid "Oportunidades de trabalho"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:202
+#: wp-content/themes/conexao-br-irlanda/front-page.php:181
 msgid "Documentos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:202
+#: wp-content/themes/conexao-br-irlanda/front-page.php:181
 msgid "Vistos e PPS Number"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:203
+#: wp-content/themes/conexao-br-irlanda/front-page.php:182
 msgid "Finanças"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:203
+#: wp-content/themes/conexao-br-irlanda/front-page.php:182
 msgid "Bancos e impostos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:204
+#: wp-content/themes/conexao-br-irlanda/front-page.php:183
 msgid "Benefícios"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:204
+#: wp-content/themes/conexao-br-irlanda/front-page.php:183
 msgid "Auxílios e subsídios"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:205
+#: wp-content/themes/conexao-br-irlanda/front-page.php:184
 msgid "Agenda da comunidade"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:206
+#: wp-content/themes/conexao-br-irlanda/front-page.php:185
 msgid "Ver todos os guias"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:206
+#: wp-content/themes/conexao-br-irlanda/front-page.php:185
 msgid "Guias práticos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:261
+#: wp-content/themes/conexao-br-irlanda/front-page.php:240
 msgid "Conteúdo em destaque"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:268
+#: wp-content/themes/conexao-br-irlanda/front-page.php:247
 msgid "Em destaque"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:315
+#: wp-content/themes/conexao-br-irlanda/front-page.php:294
 msgid "Novos conteúdos serão publicados em breve."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:322
+#: wp-content/themes/conexao-br-irlanda/front-page.php:301
 msgid "Mais recentes"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:324
-#: wp-content/themes/conexao-br-irlanda/front-page.php:473
+#: wp-content/themes/conexao-br-irlanda/front-page.php:303
+#: wp-content/themes/conexao-br-irlanda/front-page.php:452
 msgid "Ver todos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:382
+#: wp-content/themes/conexao-br-irlanda/front-page.php:361
 #: wp-content/themes/conexao-br-irlanda/single-leisure.php:381
 msgid "Próximos eventos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:439
+#: wp-content/themes/conexao-br-irlanda/front-page.php:418
 #: wp-content/themes/conexao-br-irlanda/template-parts/hero-events.php:180
 msgid "Ver todos os eventos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:469
+#: wp-content/themes/conexao-br-irlanda/front-page.php:448
 #: wp-content/themes/conexao-br-irlanda/home.php:29
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:435
 #: wp-content/themes/conexao-br-irlanda/index.php:7
 msgid "Blog"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:470
+#: wp-content/themes/conexao-br-irlanda/front-page.php:449
 msgid "Últimas novidades"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:531
+#: wp-content/themes/conexao-br-irlanda/front-page.php:510
 #: wp-content/themes/conexao-br-irlanda/page-empregos.php:35
 msgid "Oportunidades"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:532
+#: wp-content/themes/conexao-br-irlanda/front-page.php:511
 #: wp-content/themes/conexao-br-irlanda/inc/job-resources.php:143
 #: wp-content/themes/conexao-br-irlanda/inc/job-resources.php:144
 #: wp-content/themes/conexao-br-irlanda/inc/job-resources.php:170
 #: wp-content/themes/conexao-br-irlanda/template-parts/job-resources.php:25
 msgid "Onde procurar emprego"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:534
+#: wp-content/themes/conexao-br-irlanda/front-page.php:513
 #: wp-content/themes/conexao-br-irlanda/template-parts/leisure-card.php:231
 msgid "Ver mais"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:561
+#: wp-content/themes/conexao-br-irlanda/front-page.php:540
 msgid "Apoiadores que fortalecem a nossa comunidade"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/header.php:55

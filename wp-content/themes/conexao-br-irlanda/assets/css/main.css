@@ -200,10 +200,7 @@ ul, ol {
        900×500 (1.8:1) full-bleed composition; the image covers the whole
        section and the copy sits on top (see the mobile media queries below).
    The gradient below is only a loading/failure fallback. */
-/* The 3.71:1 cinematic proportion is kept as a MINIMUM via min-height rather
-   than a fixed aspect-ratio box: the image still fills the section via
-   object-fit:cover from the rules below — same content-driven model the
-   mobile hero already uses. The featured-sponsor band is a separate section. */
+/* The cinematic image remains full-bleed behind the hero content. */
 .hero-section {
   color: var(--conexao-white);
   padding: 0;
@@ -602,9 +599,9 @@ ul, ol {
   }
 }
 
-/* Standalone featured carousel controls stay within the banner on mobile. */
+/* Featured carousel controls stay within the overlay panel on mobile. */
 @media (max-width: 768px) {
-  .featured-sponsors-section .sponsors-carousel-dots {
+  .hero-sponsors .sponsors-carousel-dots {
     left: 0;
     right: 0;
     width: fit-content;
@@ -615,38 +612,38 @@ ul, ol {
     grid-template-columns: repeat(auto-fit, 24px);
     justify-content: center;
     gap: 0;
-    padding: 0 4px;
+    padding: 0 2px;
     bottom: 6px;
   }
 
-  .featured-sponsors-section .sponsors-carousel-dot {
+  .hero-sponsors .sponsors-carousel-dot {
     width: 24px;
     height: 24px;
     margin: 0;
   }
 
-  .featured-sponsors-section .sponsors-carousel-dot::before {
+  .hero-sponsors .sponsors-carousel-dot::before {
     width: 5px;
     height: 5px;
   }
 
-  .featured-sponsors-section .sponsors-carousel-dot.is-active::before {
+  .hero-sponsors .sponsors-carousel-dot.is-active::before {
     width: 14px;
   }
 }
 
 /* Keep the integrated arrows inside the artwork at narrow phone widths. */
 @media (max-width: 374px) {
-  .featured-sponsors-section .sponsors-carousel-arrow {
+  .hero-sponsors .sponsors-carousel-arrow {
     width: 28px;
     height: 28px;
   }
 
-  .featured-sponsors-section .sponsors-carousel-arrow--prev {
+  .hero-sponsors .sponsors-carousel-arrow--prev {
     left: 4px;
   }
 
-  .featured-sponsors-section .sponsors-carousel-arrow--next {
+  .hero-sponsors .sponsors-carousel-arrow--next {
     right: 4px;
   }
 }

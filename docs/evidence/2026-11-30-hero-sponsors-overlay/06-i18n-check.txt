@@ -1,0 +1,21 @@
+conexao i18n-check
+  repository: /home/andrei/IdeaProjects/wordpress-website
+  mode:       read-only (no writes, no regeneration)
+  signal:     git commit time per file (mtime is not reproducible in CI)
+== Stage L i18n catalogue freshness gate ==
+   repo:  /home/andrei/IdeaProjects/wordpress-website
+   signal: full-history Git commit time; modified worktree files use mtime
+   conexao-br-irlanda       catalogue=1796035308 newest-source=1796035160 (wp-content/themes/conexao-br-irlanda/front-page.php) fresh
+   conexao-data-model       catalogue=1795877358 newest-source=1795700493 (wp-content/plugins/conexao-data-model/includes/class-counties.php) fresh
+   conexao-content          catalogue=1795877369 newest-source=1790699556 (wp-content/plugins/conexao-content/conexao-content.php) fresh
+   conexao-admin-ux         catalogue=1795877369 newest-source=1795818555 (wp-content/plugins/conexao-admin-ux/includes/class-editor.php) fresh
+   conexao-event-runtime    catalogue=1795877369 newest-source=1795780868 (wp-content/plugins/conexao-event-runtime/conexao-event-runtime.php) fresh
+   conexao-commemorative    catalogue=1795877369 newest-source=1793971097 (wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-admin.php) fresh
+   conexao-event-importer   catalogue=1795877362 newest-source=1795877362 (wp-content/plugins/conexao-event-importer/conexao-event-importer.php) fresh
+   conexao-leisure-migration catalogue=1795877362 newest-source=1795877362 (wp-content/plugins/conexao-leisure-migration/includes/class-leisure-importer.php) fresh
+   conexao-sponsor-migration catalogue=1795877369 newest-source=1789994211 (wp-content/plugins/conexao-sponsor-migration/includes/class-sponsor-importer.php) fresh
+   conexao-translation-automation catalogue=1795877369 newest-source=1790861950 (wp-content/plugins/conexao-translation-automation/includes/class-conexao-translation-automation-batch-control.php) fresh
+
+   stale catalogues: 0
+3 passed, 0 failed
+GATE-RESULT {"gate": "i18n_freshness", "status": "pass", "passed": 3, "failed": 0, "violations": 0, "pre_existing": 0, "new": 0, "details": []}

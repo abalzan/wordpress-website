@@ -147,7 +147,7 @@ Non-layout media queries (reduced-motion, color-scheme, hover/pointer capability
 | Small mobile | 480px | Quick-access grid, sponsor contacts | 4→column reduction, overlay padding |
 | Admin bar | 782px | Header navigation | Offset with WP admin bar |
 | Narrow mobile | 600/374/360/359px | Various | Targeted viewport adjustments |
-| Editorial cover stack | 600px | `.hero-section` (editorial.css) | Below this width the hero stacks (copy, then photograph); above it the two-column cover holds |
+| Hero overlay tuning | 600px | `.hero-content--with-sponsors` (editorial.css) | Tightens the two-column copy/sponsor overlay while the full-bleed image remains underneath |
 | Editorial 4x2 band | 380px | `.quick-access-grid` (editorial.css) | Tightens gaps/type so the eight tiles never scroll horizontally at 320–380px |
 
 
@@ -403,21 +403,20 @@ No query, recurrence-calculation, timezone, caching, filtering or pagination beh
 
 ## Homepage Hero
 
-The front-page hero is an **editorial cover**: copy on the off-white page surface,
-the committed Ireland photograph as the right-hand half of an asymmetric
-two-column grid with a large organic top-left radius; the featured supporters
-carousel is a separate band after the hero and before Quick Access. The markup
-is unchanged from the previous full-bleed version (`<picture>` and its three
-sources are pinned by `tests/test-hero-preload-fallback.php`); only the
-composition in `assets/css/editorial.css` differs.
+The front-page hero is a **full-bleed editorial cover**: the committed Ireland
+photograph fills the hero background, with the copy and optional Featured
+Apoiadores panel overlaid above it. The panel sits beside the copy and has its
+own restrained translucent surface; Quick Access follows the hero directly.
+The picture markup and three sources remain pinned by
+`tests/test-hero-preload-fallback.php`.
 
 - **Assets**: committed project files output in `front-page.php` via `get_template_directory_uri()` inside a responsive `<picture>` in `.hero-background`. Desktop fallback `<img>`: `conexaobr_Hero_image.png` (2057x764). Desktop WebP source (>=769px): a two-candidate `srcset` ladder — `conexaobr_Hero_image-1600.webp` (1600x594, q88, ~140 KB) plus the `conexaobr_Hero_image.webp` master (2057x764, q88, ~225 KB) with `sizes="100vw"`. Mobile sources (<=768px): `conexaobr_Hero_image_mobile.webp` (900x500, q85, ~100 KB — sized for DPR-2 phones) with the PNG fallback (1683x935) — both 1.8:1. Resolves identically in local and production. **The redesign introduced no new image.**
-- **Composition** (one source of truth — the section is the grid):
-  - Desktop (>=601px): `.hero-section` is a two-column grid (`1.02fr / 0.98fr`). The copy column is `justify-self: end` with `width: min(620px, 100% - gutter)`, so its left edge lands exactly on the `.site-container` gutter at every width; the image column bleeds to the right viewport edge with `border-top-left-radius: clamp(72px, 11vw, 180px)` and a smaller bottom-left radius (`object-fit: cover`, `object-position: 68% center`, which frames the castle and the family instead of the dark text-safe zone).
-  - Mobile (<=600px): the cover **stacks** — copy first, then the photograph at 16:9 with its organic top-left radius. The brief allows either arrangement; at 390px a side-by-side split squeezes the headline into ~200px, so the editorial choice keeps the reading measure intact rather than preserving a desktop proportion.
-  - Tablet / drawer widths (<=1024px): columns tighten to `1.15fr / 0.85fr` and the radius shrinks.
+- **Composition** (one source of truth — the hero is a grid):
+  - Desktop (>768px): `.hero-background` and `.site-container` share the first grid row; the background spans the viewport underneath the content. With featured sponsors, `.hero-content--with-sponsors` uses a copy/sponsor split (`1.6fr / .75fr`); without them, the copy remains a single column.
+  - Tablet and mobile (<=768px): the copy and sponsor panel remain side by side over the image, with a tighter `1.22fr / 1fr` split (`1.15fr / 1fr` below 600px). Sponsor artwork keeps its portrait 3:4 frame and controls wrap within the panel, including at 320px.
+  - A subtle dark-green image gradient preserves white-copy contrast; the sponsor panel uses a translucent green surface so the background remains visible. Commemorative placements keep a separate row below the cover.
   - The `width`/`height` attributes on each `<source>`/`<img>` carry truthful intrinsic metadata only; CSS fully determines the rendered box, so they never stretch or size the image.
-- **Featured supporters**: a separate `featured-sponsors-section` follows the hero and precedes Quick Access. It reuses the dynamic carousel (scroll-snap, arrows, dots, autoplay, polite live region, `conexao_get_featured_sponsors()` data) in a 16:6 landscape card (16:5 on phones); the standard sponsors strip remains lower on the homepage after the newsletter.
+- **Featured supporters**: one data-gated `.hero-sponsors` panel inside `.hero-content--with-sponsors` overlays the hero background. It retains the dynamic carousel (scroll-snap, arrows, dots, autoplay, polite live region, `conexao_get_featured_sponsors()` data), its visible “Apoiadores em destaque” heading and portrait artwork. With no featured supporters, the panel is omitted. The separate standard sponsors strip remains after the newsletter.
 - **Accessibility**: decorative `<img>` (`alt=""`, `aria-hidden`); `<section aria-label>`; the eyebrow is real text (`.hero-badge`), not an image.
 - **Performance**: `loading="eager"` + `fetchpriority="high"` (LCP). The homepage `<head>` emits two media-matched `rel="preload" as="image" fetchpriority="high"` hints at the very top of `header.php`, BEFORE the inline theme-detection `<script>`; `conexao_hero_preload()` in `inc/assets.php` is kept unhooked for reference and mirrors the same markup. The hero box has an explicit `min-height` at every breakpoint, so the composition does not shift when the image decodes. The Google Fonts stylesheet (`conexao-fonts`) loads non-render-blocking (`media="print"` + `onload`, with a `<noscript>` fallback, `conexao_fonts_non_blocking()`), the `preconnect` hints stay, and the cross-origin `rel="preload" as="style"` hint is deliberately not emitted (it would compete with the LCP image preload for the first network slot).
 - **Not in Customizer**: the `conexao_hero_image` Media control was removed; only `conexao_hero_title`/`conexao_hero_subtitle` are customisable. The editorial defaults are "Informação, apoio e comunidade para a sua jornada na Irlanda" and "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda."
@@ -533,4 +532,4 @@ surprises and disables any in-flight CSS animation. The system adds no
 persistent preference, sound, asset request, or animation loop. The cadence and
 bounds above are the contract, asserted by the seasonal theme tests.
 
-_Last verified: 2026-11-30 by the Featured Apoiadores placement and header-search correction_
+_Last verified: 2026-11-30 by the Featured Apoiadores hero-overlay correction_

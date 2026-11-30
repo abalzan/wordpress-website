@@ -1,0 +1,382 @@
+
+-- mobile 320x740
+  PASS: as rendered 320x740: the Featured Apoiadores carousel renders
+  PASS: as rendered 320x740: one dot per Apoiador (4 buttons for 4 slides)
+  PASS: as rendered 320x740: the carousel has navigation dots at all (4)
+  PASS: as rendered 320x740: every dot is a real <button> (tag=BUTTON)
+  PASS: as rendered 320x740: no duplicate/extra dot controls (4 data-sponsors-dot)
+  PASS: as rendered 320x740: every touch target is at least 24x24px (min 24x24)
+  PASS: as rendered 320x740: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: as rendered 320x740: the dot block stays inside the carousel stage (block 193..295 vs stage 180.42..307.58)
+  PASS: as rendered 320x740: the dot block is no wider than the carousel (102 <= 127.16)
+  PASS: as rendered 320x740: the dot block stays compact (26px <= 56.0px)
+  PASS: as rendered 320x740: the controls add no layout height (carousel 172.2px <= tile 164.2px + 12.0)
+  PASS: as rendered 320x740: no dot is pushed outside the viewport (0 clipped)
+  PASS: as rendered 320x740: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: as rendered 320x740: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: as rendered 320x740: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: as rendered 320x740: the panel is inside hero content but outside the background image
+  FAIL: as rendered 320x740: the sponsor panel overlaps the hero background image (panel={'x': 174.42, 'y': 821, 'w': 139.16, 'h': 347.17, 'top': 821, 'bottom': 1168.17, 'left': 174.42, 'right': 313.58}, image={'x': 0, 'y': 61, 'w': 320, 'h': 387.17, 'top': 61, 'bottom': 448.17, 'left': 0, 'right': 320})
+  PASS: as rendered 320x740: Quick Access immediately follows the hero (448.17 <= 448.17)
+  PASS: as rendered 320x740: the standard sponsor strip remains after the newsletter
+  PASS: as rendered 320x740: previous/next controls are present (2 arrows)
+  PASS: synthetic 10-dot 320x740: the Featured Apoiadores carousel renders
+  PASS: synthetic 10-dot 320x740: one dot per Apoiador (10 buttons for 4 slides)
+  PASS: synthetic 10-dot 320x740: the carousel has navigation dots at all (10)
+  PASS: synthetic 10-dot 320x740: every dot is a real <button> (tag=BUTTON)
+  PASS: synthetic 10-dot 320x740: no duplicate/extra dot controls (10 data-sponsors-dot)
+  PASS: synthetic 10-dot 320x740: every touch target is at least 24x24px (min 24x24)
+  PASS: synthetic 10-dot 320x740: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: synthetic 10-dot 320x740: the dot block stays inside the carousel stage (block 181..307 vs stage 180.42..307.58)
+  PASS: synthetic 10-dot 320x740: the dot block is no wider than the carousel (126 <= 127.16)
+  PASS: synthetic 10-dot 320x740: the dot block stays compact (50px <= 56.0px)
+  PASS: synthetic 10-dot 320x740: the controls add no layout height (carousel 172.2px <= tile 164.2px + 12.0)
+  PASS: synthetic 10-dot 320x740: no dot is pushed outside the viewport (0 clipped)
+  PASS: synthetic 10-dot 320x740: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: synthetic 10-dot 320x740: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: synthetic 10-dot 320x740: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: synthetic 10-dot 320x740: the panel is inside hero content but outside the background image
+  FAIL: synthetic 10-dot 320x740: the sponsor panel overlaps the hero background image (panel={'x': 174.42, 'y': 113, 'w': 139.16, 'h': 347.17, 'top': 113, 'bottom': 460.17, 'left': 174.42, 'right': 313.58}, image={'x': 0, 'y': -647, 'w': 320, 'h': 387.17, 'top': -647, 'bottom': -259.83, 'left': 0, 'right': 320})
+  PASS: synthetic 10-dot 320x740: Quick Access immediately follows the hero (-259.83 <= -259.83)
+  PASS: synthetic 10-dot 320x740: the standard sponsor strip remains after the newsletter
+  PASS: synthetic 10-dot 320x740: previous/next controls are present (2 arrows)
+
+-- mobile 360x800
+  PASS: as rendered 360x800: the Featured Apoiadores carousel renders
+  PASS: as rendered 360x800: one dot per Apoiador (4 buttons for 4 slides)
+  PASS: as rendered 360x800: the carousel has navigation dots at all (4)
+  PASS: as rendered 360x800: every dot is a real <button> (tag=BUTTON)
+  PASS: as rendered 360x800: no duplicate/extra dot controls (4 data-sponsors-dot)
+  PASS: as rendered 360x800: every touch target is at least 24x24px (min 24x24)
+  PASS: as rendered 360x800: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: as rendered 360x800: the dot block stays inside the carousel stage (block 223.27..325.27 vs stage 201.77..346.78)
+  PASS: as rendered 360x800: the dot block is no wider than the carousel (102 <= 145.02)
+  PASS: as rendered 360x800: the dot block stays compact (26px <= 56.0px)
+  PASS: as rendered 360x800: the controls add no layout height (carousel 196.02px <= tile 188.02px + 12.0)
+  PASS: as rendered 360x800: no dot is pushed outside the viewport (0 clipped)
+  PASS: as rendered 360x800: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: as rendered 360x800: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: as rendered 360x800: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: as rendered 360x800: the panel is inside hero content but outside the background image
+  FAIL: as rendered 360x800: the sponsor panel overlaps the hero background image (panel={'x': 195.77, 'y': 881, 'w': 157.02, 'h': 306.94, 'top': 881, 'bottom': 1187.94, 'left': 195.77, 'right': 352.78}, image={'x': 0, 'y': 61, 'w': 360, 'h': 346.94, 'top': 61, 'bottom': 407.94, 'left': 0, 'right': 360})
+  PASS: as rendered 360x800: Quick Access immediately follows the hero (407.94 <= 407.94)
+  PASS: as rendered 360x800: the standard sponsor strip remains after the newsletter
+  PASS: as rendered 360x800: previous/next controls are present (2 arrows)
+  PASS: synthetic 10-dot 360x800: the Featured Apoiadores carousel renders
+  PASS: synthetic 10-dot 360x800: one dot per Apoiador (10 buttons for 4 slides)
+  PASS: synthetic 10-dot 360x800: the carousel has navigation dots at all (10)
+  PASS: synthetic 10-dot 360x800: every dot is a real <button> (tag=BUTTON)
+  PASS: synthetic 10-dot 360x800: no duplicate/extra dot controls (10 data-sponsors-dot)
+  PASS: synthetic 10-dot 360x800: every touch target is at least 24x24px (min 24x24)
+  PASS: synthetic 10-dot 360x800: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: synthetic 10-dot 360x800: the dot block stays inside the carousel stage (block 211.27..337.27 vs stage 201.77..346.78)
+  PASS: synthetic 10-dot 360x800: the dot block is no wider than the carousel (126 <= 145.02)
+  PASS: synthetic 10-dot 360x800: the dot block stays compact (50px <= 56.0px)
+  PASS: synthetic 10-dot 360x800: the controls add no layout height (carousel 196.02px <= tile 188.02px + 12.0)
+  PASS: synthetic 10-dot 360x800: no dot is pushed outside the viewport (0 clipped)
+  PASS: synthetic 10-dot 360x800: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: synthetic 10-dot 360x800: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: synthetic 10-dot 360x800: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: synthetic 10-dot 360x800: the panel is inside hero content but outside the background image
+  FAIL: synthetic 10-dot 360x800: the sponsor panel overlaps the hero background image (panel={'x': 195.77, 'y': 152, 'w': 157.02, 'h': 306.94, 'top': 152, 'bottom': 458.94, 'left': 195.77, 'right': 352.78}, image={'x': 0, 'y': -668, 'w': 360, 'h': 346.94, 'top': -668, 'bottom': -321.06, 'left': 0, 'right': 360})
+  PASS: synthetic 10-dot 360x800: Quick Access immediately follows the hero (-321.06 <= -321.06)
+  PASS: synthetic 10-dot 360x800: the standard sponsor strip remains after the newsletter
+  PASS: synthetic 10-dot 360x800: previous/next controls are present (2 arrows)
+
+-- mobile 375x812
+  PASS: as rendered 375x812: the Featured Apoiadores carousel renders
+  PASS: as rendered 375x812: one dot per Apoiador (4 buttons for 4 slides)
+  PASS: as rendered 375x812: the carousel has navigation dots at all (4)
+  PASS: as rendered 375x812: every dot is a real <button> (tag=BUTTON)
+  PASS: as rendered 375x812: no duplicate/extra dot controls (4 data-sponsors-dot)
+  PASS: as rendered 375x812: every touch target is at least 24x24px (min 24x24)
+  PASS: as rendered 375x812: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: as rendered 375x812: the dot block stays inside the carousel stage (block 234.63..336.63 vs stage 209.77..361.48)
+  PASS: as rendered 375x812: the dot block is no wider than the carousel (102 <= 151.72)
+  PASS: as rendered 375x812: the dot block stays compact (26px <= 56.0px)
+  PASS: as rendered 375x812: the controls add no layout height (carousel 204.95px <= tile 196.95px + 12.0)
+  PASS: as rendered 375x812: no dot is pushed outside the viewport (0 clipped)
+  PASS: as rendered 375x812: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: as rendered 375x812: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: as rendered 375x812: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: as rendered 375x812: the panel is inside hero content but outside the background image
+  FAIL: as rendered 375x812: the sponsor panel overlaps the hero background image (panel={'x': 203.77, 'y': 897.66, 'w': 163.72, 'h': 306.94, 'top': 897.66, 'bottom': 1204.59, 'left': 203.77, 'right': 367.48}, image={'x': 0, 'y': 61, 'w': 375, 'h': 356.25, 'top': 61, 'bottom': 417.25, 'left': 0, 'right': 375})
+  PASS: as rendered 375x812: Quick Access immediately follows the hero (417.25 <= 417.25)
+  PASS: as rendered 375x812: the standard sponsor strip remains after the newsletter
+  PASS: as rendered 375x812: previous/next controls are present (2 arrows)
+  PASS: synthetic 10-dot 375x812: the Featured Apoiadores carousel renders
+  PASS: synthetic 10-dot 375x812: one dot per Apoiador (10 buttons for 4 slides)
+  PASS: synthetic 10-dot 375x812: the carousel has navigation dots at all (10)
+  PASS: synthetic 10-dot 375x812: every dot is a real <button> (tag=BUTTON)
+  PASS: synthetic 10-dot 375x812: no duplicate/extra dot controls (10 data-sponsors-dot)
+  PASS: synthetic 10-dot 375x812: every touch target is at least 24x24px (min 24x24)
+  PASS: synthetic 10-dot 375x812: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: synthetic 10-dot 375x812: the dot block stays inside the carousel stage (block 210.63..360.63 vs stage 209.77..361.48)
+  PASS: synthetic 10-dot 375x812: the dot block is no wider than the carousel (150 <= 151.72)
+  PASS: synthetic 10-dot 375x812: the dot block stays compact (50px <= 56.0px)
+  PASS: synthetic 10-dot 375x812: the controls add no layout height (carousel 204.95px <= tile 196.95px + 12.0)
+  PASS: synthetic 10-dot 375x812: no dot is pushed outside the viewport (0 clipped)
+  PASS: synthetic 10-dot 375x812: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: synthetic 10-dot 375x812: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: synthetic 10-dot 375x812: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: synthetic 10-dot 375x812: the panel is inside hero content but outside the background image
+  FAIL: synthetic 10-dot 375x812: the sponsor panel overlaps the hero background image (panel={'x': 203.77, 'y': 152.66, 'w': 163.72, 'h': 306.94, 'top': 152.66, 'bottom': 459.59, 'left': 203.77, 'right': 367.48}, image={'x': 0, 'y': -684, 'w': 375, 'h': 356.25, 'top': -684, 'bottom': -327.75, 'left': 0, 'right': 375})
+  PASS: synthetic 10-dot 375x812: Quick Access immediately follows the hero (-327.75 <= -327.75)
+  PASS: synthetic 10-dot 375x812: the standard sponsor strip remains after the newsletter
+  PASS: synthetic 10-dot 375x812: previous/next controls are present (2 arrows)
+
+-- mobile 390x844
+  PASS: as rendered 390x844: the Featured Apoiadores carousel renders
+  PASS: as rendered 390x844: one dot per Apoiador (4 buttons for 4 slides)
+  PASS: as rendered 390x844: the carousel has navigation dots at all (4)
+  PASS: as rendered 390x844: every dot is a real <button> (tag=BUTTON)
+  PASS: as rendered 390x844: no duplicate/extra dot controls (4 data-sponsors-dot)
+  PASS: as rendered 390x844: every touch target is at least 24x24px (min 24x24)
+  PASS: as rendered 390x844: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: as rendered 390x844: the dot block stays inside the carousel stage (block 245.97..347.97 vs stage 217.77..376.17)
+  PASS: as rendered 390x844: the dot block is no wider than the carousel (102 <= 158.41)
+  PASS: as rendered 390x844: the dot block stays compact (26px <= 56.0px)
+  PASS: as rendered 390x844: the controls add no layout height (carousel 213.88px <= tile 205.88px + 12.0)
+  PASS: as rendered 390x844: no dot is pushed outside the viewport (0 clipped)
+  PASS: as rendered 390x844: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: as rendered 390x844: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: as rendered 390x844: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: as rendered 390x844: the panel is inside hero content but outside the background image
+  FAIL: as rendered 390x844: the sponsor panel overlaps the hero background image (panel={'x': 211.77, 'y': 942.78, 'w': 170.41, 'h': 294.94, 'top': 942.78, 'bottom': 1237.72, 'left': 211.77, 'right': 382.17}, image={'x': 0, 'y': 61, 'w': 390, 'h': 370.5, 'top': 61, 'bottom': 431.5, 'left': 0, 'right': 390})
+  PASS: as rendered 390x844: Quick Access immediately follows the hero (431.5 <= 431.5)
+  PASS: as rendered 390x844: the standard sponsor strip remains after the newsletter
+  PASS: as rendered 390x844: previous/next controls are present (2 arrows)
+  PASS: synthetic 10-dot 390x844: the Featured Apoiadores carousel renders
+  PASS: synthetic 10-dot 390x844: one dot per Apoiador (10 buttons for 4 slides)
+  PASS: synthetic 10-dot 390x844: the carousel has navigation dots at all (10)
+  PASS: synthetic 10-dot 390x844: every dot is a real <button> (tag=BUTTON)
+  PASS: synthetic 10-dot 390x844: no duplicate/extra dot controls (10 data-sponsors-dot)
+  PASS: synthetic 10-dot 390x844: every touch target is at least 24x24px (min 24x24)
+  PASS: synthetic 10-dot 390x844: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: synthetic 10-dot 390x844: the dot block stays inside the carousel stage (block 221.97..371.97 vs stage 217.77..376.17)
+  PASS: synthetic 10-dot 390x844: the dot block is no wider than the carousel (150 <= 158.41)
+  PASS: synthetic 10-dot 390x844: the dot block stays compact (50px <= 56.0px)
+  PASS: synthetic 10-dot 390x844: the controls add no layout height (carousel 213.88px <= tile 205.88px + 12.0)
+  PASS: synthetic 10-dot 390x844: no dot is pushed outside the viewport (0 clipped)
+  PASS: synthetic 10-dot 390x844: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: synthetic 10-dot 390x844: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: synthetic 10-dot 390x844: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: synthetic 10-dot 390x844: the panel is inside hero content but outside the background image
+  FAIL: synthetic 10-dot 390x844: the sponsor panel overlaps the hero background image (panel={'x': 211.77, 'y': 170.78, 'w': 170.41, 'h': 294.94, 'top': 170.78, 'bottom': 465.72, 'left': 211.77, 'right': 382.17}, image={'x': 0, 'y': -711, 'w': 390, 'h': 370.5, 'top': -711, 'bottom': -340.5, 'left': 0, 'right': 390})
+  PASS: synthetic 10-dot 390x844: Quick Access immediately follows the hero (-340.5 <= -340.5)
+  PASS: synthetic 10-dot 390x844: the standard sponsor strip remains after the newsletter
+  PASS: synthetic 10-dot 390x844: previous/next controls are present (2 arrows)
+
+-- mobile 412x915
+  PASS: as rendered 412x915: the Featured Apoiadores carousel renders
+  PASS: as rendered 412x915: one dot per Apoiador (4 buttons for 4 slides)
+  PASS: as rendered 412x915: the carousel has navigation dots at all (4)
+  PASS: as rendered 412x915: every dot is a real <button> (tag=BUTTON)
+  PASS: as rendered 412x915: no duplicate/extra dot controls (4 data-sponsors-dot)
+  PASS: as rendered 412x915: every touch target is at least 24x24px (min 24x24)
+  PASS: as rendered 412x915: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: as rendered 412x915: the dot block stays inside the carousel stage (block 262.61..364.61 vs stage 229.5..397.73)
+  PASS: as rendered 412x915: the dot block is no wider than the carousel (102 <= 168.23)
+  PASS: as rendered 412x915: the dot block stays compact (26px <= 56.0px)
+  PASS: as rendered 412x915: the controls add no layout height (carousel 226.97px <= tile 218.97px + 12.0)
+  PASS: as rendered 412x915: no dot is pushed outside the viewport (0 clipped)
+  PASS: as rendered 412x915: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: as rendered 412x915: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: as rendered 412x915: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: as rendered 412x915: the panel is inside hero content but outside the background image
+  FAIL: as rendered 412x915: the sponsor panel overlaps the hero background image (panel={'x': 223.5, 'y': 1036.2, 'w': 180.23, 'h': 270.97, 'top': 1036.2, 'bottom': 1307.17, 'left': 223.5, 'right': 403.73}, image={'x': 0, 'y': 61, 'w': 412, 'h': 391.39, 'top': 61, 'bottom': 452.39, 'left': 0, 'right': 412})
+  PASS: as rendered 412x915: Quick Access immediately follows the hero (452.39 <= 452.39)
+  PASS: as rendered 412x915: the standard sponsor strip remains after the newsletter
+  PASS: as rendered 412x915: previous/next controls are present (2 arrows)
+  PASS: synthetic 10-dot 412x915: the Featured Apoiadores carousel renders
+  PASS: synthetic 10-dot 412x915: one dot per Apoiador (10 buttons for 4 slides)
+  PASS: synthetic 10-dot 412x915: the carousel has navigation dots at all (10)
+  PASS: synthetic 10-dot 412x915: every dot is a real <button> (tag=BUTTON)
+  PASS: synthetic 10-dot 412x915: no duplicate/extra dot controls (10 data-sponsors-dot)
+  PASS: synthetic 10-dot 412x915: every touch target is at least 24x24px (min 24x24)
+  PASS: synthetic 10-dot 412x915: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: synthetic 10-dot 412x915: the dot block stays inside the carousel stage (block 238.61..388.61 vs stage 229.5..397.73)
+  PASS: synthetic 10-dot 412x915: the dot block is no wider than the carousel (150 <= 168.23)
+  PASS: synthetic 10-dot 412x915: the dot block stays compact (50px <= 56.0px)
+  PASS: synthetic 10-dot 412x915: the controls add no layout height (carousel 226.97px <= tile 218.97px + 12.0)
+  PASS: synthetic 10-dot 412x915: no dot is pushed outside the viewport (0 clipped)
+  PASS: synthetic 10-dot 412x915: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: synthetic 10-dot 412x915: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: synthetic 10-dot 412x915: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: synthetic 10-dot 412x915: the panel is inside hero content but outside the background image
+  FAIL: synthetic 10-dot 412x915: the sponsor panel overlaps the hero background image (panel={'x': 223.5, 'y': 211.2, 'w': 180.23, 'h': 270.97, 'top': 211.2, 'bottom': 482.17, 'left': 223.5, 'right': 403.73}, image={'x': 0, 'y': -764, 'w': 412, 'h': 391.39, 'top': -764, 'bottom': -372.61, 'left': 0, 'right': 412})
+  PASS: synthetic 10-dot 412x915: Quick Access immediately follows the hero (-372.61 <= -372.61)
+  PASS: synthetic 10-dot 412x915: the standard sponsor strip remains after the newsletter
+  PASS: synthetic 10-dot 412x915: previous/next controls are present (2 arrows)
+
+-- mobile 430x932
+  PASS: as rendered 430x932: the Featured Apoiadores carousel renders
+  PASS: as rendered 430x932: one dot per Apoiador (4 buttons for 4 slides)
+  PASS: as rendered 430x932: the carousel has navigation dots at all (4)
+  PASS: as rendered 430x932: every dot is a real <button> (tag=BUTTON)
+  PASS: as rendered 430x932: no duplicate/extra dot controls (4 data-sponsors-dot)
+  PASS: as rendered 430x932: every touch target is at least 24x24px (min 24x24)
+  PASS: as rendered 430x932: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: as rendered 430x932: the dot block stays inside the carousel stage (block 276.23..378.23 vs stage 239.11..415.38)
+  PASS: as rendered 430x932: the dot block is no wider than the carousel (102 <= 176.27)
+  PASS: as rendered 430x932: the dot block stays compact (26px <= 56.0px)
+  PASS: as rendered 430x932: the controls add no layout height (carousel 237.69px <= tile 229.69px + 12.0)
+  PASS: as rendered 430x932: no dot is pushed outside the viewport (0 clipped)
+  PASS: as rendered 430x932: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: as rendered 430x932: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: as rendered 430x932: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: as rendered 430x932: the panel is inside hero content but outside the background image
+  FAIL: as rendered 430x932: the sponsor panel overlaps the hero background image (panel={'x': 233.11, 'y': 1062.91, 'w': 188.27, 'h': 268.69, 'top': 1062.91, 'bottom': 1331.59, 'left': 233.11, 'right': 421.38}, image={'x': 0, 'y': 61, 'w': 430, 'h': 408.5, 'top': 61, 'bottom': 469.5, 'left': 0, 'right': 430})
+  PASS: as rendered 430x932: Quick Access immediately follows the hero (469.5 <= 469.5)
+  PASS: as rendered 430x932: the standard sponsor strip remains after the newsletter
+  PASS: as rendered 430x932: previous/next controls are present (2 arrows)
+  PASS: synthetic 10-dot 430x932: the Featured Apoiadores carousel renders
+  PASS: synthetic 10-dot 430x932: one dot per Apoiador (10 buttons for 4 slides)
+  PASS: synthetic 10-dot 430x932: the carousel has navigation dots at all (10)
+  PASS: synthetic 10-dot 430x932: every dot is a real <button> (tag=BUTTON)
+  PASS: synthetic 10-dot 430x932: no duplicate/extra dot controls (10 data-sponsors-dot)
+  PASS: synthetic 10-dot 430x932: every touch target is at least 24x24px (min 24x24)
+  PASS: synthetic 10-dot 430x932: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: synthetic 10-dot 430x932: the dot block stays inside the carousel stage (block 240.23..414.23 vs stage 239.11..415.38)
+  PASS: synthetic 10-dot 430x932: the dot block is no wider than the carousel (174 <= 176.27)
+  PASS: synthetic 10-dot 430x932: the dot block stays compact (50px <= 56.0px)
+  PASS: synthetic 10-dot 430x932: the controls add no layout height (carousel 237.69px <= tile 229.69px + 12.0)
+  PASS: synthetic 10-dot 430x932: no dot is pushed outside the viewport (0 clipped)
+  PASS: synthetic 10-dot 430x932: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: synthetic 10-dot 430x932: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: synthetic 10-dot 430x932: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: synthetic 10-dot 430x932: the panel is inside hero content but outside the background image
+  FAIL: synthetic 10-dot 430x932: the sponsor panel overlaps the hero background image (panel={'x': 233.11, 'y': 221.91, 'w': 188.27, 'h': 268.69, 'top': 221.91, 'bottom': 490.59, 'left': 233.11, 'right': 421.38}, image={'x': 0, 'y': -780, 'w': 430, 'h': 408.5, 'top': -780, 'bottom': -371.5, 'left': 0, 'right': 430})
+  PASS: synthetic 10-dot 430x932: Quick Access immediately follows the hero (-371.5 <= -371.5)
+  PASS: synthetic 10-dot 430x932: the standard sponsor strip remains after the newsletter
+  PASS: synthetic 10-dot 430x932: previous/next controls are present (2 arrows)
+
+-- mobile 768x1024
+  PASS: as rendered 768x1024: the Featured Apoiadores carousel renders
+  PASS: as rendered 768x1024: one dot per Apoiador (4 buttons for 4 slides)
+  PASS: as rendered 768x1024: the carousel has navigation dots at all (4)
+  PASS: as rendered 768x1024: every dot is a real <button> (tag=BUTTON)
+  PASS: as rendered 768x1024: no duplicate/extra dot controls (4 data-sponsors-dot)
+  PASS: as rendered 768x1024: every touch target is at least 24x24px (min 24x24)
+  PASS: as rendered 768x1024: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: as rendered 768x1024: the dot block stays inside the carousel stage (block 542.13..644.13 vs stage 435.27..751)
+  PASS: as rendered 768x1024: the dot block is no wider than the carousel (102 <= 315.73)
+  PASS: as rendered 768x1024: the dot block stays compact (26px <= 56.0px)
+  PASS: as rendered 768x1024: the controls add no layout height (carousel 423.64px <= tile 415.64px + 12.0)
+  PASS: as rendered 768x1024: no dot is pushed outside the viewport (0 clipped)
+  PASS: as rendered 768x1024: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: as rendered 768x1024: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: as rendered 768x1024: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: as rendered 768x1024: the panel is inside hero content but outside the background image
+  FAIL: as rendered 768x1024: the sponsor panel overlaps the hero background image (panel={'x': 428.27, 'y': 1105, 'w': 329.73, 'h': 456.64, 'top': 1105, 'bottom': 1561.64, 'left': 428.27, 'right': 758}, image={'x': 0, 'y': 61, 'w': 768, 'h': 496.64, 'top': 61, 'bottom': 557.64, 'left': 0, 'right': 768})
+  PASS: as rendered 768x1024: Quick Access immediately follows the hero (557.64 <= 557.64)
+  PASS: as rendered 768x1024: the standard sponsor strip remains after the newsletter
+  PASS: as rendered 768x1024: previous/next controls are present (2 arrows)
+  PASS: synthetic 10-dot 768x1024: the Featured Apoiadores carousel renders
+  PASS: synthetic 10-dot 768x1024: one dot per Apoiador (10 buttons for 4 slides)
+  PASS: synthetic 10-dot 768x1024: the carousel has navigation dots at all (10)
+  PASS: synthetic 10-dot 768x1024: every dot is a real <button> (tag=BUTTON)
+  PASS: synthetic 10-dot 768x1024: no duplicate/extra dot controls (10 data-sponsors-dot)
+  PASS: synthetic 10-dot 768x1024: every touch target is at least 24x24px (min 24x24)
+  PASS: synthetic 10-dot 768x1024: targets never overlap — centres are at least 24px apart horizontally in their row (min 24)
+  PASS: synthetic 10-dot 768x1024: the dot block stays inside the carousel stage (block 470.13..716.13 vs stage 435.27..751)
+  PASS: synthetic 10-dot 768x1024: the dot block is no wider than the carousel (246 <= 315.73)
+  PASS: synthetic 10-dot 768x1024: the dot block stays compact (26px <= 56.0px)
+  PASS: synthetic 10-dot 768x1024: the controls add no layout height (carousel 423.64px <= tile 415.64px + 12.0)
+  PASS: synthetic 10-dot 768x1024: no dot is pushed outside the viewport (0 clipped)
+  PASS: synthetic 10-dot 768x1024: every dot is on screen and hit-tests to itself (unreachable: none)
+  PASS: synthetic 10-dot 768x1024: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: synthetic 10-dot 768x1024: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: synthetic 10-dot 768x1024: the panel is inside hero content but outside the background image
+  FAIL: synthetic 10-dot 768x1024: the sponsor panel overlaps the hero background image (panel={'x': 428.27, 'y': 81, 'w': 329.73, 'h': 456.64, 'top': 81, 'bottom': 537.64, 'left': 428.27, 'right': 758}, image={'x': 0, 'y': -963, 'w': 768, 'h': 496.64, 'top': -963, 'bottom': -466.36, 'left': 0, 'right': 768})
+  PASS: synthetic 10-dot 768x1024: Quick Access immediately follows the hero (-466.36 <= -466.36)
+  PASS: synthetic 10-dot 768x1024: the standard sponsor strip remains after the newsletter
+  PASS: synthetic 10-dot 768x1024: previous/next controls are present (2 arrows)
+
+-- accessibility + interaction 390x844
+  PASS: a11y 390x844: carousel present for a11y checks
+  PASS: a11y 390x844: the dots keep role=group and an accessible name (role=group, label='Navegar entre apoiadores')
+  PASS: a11y 390x844: every dot keeps its own accessible name (4 labels, unique=True)
+  PASS: a11y 390x844: each dot label names its Apoiador (e.g. 'Ir para Apoiador 1')
+  PASS: a11y 390x844: exactly one dot is active (aria-current=1, is-active=1)
+  PASS: a11y 390x844: aria-current and .is-active point at the same dot
+  PASS: a11y 390x844: the two arrow controls keep their accessible names ['Apoiador anterior', 'Próximo apoiador']
+  PASS: a11y 390x844: the carousel status stays a polite live region (aria-live='polite')
+  PASS: keyboard 390x844: ArrowRight advances to the next Apoiador (active index 1)
+  PASS: keyboard 390x844: ArrowRight keeps exactly one synced active dot
+  PASS: keyboard 390x844: End jumps to the last Apoiador (active index 3)
+  PASS: keyboard 390x844: the live region announces the position ('Apoiador 4 de 4')
+  PASS: keyboard 390x844: Home returns to the first Apoiador (active index 0)
+  PASS: keyboard 390x844: clicking the last dot selects the last Apoiador (active index 3 of 4)
+  PASS: keyboard 390x844: the track really scrolled to the last slide (scrollLeft 498 of 498)
+  PASS: keyboard 390x844: keyboard Tab reaches every dot (4 of 4)
+  PASS: keyboard 390x844: the keyboard focus ring is painted on a dot (3px solid rgb(0, 0, 0))
+  PASS: keyboard 390x844: every keyboard-focusable dot sits inside the viewport
+
+-- accessibility + interaction 1440x1000
+  PASS: a11y 1440x1000: carousel present for a11y checks
+  PASS: a11y 1440x1000: the dots keep role=group and an accessible name (role=group, label='Navegar entre apoiadores')
+  PASS: a11y 1440x1000: every dot keeps its own accessible name (4 labels, unique=True)
+  PASS: a11y 1440x1000: each dot label names its Apoiador (e.g. 'Ir para Apoiador 1')
+  PASS: a11y 1440x1000: exactly one dot is active (aria-current=1, is-active=1)
+  PASS: a11y 1440x1000: aria-current and .is-active point at the same dot
+  PASS: a11y 1440x1000: the two arrow controls keep their accessible names ['Apoiador anterior', 'Próximo apoiador']
+  PASS: a11y 1440x1000: the carousel status stays a polite live region (aria-live='polite')
+  PASS: keyboard 1440x1000: ArrowRight advances to the next Apoiador (active index 1)
+  PASS: keyboard 1440x1000: ArrowRight keeps exactly one synced active dot
+  PASS: keyboard 1440x1000: End jumps to the last Apoiador (active index 3)
+  PASS: keyboard 1440x1000: the live region announces the position ('Apoiador 4 de 4')
+  PASS: keyboard 1440x1000: Home returns to the first Apoiador (active index 0)
+  PASS: keyboard 1440x1000: clicking the last dot selects the last Apoiador (active index 3 of 4)
+  PASS: keyboard 1440x1000: the track really scrolled to the last slide (scrollLeft 1048 of 1048)
+  PASS: keyboard 1440x1000: keyboard Tab reaches every dot (4 of 4)
+  PASS: keyboard 1440x1000: the keyboard focus ring is painted on a dot (3px solid rgb(0, 0, 0))
+  PASS: keyboard 1440x1000: every keyboard-focusable dot sits inside the viewport
+
+-- laptop 1280x900
+  PASS: laptop 1280x900: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: laptop 1280x900: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: laptop 1280x900: the panel is inside hero content but outside the background image
+  PASS: laptop 1280x900: the sponsor panel overlaps the hero background image (panel={'x': 877.09, 'y': 128.19, 'w': 378.91, 'h': 522.77, 'top': 128.19, 'bottom': 650.95, 'left': 877.09, 'right': 1256}, image={'x': 0, 'y': 77, 'w': 1280, 'h': 625.14, 'top': 77, 'bottom': 702.14, 'left': 0, 'right': 1280})
+  PASS: laptop 1280x900: Quick Access immediately follows the hero (702.14 <= 702.14)
+  PASS: laptop 1280x900: the standard sponsor strip remains after the newsletter
+
+-- desktop 1440x1000
+  PASS: desktop 1440x1000: carousel present
+  PASS: desktop 1440x1000: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: desktop 1440x1000: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: desktop 1440x1000: the panel is inside hero content but outside the background image
+  PASS: desktop 1440x1000: the sponsor panel overlaps the hero background image (panel={'x': 959.56, 'y': 133, 'w': 380.44, 'h': 524.81, 'top': 133, 'bottom': 657.81, 'left': 959.56, 'right': 1340}, image={'x': 0, 'y': 77, 'w': 1440, 'h': 636.81, 'top': 77, 'bottom': 713.81, 'left': 0, 'right': 1440})
+  PASS: desktop 1440x1000: Quick Access immediately follows the hero (713.81 <= 713.81)
+  PASS: desktop 1440x1000: the standard sponsor strip remains after the newsletter
+  PASS: desktop 1440x1000: the dots keep their desktop padding '6px 10px' (got '6px 10px')
+  PASS: desktop 1440x1000: the visual dot stays (8.0, 8.0) (got {'w': 8, 'h': 8})
+  PASS: desktop 1440x1000: the active pill stays (20.0, 8.0) (got {'w': 20, 'h': 8})
+  PASS: desktop 1440x1000: the dot block stays 38.0px tall (got 38px — one row, never wrapped)
+  PASS: desktop 1440x1000: the row stays 4x24px + 6px 10px padding + border = 118.0px wide (got 118px)
+  PASS: desktop 1440x1000: the block keeps its 10.0px inset from the tile bottom (got 10.0px)
+  PASS: desktop 1440x1000: the block stays inside the tile
+  PASS: desktop 1440x1000: dot centres stay 24.0px apart in their row (got 24)
+  PASS: desktop 1440x1000: carousel present
+  PASS: desktop 1440x1000: no horizontal page overflow (scrollWidth-clientWidth=0)
+  PASS: desktop 1440x1000: exactly one hero panel/carousel and no standalone band (1 panels, 1 carousels, 0 standalone sections)
+  PASS: desktop 1440x1000: the panel is inside hero content but outside the background image
+  PASS: desktop 1440x1000: the sponsor panel overlaps the hero background image (panel={'x': 959.56, 'y': 27, 'w': 380.44, 'h': 524.81, 'top': 27, 'bottom': 551.81, 'left': 959.56, 'right': 1340}, image={'x': 0, 'y': -29, 'w': 1440, 'h': 636.81, 'top': -29, 'bottom': 607.81, 'left': 0, 'right': 1440})
+  PASS: desktop 1440x1000: Quick Access immediately follows the hero (607.81 <= 607.81)
+  PASS: desktop 1440x1000: the standard sponsor strip remains after the newsletter
+  PASS: desktop 1440x1000: the dots keep their desktop padding '6px 10px' (got '6px 10px')
+  PASS: desktop 1440x1000: the visual dot stays (8.0, 8.0) (got {'w': 8, 'h': 8})
+  PASS: desktop 1440x1000: the active pill stays (20.0, 8.0) (got {'w': 20, 'h': 8})
+  PASS: desktop 1440x1000: the dot block stays 38.0px tall (got 38px — one row, never wrapped)
+  PASS: desktop 1440x1000: the row stays 10x24px + 6px 10px padding + border = 262.0px wide (got 262px)
+  PASS: desktop 1440x1000: the block keeps its 10.0px inset from the tile bottom (got 10.0px)
+  PASS: desktop 1440x1000: the block stays inside the tile
+  PASS: desktop 1440x1000: dot centres stay 24.0px apart in their row (got 24)
+
+== summary ==
+assertions passed: 338
+assertions failed: 14
+negative control: sponsor panel was moved out of the hero overlay
+  mobile/accessibility failures (expected > 0): 14
+  desktop failures (expected 0): 0
+NEGATIVE CONTROL OK: the regression is detected, scoped to mobile

@@ -489,23 +489,16 @@ summary:focus-visible,
   background: var(--color-surface);
 }
 
-/* ===== 7. HERO — the editorial cover =====
-   Markup is UNCHANGED (front-page.php keeps its <picture> with three sources
-   and the `fetchpriority="high"` <img>, pinned by test-hero-preload-fallback).
-   Only the composition changes: the same full-bleed image becomes the right
-   half of an asymmetric cover, with the copy on the off-white left half.
-
-   Sizing model (single source of truth): the SECTION is a two-column grid;
-   the copy column is aligned to the page's container gutter with
-   `justify-self: end` + `width: min(620px, 100% - gutter)` so its left edge
-   falls exactly on the .site-container edge at every width, and the image
-   column bleeds to the right viewport edge with an organic left edge. */
+/* ===== 7. HERO — full-bleed editorial cover =====
+   The full-bleed photograph stays beneath the copy and optional Featured
+   Apoiadores panel. The hero content and background share the first grid row;
+   commemorative placements retain their separate row below the cover. */
 .hero-section {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  align-items: stretch;
-  color: var(--color-text);
-  background: var(--color-background);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  color: #ffffff;
+  background: var(--ed-green-900);
   min-height: 0;
   aspect-ratio: auto;
   padding: 0;
@@ -515,42 +508,48 @@ summary:focus-visible,
 .hero-section > .site-container {
   grid-column: 1;
   grid-row: 1;
-  width: 100%;
   height: auto;
-  display: block;
-  align-self: center;
-  justify-self: end;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-self: center;
+  position: relative;
+  z-index: 2;
   padding-block: clamp(32px, 4vw, 56px);
-  padding-inline: 0 clamp(20px, 3vw, 48px);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: none;
-  width: min(620px, calc(100% - var(--ed-gutter)));
-  margin-inline-start: auto;
+  max-width: 620px;
+  width: 100%;
+  margin: 0;
   padding: 0;
 }
 
-/* No white-on-photo scrim any more: the copy sits on the page surface. */
 .hero-content::before {
   content: none;
 }
 
 .hero-background {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
   position: relative;
   inset: auto;
   width: 100%;
-  height: auto;
-  min-height: clamp(340px, 40vw, 540px);
-  margin-block: clamp(16px, 2vw, 32px);
+  height: 100%;
+  min-height: clamp(420px, 40vw, 560px);
+  margin: 0;
   z-index: 0;
   overflow: hidden;
-  border-top-left-radius: clamp(72px, 11vw, 180px);
-  border-bottom-left-radius: clamp(20px, 3vw, 40px);
+}
+
+.hero-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 44, 35, 0.72) 0%, rgba(6, 44, 35, 0.48) 44%, rgba(6, 44, 35, 0.12) 100%);
+  pointer-events: none;
 }
 
 .hero-background picture {
@@ -563,7 +562,7 @@ summary:focus-visible,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% center;
+  object-position: center;
   display: block;
 }
 
@@ -579,7 +578,7 @@ summary:focus-visible,
   border-radius: 0;
   background: none;
   backdrop-filter: none;
-  color: var(--conexao-primary-text, var(--ed-green-700));
+  color: #ffffff;
   font-family: var(--font-body);
   font-size: var(--ed-text-eyebrow);
   font-weight: 600;
@@ -598,7 +597,7 @@ summary:focus-visible,
 
 .hero-title {
   margin: 0 0 clamp(14px, 1.4vw, 20px);
-  color: var(--ed-green-900);
+  color: #ffffff;
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.3vw, 3rem);
   font-weight: 600;
@@ -609,13 +608,13 @@ summary:focus-visible,
 /* The <span> inside the configured hero title keeps the brand emphasis but
    never becomes a second decorative colour. */
 .hero-title span {
-  color: var(--conexao-primary-text, var(--ed-green-700));
+  color: #ffffff;
 }
 
 .hero-subtitle {
   max-width: 46ch;
   margin: 0 0 clamp(22px, 2.2vw, 30px);
-  color: var(--ed-muted);
+  color: rgba(255, 255, 255, 0.9);
   font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.65;
   opacity: 1;
@@ -627,8 +626,85 @@ summary:focus-visible,
   gap: 12px;
 }
 
-[data-theme="dark"] .hero-title {
-  color: var(--ed-ink);
+.hero-section .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-content--with-sponsors {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.75fr);
+  align-items: stretch;
+  gap: clamp(20px, 3.5vw, 48px);
+}
+
+.hero-content--with-sponsors .hero-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-content--with-sponsors .hero-ctas {
+  margin-top: auto;
+}
+
+.hero-sponsors {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.4vw, 16px);
+  background: linear-gradient(165deg, rgba(6, 44, 35, 0.58), rgba(6, 44, 35, 0.38));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow-2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-sponsors .featured-sponsors-label {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: var(--ed-text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--ed-tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.hero-sponsors .sponsors-carousel {
+  width: 100%;
+  margin-block: auto;
+}
+
+.hero-sponsors .sponsors-carousel-viewport,
+.hero-sponsors .sponsors-carousel-stage {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-sponsors .sponsor-tile {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--ed-radius-sm);
+}
+
+.hero-sponsors .sponsor-tile-name {
+  font-size: 0.8125rem;
+}
+
+.hero-sponsors .sponsors-carousel-arrow--prev {
+  left: 8px;
+}
+
+.hero-sponsors .sponsors-carousel-arrow--next {
+  right: 8px;
+}
+
+.hero-sponsors .sponsors-carousel-dots {
+  bottom: 16px;
 }
 
 /* A commemorative placement renders as a full-width row UNDER the cover, so
@@ -2320,74 +2396,6 @@ textarea::placeholder {
   box-shadow: var(--ed-shadow-2);
 }
 
-/* ===== Featured Apoiadores banner (standalone band below the hero) =====
-   The carousel keeps its shared component (scroll-snap, arrows, dots,
-   autoplay, live region) — only its container changed. This band renders
-   immediately below the hero cover, before Quick Access, and only when at
-   least one supporter is marked "Apoiador em destaque". */
-.featured-sponsors-section {
-  margin-block: clamp(24px, 3vw, 40px);
-  padding-block: clamp(20px, 2.5vw, 32px);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--ed-radius);
-}
-
-.featured-sponsors-card {
-  min-width: 0;
-}
-
-.featured-sponsors-section .sponsors-carousel--hero {
-  --sponsor-surface: var(--color-surface-muted);
-  --sponsor-border: var(--color-border);
-  --sponsor-border-hover: var(--ed-green-100);
-  --sponsor-shadow: var(--ed-shadow-1);
-  --sponsor-shadow-hover: var(--ed-shadow-2);
-}
-
-.featured-sponsors-section .sponsors-carousel,
-.featured-sponsors-section .sponsors-carousel-stage,
-.featured-sponsors-section .sponsors-carousel-viewport {
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.featured-sponsors-section .sponsor-tile {
-  aspect-ratio: 16 / 6;
-  border-radius: var(--ed-radius);
-}
-
-.featured-sponsors-section .sponsor-tile-logo svg {
-  max-width: 46px;
-  max-height: 46px;
-}
-
-.featured-sponsors-section .sponsors-carousel-arrow {
-  width: 30px;
-  height: 30px;
-}
-
-.featured-sponsors-section .sponsors-carousel-arrow--prev {
-  left: 8px;
-}
-
-.featured-sponsors-section .sponsors-carousel-arrow--next {
-  right: 8px;
-}
-
-.featured-sponsors-section .sponsors-carousel-dots {
-  bottom: 16px;
-}
-
-.featured-sponsors-label {
-  margin: 0 0 clamp(12px, 1.5vw, 18px);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  letter-spacing: var(--ed-tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--ed-muted);
-}
-
 /* ===== 18. RESPONSIVE =====
    Documented breakpoints (docs/frontend.md): 1280 / 1199 / 1024 / 768 / 480,
    plus 600 and 380 where the editorial composition genuinely needs them.
@@ -2549,8 +2557,7 @@ textarea::placeholder {
   .hero-section > .site-container {
     grid-column: 1;
     grid-row: 1;
-    padding-block: 24px;
-    padding-inline: 0 16px;
+    padding-block: 20px;
   }
 
   .hero-content {
@@ -2560,18 +2567,90 @@ textarea::placeholder {
 
   .hero-background {
     grid-column: 1;
-    grid-row: 2;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-    margin-block: 18px 0;
-    border-top-left-radius: 64px;
-    border-bottom-left-radius: 0;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+    grid-row: 1;
+    min-height: clamp(340px, 95vw, 460px);
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
   }
 
   .hero-background-img {
     object-position: center;
+  }
+
+  .hero-content--with-sponsors {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: clamp(8px, 2.5vw, 16px);
+  }
+
+  .hero-content--with-sponsors .hero-badge {
+    align-self: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.625rem;
+  }
+
+  .hero-content--with-sponsors .hero-title {
+    font-size: clamp(1.0625rem, 4.2vw, 1.6rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .hero-content--with-sponsors .hero-subtitle {
+    font-size: clamp(0.8125rem, 2.6vw, 1rem);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .hero-content--with-sponsors .hero-ctas {
+    gap: 8px;
+  }
+
+  .hero-content--with-sponsors .hero-ctas .btn {
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+
+  .hero-sponsors {
+    padding: 6px;
+    border-radius: var(--ed-radius-sm);
+  }
+
+  .hero-sponsors .featured-sponsors-label {
+    margin-bottom: 6px;
+    font-size: 0.625rem;
+    line-height: 1.3;
+  }
+
+  .hero-sponsors .sponsors-carousel-viewport {
+    padding: 4px 2px;
+  }
+
+  .hero-sponsors .sponsors-carousel-dots {
+    bottom: 6px;
+  }
+
+  .hero-sponsors .sponsor-tile {
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero-sponsors .sponsor-tile-name {
+    font-size: 0.75rem;
+    padding: 8px 10px 18px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow--prev {
+    left: 4px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow--next {
+    right: 4px;
   }
 
   .hero-badge {
@@ -2603,30 +2682,6 @@ textarea::placeholder {
     min-height: 44px;
     padding: 0 14px;
     font-size: 0.875rem;
-  }
-
-  .featured-sponsors-section .sponsor-tile {
-    aspect-ratio: 16 / 5;
-  }
-
-  .featured-sponsors-section .sponsor-tile-name {
-    font-size: 0.75rem;
-    padding: 8px 10px 18px;
-  }
-
-  .featured-sponsors-section {
-    margin-block: 18px 24px;
-    padding-block: 16px 20px;
-    border-radius: var(--ed-radius-sm);
-  }
-
-  .featured-sponsors-card {
-    max-width: 100%;
-  }
-
-  .featured-sponsors-label {
-    margin-bottom: 10px;
-    font-size: 0.75rem;
   }
 
   .quick-access-section {
@@ -2772,8 +2827,7 @@ textarea::placeholder {
   }
 }
 
-/* --- Small phones: the cover stacks so the headline keeps a comfortable
-   measure and the photograph is never squeezed into a 150px column. --- */
+/* --- Small phones: rebalance the overlay without separating it from the image. --- */
 @media (max-width: 600px) {
   .hero-section {
     grid-template-columns: minmax(0, 1fr);
@@ -2782,29 +2836,29 @@ textarea::placeholder {
   .hero-section > .site-container {
     grid-column: 1;
     grid-row: 1;
-    padding-inline: 0;
-    padding-block: 20px 0;
+    padding-block: 20px;
   }
 
-  .hero-content {
-    width: 100%;
-    margin-inline: 0;
+  .hero-content--with-sponsors {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 8px;
   }
 
   .hero-background {
     grid-column: 1;
-    grid-row: 2;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-    margin-block: 18px 0;
-    border-top-left-radius: 64px;
-    border-bottom-left-radius: 0;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+    grid-row: 1;
+    min-height: clamp(340px, 95vw, 420px);
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
   }
 
   .hero-background-img {
     object-position: center;
+  }
+
+  .hero-sponsors {
+    padding: 5px;
   }
 
   .footer-grid {
@@ -2821,39 +2875,34 @@ textarea::placeholder {
     order: 1;
   }
 
-  .home .site-main .featured-sponsors-section,
-  .front-page .site-main .featured-sponsors-section {
-    order: 2;
-  }
-
   .home .site-main .quick-access-section,
   .front-page .site-main .quick-access-section {
-    order: 3;
+    order: 2;
   }
 
   .home .site-main .section--editorial,
   .front-page .site-main .section--editorial {
-    order: 4;
+    order: 3;
   }
 
   .home .site-main .section--latest-news,
   .front-page .site-main .section--latest-news {
-    order: 5;
+    order: 4;
   }
 
   .home .site-main .section--jobs,
   .front-page .site-main .section--jobs {
-    order: 6;
+    order: 5;
   }
 
   .home .site-main .newsletter-section,
   .front-page .site-main .newsletter-section {
-    order: 7;
+    order: 6;
   }
 
   .home .site-main .section--sponsors,
   .front-page .site-main .section--sponsors {
-    order: 8;
+    order: 7;
   }
 }
 
