@@ -55,6 +55,24 @@ Modern community portal theme for Conexão BR Irlanda. Features a green/orange p
 | `pagination.php` | Archive pagination |
 | `content-none.php` | Empty state / no results |
 
+## Visual layer per route
+
+Two mutually exclusive stylesheets sit at the end of the cascade, and
+`inc/assets.php` decides which one a request gets:
+
+| Route | Layer | Owns |
+|---|---|---|
+| Front page (`is_front_page()`) | `assets/css/home.css` | The previous (live) homepage presentation: two-column hero + Featured Apoiadores composition, the newsletter band in both themes, the mobile section hierarchy, and the footer/theme-control parity the shared footer needs on that route |
+| Every other route | `assets/css/editorial.css` | The editorial palette, spacing and component treatments, re-pointing the shared semantic tokens for both themes |
+
+Both depend on `dark-mode.css`, so they are always last. **Never enqueue both**:
+the editorial layer re-points the shared semantic tokens globally, which would
+leak into the restored homepage. Home-only rules belong in `home.css` (which
+never loads elsewhere); site-wide rules belong in `main.css`/`editorial.css`.
+Gates: `tests/test-homepage-restored-layout.php` (the switch, the restored
+sections and the dynamic data paths), `tests/test-homepage-shortcut-consolidation.php`
+(the Acesso Rápido / Precisa de ajuda? split), `tests/test-stage7-hero-sponsors.php`.
+
 ## Homepage Hero
 
 The front-page hero follows the full-bleed overlay composition documented in
@@ -63,7 +81,7 @@ photograph fills the background behind the copy and, when available, the
 Featured Apoiadores carousel. Quick Access follows the hero directly.
 
 - **Assets**: committed project files output in `front-page.php` via `get_template_directory_uri()` inside a responsive `<picture>` in `.hero-background`. Desktop fallback `<img>`: `conexaobr_Hero_image.png` (2057×764). Desktop WebP source (≥769px): two-candidate `srcset` — `conexaobr_Hero_image-1600.webp` (1600×594, q88, ≈140 KB) + `conexaobr_Hero_image.webp` master (2057×764, q88, ≈225 KB), `sizes="100vw"` (DPR-1 desktops get the 1600w derivative, ~85 KiB saved; see docs/frontend.md). Mobile sources (≤768px): `conexaobr_Hero_image_mobile.webp` (900×500, q85, ≈100 KB — sized for DPR-2 phones) with PNG fallback (1683×935) — both 1.8:1. Resolves identically in local and production (no Media Library / localhost URL).
-- **Composition and responsive behavior**: `assets/css/editorial.css` owns the full-bleed background and responsive copy/sponsor overlay; `assets/css/main.css` keeps the compact mobile carousel controls contained. The `width`/`height` attributes on each `<source>`/`<img>` are truthful intrinsic metadata only; CSS fully determines the rendered box.
+- **Composition and responsive behavior**: the front page loads `assets/css/home.css` (see "Visual layer per route" below), which owns the two-column hero + Featured Apoiadores composition and the responsive copy/sponsor overlay of the previous (live) presentation; `assets/css/main.css` keeps the compact mobile carousel controls contained. Other routes load `assets/css/editorial.css`. The `width`/`height` attributes on each `<source>`/`<img>` are truthful intrinsic metadata only; CSS fully determines the rendered box.
 - **Accessibility**: the `<img>` is decorative (`alt=""`, `aria-hidden`); the `<section>` has an `aria-label`.
 - **Performance**: `loading="eager"` + `fetchpriority="high"` (LCP). The two media-matched `rel="preload" as="image" fetchpriority="high"` hints for the mobile/desktop hero WebP are hardcoded at the very top of `header.php` (front page only, ahead of the inline theme-init script, so the LCP fetch is the first resource hint in the head); `conexao_hero_preload()` in `inc/assets.php` is kept unhooked for reference and mirrors the same markup. The desktop hint's plain `href` fallback points at the existing **1600w derivative**, not the 2057w master, on purpose: Firefox's speculative loader can take that fallback even when `media="(min-width: 769px)"` does not match, so a mobile cold/private load can be made to fetch a desktop hero it will never display — pointing the fallback at the smaller asset bounds that waste (~137 KiB instead of ~220 KiB) without touching the authoritative `imagesrcset` ladder, and without server-side viewport detection (which would need a `Vary` key and a per-viewport cache entry). The `<picture>` markup stays the single source of responsive selection, and this is a cost bound, not a fix for the Firefox behaviour. Gate: `tests/test-hero-preload-fallback.php`; rationale: `docs/frontend.md` §"Firefox speculative-loader fallback". The Google Fonts stylesheet is loaded non-render-blocking (async-CSS `media="print" onload` pattern + `<noscript>` fallback; see `conexao_fonts_non_blocking()` in `inc/assets.php`) — it previously blocked first paint and caused the mobile hero's ~1.06 s LCP element render delay. The fonts `preconnect` hints are kept, but the redundant cross-origin `preload as="style"` hint for Google Fonts was removed (it sat ahead of the LCP image preload in the head and competed for the first network slot); the non-blocking stylesheet plus `font-display:swap` already handle the font load.
 
@@ -233,50 +251,59 @@ The "Últimas novidades" section (`front-page.php`, between Featured Content and
 
 Since 2026-11-29 the theme's visual identity (Premium Minimalist + Editorial
 Magazine) lives in ONE additive stylesheet, `assets/css/editorial.css`, enqueued
-LAST (`conexao-editorial`, depending on `conexao-dark-mode`). It declares the
-editorial palette + spacing/type/radius tokens, re-points the shared semantic
-tokens for BOTH themes (`:root:not([data-theme="dark"])` and
-`:root[data-theme="dark"]`, so it cannot leak across themes), and restyles the
-existing component classes. `main.css`, `header-nav.css`, `dark-mode.css`,
-`design-system.css`, `leisure.css` and `sponsor.css` are **not edited** by it —
-their pins in the UI-convergence suites stay valid. See
-[`docs/frontend.md`](../frontend.md) §"The editorial layer" for the token table,
-the cascade contract and the accent semantics.
+LAST on every route EXCEPT the front page (`conexao-editorial`, depending on
+`conexao-dark-mode`). It declares the editorial palette +
+spacing/type/radius tokens, re-points the shared semantic tokens for BOTH themes
+(`:root:not([data-theme="dark"])` and `:root[data-theme="dark"]`, so it cannot
+leak across themes), and restyles the existing component classes. `main.css`,
+`header-nav.css`, `dark-mode.css`, `design-system.css`, `leisure.css` and
+`sponsor.css` are **not edited** by it — their pins in the UI-convergence suites
+stay valid. See [`docs/frontend.md`](../frontend.md) §"The editorial layer" for
+the token table, the cascade contract and the accent semantics.
 
-## Homepage quick access and the retired help panel (2026-11-29)
+The **front page is the exception** (2026-12-01): it loads
+`assets/css/home.css` instead, restoring the previous (live) homepage
+presentation. See "Visual layer per route" above.
 
-The homepage now has ONE canonical navigation band of eight tiles, rendered from
-`$quick_access_cards` in `front-page.php` (Moradia, Saúde, Empregos, Documentos,
-Finanças, Benefícios, Eventos, "Ver todos os guias"). The former "Precisa de
-ajuda?" panel is retired: it re-rendered five of those same destinations from the
-same array, so the two surfaces could only ever duplicate each other. The four
-destinations that are no longer tiles (Lazer, Cursos, Apoiadores, Blog) are
-rendered by the footer's **Explore** column, which is fed by the same URL helpers
-(`conexao_lang_url()`, `conexao_get_guides_archive_url()`), so nothing became
-unreachable.
+## Homepage quick access and the help panel (restored 2026-12-01)
 
-- `template-parts/quick-access-card.php` is unchanged in behaviour; the mobile
-  "priority 4x1" flags are simply not set any more, and the editorial layer
-  neutralises the legacy mobile hide rule so all eight tiles render in a 4x2
-  grid.
-- `template-parts/help-shortcut-card.php` is retained (and still exercised by
-  `tests/test-stage33-bilingual.php`) but no longer used on the homepage.
+The homepage presents its destinations in **two surfaces built from one source**
+(`$quick_access_cards` in `front-page.php`):
+
+- **Acesso Rápido** — every card except the help subset: Lazer, Empregos,
+  Eventos, Educação, Apoiadores, Blog, Guias. `Apoiadores` and `Guias` are
+  `mobile_only`, so they are in the markup but displayed only on phones;
+- **Precisa de ajuda?** — the five help destinations (Moradia, Documentos,
+  Saúde, Benefícios, Finanças) rendered as shortcut chips by
+  `template-parts/help-shortcut-card.php`. `$help_shortcut_keys` is the single
+  list that decides membership, and the same key drives both surfaces, so a
+  destination can never drift between them — and it can never appear in both.
+
+The editorial redesign had merged the two into one eight-tile band and retired
+the help panel; the homepage restoration brought the split back. The footer's
+**Explore** column keeps the full navigation set, so nothing is unreachable.
+
 - The contract is pinned by `tests/test-homepage-shortcut-consolidation.php`
-  (eight destinations in order, no duplicates, the retired panel stays retired,
-  and the four footer destinations stay reachable).
+  (seven band destinations in order, five help shortcuts in order, no overlap,
+  no duplicates, and the footer destinations stay reachable, in both languages).
+- `tests/test-homepage-restored-layout.php` pins the section order, the visual
+  layer switch and the dynamic data paths of the restored page.
 
 ## CSS Architecture
 
-8 files, loaded in order via `inc/assets.php`:
+Loaded in order via `inc/assets.php`:
 
 1. **Google Fonts** — Inter + Poppins (external, non-render-blocking)
 2. **design-system.css** — Design tokens, typography, buttons, cards, filters, page headers, empty states, focus, responsive, reduced motion
 3. **header-nav.css** — Header layout, primary nav, mobile menu, search
 4. **main.css** — Hero, sections, grids, cards, footer, responsive breakpoints
-5. **leisure.css** — Leisure archive + single layout
-6. **sponsor.css** — Apoiador single layout + contact buttons (per-platform icon accents)
+5. **leisure.css** — Leisure archive + single layout (archive/single/taxonomy only)
+6. **sponsor.css** — Apoiador single layout + contact buttons (per-platform icon accents; single Apoiador only)
 7. **dark-mode.css** — `[data-theme="dark"]` overrides
-8. **editorial.css** — The current visual generation: editorial tokens (light + dark) and the restyled components. Loads last.
+8. **one visual layer, mutually exclusive** —
+   **`home.css`** on the front page (restored previous/live homepage
+   presentation), **`editorial.css`** on every other route (the editorial
+   visual generation). Both depend on `dark-mode.css`, so they always load last.
 
 Versioning: `filemtime()` for cache busting (see `conexao_asset_version()` in `inc/assets.php`).
 

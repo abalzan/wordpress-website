@@ -147,8 +147,8 @@ Non-layout media queries (reduced-motion, color-scheme, hover/pointer capability
 | Small mobile | 480px | Quick-access grid, sponsor contacts | 4→column reduction, overlay padding |
 | Admin bar | 782px | Header navigation | Offset with WP admin bar |
 | Narrow mobile | 600/374/360/359px | Various | Targeted viewport adjustments |
-| Hero overlay tuning | 600px | `.hero-content--with-sponsors` (editorial.css) | Tightens the two-column copy/sponsor overlay while the full-bleed image remains underneath |
-| Editorial 4x2 band | 380px | `.quick-access-grid` (editorial.css) | Tightens gaps/type so the eight tiles never scroll horizontally at 320–380px |
+| Hero overlay tuning | 600px | `.hero-content--with-sponsors` (home.css on the front page, editorial.css elsewhere) | Tightens the two-column copy/sponsor overlay while the full-bleed image remains underneath |
+| Editorial 4x2 band | 380px | `.quick-access-grid` (editorial.css) | Tightens gaps/type so the eight tiles never scroll horizontally at 320–380px (other routes; the front page uses the restored band) |
 
 
 ## CSS Files (load order)
@@ -159,7 +159,7 @@ Non-layout media queries (reduced-motion, color-scheme, hover/pointer capability
 4. **main.css** — Hero, sections, archive grids, cards, footer, responsive
 5. **leisure.css** — Leisure archive filters (discovery heading, dropdowns, active-filter chips, result count, mobile sheet), single leisure layout, practical-notes block (`.leisure-practical-notes`, `.leisure-practical-verified`, `.leisure-practical-stale`)
 6. **dark-mode.css** — `[data-theme="dark"]` overrides for all components
-7. **editorial.css** — The current visual generation (see below). Loads LAST, depends on `conexao-dark-mode`.
+7. **home.css** OR **editorial.css** — exactly one per route (see below). Both load LAST and depend on `conexao-dark-mode`: `home.css` on the front page (the restored previous/live homepage presentation), `editorial.css` on every other route (the current visual generation).
 
 Asset versioning uses `filemtime()` for cache busting. `.htaccess` sets `Cache-Control: public, max-age=31536000, immutable` on CSS/JS.
 
@@ -168,6 +168,12 @@ Asset versioning uses `filemtime()` for cache busting. `.htaccess` sets `Cache-C
 The site's current visual identity — Premium Minimalist + Editorial Magazine — is
 implemented as an **additive layer**, not a rewrite. `editorial.css` is the only
 file that declares it, and it does so in two moves:
+
+> **Route scope (2026-12-01).** The **front page does not load this file**. It
+> loads `assets/css/home.css` instead, which restores the previous (live)
+> homepage presentation; `inc/assets.php` enqueues exactly one of the two.
+> Everything below describes the editorial layer as it applies to every other
+> route.
 
 1. **Tokens.** It introduces the editorial palette and re-points the shared
    semantic tokens every component already reads (`--color-*`, plus the
