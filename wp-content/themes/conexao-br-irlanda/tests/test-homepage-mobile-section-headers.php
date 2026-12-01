@@ -1,11 +1,23 @@
 <?php
 /**
- * Homepage mobile section header regression contract.
+ * Homepage section-header contract (restored layout, 2026-12-01).
  *
- * Pins the homepage-only markup and mobile cascade correction for the Blog,
- * Oportunidades and Eventos headers. Desktop events markup retains one heading
- * and its existing after-list CTA; the mobile events heading row is CSS
- * placement only (tests/test-homepage-mobile-events-heading-row.php).
+ * The restored homepage renders its four editorial bands (Últimas Publicações,
+ * Últimas novidades, Próximos Eventos, Onde procurar emprego) with the SHARED
+ * `.section-header` component: eyebrow → title → optional subtitle on the left,
+ * one "see all" link on the right. The editorial redesign had replaced this
+ * with a homepage-only header class and its own mobile cascade; the
+ * restoration puts the shared component back, so this suite pins that:
+ *
+ *   1. All four bands use `.section-header` / `.section-header-left` with
+ *      exactly one `.section-title` and one `.section-link` each.
+ *   2. No editorial-only homepage header class survives in the template.
+ *   3. The mobile cascade that stacks and left-aligns those headers is the
+ *      shared main.css rule (≤768px), not a homepage-specific override.
+ *   4. The compact events panel keeps its mobile-only title scale and hides
+ *      its descriptive subtitle (the panel stays scannable on phones).
+ *
+ * Read-only: it reads two theme files and creates, updates and deletes nothing.
  *
  * @package conexao-br-irlanda
  */
@@ -13,54 +25,62 @@
 // Shared Stage E test bootstrap: the only place allowed to locate wp-load.php.
 require_once dirname( __DIR__, 4 ) . '/tests/bootstrap.php';
 
-$front_page  = (string) file_get_contents( dirname( __DIR__ ) . '/front-page.php' );
-$editorial   = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/editorial.css' );
-$mobile_block = '';
+$theme_dir  = dirname( __DIR__ );
+$front_page = (string) file_get_contents( $theme_dir . '/front-page.php' );
+$main_css   = (string) file_get_contents( $theme_dir . '/assets/css/main.css' );
+
+assert_true( '' !== $front_page, 'front-page.php is readable for the header contract' );
+assert_true( '' !== $main_css, 'main.css is readable for the header cascade contract' );
+
+// --- 1. One shared header structure per band. ------------------------------
 
 assert_true(
-	2 === substr_count( $front_page, 'class="section-header section-header--home-editorial"' ),
-	'Blog and Oportunidades use the dedicated homepage header class'
+	4 === substr_count( $front_page, 'class="section-header"' ),
+	'the four homepage bands render the shared section-header',
+	'occurrences: ' . substr_count( $front_page, 'class="section-header"' )
 );
+
+assert_true(
+	4 === substr_count( $front_page, 'class="section-header-left"' ),
+	'each section-header wraps its copy in section-header-left'
+);
+
+assert_true(
+	4 === substr_count( $front_page, 'class="section-title"' )
+	&& 4 === substr_count( $front_page, 'class="section-eyebrow"' )
+	&& 4 === substr_count( $front_page, 'class="section-link"' ),
+	'each band keeps one eyebrow, one title and one "see all" link',
+	'titles: ' . substr_count( $front_page, 'class="section-title"' )
+);
+
+// --- 2. No editorial-only header class survives. ---------------------------
+
+assert_true(
+	false === strpos( $front_page, 'section-header--home-editorial' )
+	&& false === strpos( $front_page, 'editorial-head' ),
+	'the template carries no editorial-only homepage header class'
+);
+
+// --- 3. The shared mobile cascade owns the stacking. -----------------------
 
 assert_true(
 	1 === preg_match(
-		'/<div class="editorial-head editorial-head--events">\s*<span class="section-eyebrow editorial-events-eyebrow">.*?Eventos.*?<\/span>\s*<h2 class="section-title">.*?Próximos eventos.*?<\/h2>\s*<\/div>/s',
-		$front_page
+		'/\.section-header \{\s*flex-direction: column;\s*align-items: flex-start;\s*gap: 12px;\s*margin-bottom: 24px;\s*\}/s',
+		$main_css
 	),
-	'Eventos eyebrow precedes the single Próximos eventos heading'
+	'the shared mobile rule stacks and left-aligns every section header'
 );
 
-$events_list_position = strpos( $front_page, 'class="editorial-events">' );
-$events_list_end      = false === $events_list_position ? false : strpos( $front_page, '</ul>', $events_list_position );
-$events_cta_position  = strpos( $front_page, 'class="editorial-more"' );
+// --- 4. The events panel stays compact on phones. --------------------------
 
 assert_true(
-	1 === substr_count( $front_page, 'class="editorial-more"' )
-	&& false !== $events_list_end
-	&& false !== $events_cta_position
-	&& $events_list_end < $events_cta_position,
-	'The existing events CTA remains after the events list without duplication'
-);
-
-if ( preg_match( '/\/\* Homepage mobile section headers.*?\*\/\s*@media \(max-width: 768px\) \{(.*?)^\}/ms', $editorial, $matches ) ) {
-	$mobile_block = $matches[1];
-}
-
-assert_true(
-	'' !== $mobile_block
-		&& false !== strpos( $mobile_block, '.section-header--home-editorial' )
-		&& false !== strpos( $mobile_block, 'align-items: flex-start;' )
-		&& false !== strpos( $mobile_block, 'justify-content: flex-start;' )
-		&& false !== strpos( $mobile_block, 'text-align: left;' )
-		&& false !== strpos( $mobile_block, '.editorial-head--events' ),
-	'Mobile-only editorial rules left-align the scoped homepage headers'
+	1 === preg_match( '/\.section--events \.section-title \{\s*font-size: 1\.25rem;\s*\}/s', $main_css ),
+	'the mobile events panel keeps its compact title scale'
 );
 
 assert_true(
-	1 === preg_match( '/\.editorial-events-eyebrow\s*\{\s*display: none;\s*\}/', $editorial )
-	&& false !== strpos( $mobile_block, '.editorial-events-eyebrow' )
-	&& 1 === preg_match( '/\.editorial-events-eyebrow\s*\{\s*display: block;\s*\}/', $mobile_block ),
-	'Events eyebrow remains hidden on desktop and visible on mobile'
+	1 === preg_match( '/\.section--events \.section-subtitle \{\s*display: none;\s*\}/s', $main_css ),
+	'the mobile events panel hides its descriptive subtitle'
 );
 
 test_finish( 'homepage-mobile-section-headers' );

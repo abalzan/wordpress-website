@@ -1,23 +1,26 @@
 <?php
 /**
- * Homepage mobile events heading-row contract.
+ * Homepage mobile composition contract (restored layout, 2026-12-01).
  *
- * The mobile homepage puts "Ver todos os eventos" in the same row as the
- * "Próximos eventos" heading (heading left, link right, vertically centred),
- * exactly like the desktop composition — but with a compact 12px link and a
- * 44px target, and a 5vw/18–24px heading so the row fits a 320–768px viewport.
- * The change is CSS-only: the anchor keeps its DOM position after the agenda,
- * so no duplicate link exists and the same anchor serves desktop, tablet and
- * mobile.
+ * On phones the restored homepage reorders its bands so the visitor first sees
+ * what the community offers and where to go, before any editorial feed:
+ *
+ *   Hero → Quick Access → Próximos Eventos → Últimas Publicações →
+ *   Precisa de ajuda? → Últimas novidades → Onde procurar emprego →
+ *   Newsletter → Quote
+ *
+ * That order is pure presentation (flex `order` on the section elements) and
+ * lives ONLY in the homepage layer (assets/css/home.css), scoped to
+ * `.home`/`.front-page` inside a ≤768px media query — the desktop DOM order is
+ * untouched. The events panel itself stays compact: tighter padding, a smaller
+ * title, no descriptive subtitle, and 76px 16:9 preview thumbnails.
  *
  * This suite pins that split so a future edit cannot:
  *
- *   1. duplicate the CTA, or move it in the markup;
- *   2. drop the language-aware URL, the label or the decorative arrow;
- *   3. delete the mobile heading-row block, or leak it outside ≤768px;
- *   4. drop the compact link treatment (12px, 44px target, nowrap, underline);
- *   5. reintroduce the agenda's old trailing bottom margin under the CTA row;
- *   6. regress the desktop block or the base tablet presentation.
+ *   1. lose the mobile order, or leak it above 768px;
+ *   2. scope it to a route that is not the homepage;
+ *   3. reorder by duplicating markup instead of by CSS order;
+ *   4. let the mobile events panel grow back to its desktop density.
  *
  * Read-only: it reads two theme files and creates, updates and deletes nothing.
  *
@@ -29,175 +32,94 @@ require_once dirname( __DIR__, 4 ) . '/tests/bootstrap.php';
 
 $theme_dir  = dirname( __DIR__ );
 $front_page = (string) file_get_contents( $theme_dir . '/front-page.php' );
-$editorial  = (string) file_get_contents( $theme_dir . '/assets/css/editorial.css' );
+$home_css   = (string) file_get_contents( $theme_dir . '/assets/css/home.css' );
+$main_css   = (string) file_get_contents( $theme_dir . '/assets/css/main.css' );
 
-$mobile_block = '';
+$order_block = '';
 if ( preg_match(
-	'/\/\* --- Homepage mobile events heading row\..*?@media \(max-width: 768px\) \{(.*?)^\}/ms',
-	$editorial,
+	'/\/\*\s*=+\s*Homepage Mobile Hierarchy.*?@media \(max-width: 768px\) \{(.*?)^\}/ms',
+	$home_css,
 	$matches
 ) ) {
-	$mobile_block = $matches[1];
+	$order_block = $matches[1];
 }
 
-// --- 1. The markup keeps exactly one CTA, after the agenda list. ------------
+// --- 1. The mobile order exists once, in the homepage layer only. ----------
+
+assert_true( '' !== $order_block, 'the homepage layer declares a mobile section-order block' );
+assert_true( '' !== $front_page, 'front-page.php is readable for the composition contract' );
 
 assert_true(
-	'' !== $front_page,
-	'front-page.php is readable for the homepage markup contract'
+	1 === substr_count( $home_css, 'Homepage Mobile Hierarchy' ),
+	'the mobile section order is declared exactly once',
+	'occurrences: ' . substr_count( $home_css, 'Homepage Mobile Hierarchy' )
 );
 
 assert_true(
-	1 === substr_count( $front_page, 'class="editorial-more"' ),
-	'exactly one "Ver todos os eventos" CTA is rendered (no mobile duplicate)',
-	'occurrences: ' . substr_count( $front_page, 'class="editorial-more"' )
-);
-
-$events_list_position = strpos( $front_page, 'class="editorial-events">' );
-$events_list_end      = false === $events_list_position ? false : strpos( $front_page, '</ul>', $events_list_position );
-$events_cta_position  = strpos( $front_page, 'class="editorial-more"' );
-
-assert_true(
-	false !== $events_list_end && false !== $events_cta_position && $events_list_end < $events_cta_position,
-	'the CTA still follows the agenda list in the DOM (the mobile row is CSS placement only)'
+	false === strpos( $main_css, '.front-page .site-main .section--events' ),
+	'the shared stylesheet does not carry the homepage-only mobile order'
 );
 
 assert_true(
-	false !== strpos( $front_page, "conexao_lang_url( '/eventos/' )" ),
-	'the CTA keeps the language-aware /eventos/ destination'
+	'' !== $order_block
+		&& false === strpos( $order_block, '!important' ),
+	'the mobile order needs no !important'
+);
+
+// --- 2. It reorders the real sections, homepage-scoped. --------------------
+
+assert_true(
+	'' !== $order_block
+		&& false !== strpos( $order_block, '.home .site-main,' )
+		&& false !== strpos( $order_block, '.front-page .site-main {' )
+		&& false !== strpos( $order_block, 'display: flex;' )
+		&& false !== strpos( $order_block, 'flex-direction: column;' ),
+	'the mobile order scopes to .home/.front-page and turns main into a flex column'
+);
+
+foreach ( array(
+	'section--events'            => 3,
+	'section--featured'          => 4,
+	'help-section'               => 5,
+	'section--latest-news'       => 6,
+	'section--jobs'              => 7,
+	'newsletter-section'         => 8,
+	'quote-section'              => 9,
+) as $section => $order ) {
+	assert_true(
+		1 === preg_match(
+			'/\.front-page \.site-main \.' . preg_quote( $section, '/' ) . ' \{\s*order: ' . $order . ';\s*\}/s',
+			$order_block
+		),
+		"{$section} is placed at mobile order {$order}"
+	);
+}
+
+// --- 3. The events band stays first among the content bands. ---------------
+
+$events_order   = strpos( $order_block, '.front-page .site-main .section--events {' );
+$featured_order = strpos( $order_block, '.front-page .site-main .section--featured {' );
+
+assert_true(
+	false !== $events_order && false !== $featured_order && $events_order < $featured_order,
+	'the agenda precedes the editorial feed on phones'
+);
+
+// --- 4. The compact events panel keeps its mobile density. -----------------
+
+assert_true(
+	1 === preg_match( '/\.section--events \{\s*padding: 18px 0 24px;\s*\}/s', $main_css ),
+	'the mobile events panel keeps its compact padding'
 );
 
 assert_true(
-	1 === preg_match( '/class="editorial-more">.*?aria-hidden="true"/s', $front_page ),
-	'the decorative arrow keeps its aria-hidden attribute'
+	1 === preg_match( '/\.event-preview-media \{\s*width: 76px;.*?aspect-ratio: 16 \/ 9;/s', $main_css ),
+	'the mobile preview thumbnail stays a 76px 16:9 box'
 );
 
 assert_true(
-	1 === preg_match(
-		'/<div class="editorial-head editorial-head--events">\s*<span class="section-eyebrow editorial-events-eyebrow">.*?Eventos.*?<\/span>\s*<h2 class="section-title">.*?Próximos eventos.*?<\/h2>\s*<\/div>/s',
-		$front_page
-	),
-	'the eyebrow still precedes the single Próximos eventos heading'
-);
-
-// --- 2. The mobile block exists once and is mobile-only. --------------------
-
-assert_true(
-	'' !== $mobile_block,
-	'a "Homepage mobile events heading row" block scoped to max-width: 768px exists'
-);
-
-assert_true(
-	1 === preg_match_all( '/@media \(max-width: 768px\) \{\s*\.home \.section--editorial \.editorial-col--events,/', $editorial ),
-	'the mobile events heading row is declared exactly once'
-);
-
-assert_true(
-	'' !== $mobile_block
-		&& false === strpos( $mobile_block, '@media (min-width' )
-		&& false === strpos( $mobile_block, '!important' ),
-	'the mobile block contains no desktop media query and no !important'
-);
-
-assert_true(
-	'' !== $mobile_block && 1 !== preg_match( '/^\s*\.editorial/m', $mobile_block ),
-	'every rule in the mobile block is scoped to .home/.front-page (no internal-page leak)'
-);
-
-assert_true(
-	false !== strpos( $editorial, 'Homepage mobile section headers' )
-		&& strpos( $editorial, 'Homepage mobile section headers' ) < strpos( $editorial, 'Homepage mobile events heading row' ),
-	'the heading row is declared after the mobile section-header correction, so it wins the cascade'
-);
-
-// --- 3. The row, the compact CTA and the spacing. --------------------------
-
-assert_true(
-	'' !== $mobile_block
-		&& false !== strpos( $mobile_block, 'display: grid;' )
-		&& false !== strpos( $mobile_block, 'grid-template-columns: minmax(0, 1fr) auto;' )
-		&& false !== strpos( $mobile_block, 'align-items: center;' )
-		&& false !== strpos( $mobile_block, 'column-gap: clamp(8px, 2.5vw, 16px);' )
-		&& false !== strpos( $mobile_block, 'row-gap: clamp(20px, 5vw, 26px);' ),
-	'the events column is a one-row heading/CTA grid with flexible spacing and a controlled row gap'
-);
-
-assert_true(
-	'' !== $mobile_block
-		&& false !== strpos( $mobile_block, 'grid-column: 1;' )
-		&& false !== strpos( $mobile_block, 'grid-row: 1;' )
-		&& false !== strpos( $mobile_block, 'min-width: 0;' )
-		&& false !== strpos( $mobile_block, 'margin-bottom: 0;' ),
-	'the heading occupies the first cell and may shrink without clipping'
-);
-
-assert_true(
-	'' !== $mobile_block
-		&& false !== strpos( $mobile_block, 'font-size: clamp(1.125rem, 5vw, 1.5rem);' ),
-	'the mobile events heading uses the 18–24px scale that lets the row fit 360px up'
-);
-
-assert_true(
-	'' !== $mobile_block
-		&& false !== strpos( $mobile_block, 'grid-column: 2;' )
-		&& false !== strpos( $mobile_block, 'justify-self: end;' )
-		&& false !== strpos( $mobile_block, 'min-height: 44px;' )
-		&& false !== strpos( $mobile_block, 'font-size: 0.75rem;' )
-		&& false !== strpos( $mobile_block, 'white-space: nowrap;' ),
-	'the CTA sits flush right with the compact 12px label, one-line text and a 44px tap target'
-);
-
-assert_true(
-	'' !== $mobile_block
-		&& false !== strpos( $mobile_block, 'border-bottom: 1px solid transparent;' )
-		&& false !== strpos( $mobile_block, 'border-bottom-color: currentColor;' ),
-	'the CTA keeps the transparent rule that becomes the hover/focus underline'
-);
-
-assert_true(
-	'' !== $mobile_block
-		&& false !== strpos( $mobile_block, 'grid-column: 1 / -1;' )
-		&& false !== strpos( $mobile_block, 'grid-row: 2;' )
-		&& false !== strpos( $mobile_block, 'margin: 0;' ),
-	'the agenda and empty state span the row below and drop the old trailing CTA margin'
-);
-
-assert_true(
-	'' !== $mobile_block && false !== strpos( $mobile_block, 'gap: 12px;' ),
-	'the mobile agenda keeps one consistent 12px card-to-card gap'
-);
-
-// --- 4. Desktop and tablet presentation are untouched. ---------------------
-
-assert_true(
-	1 === preg_match( '/\.editorial-more \{\s*display: inline-flex;\s*align-items: center;\s*gap: 6px;.*?font-size: 0\.875rem;/s', $editorial ),
-	'the base CTA keeps its 14px size, which is still the tablet presentation'
-);
-
-assert_true(
-	1 === preg_match( '/\.editorial-events \{\s*display: grid;\s*gap: 10px;\s*margin: 0 0 18px;/s', $editorial ),
-	'the base agenda keeps its tablet gap and bottom margin (the mobile block overrides both)'
-);
-
-assert_true(
-	1 === substr_count( $editorial, '@media (min-width: 1200px)' ),
-	'the desktop editorial composition is still declared exactly once'
-);
-
-assert_true(
-	1 === preg_match(
-		'/\/\* --- Desktop editorial composition.*?\.section--editorial \.editorial-col--events > \.editorial-more \{(.*?)\}/s',
-		$editorial,
-		$desktop_cta
-	)
-	&& false !== strpos( $desktop_cta[1], 'min-height: 32px;' )
-	&& false !== strpos( $desktop_cta[1], 'font-size: 0.8125rem;' ),
-	'the desktop CTA keeps its 13px label and 32px target (no mobile rule leaked upward)'
-);
-
-assert_true(
-	false !== strpos( $editorial, 'grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.88fr) minmax(0, 1.04fr);' ),
-	'the desktop column proportions are unchanged'
+	1 === preg_match( '/\.events-section-link \{\s*padding: 9px 16px;\s*font-size: 0\.875rem;\s*\}/s', $main_css ),
+	'the mobile events CTA keeps its compact label and padding'
 );
 
 test_finish( 'homepage-mobile-events-heading-row' );

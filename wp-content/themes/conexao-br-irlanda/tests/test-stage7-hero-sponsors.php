@@ -43,7 +43,6 @@ if ( is_string( $front_page_source ) ) {
 	$hero_sponsors_position     = strpos( $front_page_source, '<div class="hero-sponsors">' );
 	$quick_access_position      = strpos( $front_page_source, '<section class="quick-access-section"' );
 	$carousel_part_position     = strpos( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" );
-	$sponsor_strip_position     = strpos( $front_page_source, '<section class="section section--sponsors"' );
 
 	assert_true(
 		is_int( $hero_position ) && is_int( $hero_end_position ) &&
@@ -62,13 +61,17 @@ if ( is_string( $front_page_source ) ) {
 	assert_true(
 		1 === substr_count( $front_page_source, '<div class="hero-sponsors">' ) &&
 		false === strpos( $front_page_source, 'featured-sponsors-section' ) &&
-		false !== strpos( $front_page_source, "esc_html_e( 'Apoiadores em destaque', 'conexao-br-irlanda' )" ),
-		'homepage renders one titled hero sponsor panel and no standalone featured band'
+		false !== strpos( $front_page_source, 'hero-content--with-sponsors' ) &&
+		false !== strpos( $front_page_source, 'if ( $hero_has_sponsors ) :' ),
+		'homepage renders one hero sponsor panel, only when a supporter is featured, and no standalone featured band'
 	);
+	// Restored homepage: the supporter carousel lives ONLY in the hero. The
+	// editorial redesign's separate sponsor band was removed with the
+	// restoration, and the title the panel carries ("Apoiadores em destaque")
+	// is owned by template-parts/featured-sponsors.php, not by the page.
 	assert_true(
-		is_int( $sponsor_strip_position ) &&
-		1 === substr_count( $front_page_source, 'class="section section--sponsors"' ),
-		'the separate standard sponsor strip remains on the homepage'
+		false === strpos( $front_page_source, 'section--sponsors' ),
+		'the homepage keeps Apoiadores in the hero only (no second sponsor band)'
 	);
 }
 
