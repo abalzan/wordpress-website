@@ -267,18 +267,6 @@ body.admin-bar .site-header {
   min-width: 0;
 }
 
-/* Theme toggle ordering
-   The toggle is rendered once in .header-actions, in source order ahead of
-   the mobile PT | EN switcher — the order the <=1024px header row needs
-   (theme toggle → PT | EN → Anuncie Aqui). On desktop it stays at the END
-   of the actions row, the position main.js used to move it to, so the
-   desktop header is visually unchanged. The mobile block resets `order`.
-   Location-independent 44x44 styling and sun/moon visibility live in
-   dark-mode.css. */
-.header-actions .theme-toggle {
-  order: 1;
-}
-
 /* ===== Language switcher (Stage 2) =====
    PT / EN toggle rendered by template-parts/language-switcher.php. Text-only
    (no flags): a pill that matches the header control rhythm, built from the
@@ -1003,12 +991,6 @@ a.language-switcher-item:hover {
     margin-left: auto;
   }
 
-  /* Theme toggle first in the right-hand group (source order).
-     Reset the desktop `order: 1` used to keep it at the row end. */
-  .header-actions .theme-toggle {
-    order: initial;
-  }
-
   .site-name {
     font-size: 1.125rem;
   }
@@ -1097,12 +1079,6 @@ a.language-switcher-item:hover {
     order: initial;
     gap: 8px;
     margin-left: auto;
-  }
-
-  /* Theme toggle first in the right-hand group, then PT | EN, then the CTA.
-     Source order already expresses this; reset the desktop `order: 1`. */
-  .header-actions .theme-toggle {
-    order: initial;
   }
 
   /* The separate mobile search toggle/overlay is gone: search lives inside the

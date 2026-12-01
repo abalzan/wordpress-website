@@ -216,9 +216,17 @@ print("\n[Header actions]")
 for path in ("/", "/en/"):
     html = fetch(path)
     tag = "PT" if path == "/" else "EN"
+    footer_at = html.find('id="colophon"')
+    toggle_at = html.find('class="theme-toggle"')
     checks = {
         "logo": 'class="logo"' in html,
-        "theme toggle": 'class="theme-toggle"' in html,
+        # One toggle, and it is in the footer: the control moved out of the
+        # header in the three-state theme change (test-theme-preference.php).
+        "exactly one theme toggle": html.count('class="theme-toggle"') == 1,
+        "theme toggle inside the footer": footer_at > 0 and toggle_at > footer_at,
+        "no theme toggle in the header": 'class="header-actions"' in html
+        and html.find('class="theme-toggle"') > html.find('class="header-actions"'),
+        "footer system reset": 'class="footer-theme-reset"' in html,
         "desktop search": "header-search-field" in html,
         "mobile search": "mobile-search-field" in html,
         "hamburger toggle": "mobile-menu-toggle" in html,

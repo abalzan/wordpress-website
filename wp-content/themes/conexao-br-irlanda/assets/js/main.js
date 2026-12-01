@@ -114,31 +114,131 @@
 		});
 	}
 
-	function initThemeToggle() {
-		const toggle = document.querySelector('.theme-toggle');
-		if (!toggle) return;
+	// ===== Theme preference: system / light / dark =====
+	//
+	// The RESOLVED theme is already applied before first paint by the inline
+	// snippet in header.php, which also writes `data-theme-preference`. This
+	// initialiser only handles interaction afterwards, so it never decides the
+	// first frame (no flash of the wrong theme) and it never introduces a
+	// second theme system:
+	//   - the moon/sun toggle writes a MANUAL light/dark preference;
+	//   - "Usar tema do sistema" clears that preference and resumes following
+	//     the operating system;
+	//   - while no manual preference exists, an OS theme change is applied
+	//     immediately (the same `(prefers-color-scheme: dark)` query the CSS
+	//     media query uses);
+	//   - a preference chosen in another tab is adopted.
+	// Storage keeps the existing `conexao-theme` key: 'light' | 'dark' |
+	// absent (= system). See docs/frontend.md § Dark Mode.
+	var THEME_KEY = 'conexao-theme';
 
-		// Sync the aria-pressed state with the current theme.
-		function syncToggleState() {
-			const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-			toggle.setAttribute('aria-pressed', String(isDark));
+	function themePreferenceQuery() {
+		return window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+	}
+
+	function readThemePreference() {
+		try {
+			var stored = localStorage.getItem(THEME_KEY);
+			if (stored === 'light' || stored === 'dark') {
+				return stored;
+			}
+		} catch (e) {
+			// Storage unavailable — fall through to system.
+		}
+		return 'system';
+	}
+
+	function resolveTheme(preference) {
+		if (preference === 'light' || preference === 'dark') {
+			return preference;
+		}
+		var query = themePreferenceQuery();
+		return (query && query.matches) ? 'dark' : 'light';
+	}
+
+	function applyTheme(preference) {
+		var root = document.documentElement;
+		var resolved = resolveTheme(preference);
+		root.setAttribute('data-theme', resolved);
+		root.setAttribute('data-theme-preference', preference);
+		root.style.colorScheme = resolved;
+		return resolved;
+	}
+
+	function initThemeToggle() {
+		var toggle = document.querySelector('.theme-toggle');
+		var reset = document.querySelector('[data-theme-reset]');
+		if (!toggle && !reset) return;
+
+		// The attribute the pre-paint snippet wrote is the source of truth from
+		// here on; an absent/invalid value means system.
+		function currentPreference() {
+			var attr = document.documentElement.getAttribute('data-theme-preference');
+			return (attr === 'light' || attr === 'dark') ? attr : 'system';
 		}
 
-		syncToggleState();
-
-		toggle.addEventListener('click', function() {
-			const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-			const next = current === 'dark' ? 'light' : 'dark';
-
-			document.documentElement.setAttribute('data-theme', next);
-
-			try {
-				localStorage.setItem('conexao-theme', next);
-			} catch (e) {
-				// localStorage unavailable — theme still applies for this session.
+		function syncControls(preference, resolved) {
+			if (toggle) {
+				// Pressed = dark, exactly as before the three-state change.
+				toggle.setAttribute('aria-pressed', String(resolved === 'dark'));
 			}
+			if (reset) {
+				// The state word itself is switched by CSS from
+				// data-theme-preference; this is the same state for AT.
+				reset.setAttribute('aria-pressed', String(preference === 'system'));
+			}
+		}
 
-			syncToggleState();
+		function commit(preference) {
+			syncControls(preference, applyTheme(preference));
+		}
+
+		commit(currentPreference());
+
+		if (toggle) {
+			toggle.addEventListener('click', function() {
+				// Any click is a manual choice that overrides the OS preference.
+				// From system mode it flips whatever theme is currently shown.
+				var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+				try {
+					localStorage.setItem(THEME_KEY, next);
+				} catch (e) {
+					// localStorage unavailable — the choice still applies to this page.
+				}
+				commit(next);
+			});
+		}
+
+		if (reset) {
+			reset.addEventListener('click', function() {
+				try {
+					localStorage.removeItem(THEME_KEY);
+				} catch (e) {
+					// Nothing stored to clear.
+				}
+				commit('system');
+			});
+		}
+
+		// Keep following the operating system while there is no manual choice.
+		var query = themePreferenceQuery();
+		if (query) {
+			var onSystemChange = function() {
+				if (readThemePreference() === 'system') {
+					commit('system');
+				}
+			};
+			if (typeof query.addEventListener === 'function') {
+				query.addEventListener('change', onSystemChange);
+			} else if (typeof query.addListener === 'function') {
+				query.addListener(onSystemChange); // Safari < 14.
+			}
+		}
+
+		// Adopt a preference chosen in another tab/window.
+		window.addEventListener('storage', function(event) {
+			if (event.key !== null && event.key !== THEME_KEY) return;
+			commit(readThemePreference());
 		});
 	}
 

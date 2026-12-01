@@ -190,8 +190,9 @@ def measure_once(browser, viewport: dict, route: dict) -> dict:
         if status != 200:
             return {"status": status, "error": "non-200 response"}
 
-        # Let the observers settle, then drive ONE real interaction: the header
-        # theme toggle exists at every breakpoint and mutates the document.
+        # Let the observers settle, then drive ONE real interaction: the theme
+        # toggle now lives in the footer (three-state preference change) and is
+        # present at every breakpoint; Playwright scrolls it into view.
         page.wait_for_timeout(1200)
         toggle = page.query_selector(".theme-toggle")
         if toggle:

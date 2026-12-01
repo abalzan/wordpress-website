@@ -776,6 +776,19 @@
   border-color: var(--color-accent);
 }
 
+[data-theme="dark"] .event-card-date-badge.is-tomorrow {
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .event-card-date-label {
+  color: var(--conexao-primary-text);
+}
+
+[data-theme="dark"] .event-card-date-badge.is-today .event-card-date-label,
+[data-theme="dark"] .event-card-date-badge.is-tomorrow .event-card-date-label {
+  color: var(--conexao-primary-text);
+}
+
 [data-theme="dark"] .event-card-date-badge.is-today .event-card-date-day {
   color: var(--color-accent);
 }

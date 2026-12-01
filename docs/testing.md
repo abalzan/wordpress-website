@@ -745,6 +745,34 @@ evidence the test is not vacuous. The carousel's browserless half is the
 blocking in-process suite
 `wp-content/themes/conexao-br-irlanda/tests/test-stage7-hero-sponsors.php`.
 
+### The three-state theme preference browser acceptance
+
+`tests/browser/verify-theme-preference-browser.py` is an opt-in browser layer for
+the theme control (`system` / `light` / `dark`), which lives in the footer. It
+emulates the operating-system preference with Chromium's `color_scheme`, so no OS
+setting is touched and nothing is written:
+
+```bash
+python3 tests/browser/verify-theme-preference-browser.py --base-url http://localhost:8080
+```
+
+At **1440×900, 768×1000 and 375×800** and on `/`, `/blog/` and `/eventos/`, it
+asserts that a new visitor follows the OS (light **and** dark) with
+`preference=system` and nothing stored; that a manual choice stores
+`light`/`dark`, survives a reload and navigation, and beats a later OS change;
+that `Usar tema do sistema` clears the key and resumes following the OS; that a
+live OS change is applied only while no manual choice exists; that `data-theme`
+is already correct at the first `readystatechange` (no theme flash); that the
+footer toggle is a ≥40×40px target with a painted focus ring at every viewport;
+that exactly one `.theme-toggle` exists and none is in the header; and that both
+themes actually paint (computed body background, not just the attribute).
+
+The negative control loads the page with `conexao-theme=purple` and requires the
+site to fall back to `system` — never to write an unknown theme into
+`data-theme`. Its browserless halves are the blocking in-process suite
+`wp-content/themes/conexao-br-irlanda/tests/test-theme-preference.php` and the
+header-actions rows of `scripts/nav-regression-http-verify.py`.
+
 ### The Node unit layer (`tests/js/`)
 
 A third opt-in layer covers **pure JavaScript logic** — code with no DOM, no
@@ -1052,4 +1080,4 @@ Documented special handling, never run by default.
 test-plugin-separation.php requires deliberate plugin-activation change.
 *Counting method: suites classified as MANUAL in `scripts/run-tests.sh --list`, excluding the section header line.*
 
-_Last verified: 2026-11-30 by the Featured Apoiadores hero-overlay correction (the opt-in carousel browser suite contract updated; test layers and isolation claims re-checked)_
+_Last verified: 2026-12-01 by the three-state theme preference change (the opt-in theme browser suite added; test layers and isolation claims re-checked)_

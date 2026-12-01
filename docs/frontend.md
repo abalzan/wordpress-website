@@ -326,7 +326,7 @@ Two rules follow from that baseline and MUST be respected by any later change:
 Single file: `assets/js/main.js` (deferred, no dependencies).
 
 Features:
-- **Theme toggle** — dark/light mode, persisted to `localStorage`, syncs `aria-pressed`
+- **Theme preference** — three states: `system` (default; follows the OS), `light`, `dark`. Persisted in `localStorage['conexao-theme']` (`light`/`dark`; the key is removed for system), resolved before first paint, syncs `aria-pressed` on the footer toggle and reset. See "Dark Mode" below.
 - **Mobile menu** — full-screen overlay, focus trap, submenu toggles, Escape to close
 - **Mobile search** — full-screen overlay, auto-focus on open
 - **Copy buttons** — share link copy to clipboard with visual feedback
@@ -370,12 +370,49 @@ No query, recurrence-calculation, timezone, caching, filtering or pagination beh
 
 ## Dark Mode
 
-- Toggled via `.theme-toggle` button
-- State persisted in `localStorage` key `conexao-theme`
-- Applied via `data-theme="dark"` on `<html>`
-- Inline `<script>` in `<head>` prevents FOUC by reading localStorage before paint
-- All CSS variables get dark overrides in `dark-mode.css`
-- The `main.js` syncs `aria-pressed` on the toggle button
+Three states, one engine:
+
+| State | Stored in `localStorage['conexao-theme']` | Renders |
+|---|---|---|
+| **System** (default) | key absent | follows `prefers-color-scheme` |
+| Light | `"light"` | always light |
+| Dark | `"dark"` | always dark |
+
+- **Placement** — the site's only `.theme-toggle` (moon/sun SVGs, unchanged) and
+  an `Usar tema do sistema` reset live in the footer, inside `.footer-brand`
+  (`footer.php`). The header renders no theme control. There is exactly one
+  `.theme-toggle` in the DOM at every breakpoint; nothing relocates it.
+- **Resolution before paint** — the inline snippet in `header.php`'s `<head>`
+  (the documented exception of `docs/engineering-standard.md` §2.2) runs before
+  `wp_head()` prints any stylesheet, so the correct theme is the first painted
+  frame on every route. It writes `data-theme="light|dark"` (the resolved
+  theme — the only switch the CSS reads), `data-theme-preference="system|light|dark"`
+  (the visitor's choice) and `color-scheme`, and allowlists the stored value:
+  absence or an invalid value means `system`. Existing visitors' `light`/`dark`
+  values from the previous two-state version keep working.
+- **OS preference** — `matchMedia('(prefers-color-scheme: dark)')`: in the
+  snippet for the first paint, and in `main.js`, which subscribes to the query's
+  `change` event and re-applies the theme live **while no manual preference
+  exists** — a manual choice always wins. A `storage` listener adopts a choice
+  made in another tab.
+- **Manual override / reset** — the toggle writes `light`/`dark`;
+  `Usar tema do sistema` removes the key and re-resolves from the OS
+  immediately. The reset is always rendered (never JS-hidden) so the escape
+  hatch stays in one place, and its `aria-pressed` plus accent colour show when
+  system mode is active.
+- **State indicator** — `Sistema` / `Claro` / `Escuro` are three spans in the
+  footer, switched purely by CSS from `data-theme-preference`
+  (`editorial.css` §14a), so the word is correct on the first painted frame and
+  never one frame behind.
+- **CSS** — `dark-mode.css` and `editorial.css` keep `[data-theme="dark"]` as the
+  styling switch and every existing token; no colour changed. `editorial.css`
+  §3a adds `color-scheme` (browser-native UI follows the resolved theme) and one
+  `@media (prefers-color-scheme: dark)` block scoped to
+  `:root:not([data-theme])` — the no-JS baseline, which stops matching the moment
+  the snippet sets the attribute.
+- **Tests** — `tests/test-theme-preference.php` pins the one-toggle/one-engine
+  contract; the footer control is verified at 1440/768/375 px in
+  `docs/evidence/2026-12-01-theme-preference/`.
 - **Green text/icons on dark surfaces** (`.section-eyebrow`, `.section-link`,
   `.featured-article-category`, `.events-section-link`,
   `.quote-author`, `.leisure-card-cta`, `.leisure-card-attr`,
@@ -532,4 +569,4 @@ surprises and disables any in-flight CSS animation. The system adds no
 persistent preference, sound, asset request, or animation loop. The cadence and
 bounds above are the contract, asserted by the seasonal theme tests.
 
-_Last verified: 2026-11-30 by the Featured Apoiadores hero-overlay correction_
+_Last verified: 2026-12-01 by the three-state theme preference change (dark-mode contract, JavaScript feature list and footer control documented)_

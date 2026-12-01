@@ -64,27 +64,24 @@ $main_css   = conexao_event_badge_source( 'assets/css/main.css' );
 $dark_css   = conexao_event_badge_source( 'assets/css/dark-mode.css' );
 
 // ---------------------------------------------------------------------------
-// A — the badge carries only the day and the month.
+// A — the badge carries the day, an optional HOJE/AMANHÃ label, and the month.
 // ---------------------------------------------------------------------------
 
-// The badge block must contain exactly the day and the month spans.
+// The badge block must contain exactly the day span, an optional label span,
+// and the month span. PHP control flow may appear between elements in the
+// source, so allow arbitrary content between them.
 assert_true(
 	1 === preg_match(
-		'#<div class="event-card-date-badge[^"]*" aria-hidden="true">\s*<span class="event-card-date-day">.*?</span>\s*<span class="event-card-date-month">.*?</span>\s*</div>#s',
+		'#<div class="event-card-date-badge[^"]*" aria-hidden="true">.*?<span class="event-card-date-day">.*?</span>.*?(?:<span class="event-card-date-label">.*?</span>)?.*?<span class="event-card-date-month">.*?</span>.*?</div>#s',
 		$event_card
 	),
-	'A the badge contains exactly the day and the month spans, nothing else'
+	'A the badge contains the day, an optional HOJE/AMANHÃ label, and the month spans'
 );
 
-// The weekday / hint / range treatments must be GONE from the markup.
+// The weekday / range treatments must be GONE from the markup.
 assert_true(
 	false === strpos( $event_card, 'event-card-date-weekday' ),
 	'A the badge no longer renders a weekday treatment'
-);
-
-assert_true(
-	false === strpos( $event_card, 'event-card-date-hint' ),
-	'A the badge no longer renders a "Hoje"/"Amanhã" hint chip'
 );
 
 assert_true(
@@ -92,9 +89,12 @@ assert_true(
 	'A the badge no longer renders a separate cross-month range chip'
 );
 
+// The HOJE / AMANHÃ labels are now produced by the template (translated via
+// the theme catalog), so they ARE expected in the source.
 assert_true(
-	false === strpos( $event_card, "'Hoje'" ) && false === strpos( $event_card, "'Amanhã'" ),
-	'A the "Hoje"/"Amanhã" strings are no longer produced by the template'
+	strpos( $event_card, "'HOJE'" ) !== false
+		&& strpos( $event_card, "'AMANHÃ'" ) !== false,
+	'A the "HOJE"/"AMANHÃ" labels are produced by the template'
 );
 
 // ---------------------------------------------------------------------------
@@ -304,7 +304,7 @@ if ( empty( $rendered_ids ) ) {
 			continue;
 		}
 
-		// The badge carries the day and the month, and nothing else.
+		// The badge carries the day, an optional HOJE/AMANHÃ label, and the month.
 		$badge = '';
 		if ( preg_match( '#<div class="event-card-date-badge[^"]*"[^>]*>(.*?)</div>#s', $card_html, $badge_match ) ) {
 			$badge = $badge_match[1];
@@ -320,9 +320,10 @@ if ( empty( $rendered_ids ) ) {
 			'' !== $badge
 				&& false === strpos( $badge, 'event-card-date-weekday' )
 				&& false === strpos( $badge, 'event-card-date-hint' )
+				&& false === strpos( $badge, 'event-card-date-range' )
 				&& false === strpos( $badge, 'event-card-recurrence' )
 				&& false === strpos( $badge, 'event-card-time' ),
-			sprintf( 'H the rendered badge for event %d holds the day and month only', $rendered_id )
+			sprintf( 'H the rendered badge for event %d holds the day, an optional label, and the month only', $rendered_id )
 		);
 
 		assert_true(

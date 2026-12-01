@@ -25,7 +25,7 @@ Modern community portal theme for Conexão BR Irlanda. Features a green/orange p
 | `search.php` | `/search/` | Search results |
 | `404.php` | 404 | 404 page |
 | `header.php` | All | Site header, nav, mobile menu. The header hosts the "Anuncie Aqui" CTA in three responsive forms — full-text `.header-cta` (>1024px), compact `.header-cta-compact` in the mobile/tablet top bar (≤1024px; labelled ≥480px, 48px icon pill below), and the full-text drawer instance `.mobile-menu-cta` — all pointing to `/anuncie/`. In dark mode all three keep a white label + upload icon on the unchanged orange accent (the shared accent-CTA rule in `dark-mode.css` pins them). |
-| `footer.php` | All | Site footer |
+| `footer.php` | All | Site footer. Also renders the site's **only** theme control (`.footer-theme` inside `.footer-brand`): a `Sistema` / `Claro` / `Escuro` state word, the `.theme-toggle` moon/sun button (manual light/dark) and the `Usar tema do sistema` reset (`data-theme-reset`). The state word is switched by CSS from `data-theme-preference`, which the pre-paint snippet in `header.php` writes. |
 | `sidebar.php` | All | Sidebar widget area |
 | `comments.php` | Posts | Comments template |
 | `searchform.php` | Search | Search form template |
@@ -290,7 +290,7 @@ Versioning: `filemtime()` for cache busting (see `conexao_asset_version()` in `i
 Single file: `assets/js/main.js` (deferred, no dependencies).
 
 Features:
-- Theme toggle (dark/light, localStorage)
+- Theme preference (three states: `system` default / `light` / `dark`; `localStorage['conexao-theme']` holds only a manual choice, the key is removed for system; resolved pre-paint in `header.php`, live OS listener in `main.js`). The single `.theme-toggle` and the `Usar tema do sistema` reset live in **`footer.php`** (`.footer-theme` inside `.footer-brand`); the header renders no theme control.
 - Mobile menu (full-screen overlay, focus trap, submenu toggles)
 - Mobile search overlay
 - Copy-to-clipboard buttons
@@ -1242,4 +1242,4 @@ Tested with:
 - **Conexão BR Irlanda** (this theme) — full presentation support (Halloween, Christmas, New Year)
 - **Twenty Twenty-Five** (default WordPress theme) — plugin initializes, event admin works, scheduling works, records accessible, preview works, no fatal errors
 
-_Last verified: 2026-11-30 by the Featured Apoiadores hero-overlay correction (homepage hierarchy and carousel layout re-checked)_
+_Last verified: 2026-12-01 by the three-state theme preference change (header/footer inventory and JavaScript feature list re-checked)_

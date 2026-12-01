@@ -529,6 +529,30 @@ msgstr "Terms"
 msgid "Cookies"
 msgstr "Cookies"
 
+#: footer.php:88
+msgid "Tema do site"
+msgstr "Site theme"
+
+#: footer.php:89
+msgid "Tema"
+msgstr "Theme"
+
+#: footer.php:91
+msgid "Sistema"
+msgstr "System"
+
+#: footer.php:92
+msgid "Claro"
+msgstr "Light"
+
+#: footer.php:93
+msgid "Escuro"
+msgstr "Dark"
+
+#: footer.php:103
+msgid "Usar tema do sistema"
+msgstr "Use system theme"
+
 #: front-page.php:11
 #: functions.php:1797
 msgid "Tudo que o brasileiro precisa para viver melhor na <span>Irlanda</span>"
@@ -878,7 +902,7 @@ msgstr "Skip to content"
 msgid "Abrir menu"
 msgstr "Open menu"
 
-#: header.php:124
+#: footer.php:95
 msgid "Alternar tema claro/escuro"
 msgstr "Toggle light/dark theme"
 
@@ -2049,10 +2073,10 @@ msgid "Fechar"
 msgstr "Close"
 
 # Editorial redesign (2026-11-29): homepage hero, editorial block, newsletter, footer.
-#: wp-content/themes/conexao-br-irlanda
-msgid "Tudo que o brasileiro precisa para viver melhor na <span>Irlanda</span>"
-msgstr "Everything the Brazilian needs to live better in <span>Ireland</span>"
-
+# (A second copy of the hero heading used to live here and duplicated the earlier
+# front-page entry, which made the catalogue uncompilable with GNU msgfmt. The
+# duplicate was removed; the earlier entry — the wording the shipped .mo already
+# served — is the one kept.)
 #: wp-content/themes/conexao-br-irlanda
 msgid "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda."
 msgstr "Practical guides, news, events and content made by and for Brazilians living in Ireland."

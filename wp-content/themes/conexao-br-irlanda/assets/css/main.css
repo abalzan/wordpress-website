@@ -1706,6 +1706,26 @@ ul, ol {
   border-color: var(--conexao-accent);
 }
 
+.events-page .event-card-date-badge.is-tomorrow {
+  border-color: var(--conexao-primary);
+}
+
+.events-page .event-card-date-label {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--conexao-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.events-page .event-card-date-badge.is-today .event-card-date-label,
+.events-page .event-card-date-badge.is-tomorrow .event-card-date-label {
+  color: var(--conexao-primary);
+}
+
 .events-page .event-card-date-day {
   display: block;
   font-size: 1.75rem;

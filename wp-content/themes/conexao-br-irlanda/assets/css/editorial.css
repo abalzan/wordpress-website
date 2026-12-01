@@ -171,6 +171,83 @@
   --ed-shadow-2: 0 12px 30px -18px rgba(0, 0, 0, 0.7);
 }
 
+/* ===== 3a. THEME MODE — OS preference, native UI, no-JS baseline =====
+   The palette switch is the `data-theme` attribute, resolved before first paint
+   by the inline snippet in header.php (the documented exception of standard
+   §2.2). That is what guarantees the correct theme on the FIRST painted frame,
+   on every route, for a manual preference and for the OS preference alike.
+
+   `color-scheme` is the CSS half of the same decision: it makes the browser
+   paint its own UI (canvas, scrollbars, form controls, autofill) in the
+   resolved theme. The snippet also sets it inline; these rules declare the
+   intent for the case where the snippet did not run.
+
+   The `@media (prefers-color-scheme: dark)` block is the operating-system
+   preference expressed in CSS. It is scoped to `:root:not([data-theme])`,
+   which is true only when the inline snippet did NOT run (JavaScript disabled
+   or blocked). The moment the attribute exists the block stops matching, so it
+   can never fight the resolved theme. It mirrors the dark token block of §3
+   plus the header logo swap — the small curated set a readable no-JS dark page
+   needs. It is a FALLBACK, not a second theme system: with JavaScript on
+   (every supported browser) §3 owns the dark palette and no rule here applies.
+   Keep it in sync with §3 if that block changes. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    /* Mirror of §3 — surfaces, text and the editorial aliases */
+    --color-background: #0B1A15;
+    --color-surface: #12241D;
+    --color-surface-muted: #172C23;
+    --color-text: #EAF1EC;
+    --color-text-secondary: #B7C7BE;
+    --color-text-muted: #A3B5AB;
+    --color-border: #284236;
+    --conexao-dark: #0B1A15;
+    --conexao-border: #284236;
+    --conexao-gray-600: #B7C7BE;
+    --conexao-gray-700: #D2DED6;
+    --conexao-gray-900: #EAF1EC;
+    --conexao-light-gray: #172C23;
+    --conexao-primary-light: #1B3527;
+    --conexao-primary-50: #14291F;
+    --conexao-primary-text: #3ab875;
+    --conexao-accent-text: #f59e42;
+    --ed-bg: #0B1A15;
+    --ed-surface: #12241D;
+    --ed-green-50: #172C23;
+    --ed-green-100: #1D3629;
+    --ed-ink: #EAF1EC;
+    --ed-muted: #A3B5AB;
+    --ed-line: #284236;
+    --ed-orange-ink: #f59e42;
+    --ed-orange-50: #2A2015;
+    --ed-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --ed-shadow-2: 0 12px 30px -18px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Theme-aware header logo — mirror of dark-mode.css's attribute swap. */
+  :root:not([data-theme]) .site-header .site-logo-img--light {
+    display: none;
+  }
+
+  :root:not([data-theme]) .site-header .site-logo-img--dark {
+    display: block;
+  }
+}
+
 /* ===== 4. BASE ===== */
 body {
   background-color: var(--color-background);
@@ -238,8 +315,10 @@ summary:focus-visible,
 
 /* ===== 6. HEADER =====
    Compact, quiet, sticky: 72px of off-white with one hairline under it.
-   The logo, the single theme toggle, the PT/EN switcher, the search form and
-   the Anuncie CTA keep their existing markup and behaviour. */
+   The logo, the PT/EN switcher, the search form and the Anuncie CTA keep their
+   existing markup and behaviour. The theme control no longer lives here: the
+   single .theme-toggle sits in the footer (see §14a) and header.php only runs
+   the pre-paint preference resolution. */
 .site-header {
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
@@ -356,7 +435,7 @@ summary:focus-visible,
   color: var(--conexao-primary-text, var(--ed-green-700));
 }
 
-/* --- Header actions: one rhythm for search / PT-EN / theme / CTA --- */
+/* --- Header actions: one rhythm for search / PT-EN / CTA --- */
 .header-actions {
   gap: 8px;
 }
@@ -365,21 +444,6 @@ summary:focus-visible,
   border-color: var(--color-border);
   background: var(--color-surface);
   padding: 3px;
-}
-
-.header-actions .theme-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--ed-radius-pill);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
-.header-actions .theme-toggle:hover {
-  background: var(--ed-green-50);
-  color: var(--conexao-primary-text, var(--ed-green-700));
-  border-color: var(--ed-green-100);
 }
 
 /* Search: a quiet pill, never a loud field.
@@ -1563,6 +1627,113 @@ summary:focus-visible,
   color: #ffffff;
 }
 
+/* --- 14a. Footer theme control (Sistema / Claro / Escuro) ---
+   The site's ONLY theme toggle, moved here from the header. The footer is the
+   same dark surface in BOTH themes, so this control is painted with
+   footer-local rgba(255,255,255,…) values instead of the page tokens: a
+   token-based pill (`--color-surface-muted`, as the header used) would become a
+   light green surface on the dark footer in light mode. Geometry, the ≥44px hit
+   area and the sun/moon visibility still come from the location-independent
+   `.theme-toggle` block in dark-mode.css; nothing here changes the icons. */
+.footer-theme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+}
+
+.footer-theme-label,
+.footer-theme-state {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-theme-label {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-theme-state {
+  color: #ffffff;
+  /* Reserve the widest word ("Sistema") so switching state never reflows. */
+  min-width: 7ch;
+}
+
+/* The state word is chosen by CSS from the preference attribute the pre-paint
+   snippet already wrote, so it is correct on the first painted frame and needs
+   no JavaScript. Default (attribute absent) = Sistema. */
+.footer-theme-state-value {
+  display: none;
+}
+
+.footer-theme-state-value[data-theme-state="system"] {
+  display: inline;
+}
+
+[data-theme-preference="light"] .footer-theme-state-value[data-theme-state="light"],
+[data-theme-preference="dark"] .footer-theme-state-value[data-theme-state="dark"] {
+  display: inline;
+}
+
+[data-theme-preference="light"] .footer-theme-state-value[data-theme-state="system"],
+[data-theme-preference="dark"] .footer-theme-state-value[data-theme-state="system"] {
+  display: none;
+}
+
+.footer-theme .theme-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--ed-radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-theme .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.footer-theme .theme-toggle:focus-visible,
+.footer-theme-reset:focus-visible {
+  outline: 3px solid var(--ed-orange);
+  outline-offset: 2px;
+}
+
+/* Text button: the visible way back to the OS preference. Rendered at every
+   state (never JS-hidden) so the escape hatch is always in the same place. */
+.footer-theme-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--ed-ease);
+}
+
+.footer-theme-reset:hover {
+  color: #ffffff;
+}
+
+/* Current state, so the pressed button is visible as well as announced. */
+[data-theme-preference="system"] .footer-theme-reset {
+  color: var(--conexao-accent, #f59e42);
+}
+
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   background: transparent;
@@ -2480,7 +2651,6 @@ textarea::placeholder {
     gap: 6px;
   }
 
-  .header-actions .theme-toggle,
   .mobile-menu-toggle {
     width: 38px;
     height: 38px;

@@ -24,16 +24,53 @@
 <?php endif; ?>
 <link rel="profile" href="https://gmpg.org/xfn/11">
 <script>
-/* Theme initialization — runs before paint to prevent FOUC. */
+/* Theme preference initialization — runs before paint to prevent FOUC.
+ *
+ * Two attributes are written, and nothing else:
+ *   data-theme             "light" | "dark" — the RESOLVED theme. Every colour
+ *                          rule in dark-mode.css / editorial.css keys off this
+ *                          one attribute, so resolving it here (in <head>,
+ *                          before wp_head() prints any stylesheet) is what
+ *                          makes the correct theme the FIRST painted frame.
+ *   data-theme-preference   "system" | "light" | "dark" — the visitor's choice,
+ *                          read by the footer state indicator via CSS.
+ *
+ * Three states are supported and stored under the existing `conexao-theme`
+ * localStorage key:
+ *   'light' / 'dark'  a manual choice, which always beats the OS preference;
+ *   absent / anything else  "system" — follow the operating system, and keep
+ *                          following it (assets/js/main.js subscribes to the
+ *                          same media query for changes while the page is open).
+ * Old visitors keep working: their stored 'light'/'dark' values stay valid.
+ * A tampered or unreadable value degrades to "system", never to an unstyled
+ * page. This is the documented theme-detection snippet of standard §2.2. */
 (function() {
+	var root = document.documentElement;
+	var preference = 'system';
+
 	try {
 		var stored = localStorage.getItem('conexao-theme');
-		var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-		var theme = stored || (prefersDark ? 'dark' : 'light');
-		document.documentElement.setAttribute('data-theme', theme);
+		if (stored === 'light' || stored === 'dark') {
+			preference = stored;
+		}
 	} catch (e) {
-		document.documentElement.setAttribute('data-theme', 'light');
+		// Storage blocked or unavailable — stay on "system".
 	}
+
+	var prefersDark = false;
+	try {
+		prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+	} catch (e) {
+		prefersDark = false;
+	}
+
+	var theme = preference === 'system' ? (prefersDark ? 'dark' : 'light') : preference;
+
+	root.setAttribute('data-theme', theme);
+	root.setAttribute('data-theme-preference', preference);
+	/* color-scheme paints the browser's own UI (canvas, scrollbars, form
+	   controls) in the resolved theme from the first frame. */
+	root.style.colorScheme = theme;
 })();
 </script>
 <?php wp_head(); ?>
@@ -148,18 +185,10 @@
 					 * instance for in-menu use.
 					 */
 					?>
-					<!-- Theme toggle: rendered once in the main header, at every
-					breakpoint, immediately ahead of the mobile PT | EN switcher.
-					main.js no longer relocates it between the header and the drawer;
-					there is exactly one .theme-toggle in the DOM at any width. -->
-					<button type="button" class="theme-toggle" aria-label="<?php esc_attr_e( 'Alternar tema claro/escuro', 'conexao-br-irlanda' ); ?>" aria-pressed="false">
-						<span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-						</span>
-						<span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true">
-							<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-						</span>
-					</button>
+					<!-- Theme toggle lives in the footer (footer.php), next to the
+					system/light/dark state control: exactly one .theme-toggle in
+					the DOM at every breakpoint, no header instance, and main.js
+					relocates nothing. -->
 					<?php
 					conexao_language_switcher( array( 'context' => 'mobile' ) );
 					?>
