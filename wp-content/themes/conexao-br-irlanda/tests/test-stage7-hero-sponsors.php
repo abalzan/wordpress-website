@@ -34,7 +34,10 @@ assert_true( is_string( $front_page_source ), 'homepage template is readable for
 if ( is_string( $front_page_source ) ) {
 	$hero_position              = strpos( $front_page_source, '<section class="hero-section"' );
 	$hero_end_position          = false === $hero_position ? false : strpos( $front_page_source, '</section>', $hero_position );
-	$hero_background_position   = strpos( $front_page_source, '<div class="hero-background">' );
+	// The background element is decorative and therefore carries
+	// aria-hidden="true", so the probe matches the opening tag up to the class
+	// attribute and deliberately does NOT pin the rest of the attribute list.
+	$hero_background_position   = strpos( $front_page_source, '<div class="hero-background"' );
 	$hero_background_end        = false === $hero_background_position ? false : strpos( $front_page_source, '</div>', $hero_background_position );
 	$hero_content_position      = strpos( $front_page_source, 'hero-content--with-sponsors' );
 	$hero_sponsors_position     = strpos( $front_page_source, '<div class="hero-sponsors">' );
