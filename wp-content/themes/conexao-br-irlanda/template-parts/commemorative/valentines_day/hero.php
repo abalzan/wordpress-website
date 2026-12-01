@@ -54,9 +54,6 @@ if ( $ce_is_namorados ) {
 	$ce_default_cta     = $ce_english
 		? __( 'See where to celebrate', 'conexao-br-irlanda' )
 		: __( 'Ver onde comemorar', 'conexao-br-irlanda' );
-	$ce_default_alt     = $ce_english
-		? __( 'A heart drawn in a single continuous dark red line, with a rose-coloured thread curling away from its tip.', 'conexao-br-irlanda' )
-		: __( 'Um coração desenhado com um único traço contínuo em vermelho escuro, do qual sai um fio rosado que se enrola.', 'conexao-br-irlanda' );
 } else {
 	$ce_default_heading = $ce_english
 		? __( 'Valentine\'s Day in Dublin', 'conexao-br-irlanda' )
@@ -70,31 +67,58 @@ if ( $ce_is_namorados ) {
 	$ce_default_cta     = $ce_english
 		? __( 'See where to celebrate', 'conexao-br-irlanda' )
 		: __( 'Ver onde comemorar', 'conexao-br-irlanda' );
-	$ce_default_alt     = $ce_english
-		? __( 'A heart drawn in a single continuous dark red line, with a rose-coloured thread curling away from its tip.', 'conexao-br-irlanda' )
-		: __( 'Um coração desenhado com um único traço contínuo em vermelho escuro, do qual sai um fio rosado que se enrola.', 'conexao-br-irlanda' );
 }
+
+/*
+ * Artwork contract. The supplied 16:9 scene serves BOTH occasions: one red satin
+ * ribbon curled into a heart on a stone ledge, with Dublin's Ha'penny Bridge and a
+ * Rio de Janeiro mountain across the water at sunset. One artwork, one description —
+ * the two occasions differ in their copy, never in a second image, and neither is
+ * ever treated as the other's translation.
+ *
+ * It is a real <img> — intrinsic width/height (so the band never shifts), two local
+ * WebP candidates and an honest `sizes` — never a CSS background. The drawn heart and
+ * thread survive as the package's small decorative mark beside the kicker,
+ * `aria-hidden` and unreachable by keyboard.
+ */
+$ce_art_uri = get_template_directory_uri() . '/assets/images/presentations/valentines_day/';
+
+$ce_art_alt = $ce_english
+	? __( 'A red satin ribbon curled into a heart on a stone ledge, with Dublin\'s Ha\'penny Bridge and a Rio de Janeiro mountain across the water at sunset.', 'conexao-br-irlanda' )
+	: __( 'Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de pedra, com a Ha\'penny Bridge de Dublin e um morro do Rio de Janeiro do outro lado da água ao pôr do sol.', 'conexao-br-irlanda' );
 
 $ce_heading  = '' !== (string) $ce_event->heading ? (string) $ce_event->heading : $ce_default_heading;
 $ce_copy     = '' !== (string) $ce_event->subheading ? (string) $ce_event->subheading : $ce_default_copy;
 $ce_cta      = '' !== (string) $ce_event->cta_label ? (string) $ce_event->cta_label : $ce_default_cta;
 $ce_kicker   = $ce_default_kicker;
-$ce_art_alt  = $ce_default_alt;
 $ce_cta_href = '' !== (string) $ce_event->cta_url ? (string) $ce_event->cta_url : conexao_lang_url( '/eventos/' );
 ?>
 <div class="ce-heart-hero ce-hero" data-ce-occasion="<?php echo esc_attr( $ce_is_namorados ? 'dia_dos_namorados' : 'valentines_day' ); ?>">
 	<figure class="ce-heart-hero__art">
-		<?php
-		get_template_part(
-			'template-parts/commemorative/valentines_day/motif',
-			null,
-			array( 'class' => 'ce-heart-hero__motif' )
-		);
-		?>
-		<figcaption class="screen-reader-text"><?php echo esc_html( $ce_art_alt ); ?></figcaption>
+		<img
+			class="ce-heart-hero__image"
+			src="<?php echo esc_url( $ce_art_uri . 'valentines-day-hero-832.webp' ); ?>"
+			srcset="<?php echo esc_url( $ce_art_uri . 'valentines-day-hero-640.webp' ); ?> 640w, <?php echo esc_url( $ce_art_uri . 'valentines-day-hero-832.webp' ); ?> 832w"
+			sizes="(max-width: 720px) calc(100vw - 48px), 420px"
+			width="832"
+			height="467"
+			alt="<?php echo esc_attr( $ce_art_alt ); ?>"
+			loading="lazy"
+			decoding="async"
+			draggable="false"
+		>
 	</figure>
 	<div class="ce-heart-hero__body">
-		<p class="ce-heart-hero__kicker"><?php echo esc_html( $ce_kicker ); ?></p>
+		<p class="ce-heart-hero__kicker">
+			<?php
+			get_template_part(
+				'template-parts/commemorative/valentines_day/motif',
+				null,
+				array( 'class' => 'ce-heart-hero__mark' )
+			);
+			?>
+			<span class="ce-heart-hero__kicker-text"><?php echo esc_html( $ce_kicker ); ?></span>
+		</p>
 		<h2 class="ce-heart-hero__title" id="ce-heart-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
 		<p class="ce-heart-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
 		<div class="ce-heart-hero__actions">

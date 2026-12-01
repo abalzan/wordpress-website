@@ -77,24 +77,50 @@ $ce_copy     = '' !== (string) $ce_event->subheading ? (string) $ce_event->subhe
 $ce_cta      = '' !== (string) $ce_event->cta_label ? (string) $ce_event->cta_label : $ce_default_cta;
 $ce_cta_href = '' !== (string) $ce_event->cta_url ? (string) $ce_event->cta_url : conexao_lang_url( '/eventos/' );
 
-// The artwork is decorative SVG; this caption is its text alternative.
+/*
+ * Artwork contract. The supplied 16:9 scene serves BOTH Sundays: one golden
+ * heart-shaped frame holding pink and ivory flowers and green foliage, on a stone
+ * ledge, with an Irish round tower and a Rio de Janeiro mountain across the bay at
+ * sunset. One artwork, one description — the two occasions differ in their copy,
+ * never in a second image, and neither date is ever derived from the other.
+ *
+ * It is a real <img> — intrinsic width/height (so the band never shifts), two local
+ * WebP candidates and an honest `sizes` — never a CSS background. The drawn cradle
+ * thread survives as the package's small decorative mark beside the kicker,
+ * `aria-hidden` and unreachable by keyboard.
+ */
+$ce_art_uri = get_template_directory_uri() . '/assets/images/presentations/mothers_day/';
+
 $ce_art_alt = $ce_english
-	? __( 'A single drawn line forming a shallow cradle, rising in the middle into a sprig with two green leaves and two warm seeds resting inside.', 'conexao-br-irlanda' )
-	: __( 'Um único traço desenhado formando um berço raso, que sobe ao centro num ramo com duas folhas verdes e duas sementes quentes dentro dele.', 'conexao-br-irlanda' );
+	? __( 'A golden heart-shaped frame filled with pink and ivory flowers and green leaves, standing on a stone ledge, with an Irish round tower and a Rio de Janeiro mountain across the bay at sunset.', 'conexao-br-irlanda' )
+	: __( 'Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do Rio de Janeiro do outro lado da baía ao pôr do sol.', 'conexao-br-irlanda' );
 ?>
 <div class="ce-cradle-hero ce-hero" data-ce-occasion="<?php echo esc_attr( $ce_is_dia_maes ? 'dia_das_maes' : 'mothering_sunday' ); ?>">
 	<figure class="ce-cradle-hero__art">
-		<?php
-		get_template_part(
-			'template-parts/commemorative/mothers_day/motif',
-			null,
-			array( 'class' => 'ce-cradle-hero__motif' )
-		);
-		?>
-		<figcaption class="screen-reader-text"><?php echo esc_html( $ce_art_alt ); ?></figcaption>
+		<img
+			class="ce-cradle-hero__image"
+			src="<?php echo esc_url( $ce_art_uri . 'mothers-day-hero-832.webp' ); ?>"
+			srcset="<?php echo esc_url( $ce_art_uri . 'mothers-day-hero-640.webp' ); ?> 640w, <?php echo esc_url( $ce_art_uri . 'mothers-day-hero-832.webp' ); ?> 832w"
+			sizes="(max-width: 720px) calc(100vw - 64px), 420px"
+			width="832"
+			height="467"
+			alt="<?php echo esc_attr( $ce_art_alt ); ?>"
+			loading="lazy"
+			decoding="async"
+			draggable="false"
+		>
 	</figure>
 	<div class="ce-cradle-hero__body">
-		<p class="ce-cradle-hero__kicker"><?php echo esc_html( $ce_default_kicker ); ?></p>
+		<p class="ce-cradle-hero__kicker">
+			<?php
+			get_template_part(
+				'template-parts/commemorative/mothers_day/motif',
+				null,
+				array( 'class' => 'ce-cradle-hero__mark' )
+			);
+			?>
+			<span class="ce-cradle-hero__kicker-text"><?php echo esc_html( $ce_default_kicker ); ?></span>
+		</p>
 		<h2 class="ce-cradle-hero__title" id="ce-cradle-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
 		<p class="ce-cradle-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
 		<div class="ce-cradle-hero__actions">

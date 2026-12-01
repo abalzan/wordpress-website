@@ -4,7 +4,12 @@
  * PÁSCOA, TEMPO DE RECOMEÇAR
  *
  * The identity is a painted egg with a single sprig growing out of it: renewal, not
- * confectionery. The surface is warm linen, the pastels are mint, blush and butter,
+ * confectionery. The hero's art column is the supplied 16:9 artwork of the same idea
+ * — one decorated egg opening into a sprout, with an Irish round tower and a Rio de
+ * Janeiro mountain across the bay — placed as a sibling of the copy, never behind it.
+ * The drawn egg survives as the kicker mark, so the identity is still drawn by the
+ * package and still costs no request of its own.
+ * The surface is warm linen, the pastels are mint, blush and butter,
  * and the ink is a deep sage so every sentence stays readable. Easter is spring in
  * Ireland and autumn in Brazil, and the palette is a light-over-warm wash rather than
  * a "spring green" statement, because it has to sit on the same site during a
@@ -65,7 +70,10 @@ body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homep
 
 .ce-easter-hero {
   display: grid;
-  grid-template-columns: minmax(0, 132px) minmax(0, 1fr);
+  /* The supplied 16:9 artwork is the art column. It is proportional rather than a
+     fixed thumbnail so the scene stays legible at desktop, and it is capped at
+     420 px so the image is never rendered wider than its 832 px master. */
+  grid-template-columns: minmax(0, clamp(220px, 34%, 420px)) minmax(0, 1fr);
   gap: clamp(14px, 2.2vw, 26px);
   align-items: center;
   width: min(1120px, calc(100% - 32px));
@@ -84,13 +92,29 @@ body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homep
 .ce-easter-hero__art {
   margin: 0;
   line-height: 0;
+  min-width: 0;
 }
 
-.ce-easter-hero__motif {
+/* The artwork: one frame, no cropping — the egg and the sprig are the signature
+   motif and are never cut by `object-fit`. Intrinsic width/height on the element
+   reserves the 16:9 box, so the band does not shift while the file arrives. */
+.ce-easter-hero__image {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 168px;
+  max-width: 100%;
+  border-radius: 14px;
+  background: var(--ce-ea-shell);
+}
+
+/* The drawn egg is no longer the artwork: it is the package's small decorative
+   mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-easter-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
 }
 
 .ce-easter-hero__kicker {
@@ -122,6 +146,14 @@ body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homep
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label would push past a 320 px
+   column. Here the label wraps instead of overflowing. */
+.ce-easter-hero__actions .ce-easter-hero__cta {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* A single, one-shot unfurl of the sprig on first view. The leaves settle last, so
@@ -162,12 +194,15 @@ body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homep
   animation-delay: 180ms;
 }
 
-/* ===== 3. Dark mode ===== */
+/* ===== 3. Dark mode =====
+   The gradient stops are literal colours: the dispatcher emits the registry's light
+   `--ce-surface` inline on the placement wrapper, so a stylesheet declaration cannot
+   win there and the card would fade from dark to cream under light dark-mode copy. */
 :root[data-theme="dark"] .ce-easter-hero {
   background:
     radial-gradient(120% 150% at 6% 0%, rgba(207, 227, 212, 0.14), transparent 58%),
     radial-gradient(110% 140% at 100% 100%, rgba(163, 103, 125, 0.16), transparent 62%),
-    linear-gradient(180deg, #1b241c 0%, var(--ce-surface) 100%);
+    linear-gradient(180deg, #1b241c 0%, #161d17 100%);
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
 }
 
@@ -242,7 +277,9 @@ body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homep
 }
 
 /* ===== 6. Small screens =====
-   Stack art above copy and keep the band's height predictable, so nothing shifts. */
+   One column: the artwork keeps the full band width (still far inside its 832 px
+   master) and the copy follows it. Nothing shifts, because the image carries its
+   intrinsic width/height. */
 @media (max-width: 640px) {
   .ce-easter-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -250,13 +287,17 @@ body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homep
   }
 
   .ce-easter-hero__art {
-    display: flex;
-    justify-content: center;
+    display: block;
   }
 
-  .ce-easter-hero__motif {
-    width: auto;
-    max-width: 96px;
-    max-height: 104px;
+  .ce-easter-hero__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .ce-easter-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
   }
 }

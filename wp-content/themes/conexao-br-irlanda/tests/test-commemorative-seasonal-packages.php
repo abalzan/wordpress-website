@@ -153,7 +153,7 @@ foreach ( $seasonal as $slug ) {
 	);
 }
 
-test_section( 'The homepage band is real HTML, not an image, and needs no JavaScript' );
+test_section( 'The homepage band is real HTML with sized artwork, and needs no JavaScript' );
 
 $easter_pt = conexao_seasonal_hero( 'easter', 'easter' );
 
@@ -162,9 +162,9 @@ assert_contains( 'Páscoa, tempo de recomeçar', $easter_pt, 'the Portuguese hea
 assert_contains( 'Ver a agenda da Páscoa', $easter_pt, 'the Portuguese CTA is a real link label' );
 assert_contains( '<h2', $easter_pt, 'the band has a semantic heading' );
 assert_contains( 'id="ce-easter-hero-title"', $easter_pt, 'the heading is addressable' );
-assert_contains( 'screen-reader-text', $easter_pt, 'the artwork carries a text alternative' );
-assert_contains( 'aria-hidden="true"', $easter_pt, 'the decorative SVG is hidden from assistive technology' );
-assert_contains( 'focusable="false"', $easter_pt, 'the decorative SVG is unreachable by keyboard' );
+assert_contains( 'alt="Um ovo de casca marfim pintado com folhas verdes', $easter_pt, 'the artwork carries accurate localised alternative text' );
+assert_contains( 'aria-hidden="true"', $easter_pt, 'the decorative drawn motif is hidden from assistive technology' );
+assert_contains( 'focusable="false"', $easter_pt, 'the decorative drawn motif is unreachable by keyboard' );
 assert_not_contains( '<dialog', $easter_pt, 'Easter does not ship a modal dialog' );
 assert_not_contains( 'data-dismiss-key', $easter_pt, 'Easter ships no dismissal state to get wrong' );
 
@@ -177,6 +177,76 @@ assert_contains(
 	$easter_pt,
 	'the band renders visible, with no hidden attribute and no reveal hook'
 );
+
+test_section( 'The supplied artwork ships as a sized, responsive image' );
+
+/*
+ * The four seasonal packages now carry the supplied 16:9 artwork. The contract is
+ * what a browser and a screen reader actually consume:
+ *   - the files exist at their documented intrinsic size (no fabricated 1200 px
+ *     master, nothing upscaled);
+ *   - the markup offers exactly the 640 w and 832 w candidates, so no rendered width
+ *     can ever exceed the master's resolution;
+ *   - intrinsic width/height are on the element, so the band cannot shift;
+ *   - the description is localised and never crosses languages.
+ */
+$ce_artwork = array(
+	'easter'          => array( 'easter-hero', 'Um ovo de casca marfim', 'A painted ivory egg' ),
+	'st_patricks_day' => array( 'st-patricks-day-hero', 'Um trevo verde e viçoso', 'A fresh green clover' ),
+	'valentines_day'  => array( 'valentines-day-hero', 'Um fio de cetim vermelho', 'A red satin ribbon' ),
+	'mothers_day'     => array( 'mothers-day-hero', 'Uma moldura dourada', 'A golden heart-shaped frame' ),
+);
+
+foreach ( $ce_artwork as $ce_slug => $ce_files ) {
+	$ce_stem   = $ce_files[0];
+	$ce_alt_pt = $ce_files[1];
+	$ce_alt_en = $ce_files[2];
+	$ce_dir    = dirname( __DIR__ ) . '/assets/images/presentations/' . $ce_slug . '/';
+
+	$ce_candidates = array(
+		$ce_stem . '-832.webp' => array( 832, 467 ),
+		$ce_stem . '-640.webp' => array( 640, 359 ),
+	);
+
+	foreach ( $ce_candidates as $ce_file => $ce_dims ) {
+		assert_true( is_file( $ce_dir . $ce_file ), $ce_slug . ': ' . $ce_file . ' ships in the package art directory' );
+
+		$ce_size = is_file( $ce_dir . $ce_file ) ? getimagesize( $ce_dir . $ce_file ) : false;
+
+		assert_true( is_array( $ce_size ), $ce_slug . ': ' . $ce_file . ' is a readable image' );
+
+		if ( is_array( $ce_size ) ) {
+			assert_equals( $ce_dims[0], $ce_size[0], $ce_slug . ': ' . $ce_file . ' is ' . $ce_dims[0] . ' px wide' );
+			assert_equals( $ce_dims[1], $ce_size[1], $ce_slug . ': ' . $ce_file . ' keeps the 16:9 master ratio' );
+		}
+	}
+
+	assert_true( is_file( $ce_dir . $ce_stem . '-source.png' ), $ce_slug . ': the PNG source master is retained' );
+
+	$ce_hero_pt = conexao_seasonal_hero( $ce_slug, $ce_slug );
+	$ce_hero_en = conexao_seasonal_hero( $ce_slug, $ce_slug, 'en_GB' );
+
+	assert_contains( $ce_stem . '-640.webp 640w', $ce_hero_pt, $ce_slug . ': the 640 w candidate is offered' );
+	assert_contains( $ce_stem . '-832.webp 832w', $ce_hero_pt, $ce_slug . ': the 832 w candidate is offered' );
+	assert_contains( 'sizes="', $ce_hero_pt, $ce_slug . ': the image carries an explicit sizes hint' );
+	assert_contains( 'width="832"', $ce_hero_pt, $ce_slug . ': the intrinsic width reserves the box' );
+	assert_contains( 'height="467"', $ce_hero_pt, $ce_slug . ': the intrinsic height reserves the box' );
+	assert_contains( 'loading="lazy"', $ce_hero_pt, $ce_slug . ': the band image never competes with the LCP candidate' );
+	assert_contains( 'decoding="async"', $ce_hero_pt, $ce_slug . ': the band image decodes off the critical path' );
+	assert_contains( 'alt="' . $ce_alt_pt, $ce_hero_pt, $ce_slug . ': the artwork is described in Portuguese' );
+	assert_contains( 'alt="' . $ce_alt_en, $ce_hero_en, $ce_slug . ': the artwork is described in English' );
+	assert_not_contains( $ce_alt_pt, $ce_hero_en, $ce_slug . ': the Portuguese description never crosses into English' );
+	assert_contains( 'focusable="false"', $ce_hero_pt, $ce_slug . ': the drawn motif mark stays unreachable by keyboard' );
+}
+
+// Nothing may be rendered wider than the 832 px master: no template offers a larger
+// derivative, so the limitation stated in the report cannot silently regress.
+foreach ( $ce_artwork as $ce_slug => $ce_files ) {
+	$ce_source = (string) file_get_contents( dirname( __DIR__ ) . '/template-parts/commemorative/' . $ce_slug . '/hero.php' );
+
+	assert_not_contains( '1200w', $ce_source, $ce_slug . ': no derivative wider than the supplied master is offered' );
+	assert_not_contains( 'object-fit', $ce_source, $ce_slug . ': the artwork is never cropped to fit' );
+}
 
 test_section( 'The two languages never cross' );
 

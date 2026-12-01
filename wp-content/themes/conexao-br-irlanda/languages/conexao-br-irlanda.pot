@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01 09:00+0000\n"
+"POT-Creation-Date: 2026-12-01 13:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -486,20 +486,20 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:438
 msgid "Experiência do Dia de São Patrício"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:510
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:514
 msgid "Experiência do Dia dos Namorados"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:582
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:589
 msgid "Experiência de Páscoa"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:653
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:663
 msgid "Experiência do Dia das Mães"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1489
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1503
 msgid "Pré-visualização"
 msgstr ""
 #. translators: %s: event key.
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1493
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1507
 #, php-format
 msgid ""
 "Você está vendo uma pré-visualização privada do evento \"%s\". Esta página "
@@ -1772,15 +1772,18 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:55
 msgid "Páscoa · Irlanda e Brasil"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:59
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:71
 msgid ""
-"A hand-painted Easter egg banded in soft mint, blush and butter, with a "
-"single green sprig growing from its crown."
+"A painted ivory egg, banded with green leaves, cracked open around a green "
+"sprout; white lilies and pink blossom in the grass in front, with an Irish "
+"round tower and a Rio de Janeiro mountain across the bay behind at sunrise."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:60
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:72
 msgid ""
-"Um ovo de Páscoa pintado à mão, com faixas em verde-menta, rosa e amarelo "
-"manteiga, e um ramo verde crescendo do topo."
+"Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um "
+"broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao "
+"fundo, uma torre irlandesa e um morro do Rio de Janeiro diante da baía ao "
+"amanhecer."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/halloween/hero.php:29
 msgid "Happy Halloween!"
@@ -1870,15 +1873,17 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:72
 msgid "Ver ideias para o Mothering Sunday"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:82
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:95
 msgid ""
-"A single drawn line forming a shallow cradle, rising in the middle into a "
-"sprig with two green leaves and two warm seeds resting inside."
+"A golden heart-shaped frame filled with pink and ivory flowers and green "
+"leaves, standing on a stone ledge, with an Irish round tower and a Rio de "
+"Janeiro mountain across the bay at sunset."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:83
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:96
 msgid ""
-"Um único traço desenhado formando um berço raso, que sobe ao centro num ramo "
-"com duas folhas verdes e duas sementes quentes dentro dele."
+"Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas "
+"verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do "
+"Rio de Janeiro do outro lado da baía ao pôr do sol."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:36
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:47
@@ -1972,15 +1977,17 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:53
 msgid "São Patrício · 17 de março"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:57
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:68
 msgid ""
-"A three-leaf shamrock in two shades of green, with a fine gold line through "
-"its veins and a curving stem."
+"A fresh green clover with water droplets on its leaves, on a mossy stone "
+"ledge beside the River Liffey, with Dublin's Ha'penny Bridge and the city "
+"skyline behind it in golden evening light."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:58
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:69
 msgid ""
-"Um trevo de três folhas em dois tons de verde, com um traço dourado nas "
-"nervuras e o caule curvado."
+"Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra "
+"com musgo junto ao rio Liffey, com a Ha'penny Bridge e o casario de Dublin "
+"ao fundo na luz dourada do fim da tarde."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:46
 msgid "Dia dos Namorados: 12 June"
@@ -2007,48 +2014,47 @@ msgstr ""
 msgid "Dia dos Namorados · 12 de junho"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:55
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:71
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:68
 msgid "See where to celebrate"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:56
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:72
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:69
 msgid "Ver onde comemorar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:58
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:74
-msgid ""
-"A heart drawn in a single continuous dark red line, with a rose-coloured "
-"thread curling away from its tip."
-msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:59
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:75
-msgid ""
-"Um coração desenhado com um único traço contínuo em vermelho escuro, do qual "
-"sai um fio rosado que se enrola."
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:62
 msgid "Valentine's Day in Dublin"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:63
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:60
 msgid "Valentine's Day: 14 de fevereiro"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:65
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:62
 msgid ""
 "The relics of St Valentine are kept in Dublin, at Whitefriar Street Church. "
 "Flowers, dinner and a walk through the city: 14 February has its own "
 "tradition here."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:66
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:63
 msgid ""
 "As relíquias de São Valentim estão guardadas em Dublin, na igreja da "
 "Whitefriar Street. Flores, jantar e um passeio pela cidade: o 14 de "
 "fevereiro aqui tem tradição própria."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:68
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:65
 msgid "Valentine's Day · 14 February"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:69
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:66
 msgid "Valentine's Day · 14 de fevereiro"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:87
+msgid ""
+"A red satin ribbon curled into a heart on a stone ledge, with Dublin's "
+"Ha'penny Bridge and a Rio de Janeiro mountain across the water at sunset."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:88
+msgid ""
+"Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de "
+"pedra, com a Ha'penny Bridge de Dublin e um morro do Rio de Janeiro do outro "
+"lado da água ao pôr do sol."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/content-none.php:3
 msgid "Nada encontrado"

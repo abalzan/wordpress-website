@@ -6,7 +6,11 @@
  * The same sheet dresses Mothering Sunday in Ireland (fourth Sunday of Lent) and Dia
  * das Mães in Brazil (second Sunday of May). The composition is deliberately quiet:
  * warm linen, one clay hairline, a soft 28 px card, generous letter-spacing and a lot
- * of air. No pink ribbon, no hearts, no "perfect mother" pastel wash — this band has
+ * of air. The copy sits on one side and the supplied 16:9 artwork — one golden
+ * heart-shaped frame of pink and ivory flowers, with an Irish round tower and a Rio
+ * mountain across the bay — on the other, never layered over it; the drawn cradle
+ * thread survives as the small kicker mark. It stays free of pink-ribbon aesthetics,
+ * of the "perfect mother" pastel wash and of gift-shop cliché, because this band has
  * to sit calmly on a page that someone grieving may also be reading.
  *
  * Accessibility note: `--ce-secondary` (#9c6a4e) reaches only about 4.3:1 on this
@@ -36,6 +40,7 @@
   --ce-md-leaf: #2f5a56;
   --ce-md-leaf-2: #4b7d74;
   --ce-md-seed: #c98b3f;
+  --ce-md-ink: #1f3d43;
   --ce-md-body: #4b4740;
   --ce-md-kicker: #855739;
   --ce-md-hairline: rgba(156, 106, 78, 0.28);
@@ -46,6 +51,9 @@
 :root[data-theme="dark"] .ce-package--mothers_day,
 :root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--mothers_day {
   --ce-surface: #171a1a;
+  /* The card surface and the title both flip: `--ce-md-ink` was previously
+     `--ce-primary` (deep pine-teal), which is unreadable on the dark surface. */
+  --ce-md-ink: #e7ecea;
   --ce-md-body: #d6d0c4;
   --ce-md-kicker: #d8a878;
   --ce-md-hairline: rgba(201, 139, 63, 0.34);
@@ -62,7 +70,9 @@ body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--
 
 .ce-cradle-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 124px);
+  /* Copy first, then the supplied 16:9 artwork. Proportional and capped at 420 px so
+     the image is never rendered wider than its 832 px master. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(220px, 34%, 420px));
   gap: clamp(16px, 2.6vw, 34px);
   align-items: center;
   width: min(1080px, calc(100% - 32px));
@@ -81,13 +91,41 @@ body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--
   order: 2;
   margin: 0;
   line-height: 0;
+  min-width: 0;
 }
 
-.ce-cradle-hero__motif {
+/* ===== 2b. Dark-mode card =====
+   The card used to keep its hardcoded ivory gradient while the text tokens flipped
+   to their dark-mode values — light copy on a white card. The dark surface is a
+   LITERAL colour on purpose: the dispatcher emits the registry's `--ce-surface`
+   inline on the placement wrapper, so a stylesheet declaration can never win there
+   (the Easter band's dark gradient exists for the same reason). */
+:root[data-theme="dark"] .ce-cradle-hero {
+  background:
+    radial-gradient(130% 150% at 100% 0%, rgba(201, 139, 63, 0.16), transparent 58%),
+    linear-gradient(180deg, #202625 0%, #171a1a 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+
+/* One frame, no cropping: the golden heart and its flowers are the signature motif
+   and are never cut by `object-fit`. Intrinsic width/height reserves the 16:9 box. */
+.ce-cradle-hero__image {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 156px;
+  max-width: 100%;
+  border-radius: 18px;
+  background: var(--ce-surface);
+}
+
+/* The drawn cradle thread is no longer the artwork: it is the package's small
+   decorative mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-cradle-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
 }
 
 .ce-cradle-hero__body {
@@ -108,7 +146,7 @@ body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--
   font-size: clamp(1.26rem, 2.3vw, 1.72rem);
   line-height: 1.2;
   letter-spacing: -0.005em;
-  color: var(--ce-primary);
+  color: var(--ce-md-ink);
 }
 
 .ce-cradle-hero__copy {
@@ -123,6 +161,15 @@ body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label ("Ver ideias para o
+   Mothering Sunday") can push past a 320 px column. Here the label wraps instead of
+   overflowing; nothing else about the button changes. */
+.ce-cradle-hero__actions .ce-cradle-hero__cta {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* ===== 3. Motion: the one line draws itself once =====
@@ -242,7 +289,8 @@ body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--
 }
 
 /* ===== 7. Small screens =====
-   Art above copy, softened corners, 16 px gutter at 320 px. */
+   Art above copy, softened corners, 16 px gutter at 320 px, and the artwork at the
+   full band width — still inside its 832 px master. */
 @media (max-width: 720px) {
   .ce-cradle-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -253,17 +301,22 @@ body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--
 
   .ce-cradle-hero__art {
     order: 1;
-    display: flex;
-    justify-content: flex-start;
+    display: block;
   }
 
   .ce-cradle-hero__body {
     order: 2;
   }
 
-  .ce-cradle-hero__motif {
-    width: auto;
-    max-width: 84px;
-    max-height: 92px;
+  .ce-cradle-hero__image {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+
+  .ce-cradle-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
   }
 }

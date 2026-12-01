@@ -478,8 +478,12 @@ function conexao_commemorative_package_definitions() {
 			),
 			'assets'     => array(
 				'base_path'   => 'assets/images/presentations/st_patricks_day/',
-				// The shamrock is inline SVG in the package's `motif.php`, so the
-				// package costs no image request and can never ship a missing asset.
+				// The hero artwork lives here: the supplied 16:9 scene as an 832 px
+				// WebP master, a 640 px WebP derivative and the PNG source. The
+				// package's `hero.php` renders it through <img srcset>, so the request
+				// exists only when the homepage-hero placement renders. The drawn
+				// shamrock stays inline SVG in `motif.php`, and no ambient decoration
+				// is a file request.
 				'decorations' => array(),
 			),
 			'placements' => array(
@@ -551,8 +555,11 @@ function conexao_commemorative_package_definitions() {
 			),
 			'assets'     => array(
 				'base_path'   => 'assets/images/presentations/valentines_day/',
-				// The heart is inline SVG in the package's `motif.php`: no image
-				// request, no missing-asset risk.
+				// The hero artwork lives here: ONE supplied 16:9 scene (832 px WebP
+				// master, 640 px WebP derivative, PNG source) shared by BOTH
+				// occasions, rendered by `hero.php` through <img srcset>, so the
+				// request exists only when the homepage-hero placement renders. The
+				// drawn heart stays inline SVG in `motif.php`.
 				'decorations' => array(),
 			),
 			'placements' => array(
@@ -622,8 +629,11 @@ function conexao_commemorative_package_definitions() {
 			),
 			'assets'     => array(
 				'base_path'   => 'assets/images/presentations/easter/',
-				// The egg is inline SVG in the package's `motif.php`: no image
-				// request, no missing-asset risk.
+				// The hero artwork lives here: the supplied 16:9 scene as an 832 px
+				// WebP master, a 640 px WebP derivative and the PNG source, rendered
+				// by `hero.php` through <img srcset> — so the request exists only when
+				// the homepage-hero placement renders. The drawn egg stays inline SVG
+				// in `motif.php`.
 				'decorations' => array(),
 			),
 			'placements' => array(
@@ -699,7 +709,11 @@ function conexao_commemorative_package_definitions() {
 			),
 			'assets'     => array(
 				'base_path'   => 'assets/images/presentations/mothers_day/',
-				// The cradle thread is inline SVG in the package's `motif.php`.
+				// The hero artwork lives here: ONE supplied 16:9 scene (832 px WebP
+				// master, 640 px WebP derivative, PNG source) shared by BOTH Sundays,
+				// rendered by `hero.php` through <img srcset>, so the request exists
+				// only when the homepage-hero placement renders. The drawn cradle
+				// thread stays inline SVG in `motif.php`.
 				'decorations' => array(),
 			),
 			'placements' => array(

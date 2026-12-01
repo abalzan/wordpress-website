@@ -4,7 +4,11 @@
  * SÃO PATRÍCIO, A IRLANDA E NÓS
  *
  * The identity is ONE SHAMROCK on a deep pine panel, with a single antique-gold rule
- * and a fine gold vein. It is composed like a cultural poster — square corners, a
+ * and a fine gold vein. The hero's art column is the supplied 16:9 artwork — one
+ * fresh clover on a mossy ledge above the Liffey, with Ha'penny Bridge behind it —
+ * placed beside the copy, never behind it; the drawn shamrock survives as the small
+ * kicker mark, so the package still draws its own motif. It is composed like a
+ * cultural poster — square corners, a
  * hairline frame, generous negative space — because the brief forbids the clichés:
  * no leprechaun, no pot of gold, no cartoon rainbow, and no flat "green background"
  * that could belong to any product launch in March.
@@ -63,7 +67,10 @@ body.ce-active.ce-package-st_patricks_day.ce-placement-homepage-hero .ce-placeme
 
 .ce-shamrock-hero {
   display: grid;
-  grid-template-columns: minmax(0, 116px) minmax(0, 1fr);
+  /* The supplied 16:9 artwork is the art column: one clover above the Liffey, with
+     Ha'penny Bridge behind it. Proportional, capped at 420 px so the image is never
+     rendered wider than its 832 px master. */
+  grid-template-columns: minmax(0, clamp(220px, 34%, 420px)) minmax(0, 1fr);
   gap: clamp(14px, 2.2vw, 26px);
   align-items: center;
   width: min(1120px, calc(100% - 32px));
@@ -82,13 +89,29 @@ body.ce-active.ce-package-st_patricks_day.ce-placement-homepage-hero .ce-placeme
 .ce-shamrock-hero__art {
   margin: 0;
   line-height: 0;
+  min-width: 0;
 }
 
-.ce-shamrock-hero__motif {
+/* One frame, no cropping: the clover is the signature motif and is never cut. The
+   hairline keeps a bright photograph from floating on the deep pine panel. */
+.ce-shamrock-hero__image {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 132px;
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--ce-sp-frame);
+  background: var(--ce-sp-panel-deep);
+}
+
+/* The drawn shamrock is no longer the artwork: it is the package's small decorative
+   mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-shamrock-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
 }
 
 .ce-shamrock-hero__kicker {
@@ -120,6 +143,14 @@ body.ce-active.ce-package-st_patricks_day.ce-placement-homepage-hero .ce-placeme
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label would push past a 320 px
+   column. Here the label wraps instead of overflowing. */
+.ce-shamrock-hero__actions .ce-shamrock-hero__cta {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* The CTA sits on a dark panel: keep it legible against the pine rather than relying
@@ -238,8 +269,8 @@ body.ce-active.ce-package-st_patricks_day.ce-placement-homepage-hero .ce-placeme
 }
 
 /* ===== 6. Small screens =====
-   320 px is the supported floor: the panel keeps a 16 px gutter and the shamrock
-   shrinks to a badge beside the kicker. */
+   320 px is the supported floor: the panel keeps a 16 px gutter, the artwork takes
+   the full width and the shamrock shrinks to a badge beside the kicker. */
 @media (max-width: 640px) {
   .ce-shamrock-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -248,13 +279,17 @@ body.ce-active.ce-package-st_patricks_day.ce-placement-homepage-hero .ce-placeme
   }
 
   .ce-shamrock-hero__art {
-    display: flex;
-    justify-content: flex-start;
+    display: block;
   }
 
-  .ce-shamrock-hero__motif {
-    width: auto;
-    max-width: 72px;
-    max-height: 80px;
+  .ce-shamrock-hero__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .ce-shamrock-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
   }
 }

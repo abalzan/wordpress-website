@@ -138,7 +138,7 @@ this section is the theme-internals map.
 | Package registry + placement catalogue + dispatcher + conditional enqueue + preview banner | `inc/commemorative-presentations.php` |
 | Landing-page content modules (records by slug, upcoming events) | `inc/commemorative-modules.php` |
 | Shared components | `template-parts/commemorative/{homepage-hero,ambient-layer,landing-page}.php`, `template-parts/commemorative/modules/module.php` |
-| Package content | `template-parts/commemorative/halloween/`, `christmas/` (hero, ambient, landing, plus the reusable `star` motif and the `journey` signature scene), `new_year/` (welcome hero, ambient, landing), and `st_patricks_day/`, `valentines_day/`, `easter/`, `mothers_day/` (hero, ambient and a code-drawn `motif.php`) |
+| Package content | `template-parts/commemorative/halloween/`, `christmas/` (hero, ambient, landing, plus the reusable `star` motif and the `journey` signature scene), `new_year/` (welcome hero, ambient, landing), and `st_patricks_day/`, `valentines_day/`, `easter/`, `mothers_day/` (hero, ambient, a code-drawn `motif.php` and the supplied 16:9 hero artwork) |
 | Shared framework assets | `assets/css/commemorative.css`, `assets/js/commemorative.js` |
 | Package assets | `assets/css/presentations/*.css`, `assets/js/presentations/*`, `assets/images/presentations/*` |
 | Landing page template | `page-commemorative-landing.php` (assigned template + `_ce_landing_package`) |
@@ -154,6 +154,15 @@ this section is the theme-internals map.
   ~24 KB of JS and ~19 KB of CSS and no longer contain the word `halloween`.
 - Every asset is conditional on the placement that needs it, so a request with no
   active commemorative event ships **no** commemorative bytes.
+- The four seasonal packages (`st_patricks_day`, `valentines_day`, `easter`,
+  `mothers_day`) render their approved 16:9 artwork as a real `<img srcset>` inside
+  the placement's own content template: 832 w and 640 w WebP candidates, intrinsic
+  `width="832" height="467"`, `loading="lazy"`, `decoding="async"` and a localised
+  `alt`, with package CSS capping the rendered width at 420 CSS px so the file is
+  never upscaled. The drawn `motif.php` stays in the band as the `aria-hidden`
+  kicker mark, and no heading, sentence or button is ever baked into the image.
+  Because the `<img>` is inline in the placement content, it can only be requested
+  when that placement renders — the conditional-loading rule is unchanged.
 
 ### The Christmas signature scene (theme internals)
 
@@ -1242,4 +1251,4 @@ Tested with:
 - **Conexão BR Irlanda** (this theme) — full presentation support (Halloween, Christmas, New Year)
 - **Twenty Twenty-Five** (default WordPress theme) — plugin initializes, event admin works, scheduling works, records accessible, preview works, no fatal errors
 
-_Last verified: 2026-12-01 by the seasonal campaign packages change (the package-content row now lists all seven packages and the code-drawn `motif.php` convention; the rest of this document was not re-reviewed by that change)_
+_Last verified: 2026-12-01 by the commemorative artwork implementation (the package-content row and the framework bullets now document the four seasonal packages' supplied 16:9 hero artwork: `<img srcset>`, intrinsic sizing, the 420 px ceiling and the drawn kicker mark; the Christmas and Halloween sections were not re-reviewed by that change)_

@@ -54,27 +54,52 @@ $ce_kicker = $ce_english
 	? __( 'Easter · Ireland and Brazil', 'conexao-br-irlanda' )
 	: __( 'Páscoa · Irlanda e Brasil', 'conexao-br-irlanda' );
 
-// The artwork is decorative SVG; this caption is its text alternative.
+/*
+ * Artwork contract. The supplied 16:9 scene is the band's art column: one decorated
+ * egg opening into a sprout, spring blossom, and an Irish round tower with a Rio de
+ * Janeiro mountain across the bay. It is a real <img> — intrinsic width/height (so
+ * the band never shifts), two local WebP candidates and an honest `sizes` — never a
+ * CSS background, so the browser can pick a file and a screen reader can describe it.
+ *
+ * The drawn motif is NOT this artwork: it survives as the package's small decorative
+ * mark beside the kicker, `aria-hidden` and unreachable by keyboard. No heading, no
+ * sentence and no button is ever baked into an image.
+ */
+$ce_art_uri = get_template_directory_uri() . '/assets/images/presentations/easter/';
+
 $ce_art_alt = $ce_english
-	? __( 'A hand-painted Easter egg banded in soft mint, blush and butter, with a single green sprig growing from its crown.', 'conexao-br-irlanda' )
-	: __( 'Um ovo de Páscoa pintado à mão, com faixas em verde-menta, rosa e amarelo manteiga, e um ramo verde crescendo do topo.', 'conexao-br-irlanda' );
+	? __( 'A painted ivory egg, banded with green leaves, cracked open around a green sprout; white lilies and pink blossom in the grass in front, with an Irish round tower and a Rio de Janeiro mountain across the bay behind at sunrise.', 'conexao-br-irlanda' )
+	: __( 'Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao fundo, uma torre irlandesa e um morro do Rio de Janeiro diante da baía ao amanhecer.', 'conexao-br-irlanda' );
 ?>
 <div class="ce-easter-hero ce-hero">
 	<figure class="ce-easter-hero__art">
-		<?php
-		get_template_part(
-			'template-parts/commemorative/easter/motif',
-			null,
-			array(
-				'id'    => 'hero',
-				'class' => 'ce-easter-hero__motif',
-			)
-		);
-		?>
-		<figcaption class="screen-reader-text"><?php echo esc_html( $ce_art_alt ); ?></figcaption>
+		<img
+			class="ce-easter-hero__image"
+			src="<?php echo esc_url( $ce_art_uri . 'easter-hero-832.webp' ); ?>"
+			srcset="<?php echo esc_url( $ce_art_uri . 'easter-hero-640.webp' ); ?> 640w, <?php echo esc_url( $ce_art_uri . 'easter-hero-832.webp' ); ?> 832w"
+			sizes="(max-width: 640px) calc(100vw - 64px), 420px"
+			width="832"
+			height="467"
+			alt="<?php echo esc_attr( $ce_art_alt ); ?>"
+			loading="lazy"
+			decoding="async"
+			draggable="false"
+		>
 	</figure>
 	<div class="ce-easter-hero__body">
-		<p class="ce-easter-hero__kicker"><?php echo esc_html( $ce_kicker ); ?></p>
+		<p class="ce-easter-hero__kicker">
+			<?php
+			get_template_part(
+				'template-parts/commemorative/easter/motif',
+				null,
+				array(
+					'id'    => 'hero',
+					'class' => 'ce-easter-hero__mark',
+				)
+			);
+			?>
+			<span class="ce-easter-hero__kicker-text"><?php echo esc_html( $ce_kicker ); ?></span>
+		</p>
 		<h2 class="ce-easter-hero__title" id="ce-easter-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
 		<p class="ce-easter-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
 		<div class="ce-easter-hero__actions">

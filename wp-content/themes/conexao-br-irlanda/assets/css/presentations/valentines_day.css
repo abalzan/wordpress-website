@@ -6,8 +6,11 @@
  * The same sheet dresses international Valentine's Day (7–14 February) and Dia dos
  * Namorados (12 June). It is composed like a magazine page rather than a card: no
  * rounded candy panel, no gloss, no pink wash over the whole band. Instead the band
- * is transparent, held together by a hairline rule above and below, with the copy
- * centred and the single drawn heart beside it. That restraint is what lets one
+ * is transparent, held together by a hairline rule above and below, with the copy on
+ * one side and the supplied 16:9 artwork — one red ribbon heart on a stone ledge,
+ * with Ha'penny Bridge and a Rio mountain across the water — on the other, as
+ * siblings and never layered. The drawn heart and thread survive as the small kicker
+ * mark. That restraint is what lets one
  * identity carry two very different registers — an Irish February and a Brazilian
  * June — without pretending they are the same event.
  *
@@ -35,6 +38,7 @@
   --ce-vd-line: #6b1f2e;
   --ce-vd-thread: #b76b81;
   --ce-vd-wash: #f7e6e2;
+  --ce-vd-ink: #6b1f2e;
   --ce-vd-body: #5c3b43;
   --ce-vd-kicker: #8f4a5c;
   --ce-vd-rule: rgba(107, 31, 46, 0.22);
@@ -44,6 +48,10 @@
 :root[data-theme="dark"] .ce-package--valentines_day,
 :root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--valentines_day {
   --ce-surface: #1a1113;
+  /* The band's surface flips to `--ce-surface` in dark mode, and `--ce-primary` is a
+     deep wine that measures ~1.5:1 on it. The title therefore uses this ink token,
+     which flips to a light rose instead of leaving dark-on-dark copy. */
+  --ce-vd-ink: #f3e3e7;
   --ce-vd-body: #e2cdd2;
   --ce-vd-kicker: #e8a9b8;
   --ce-vd-rule: rgba(217, 160, 141, 0.3);
@@ -60,7 +68,10 @@ body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placemen
 
 .ce-heart-hero {
   display: grid;
-  grid-template-columns: minmax(0, 128px) minmax(0, 1fr);
+  /* Copy first, then the supplied 16:9 artwork. Proportional and capped at 420 px so
+     the scene is legible and the image is never rendered wider than its 832 px
+     master. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(220px, 34%, 420px));
   gap: clamp(16px, 2.6vw, 32px);
   align-items: center;
   width: min(1000px, calc(100% - 32px));
@@ -76,13 +87,28 @@ body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placemen
   order: 2;
   margin: 0;
   line-height: 0;
+  min-width: 0;
 }
 
-.ce-heart-hero__motif {
+/* One frame, no cropping: the ribbon heart is the signature motif and is never cut
+   by `object-fit`. Intrinsic width/height reserves the 16:9 box, so no layout shift. */
+.ce-heart-hero__image {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 150px;
+  max-width: 100%;
+  border-radius: 10px;
+  background: var(--ce-vd-wash);
+}
+
+/* The drawn heart and thread are no longer the artwork: they are the package's small
+   decorative mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-heart-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
 }
 
 .ce-heart-hero__body {
@@ -104,7 +130,7 @@ body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placemen
   font-weight: 600;
   line-height: 1.14;
   letter-spacing: -0.015em;
-  color: var(--ce-primary);
+  color: var(--ce-vd-ink);
 }
 
 .ce-heart-hero__copy {
@@ -119,6 +145,14 @@ body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placemen
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label would push past a 320 px
+   column. Here the label wraps instead of overflowing. */
+.ce-heart-hero__actions .ce-heart-hero__cta {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* ===== 3. Motion: the line draws itself once =====
@@ -204,6 +238,15 @@ body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placemen
   }
 }
 
+/* ===== 5a. Dark-mode band surface =====
+   The band takes `--ce-surface`, but the dispatcher emits the registry's light value
+   inline on the placement wrapper, so the stylesheet's dark token can never win there
+   and the band stayed cream while the copy flipped to its dark-mode colours. The dark
+   surface is therefore a literal colour, exactly as the Easter band does. */
+:root[data-theme="dark"] .ce-heart-hero {
+  background: #1a1113;
+}
+
 /* ===== 5b. Focus ring =====
    `--ce-primary` is emitted inline by the dispatcher, so no stylesheet can adjust it per
    theme mode. This package supplies its own ring colour: ~6:1 in light, high in dark. */
@@ -238,7 +281,7 @@ body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placemen
 
 /* ===== 7. Small screens =====
    Art above copy, one column, and the hairline rules keep the composition intact at
-   320 px. */
+   320 px. The artwork keeps the full band width — still inside its 832 px master. */
 @media (max-width: 720px) {
   .ce-heart-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -248,18 +291,22 @@ body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placemen
 
   .ce-heart-hero__art {
     order: 1;
-    display: flex;
-    justify-content: center;
+    display: block;
   }
 
   .ce-heart-hero__body {
     order: 2;
   }
 
-  .ce-heart-hero__motif {
-    width: auto;
-    max-width: 88px;
-    max-height: 96px;
+  .ce-heart-hero__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .ce-heart-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
   }
 
   .ce-heart-hero__copy {

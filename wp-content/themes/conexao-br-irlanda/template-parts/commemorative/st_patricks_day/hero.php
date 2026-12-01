@@ -52,24 +52,48 @@ $ce_kicker = $ce_english
 	? __( 'St Patrick\'s Day · 17 March', 'conexao-br-irlanda' )
 	: __( 'São Patrício · 17 de março', 'conexao-br-irlanda' );
 
-// The artwork is decorative SVG; this caption is its text alternative.
+/*
+ * Artwork contract. The supplied 16:9 scene is the band's art column: one fresh
+ * clover on a mossy ledge above the Liffey, with Dublin's Ha'penny Bridge and the
+ * city behind it. It is a real <img> — intrinsic width/height (so the band never
+ * shifts), two local WebP candidates and an honest `sizes` — never a CSS background.
+ *
+ * The drawn shamrock is NOT this artwork: it survives as the package's small
+ * decorative mark beside the kicker, `aria-hidden` and unreachable by keyboard. No
+ * heading, no sentence and no button is ever baked into an image.
+ */
+$ce_art_uri = get_template_directory_uri() . '/assets/images/presentations/st_patricks_day/';
+
 $ce_art_alt = $ce_english
-	? __( 'A three-leaf shamrock in two shades of green, with a fine gold line through its veins and a curving stem.', 'conexao-br-irlanda' )
-	: __( 'Um trevo de três folhas em dois tons de verde, com um traço dourado nas nervuras e o caule curvado.', 'conexao-br-irlanda' );
+	? __( 'A fresh green clover with water droplets on its leaves, on a mossy stone ledge beside the River Liffey, with Dublin\'s Ha\'penny Bridge and the city skyline behind it in golden evening light.', 'conexao-br-irlanda' )
+	: __( 'Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra com musgo junto ao rio Liffey, com a Ha\'penny Bridge e o casario de Dublin ao fundo na luz dourada do fim da tarde.', 'conexao-br-irlanda' );
 ?>
 <div class="ce-shamrock-hero ce-hero">
 	<figure class="ce-shamrock-hero__art">
-		<?php
-		get_template_part(
-			'template-parts/commemorative/st_patricks_day/motif',
-			null,
-			array( 'class' => 'ce-shamrock-hero__motif' )
-		);
-		?>
-		<figcaption class="screen-reader-text"><?php echo esc_html( $ce_art_alt ); ?></figcaption>
+		<img
+			class="ce-shamrock-hero__image"
+			src="<?php echo esc_url( $ce_art_uri . 'st-patricks-day-hero-832.webp' ); ?>"
+			srcset="<?php echo esc_url( $ce_art_uri . 'st-patricks-day-hero-640.webp' ); ?> 640w, <?php echo esc_url( $ce_art_uri . 'st-patricks-day-hero-832.webp' ); ?> 832w"
+			sizes="(max-width: 640px) calc(100vw - 64px), 420px"
+			width="832"
+			height="467"
+			alt="<?php echo esc_attr( $ce_art_alt ); ?>"
+			loading="lazy"
+			decoding="async"
+			draggable="false"
+		>
 	</figure>
 	<div class="ce-shamrock-hero__body">
-		<p class="ce-shamrock-hero__kicker"><?php echo esc_html( $ce_kicker ); ?></p>
+		<p class="ce-shamrock-hero__kicker">
+			<?php
+			get_template_part(
+				'template-parts/commemorative/st_patricks_day/motif',
+				null,
+				array( 'class' => 'ce-shamrock-hero__mark' )
+			);
+			?>
+			<span class="ce-shamrock-hero__kicker-text"><?php echo esc_html( $ce_kicker ); ?></span>
+		</p>
 		<h2 class="ce-shamrock-hero__title" id="ce-shamrock-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
 		<p class="ce-shamrock-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
 		<div class="ce-shamrock-hero__actions">
