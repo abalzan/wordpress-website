@@ -88,10 +88,25 @@ final class Conexao_Commemorative_Migration {
 				'title_pt'     => 'Páscoa',
 				'title_en'     => 'Easter',
 				'presentation' => 'easter',
+				// The Easter computus is unchanged: the occurrence is still Easter Sunday
+				// and the window is still calculated from it, so the schedule keeps
+				// moving by itself every year.
 				'rule'         => 'variable_annual',
 				'variable'     => 'easter',
-				'lead'         => 15,
-				'note'         => 'Migrado do registro legado (variable_annual easter, lead 15).',
+				// The ONLY change from the legacy lead-in: 15 → 10 days.
+				//
+				// A 15-day lead-in put Easter Sunday 2027 (28 March) at 13 March, which
+				// is INSIDE St Patrick's Day's 2–17 March window, so Easter activated
+				// before St Patrick's Day had finished. 10 days opens the 2027 window on
+				// 18 March — the first day after St Patrick's Day.
+				//
+				// Not a formula-based guarantee: Easter can fall as early as 22 March, so
+				// in a year where Easter ≤ 27 March the 10-day lead still begins on or
+				// before 17 March. That residual overlap is an editor decision through
+				// `_ce_year_precedence` (docs/commemorative-content.md §4 watchlist);
+				// turning it into a rule would be a scheduler change, not a data change.
+				'lead'         => 10,
+				'note'         => 'variable_annual easter, lead 10 dias: a janela de 2027 abre em 18/03, depois do Dia de São Patrício (17/03).',
 			),
 		);
 	}

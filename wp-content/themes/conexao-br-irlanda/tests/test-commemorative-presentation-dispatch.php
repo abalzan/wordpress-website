@@ -82,14 +82,20 @@ assert_true( function_exists( 'conexao_commemorative_packages' ), 'the theme reg
 
 $packages = conexao_commemorative_packages();
 
-assert_equals( 6, count( $packages ), 'the six package identities are registered' );
+assert_equals( 7, count( $packages ), 'the seven package identities are registered' );
 assert_true( isset( $packages['halloween'], $packages['christmas'] ), 'halloween and christmas are registered' );
 assert_equals( 'implemented', $packages['halloween']['status'], 'halloween is an implemented package' );
 assert_equals( 'implemented', $packages['christmas']['status'], 'christmas is an implemented package' );
 
-foreach ( array( 'st_patricks_day', 'valentines_day', 'easter' ) as $planned ) {
-	assert_equals( 'planned', $packages[ $planned ]['status'], $planned . ' is documented as a planned identity' );
-	assert_equals( 0, count( $packages[ $planned ]['placements'] ), $planned . ' registers no placement yet' );
+// Registering an identity has never been a claim that it is implemented, so these
+// assertions are what keep the registry honest as packages are added: an identity
+// that renders nothing must declare itself `planned`, and an implemented package
+// must carry a real placement map. `test-commemorative-packages.php` asserts the
+// same contract from the package side.
+foreach ( array( 'st_patricks_day', 'valentines_day', 'easter', 'mothers_day' ) as $implemented ) {
+	assert_true( isset( $packages[ $implemented ] ), $implemented . ' is registered' );
+	assert_equals( 'implemented', $packages[ $implemented ]['status'], $implemented . ' is an implemented package' );
+	assert_true( count( $packages[ $implemented ]['placements'] ) >= 2, $implemented . ' declares at least two placements' );
 }
 
 assert_equals( 'implemented', $packages['new_year']['status'], 'new_year is an implemented package' );

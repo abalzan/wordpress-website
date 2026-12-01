@@ -1,0 +1,273 @@
+/**
+ * Valentine's Day experience package — package-scoped presentation CSS.
+ *
+ * ONE VISUAL IDENTITY, TWO OCCASIONS
+ *
+ * The same sheet dresses international Valentine's Day (7–14 February) and Dia dos
+ * Namorados (12 June). It is composed like a magazine page rather than a card: no
+ * rounded candy panel, no gloss, no pink wash over the whole band. Instead the band
+ * is transparent, held together by a hairline rule above and below, with the copy
+ * centred and the single drawn heart beside it. That restraint is what lets one
+ * identity carry two very different registers — an Irish February and a Brazilian
+ * June — without pretending they are the same event.
+ *
+ * Accessibility note: `--ce-secondary` (#b76b81) does not reach 4.5:1 on this warm
+ * cream surface, so it is used for hairlines and artwork only. The kicker text uses
+ * the darker private `--ce-vd-kicker`, which measures about 6:1.
+ *
+ * The four public tokens are emitted inline by the dispatcher; the mirrors below are
+ * the ambient-layer fallback. Everything else is a PRIVATE `--ce-vd-` art token.
+ *
+ * Enqueued ONLY when a Valentine's Day / Dia dos Namorados placement renders.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Tokens ===== */
+.ce-package--valentines_day,
+.ce-placement--site_wide_ambient.ce-package--valentines_day {
+  --ce-primary: #6b1f2e;
+  --ce-secondary: #b76b81;
+  --ce-accent: #d9a08d;
+  --ce-surface: #fdf5f2;
+
+  /* Private art direction. */
+  --ce-vd-line: #6b1f2e;
+  --ce-vd-thread: #b76b81;
+  --ce-vd-wash: #f7e6e2;
+  --ce-vd-body: #5c3b43;
+  --ce-vd-kicker: #8f4a5c;
+  --ce-vd-rule: rgba(107, 31, 46, 0.22);
+  --ce-vd-motion: 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="dark"] .ce-package--valentines_day,
+:root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--valentines_day {
+  --ce-surface: #1a1113;
+  --ce-vd-body: #e2cdd2;
+  --ce-vd-kicker: #e8a9b8;
+  --ce-vd-rule: rgba(217, 160, 141, 0.3);
+  --ce-vd-wash: #3a2228;
+}
+
+/* ===== 2. Homepage hero band =====
+   Static in the flow. The wrapper carries the warm surface and the two hairlines; the
+   inner grid carries the composition. */
+body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
+  position: static;
+  display: block;
+}
+
+.ce-heart-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 128px) minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 32px);
+  align-items: center;
+  width: min(1000px, calc(100% - 32px));
+  margin: clamp(12px, 1.8vw, 20px) auto clamp(14px, 2vw, 22px);
+  padding: clamp(18px, 2.6vw, 30px) clamp(8px, 1.4vw, 16px);
+  border-top: 1px solid var(--ce-vd-rule);
+  border-bottom: 1px solid var(--ce-vd-rule);
+  background: var(--ce-surface);
+  color: var(--ce-primary);
+}
+
+.ce-heart-hero__art {
+  order: 2;
+  margin: 0;
+  line-height: 0;
+}
+
+.ce-heart-hero__motif {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+}
+
+.ce-heart-hero__body {
+  order: 1;
+}
+
+.ce-heart-hero__kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ce-vd-kicker);
+}
+
+.ce-heart-hero__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--ce-primary);
+}
+
+.ce-heart-hero__copy {
+  margin: 0 0 16px;
+  max-width: 66ch;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ce-vd-body);
+}
+
+.ce-heart-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===== 3. Motion: the line draws itself once =====
+   `pathLength="1"` in the motif normalises the outline, so a single dash offset can
+   draw it without measuring anything in JavaScript and without a layout read. */
+@keyframes ce-heart-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ce-heart-motif__line {
+  stroke-dasharray: 1;
+  animation: ce-heart-draw var(--ce-vd-motion) both;
+}
+
+@keyframes ce-heart-thread-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ce-heart-motif__thread {
+  animation: ce-heart-thread-in 500ms ease-out 620ms both;
+}
+
+/* ===== 4. Theme consistency at the occasion level =====
+   Both occasions share this sheet. The only thing the host template marks is which
+   occasion is being shown, and this package uses it for a single, tiny difference —
+   the kicker rule — so a Brazilian June still feels like June and an Irish February
+   still feels like February without either one borrowing the other's imagery. */
+.ce-heart-hero[data-ce-occasion="dia_dos_namorados"] .ce-heart-hero__kicker::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: var(--ce-secondary);
+}
+
+.ce-heart-hero[data-ce-occasion="valentines_day"] .ce-heart-hero__kicker::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: var(--ce-secondary);
+}
+
+/* ===== 5. Ambient decoration =====
+   A single small heart near an edge. The shared scheduler owns the interval, the
+   per-session cap and the removal; this sheet only fades it in and out. */
+.ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-heart-float 2.2s ease-in-out forwards;
+}
+
+.ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-heart-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1);
+  }
+}
+
+/* ===== 5b. Focus ring =====
+   `--ce-primary` is emitted inline by the dispatcher, so no stylesheet can adjust it per
+   theme mode. This package supplies its own ring colour: ~6:1 in light, high in dark. */
+.ce-package--valentines_day {
+  --ce-vd-focus: #8f4a5c;
+}
+
+:root[data-theme="dark"] .ce-package--valentines_day {
+  --ce-vd-focus: #e8a9b8;
+}
+
+.ce-package--valentines_day :focus-visible {
+  outline-color: var(--ce-vd-focus);
+}
+
+/* ===== 6. Reduced motion =====
+   The heart is drawn and finished, the thread is present, nothing floats. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-heart-motif__line,
+  .ce-heart-motif__thread {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
+    transform: none !important;
+  }
+}
+
+/* ===== 7. Small screens =====
+   Art above copy, one column, and the hairline rules keep the composition intact at
+   320 px. */
+@media (max-width: 720px) {
+  .ce-heart-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+
+  .ce-heart-hero__art {
+    order: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .ce-heart-hero__body {
+    order: 2;
+  }
+
+  .ce-heart-hero__motif {
+    width: auto;
+    max-width: 88px;
+    max-height: 96px;
+  }
+
+  .ce-heart-hero__copy {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ce-heart-hero__actions {
+    justify-content: center;
+  }
+}

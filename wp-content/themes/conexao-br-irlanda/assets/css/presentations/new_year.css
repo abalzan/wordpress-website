@@ -23,10 +23,10 @@
 /* ===== 1. Tokens ===== */
 .ce-package--new_year,
 .ce-placement--site_wide_ambient.ce-package--new_year {
-  --ce-primary: #1b2447;
-  --ce-secondary: #b34a37;
-  --ce-accent: #d9a441;
-  --ce-surface: #fdf7ee;
+  --ce-primary: #0e1a3a;
+  --ce-secondary: #8a6414;
+  --ce-accent: #d4af37;
+  --ce-surface: #fbf9f4;
 
   /* Private art direction. */
   --ce-ny-night: #0f172a;
@@ -34,6 +34,8 @@
   --ce-ny-twilight: #1e1b4b;
   --ce-ny-gold: #f59e0b;
   --ce-ny-gold-soft: #fef3c7;
+  --ce-ny-silver: #c3cad6;
+  --ce-ny-silver-soft: #eef1f6;
   --ce-ny-ember: #ef4444;
   --ce-ny-sun: #fbbf24;
   --ce-ny-brazil-green: #009c3b;
@@ -41,7 +43,7 @@
   --ce-ny-ink: #1a2038;
   --ce-ny-body: #3a4157;
   --ce-ny-on-night: #ece5d6;
-  --ce-ny-on-night-strong: #fdf7ee;
+  --ce-ny-on-night-strong: #fbf9f4;
   --ce-ny-hairline: rgba(27, 36, 71, 0.16);
   --ce-ny-on-night-hairline: rgba(245, 158, 11, 0.26);
   --ce-ny-motion: 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -73,10 +75,10 @@ body.ce-active.ce-package-new_year.ce-placement-homepage-hero .ce-placement--hom
   margin: 0 auto clamp(12px, 1.6vw, 20px);
   padding: clamp(12px, 1.8vw, 18px);
   border-radius: var(--ce-ny-radius);
-  border: 1px solid color-mix(in srgb, var(--ce-accent, #d9a441) 46%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ce-accent, #d4af37) 46%, transparent);
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(251, 191, 36, 0.16), transparent 58%),
-    linear-gradient(180deg, #fffcf5 0%, var(--ce-surface, #fdf7ee) 100%);
+    linear-gradient(180deg, #fffcf5 0%, var(--ce-surface, #fbf9f4) 100%);
   color: var(--ce-ny-ink, #1a2038);
   box-shadow: 0 22px 54px rgba(8, 12, 34, 0.34);
 }
@@ -106,7 +108,7 @@ body.ce-active.ce-package-new_year.ce-placement-homepage-hero .ce-placement--hom
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ce-secondary, #b34a37);
+  color: var(--ce-secondary, #8a6414);
 }
 
 .ce-new-year-hero__title {
@@ -114,7 +116,7 @@ body.ce-active.ce-package-new_year.ce-placement-homepage-hero .ce-placement--hom
   font-size: clamp(1.2rem, 2.1vw, 1.7rem);
   line-height: 1.16;
   letter-spacing: -0.01em;
-  color: var(--ce-primary, #1b2447);
+  color: var(--ce-primary, #0e1a3a);
 }
 
 .ce-new-year-hero__copy {
@@ -138,7 +140,7 @@ body.ce-active.ce-package-new_year.ce-placement-homepage-hero .ce-placement--hom
 }
 
 :root[data-theme="dark"] .ce-new-year-hero__title {
-  color: var(--ce-ny-on-night-strong, #fdf7ee);
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
 }
 
 :root[data-theme="dark"] .ce-new-year-hero__copy {
@@ -215,7 +217,7 @@ body.ce-active.ce-package-new_year.ce-placement-homepage-hero .ce-placement--hom
   font-size: clamp(1.5rem, 3.4vw, 2.2rem);
   line-height: 1.12;
   letter-spacing: -0.015em;
-  color: var(--ce-ny-on-night-strong, #fdf7ee);
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
 }
 
 .ce-new-year-hero__message {
@@ -272,7 +274,7 @@ body.ce-active.ce-package-new_year.ce-placement-homepage-hero .ce-placement--hom
   margin: 0;
   font-size: clamp(1.2rem, 2.1vw, 1.7rem);
   line-height: 1.16;
-  color: var(--ce-primary, #1b2447);
+  color: var(--ce-primary, #0e1a3a);
 }
 
 .ce-new-year-welcome__fallback-cta {

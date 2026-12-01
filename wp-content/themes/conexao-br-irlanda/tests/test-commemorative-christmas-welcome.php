@@ -386,13 +386,19 @@ assert_true( ! $ce_welcome_rendered_internal, 'the hero does not render on an in
 assert_equals( '', $ce_welcome_internal, 'no welcome markup on an internal route' );
 assert_not_contains( 'data-ce-welcome', $ce_welcome_internal, 'no dialog on an internal route' );
 
-conexao_welcome_test_plan( '2027-02-05 12:00:00', 'homepage' );
+// A date outside EVERY configured window. It was `2027-02-05` until the
+// `valentines_day` package shipped: the seeded Valentine's record runs 30 January to
+// 14 February, so 5 February became an IN-SEASON date for a different package and the
+// empty-string assertion below started (correctly) failing. Mid-July is empty across
+// christmas, halloween, new_year, st_patricks_day, valentines_day and easter, so this
+// keeps the original intent — "nothing renders when no event is active" — intact.
+conexao_welcome_test_plan( '2027-07-15 12:00:00', 'homepage' );
 
 ob_start();
 $ce_welcome_rendered_offseason = conexao_commemorative_render_placement( 'homepage_hero' );
 $ce_welcome_offseason          = (string) ob_get_clean();
 
-assert_true( ! $ce_welcome_rendered_offseason, 'the hero does not render outside the event window' );
+assert_true( ! $ce_welcome_rendered_offseason, 'the hero does not render outside every event window' );
 assert_equals( '', $ce_welcome_offseason, 'no welcome markup when the placement is absent' );
 
 $ce_welcome_landing_page = get_page_by_path( 'natal', OBJECT, 'page' );

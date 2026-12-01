@@ -6,19 +6,27 @@
 
 A **package brief** is the contract between the developer, the editor, the
 translator and the scheduler. Each brief has the seven fields r10 §7.12 requires.
-The table below is the initial set; **only `halloween` and `christmas` are
-implemented**, the rest are planned editorial briefs. A planned brief is *not* a
-promise that the package ships — the event records exist, the visual identity does
-not.
+
+**Seven packages are implemented**: `halloween`, `christmas`, `new_year`,
+`st_patricks_day`, `valentines_day`, `easter` and `mothers_day`. The last three rows
+of the table are planned editorial briefs with **no event record yet** — a planned
+brief is *not* a promise that the package ships.
+
+Two implemented packages each serve **two separate occasions**: `valentines_day`
+(international Valentine's Day and Dia dos Namorados) and `mothers_day` (Mothering
+Sunday and Dia das Mães). One package is a shared *visual identity*; the event
+records — and therefore the windows, the occurrence years and the copy — stay
+separate. See §1.5 and §1.7.
 
 | Package | Status | Motif | Palette | Energy |
 |---|---|---|---|---|
 | `halloween` | **implemented** | one carved pumpkin | dark purple, orange, black, muted green | playful (bounded) |
 | `christmas` | **implemented** | one shared star | midnight indigo, candle gold, terracotta warmth, warm ivory | calm |
-| `new_year` | planned | one four-point sparkle | white, gold, silver, midnight blue | playful (bounded) |
-| `st_patricks_day` | planned | one shamrock | green, gold, white | moderate |
-| `valentines_day` | planned (one package, two occasions) | one heart | pink, red, cream | calm |
-| `easter` | planned | one decorated egg | soft pastels, white, light green | calm |
+| `new_year` | **implemented** | fireworks over one shared sky | midnight blue, metallic gold, silver, white | playful (bounded) |
+| `st_patricks_day` | **implemented** | one shamrock | deep pine, moss, antique gold, limestone white | moderate |
+| `valentines_day` | **implemented** (one package, two occasions) | one heart and a thread | wine, dusty rose, rose gold, cream | calm |
+| `easter` | **implemented** | one painted egg, opening into a sprig | sage ink, muted rose, wheat, linen; mint/blush/butter pastels | calm |
+| `mothers_day` | **implemented** (one package, two occasions) | one cradle thread | deep pine-teal, clay, ochre, warm linen | calm |
 | `carnival` | planned (no event record yet) | one stylised feather | vibrant pink, gold, turquoise, deep purple | playful |
 | `festa_junina` | planned (no event record yet) | one triangular bandeirinha | warm orange, yellow, red, deep green, brown | moderate |
 | `brazil_independence` | planned (no event record yet) | one stylised flag stripe | green, yellow, blue | moderate |
@@ -49,73 +57,71 @@ not.
 | **Modules (the reuse map)** | The landing page `/natal/` (`/en/christmas/`) opens with the **signature two-sky journey** (“The Christmas Star: a journey between two skies”, server-rendered, complete without JavaScript), then **O que atravessa os dois céus** (four shared threads + the master panorama), then five modules backed by EXISTING records: (1) **Agenda de Natal** — the shared upcoming-events engine, filtered by an editorial Christmas keyword list; (2) **Um lugar para o solstício** — the `newgrange` leisure record; (3) **Cuidar do inverno** — the `inverno-irlanda-depressao-sazonal-saude-mental` guide; (4) **Leituras de inverno** — three winter blog posts; (5) **Guias úteis para as festas** — the travel and emergency-services guides. It closes with **Uma luz que continua depois de dezembro**. |
 | **Do not** | Never present either country as culturally uniform. Never place copy over the artwork — every heading, sentence and button is real localised HTML. Never reuse the Halloween motif, palette or motion language. No countdown timers, no auto-playing music, no snow in Brazil. |
 
+### 1.3 `new_year` — implemented
+
+| Field | Content |
+|---|---|
+| **Occasion summary** | Réveillon and the Irish New Year, inside the seven-day `26 December → 1 January` window. The whole wrapping window belongs to the January end year (2026-12-26 → 2027-01-01 is occurrence year **2027**). The package renders a homepage welcome dialog, the site-wide ambient layer and a declared `/ano-novo/` (`/en/new-year/`) landing page; the page record itself is created separately (§4). |
+| **Signature motif** | **Fireworks over one shared sky.** Brazil is a Rio sunset over the water, Ireland is Dublin's riverside at night, and one night sky holds both. The supplied panorama carries the visual message; every word is real HTML beside it. |
+| **Palette / tokens** | `--ce-primary #0e1a3a` (midnight blue) · `--ce-secondary #8a6414` (deep gold) · `--ce-accent #d4af37` (metallic gold) · `--ce-surface #fbf9f4` (warm white). Silver is a private art token (`--ce-ny-silver`) because it cannot carry text at an accessible contrast. **These four values were once byte-identical to `christmas`**, which made the two identities indistinguishable; `test-commemorative-packages.php` now asserts a unique motif, primary colour and surface colour across the whole set. |
+| **Motion / energy** | **playful**: ambient 30–60 s apart, 3–5 s, one at a time, **session cap 7**. The welcome dialog opens once per tab session; reduced motion removes everything. |
+| **Copy voice** | Bright and celebratory, naming both cultures equally. PT: "**Dois países, um novo começo** — dois países, duas culturas, uma celebração compartilhada." CTA: **Ver a página de Ano Novo**. EN: "**Two countries, one new beginning**." CTA: **See the New Year page**. |
+| **Modules** | Homepage welcome dialog + site-wide ambient + the declared landing page. |
+| **Do not** | Never present either country as culturally uniform. Never place copy over the artwork. Never reuse the Christmas motif, palette or motion language. No countdown timers, no auto-playing music. Never imply the window is only 31 December. |
+
+### 1.4 `st_patricks_day` — implemented
+
+| Field | Content |
+|---|---|
+| **Occasion summary** | St Patrick's Day in Ireland, **3–17 March** as the seeded record defines it (`fixed_annual`, 17 March, 15-day lead-in), as experienced by the Brazilian community. |
+| **Signature motif** | **One shamrock.** Three notched lobes on a single stem, drawn as geometry (`template-parts/commemorative/st_patricks_day/motif.php`), with one antique-gold vein and a gold crown knot. It is the whole of the Irish reference. |
+| **Palette / tokens** | `--ce-primary #123e2c` (deep pine) · `--ce-secondary #2f6b4f` (moss) · `--ce-accent #c8a24a` (antique gold) · `--ce-surface #f6f4ea` (limestone white). Cream text on pine measures about 11:1; the gold kicker about 5:1. |
+| **Motion / energy** | **moderate**: ambient 45–90 s apart, 3–6 s, one at a time, **session cap 5**. The shamrock settles once on first view in a 120 ms lobe stagger — opacity only, because each lobe already carries its own `rotate()` and a transform animation would tear the plant apart. Nothing loops. |
+| **Copy voice** | Welcoming and civic: the day is Ireland's and this community is a guest at it. PT: "**São Patrício, a Irlanda e nós** — no dia 17 de março a Irlanda abre as portas." CTA: **Ver a programação**. EN: "**St Patrick's Day, Ireland and us**." CTA: **See the programme**. |
+| **Modules** | Homepage band + site-wide ambient. **No landing page**: three non-duplicative modules cannot be populated yet without duplicating the events archive, so the empty-landing-page rule (§3.7) applies. |
+| **Do not** | No leprechauns, no pots of gold, no cartoon rainbows. Never reduce Irish culture to a green costume. Never reuse the Carnival palette. Never state or imply that this community organises the parade. |
+### 1.5 `valentines_day` — implemented, ONE package and TWO occasions
+
+| Field | Content |
+|---|---|
+| **Occasion summary** | Two distinct annual event records share this one visual identity: **international Valentine's Day (7–14 February)** and **Dia dos Namorados (12 June)**. The records keep separate windows and separate occurrence years; the package supplies only the shared visual language, and the record supplies the occasion's copy. |
+| **Signature motif** | **One heart and a thread.** A single continuous line draws the heart and then leaves the tip as a loose thread — editorial and drawn, never a glossy 3D heart and never a cupid (`valentines_day/motif.php`). |
+| **Palette / tokens** | `--ce-primary #6b1f2e` (wine) · `--ce-secondary #b76b81` (dusty rose) · `--ce-accent #d9a08d` (rose gold) · `--ce-surface #fdf5f2` (cream). `--ce-secondary` reaches only ~3.6:1 on cream, so it is used for hairlines and artwork only; kicker text uses the private `--ce-vd-kicker` (~6:1). |
+| **Motion / energy** | **calm**: ambient 60–120 s apart, 2–4 s, one at a time, **session cap 3**. The line draws itself once in 900 ms using `pathLength="1"` and a `stroke-dashoffset` animation — no measurement, no layout read, no loop, no replay. |
+| **Copy voice** | Warm and understated, and each occasion keeps its **own** name. International PT: "**Valentine's Day: 14 de fevereiro** — as relíquias de São Valentim estão em Dublin, na Whitefriar Street." CTA: **Ver onde comemorar**. EN: "**Valentine's Day in Dublin**." Dia dos Namorados PT: "**Dia dos Namorados: 12 de junho** — junho é o mês de Santo Antônio, o santo casamenteiro." EN: "**Dia dos Namorados, 12 June**". |
+| **Modules** | Homepage band + site-wide ambient, per occasion. **No landing page yet**: neither occasion has three non-duplicative modules. |
+| **Do not** | Never merge the two records or treat them as translations of each other. **Never translate "Dia dos Namorados" as "Valentine's Day"**: in Brazil they are different dates, and 14 February is called "Valentine's Day" there. No glossy hearts, no cupids, no pink-on-pink contrast failures. Never reuse the Carnival or the Christmas palette. |
+
+### 1.6 `easter` — implemented
+
+| Field | Content |
+|---|---|
+| **Occasion summary** | Páscoa / Easter in Ireland, using the engine's Easter rule with a **10-day lead-in** through Easter Sunday (`variable_annual` + `easter`). The occurrence is still calculated from the Gregorian computus, so the window moves by itself every year; only the lead-in length is configured. |
+| **Signature motif** | **One painted egg, opening into new growth.** A hand-painted egg — three pastel bands, a wax-resist zigzag, painted dots — with a single sprig growing out from behind its crown (`easter/motif.php`). Renewal, not confectionery. |
+| **Palette / tokens** | `--ce-primary #3f5a3f` (sage ink) · `--ce-secondary #a3677d` (muted rose) · `--ce-accent #c9a24d` (wheat) · `--ce-surface #f7f4ec` (linen). The pastels (mint `#cfe3d4`, blush `#f0d3da`, butter `#f5e7c2`) live in private art tokens. `--ce-secondary` is artwork-only (~4.3:1); kicker text uses `--ce-ea-kicker` (~6:1). |
+| **Motion / energy** | **calm**: ambient 60–120 s apart, 2–4 s, one at a time, **session cap 3**. The sprig unfurls once in 1000 ms with the leaves settling last (180 ms stagger). Nothing loops, nothing replays. |
+| **Copy voice** | Gentle and hopeful, and honest about the two hemispheres. PT: "**Páscoa, tempo de recomeçar** — a Irlanda acorda na primavera enquanto o Brasil entra na luz do outono." CTA: **Ver a agenda da Páscoa**. EN: "**Easter, a season of renewal**." CTA: **See the Easter calendar**. |
+| **Modules** | Homepage band + site-wide ambient. **No landing page yet**: the empty-landing-page rule (§3.7) applies until three real modules exist. |
+| **Do not** | Never reduce Easter to chocolate eggs. **Never call it spring for Brazil**: Easter falls in autumn there. No bunny mascot as the main motif and no Halloween-style darkness. The copy states traditions and never preaches at the visitor. |
+### 1.7 `mothers_day` — implemented, ONE package and TWO occasions
+
+| Field | Content |
+|---|---|
+| **Occasion summary** | Two distinct annual event records share this one visual identity: **Mothering Sunday in Ireland (fourth Sunday of Lent)** and **Dia das Mães in Brazil (second Sunday of May)**. Separate records, separate windows. **Neither date is computed** — see the scheduling note in §4. |
+| **Signature motif** | **One cradle thread.** A single drawn line loops into a shallow cradle, loops again inside it and rises into a two-leaf sprig (`mothers_day/motif.php`). Deliberately not a mother-and-child silhouette and not a ribbon: the same line has to honour mothers, grandmothers, aunts, godmothers, chosen family — and readers who have lost their mother or are not mothers themselves. |
+| **Palette / tokens** | `--ce-primary #1f3d43` (deep pine-teal) · `--ce-secondary #9c6a4e` (clay) · `--ce-accent #c98b3f` (ochre) · `--ce-surface #fbf6ee` (warm linen). `--ce-secondary` is artwork-only (~4.3:1); text uses `--ce-md-kicker` (~5.7:1). |
+| **Motion / energy** | **calm**: ambient 60–120 s apart, 2–4 s, one at a time, **session cap 3**. The line draws itself once in 1100 ms. The ambient decoration is the smallest and most outboard in the whole set — a requirement, not a preference, because this occasion can land on someone who is grieving. |
+| **Copy voice** | Quiet and inclusive. Irish EN: "**Mothering Sunday** — in Ireland it falls on the fourth Sunday of Lent, so the date moves every year." CTA: **See Mothering Sunday ideas**. PT: "**Mothering Sunday na Irlanda**." Brazilian PT: "**Dia das Mães** — no Brasil é sempre o segundo domingo de maio." CTA: **Ver ideias para o Dia das Mães**. EN: "**Dia das Mães**." |
+| **Modules** | Homepage band + site-wide ambient, per occasion. **No landing page yet.** |
+| **Do not** | Never assume the two dates coincide, never derive either from the other or from Easter, never merge the records. No "perfect mother" idealisation, no pink-ribbon aesthetics, no gift-shop clichés. Never assume the reader is a mother, has a mother, or wants to celebrate. |
+
 ## 2. Planned briefs (not implemented)
 
-Each row below is an editorial brief only. Shipping one means creating the package
+Each entry below is an editorial brief only. Shipping one means creating the package
 (§5.1 of [`commemorative-events.md`](commemorative-events.md)), not only the event
 record.
 
-### 2.1 `new_year`
-
-- **Occasion summary.** Réveillon and the Irish New Year, inside the seven-day
-  `26 December → 1 January` window. The whole wrapping window belongs to the
-  January end year (2026-12-26 → 2027-01-01 is occurrence year **2027**).
-- **Motif.** One four-point sparkle.
-- **Palette.** White, gold, silver, midnight blue.
-- **Motion / energy.** Playful but *brief*: 30–60 s apart, 3–5 s, session cap 7.
-- **Voice.** Bright and celebratory. PT: “**Um novo ano começa** — branco, lentilhas
-  e boa sorte.” CTA: **Ver o que fazer no Réveillon**. EN: “**A new year begins** —
-  white clothes, lentils and good luck.” CTA: **See New Year plans**.
-- **Modules.** Brazilian Réveillon traditions (white clothes, lentils, grapes, sea
-  offerings), Irish first-footing, celebrations in Dublin, community events.
-- **Do not.** Do not reuse the Carnival palette. Do not imply the window is only
-  31 December — it is **26 December → 1 January**.
-
-### 2.2 `st_patricks_day`
-
-- **Occasion summary.** St Patrick's Day in Ireland, 3–17 March, as experienced by
-  the Brazilian community.
-- **Motif.** One shamrock. **Palette.** Green, gold, white.
-- **Motion / energy.** Moderate: 45–90 s, 3–6 s, cap 5.
-- **Voice.** Celebratory, never bouncy. PT: “**São Patrício em Dublin** — o desfile, a
-  música e a comunidade.” CTA: **Ver a programação**. EN: “**St Patrick's in Dublin** —
-  the parade, the music and the community.” CTA: **See the programme**.
-- **Modules.** How Brazilians celebrate in Ireland, parade information, Irish-Brazilian
-  cultural connections, Irish music sessions, related events.
-- **Do not.** Do not reduce Irish culture to leprechauns and pots of gold. Never use
-  Carnival imagery.
-
-### 2.3 `valentines_day` — one package, two occasions
-
-- **Occasion summary.** Two distinct annual event records share this one visual
-  package: **international Valentine's Day (7–14 February)** and **Dia dos Namorados
-  (12 June)**. They are separate records with separate windows; the package is
-  reusable identity, not a merged event.
-- **Motif.** One heart. **Palette.** Pink, red, cream.
-- **Motion / energy.** Calm: 60–120 s, 2–4 s, cap 3.
-- **Voice.** Soft and warm. PT: “**Amor em Dublin** — presentes, jantares e o Dia dos
-  Namorados.” CTA: **Ver onde comemorar**. EN: “**Love in Dublin** — gifts, dinners and
-  Valentine's Day.” CTA: **See where to celebrate**.
-- **Modules.** Irish vs Brazilian Valentine's traditions, where to find Brazilian gifts,
-  romantic restaurants, related events.
-- **Do not.** Do not reuse the Carnival visual. When the two windows ever overlap
-  another occasion, the editor sets the annual-precedence box — the package stays
-  unchanged.
-
-### 2.4 `easter`
-
-- **Occasion summary.** Páscoa in Ireland, using the engine's Easter rule with the
-  existing 15-day lead-in through Easter Sunday.
-- **Motif.** One decorated egg. **Palette.** Soft pastels, white, light green.
-- **Motion / energy.** Calm: 60–120 s, 2–4 s, cap 3.
-- **Voice.** Gentle, spring-like. PT: “**Páscoa em família** — tradições brasileiras e
-  irlandesas.” CTA: **Ver a agenda da Páscoa**. EN: “**Easter with the family** —
-  Brazilian and Irish traditions.” CTA: **See the Easter calendar**.
-- **Modules.** Brazilian Páscoa vs Irish Easter, chocolate traditions, religious
-  observances, family activities, related events.
-- **Do not.** No Halloween-style imagery. Do not reduce Easter to chocolate eggs only.
-
-### 2.5 `carnival`, `festa_junina`, `brazil_independence`
+### 2.1 `carnival`, `festa_junina`, `brazil_independence`
 
 These three have **no event record yet**. Their briefs live in the calendar rows
 below and in r10 §7.12; creating them is editorial work plus a developer turn.
@@ -157,19 +163,65 @@ below and in r10 §7.12; creating them is editorial work plus a developer turn.
 The calendar is an **editorial planning aid**, never a date-calculation engine. It
 lists event records, not a promise that every package ships.
 
+> **A seeded record keeps the configuration it was created with.** The seed is
+> idempotent and never updates an existing record, so changing a default in code
+> (a lead-in, a rule) only affects *fresh* installs. After such a change, open the
+> canonical PT record in wp-admin → *Eventos Comemorativos* → **Agendamento** and set
+> **"Dias de antecedência (0–120)"** to the same value, then confirm the recomputed
+> window shown in the *Janela calculada* panel. This matters right now for Easter,
+> whose lead-in moved from 15 to 10 days.
+
 | Month | Event | Window / date operation | Package | Landing page |
 |---|---|---|---|---|
-| January | New Year (tail) | 1 January; same occurrence as the preceding 26–31 December window | `new_year` | `/ano-novo/` (planned) |
-| February | Valentine's Day (international) | 7–14 February | `valentines_day` | optional |
+| January | New Year (tail) | 1 January; same occurrence as the preceding 26–31 December window | `new_year` **(implemented)** | `/ano-novo/` (page record not yet created) |
+| February | Valentine's Day (international) | 7–14 February | `valentines_day` **(implemented)** | none — empty-landing rule |
 | February/March | Carnaval | **entered or updated manually for each occurrence year** | `carnival` (planned) | `/carnaval/` (planned) |
-| March | St. Patrick's Day | 3–17 March | `st_patricks_day` | `/st-patricks-day/` (planned) |
-| March/April | Easter | the engine's Easter rule, 15-day lead-in through Easter Sunday | `easter` | `/pascoa/` (planned) |
+| March | St. Patrick's Day | 3–17 March | `st_patricks_day` **(implemented)** | none — empty-landing rule |
+| March/April | Easter | the engine's Easter rule, **10-day lead-in** through Easter Sunday (2027: **18–28 March**, opening after St Patrick's Day) | `easter` **(implemented)** | none — empty-landing rule |
+| March/April | **Mothering Sunday (Ireland)** | **fourth Sunday of Lent — the `_ce_date` is updated by an editor every year; never derived from Easter** | `mothers_day` **(implemented)** | none — empty-landing rule |
+| May | **Dia das Mães (Brazil)** | **second Sunday of May — the `_ce_date` is updated by an editor every year** | `mothers_day` **(implemented)** | none — empty-landing rule |
 | June | Festa Junina | 1–30 June (annual default; the editor may refine) | `festa_junina` (planned) | `/festa-junina/` (planned) |
-| June | Dia dos Namorados | 12 June | `valentines_day` | optional |
+| June | Dia dos Namorados | 12 June | `valentines_day` **(implemented)** | none — empty-landing rule |
 | September | Brazilian Independence | 1–7 September | `brazil_independence` (planned) | `/independencia/` (planned) |
 | October | Halloween | 16–31 October | `halloween` **(implemented)** | none in this release |
 | December | Christmas | 10–25 December | `christmas` **(implemented)** | `/natal/` · `/en/christmas/` **(implemented)** |
-| December | New Year (head) | 26 December–1 January; the occurrence year is the January end year | `new_year` | `/ano-novo/` (planned) |
+| December | New Year (head) | 26 December–1 January; the occurrence year is the January end year | `new_year` **(implemented)** | `/ano-novo/` (page record not yet created) |
+
+### The two Mother's Day dates — a scheduling note
+
+The engine supports **four** rules and no more: `fixed_annual` (`MM-DD` plus a
+lead-in), `variable_annual` (`easter` only), `window` (`MM-DD → MM-DD`) and `one_off`
+(`Y-m-d`). **Neither Mother's Day date is expressible by any of them as a formula:**
+
+- Mothering Sunday is the **fourth Sunday of Lent**, so it moves with Easter and lands
+  anywhere from early March to early April;
+- Dia das Mães is the **second Sunday of May**, so it moves inside a seven-day band.
+
+The approved handling is therefore:
+
+1. Both records use **`fixed_annual`** with a lead-in, and the editor **updates
+   `_ce_date` (and, where it matters, the lead-in) once per year** in wp-admin →
+   *Eventos Comemorativos*. This is the existing supported mechanism; it needs no code
+   change and no new rule.
+2. **The date is never approximated with an Easter lead-in window.** A `variable_annual`
+   + `easter` record plus a lead-in would put the band on the wrong day in most years
+   and would collide with the Easter package; that is explicitly rejected.
+3. **No new scheduling rule is added** for this. Extending the scheduler is an
+   architecture expansion that requires separate, explicit approval
+   (`.agents/skills/wp-commemorative-event/SKILL.md`).
+
+Known dates for the near term, so an editor never has to compute them:
+
+| Occurrence year | Mothering Sunday (IE) | Dia das Mães (BR) |
+|---|---|---|
+| 2027 | 7 March | 9 May |
+| 2028 | 26 March | 14 May |
+| 2029 | 11 March | 13 May |
+
+A wrong date is a **content** defect, not a code defect: the package renders correctly
+whenever the record's window is right, and `conexao_commemorative_admin_overview()`
+shows the resolved window in the editor so the mistake is visible before publishing.
+
 
 ### Manual overlap watchlist
 
@@ -181,8 +233,10 @@ orders already-eligible events, it never changes a date or an eligibility.
 | Events to review | When | Admin action |
 |---|---|---|
 | Carnaval and Valentine's Day (international) | before the February occurrence | update Carnaval's date/window manually; if both are eligible, tick the annual-precedence box on the event that should win |
-| Easter and St. Patrick's Day | before March/April | review the actual windows; set a preference only if they overlap |
+| **Mothering Sunday and Easter** | before March/April | the Irish Mothering Sunday moves with Easter and can fall inside the Easter lead-in window; if both are eligible, tick the annual-precedence box on the event that should win that year |
+| Easter and St. Patrick's Day | before March/April | review the actual windows; set a preference only if they overlap. **With the 10-day lead-in, Easter opens on 18 March in 2027 (after St Patrick's Day), but Easter can fall as early as 22 March, so in a year where Easter Sunday is 27 March or earlier the Easter window still begins on or before 17 March** — in such a year, tick the annual-precedence box for whichever event should win |
+| **Dia das Mães and Festa Junina** | before May/June | normally no overlap; if the June window is extended into May, review both and set a preference |
 | Festa Junina and Dia dos Namorados | before June | review the configured June window; set a preference if the overlap needs a winner |
 | Christmas and New Year | before December | no normal overlap is expected; verify the 25/26 December handover and the New Year occurrence year |
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation (links repaired after the historical-document prune)_
+_Last verified: 2026-12-01 by the seasonal campaign packages change (seven implemented packages, §1.3–1.7 briefs added, both Mother's Day dates documented with the fixed_annual + annual-update decision and their 2027–2029 dates verified independently, calendar and overlap watchlist extended)_

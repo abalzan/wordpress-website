@@ -22,7 +22,36 @@ test_section( 'Every registered package validates' );
 
 $packages = conexao_commemorative_packages();
 
-assert_equals( 6, count( $packages ), 'six packages validate' );
+assert_equals(
+	count( conexao_commemorative_package_definitions() ),
+	count( $packages ),
+	'every registered definition validates into the registry'
+);
+
+assert_equals( 7, count( $packages ), 'seven packages are registered' );
+
+/**
+ * The packages that ship a full placement map, four tokens, art and assets.
+ *
+ * This list is the contract, and it is deliberately explicit: registering an
+ * identity has never been a claim that it is implemented, so a new package must be
+ * added here or the count and status assertions below fail.
+ */
+$implemented_packages = array(
+	'halloween',
+	'christmas',
+	'new_year',
+	'st_patricks_day',
+	'valentines_day',
+	'easter',
+	'mothers_day',
+);
+
+assert_equals(
+	count( $packages ),
+	count( $implemented_packages ),
+	'every registered package is implemented (no registered identity is left rendering nothing)'
+);
 
 foreach ( $packages as $slug => $package ) {
 	assert_equals( $slug, $package['slug'], $slug . ': the slug round-trips' );
@@ -34,9 +63,10 @@ foreach ( $packages as $slug => $package ) {
 
 test_section( 'Implemented packages carry the full §7.12 brief' );
 
-foreach ( array( 'halloween', 'christmas', 'new_year' ) as $slug ) {
+foreach ( $implemented_packages as $slug ) {
 	$package = $packages[ $slug ];
 
+	assert_equals( 'implemented', $package['status'], $slug . ': the package declares itself implemented' );
 	assert_equals( 4, count( $package['tokens'] ), $slug . ': the four public tokens are present' );
 
 	foreach ( array( 'primary', 'secondary', 'accent', 'surface' ) as $token ) {
@@ -59,7 +89,7 @@ foreach ( array( 'halloween', 'christmas', 'new_year' ) as $slug ) {
 
 test_section( 'Registry tokens agree with the package stylesheet' );
 
-foreach ( array( 'halloween', 'christmas', 'new_year' ) as $slug ) {
+foreach ( $implemented_packages as $slug ) {
 	$package = $packages[ $slug ];
 	$css     = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/' . $slug . '.css' );
 
@@ -74,14 +104,43 @@ foreach ( array( 'halloween', 'christmas', 'new_year' ) as $slug ) {
 	}
 }
 
-test_section( 'Two packages are distinguishable at a glance' );
+test_section( 'Every package is distinguishable at a glance' );
 
+// The original pair-wise comparison, kept for the historical regression it encodes.
 assert_true( $packages['halloween']['motif'] !== $packages['christmas']['motif'], 'the signature motifs differ' );
 assert_true( $packages['halloween']['tokens']['primary'] !== $packages['christmas']['tokens']['primary'], 'the primary colours differ' );
 assert_true( $packages['halloween']['tokens']['secondary'] !== $packages['christmas']['tokens']['secondary'], 'the secondary colours differ' );
 assert_true( $packages['halloween']['tokens']['accent'] !== $packages['christmas']['tokens']['accent'], 'the accent colours differ' );
 assert_true( $packages['halloween']['energy'] !== $packages['christmas']['energy'], 'the energy levels differ' );
 assert_true( $packages['halloween']['motion'] !== $packages['christmas']['motion'], 'the motion languages differ' );
+
+/*
+ * The general invariant the brief states: "Christmas should not look like Halloween",
+ * "St Patrick's Day should not look like New Year", "Brazilian Valentine's Day should
+ * not simply be a translated version of international Valentine's Day". Colour and
+ * motif are the two things a visitor perceives first, so both must be unique across
+ * the WHOLE set — not merely between one hand-picked pair.
+ *
+ * `new_year` shipped with four tokens byte-identical to `christmas` until this
+ * assertion existed; that is the defect it prevents from returning.
+ */
+$motifs   = array();
+$primaries = array();
+$surfaces = array();
+
+foreach ( $implemented_packages as $slug ) {
+	$motif   = (string) $packages[ $slug ]['motif'];
+	$primary = (string) $packages[ $slug ]['tokens']['primary'];
+	$surface = (string) $packages[ $slug ]['tokens']['surface'];
+
+	assert_true( ! isset( $motifs[ $motif ] ), $slug . ': the motif "' . $motif . '" is not shared with ' . ( $motifs[ $motif ] ?? 'another package' ) );
+	assert_true( ! isset( $primaries[ $primary ] ), $slug . ': the primary colour ' . $primary . ' is unique (also used by ' . ( $primaries[ $primary ] ?? 'no one' ) . ')' );
+	assert_true( ! isset( $surfaces[ $surface ] ), $slug . ': the surface colour ' . $surface . ' is unique (also used by ' . ( $surfaces[ $surface ] ?? 'no one' ) . ')' );
+
+	$motifs[ $motif ]     = $slug;
+	$primaries[ $primary ] = $slug;
+	$surfaces[ $surface ]  = $slug;
+}
 
 test_section( 'The energy table matches r10 §7.7 exactly' );
 

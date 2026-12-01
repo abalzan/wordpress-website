@@ -138,7 +138,7 @@ this section is the theme-internals map.
 | Package registry + placement catalogue + dispatcher + conditional enqueue + preview banner | `inc/commemorative-presentations.php` |
 | Landing-page content modules (records by slug, upcoming events) | `inc/commemorative-modules.php` |
 | Shared components | `template-parts/commemorative/{homepage-hero,ambient-layer,landing-page}.php`, `template-parts/commemorative/modules/module.php` |
-| Package content | `template-parts/commemorative/halloween/`, `template-parts/commemorative/christmas/` (hero, ambient, landing, plus the reusable `star` motif and the `journey` signature scene) |
+| Package content | `template-parts/commemorative/halloween/`, `christmas/` (hero, ambient, landing, plus the reusable `star` motif and the `journey` signature scene), `new_year/` (welcome hero, ambient, landing), and `st_patricks_day/`, `valentines_day/`, `easter/`, `mothers_day/` (hero, ambient and a code-drawn `motif.php`) |
 | Shared framework assets | `assets/css/commemorative.css`, `assets/js/commemorative.js` |
 | Package assets | `assets/css/presentations/*.css`, `assets/js/presentations/*`, `assets/images/presentations/*` |
 | Landing page template | `page-commemorative-landing.php` (assigned template + `_ce_landing_package`) |
@@ -1242,4 +1242,4 @@ Tested with:
 - **Conexão BR Irlanda** (this theme) — full presentation support (Halloween, Christmas, New Year)
 - **Twenty Twenty-Five** (default WordPress theme) — plugin initializes, event admin works, scheduling works, records accessible, preview works, no fatal errors
 
-_Last verified: 2026-12-01 by the three-state theme preference change (header/footer inventory and JavaScript feature list re-checked)_
+_Last verified: 2026-12-01 by the seasonal campaign packages change (the package-content row now lists all seven packages and the code-drawn `motif.php` convention; the rest of this document was not re-reviewed by that change)_

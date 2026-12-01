@@ -1,0 +1,269 @@
+/**
+ * Mother's Day experience package — package-scoped presentation CSS.
+ *
+ * ONE IDENTITY, TWO SUNDAYS
+ *
+ * The same sheet dresses Mothering Sunday in Ireland (fourth Sunday of Lent) and Dia
+ * das Mães in Brazil (second Sunday of May). The composition is deliberately quiet:
+ * warm linen, one clay hairline, a soft 28 px card, generous letter-spacing and a lot
+ * of air. No pink ribbon, no hearts, no "perfect mother" pastel wash — this band has
+ * to sit calmly on a page that someone grieving may also be reading.
+ *
+ * Accessibility note: `--ce-secondary` (#9c6a4e) reaches only about 4.3:1 on this
+ * linen surface, so it is used for hairlines and artwork only. All text uses the
+ * primary or the darker private `--ce-md-kicker` (about 5.7:1).
+ *
+ * The four public tokens are emitted inline by the dispatcher; the mirrors below are
+ * the ambient-layer fallback. Everything else is a PRIVATE `--ce-md-` art token.
+ *
+ * Enqueued ONLY when a Mothering Sunday / Dia das Mães placement renders.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Tokens ===== */
+.ce-package--mothers_day,
+.ce-placement--site_wide_ambient.ce-package--mothers_day {
+  --ce-primary: #1f3d43;
+  --ce-secondary: #9c6a4e;
+  --ce-accent: #c98b3f;
+  --ce-surface: #fbf6ee;
+
+  /* Private art direction. */
+  --ce-md-thread: #9c6a4e;
+  --ce-md-thread-soft: #b98a6b;
+  --ce-md-stem: #2f5a56;
+  --ce-md-leaf: #2f5a56;
+  --ce-md-leaf-2: #4b7d74;
+  --ce-md-seed: #c98b3f;
+  --ce-md-body: #4b4740;
+  --ce-md-kicker: #855739;
+  --ce-md-hairline: rgba(156, 106, 78, 0.28);
+  --ce-md-motion: 1100ms cubic-bezier(0.3, 0.05, 0.25, 1);
+  --ce-md-radius: 28px;
+}
+
+:root[data-theme="dark"] .ce-package--mothers_day,
+:root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--mothers_day {
+  --ce-surface: #171a1a;
+  --ce-md-body: #d6d0c4;
+  --ce-md-kicker: #d8a878;
+  --ce-md-hairline: rgba(201, 139, 63, 0.34);
+  --ce-md-thread: #c08a68;
+}
+
+/* ===== 2. Homepage hero band =====
+   Static in the flow. Art on the RIGHT, copy on the left: a deliberate mirror of the
+   Easter band so the two spring-adjacent campaigns never read as the same design. */
+body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
+  position: static;
+  display: block;
+}
+
+.ce-cradle-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 124px);
+  gap: clamp(16px, 2.6vw, 34px);
+  align-items: center;
+  width: min(1080px, calc(100% - 32px));
+  margin: clamp(12px, 1.8vw, 20px) auto clamp(14px, 2vw, 22px);
+  padding: clamp(18px, 2.8vw, 32px) clamp(18px, 2.8vw, 34px);
+  border: 1px solid var(--ce-md-hairline);
+  border-radius: var(--ce-md-radius);
+  background:
+    radial-gradient(130% 150% at 100% 0%, rgba(201, 139, 63, 0.12), transparent 58%),
+    linear-gradient(180deg, #fffcf6 0%, var(--ce-surface) 100%);
+  color: var(--ce-primary);
+  box-shadow: 0 14px 34px rgba(31, 61, 67, 0.09);
+}
+
+.ce-cradle-hero__art {
+  order: 2;
+  margin: 0;
+  line-height: 0;
+}
+
+.ce-cradle-hero__motif {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 156px;
+}
+
+.ce-cradle-hero__body {
+  order: 1;
+}
+
+.ce-cradle-hero__kicker {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ce-md-kicker);
+}
+
+.ce-cradle-hero__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.26rem, 2.3vw, 1.72rem);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--ce-primary);
+}
+
+.ce-cradle-hero__copy {
+  margin: 0 0 16px;
+  max-width: 66ch;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--ce-md-body);
+}
+
+.ce-cradle-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===== 3. Motion: the one line draws itself once =====
+   `pathLength="1"` normalises the outer cradle, so a dash offset draws it with no
+   measurement and no layout read. The stem and leaves follow, so the line appears to
+   grow out of the cradle. It never loops. */
+@keyframes ce-cradle-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ce-cradle-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ce-cradle-motif__thread {
+  stroke-dasharray: 1;
+  animation: ce-cradle-draw var(--ce-md-motion) both;
+}
+
+.ce-cradle-motif__leaf {
+  animation: ce-cradle-fade-in 500ms ease-out 720ms both;
+}
+
+/* ===== 4. Occasion difference =====
+   Both Sundays share this sheet. The host template marks which occasion is shown and
+   the package uses it for one restrained difference — a shorter rule for the Irish
+   Lenten date, a longer one for the Brazilian May date — so neither date silently
+   borrows the other's identity. */
+.ce-cradle-hero[data-ce-occasion="mothering_sunday"] .ce-cradle-hero__kicker::after,
+.ce-cradle-hero[data-ce-occasion="dia_das_maes"] .ce-cradle-hero__kicker::after {
+  content: "";
+  display: inline-block;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: var(--ce-accent);
+}
+
+.ce-cradle-hero[data-ce-occasion="mothering_sunday"] .ce-cradle-hero__kicker::after {
+  width: 16px;
+}
+
+.ce-cradle-hero[data-ce-occasion="dia_das_maes"] .ce-cradle-hero__kicker::after {
+  width: 30px;
+}
+
+/* ===== 5. Ambient decoration =====
+   One small sprig near an edge — the most discreet ambient layer in the set, because
+   this occasion can land on someone who is grieving. The shared scheduler owns the
+   interval, the cap and the removal. */
+.ce-placement--site_wide_ambient.ce-package--mothers_day .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-cradle-breathe 2.6s ease-out forwards;
+}
+
+.ce-placement--site_wide_ambient.ce-package--mothers_day .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-cradle-breathe {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  28% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(1);
+  }
+}
+
+/* ===== 5b. Focus ring =====
+   `--ce-primary` is emitted inline by the dispatcher, so no stylesheet can adjust it per
+   theme mode — and pine-teal on near-black is not a focus ring. This package supplies its
+   own ring colour: ~5.7:1 in light, high in dark. */
+.ce-package--mothers_day {
+  --ce-md-focus: #855739;
+}
+
+:root[data-theme="dark"] .ce-package--mothers_day {
+  --ce-md-focus: #d8a878;
+}
+
+.ce-package--mothers_day :focus-visible {
+  outline-color: var(--ce-md-focus);
+}
+
+/* ===== 6. Reduced motion =====
+   The line is drawn and still, the leaves are present, nothing breathes. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-cradle-motif__thread,
+  .ce-cradle-motif__leaf {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--mothers_day .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
+    transform: none !important;
+  }
+}
+
+/* ===== 7. Small screens =====
+   Art above copy, softened corners, 16 px gutter at 320 px. */
+@media (max-width: 720px) {
+  .ce-cradle-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .ce-cradle-hero__art {
+    order: 1;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .ce-cradle-hero__body {
+    order: 2;
+  }
+
+  .ce-cradle-hero__motif {
+    width: auto;
+    max-width: 84px;
+    max-height: 92px;
+  }
+}

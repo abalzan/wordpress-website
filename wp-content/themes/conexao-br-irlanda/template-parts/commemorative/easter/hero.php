@@ -1,0 +1,86 @@
+<?php
+/**
+ * Easter package — homepage-hero content ("Páscoa, tempo de recomeçar").
+ *
+ * The band is a real, server-rendered strip at the foot of the homepage hero. It
+ * is NOT a modal: Easter does not auto-open a welcome, so nothing here depends on
+ * JavaScript and there is no dismissal state to get wrong. The shared hero shell
+ * already carries the no-JS rules; this template adds none.
+ *
+ * Copy contract:
+ *   - the event record's `_ce_heading` / `_ce_subheading` / `_ce_cta_*` always win;
+ *   - otherwise the package supplies its own bilingual default below;
+ *   - every heading, sentence and button is real localised HTML — never baked into
+ *     the artwork — so it reflows, translates, zooms and reads out loud.
+ *
+ * The one cultural rule this template enforces: Easter is spring in Ireland and
+ * AUTUMN in Brazil. The Portuguese copy never says "primavera" about Brazil. That
+ * is why the two languages are written independently rather than translated.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$ce = isset( $args['ce'] ) && is_array( $args['ce'] ) ? $args['ce'] : array();
+
+if ( empty( $ce['event'] ) ) {
+	return;
+}
+
+$ce_event   = $ce['event'];
+$ce_locale  = function_exists( 'conexao_current_locale' ) ? conexao_current_locale() : '';
+$ce_english = in_array( $ce_locale, array( 'en_US', 'en_GB', 'en' ), true );
+
+$ce_heading = '' !== (string) $ce_event->heading
+	? (string) $ce_event->heading
+	: ( $ce_english ? __( 'Easter, a season of renewal', 'conexao-br-irlanda' ) : __( 'Páscoa, tempo de recomeçar', 'conexao-br-irlanda' ) );
+
+$ce_copy = '' !== (string) $ce_event->subheading
+	? (string) $ce_event->subheading
+	: ( $ce_english
+		? __( 'Ireland is waking up to spring while Brazil moves into autumn light. Here, Easter is family, rest and a fresh start — and not only chocolate. This is what is happening around Dublin.', 'conexao-br-irlanda' )
+		: __( 'A Irlanda acorda na primavera enquanto o Brasil entra na luz do outono. Por aqui, a Páscoa é família, descanso e recomeço — e não só chocolate. Veja o que acontece em Dublin.', 'conexao-br-irlanda' ) );
+
+$ce_cta = '' !== (string) $ce_event->cta_label
+	? (string) $ce_event->cta_label
+	: ( $ce_english ? __( 'See the Easter calendar', 'conexao-br-irlanda' ) : __( 'Ver a agenda da Páscoa', 'conexao-br-irlanda' ) );
+
+$ce_cta_href = '' !== (string) $ce_event->cta_url ? (string) $ce_event->cta_url : conexao_lang_url( '/eventos/' );
+
+$ce_kicker = $ce_english
+	? __( 'Easter · Ireland and Brazil', 'conexao-br-irlanda' )
+	: __( 'Páscoa · Irlanda e Brasil', 'conexao-br-irlanda' );
+
+// The artwork is decorative SVG; this caption is its text alternative.
+$ce_art_alt = $ce_english
+	? __( 'A hand-painted Easter egg banded in soft mint, blush and butter, with a single green sprig growing from its crown.', 'conexao-br-irlanda' )
+	: __( 'Um ovo de Páscoa pintado à mão, com faixas em verde-menta, rosa e amarelo manteiga, e um ramo verde crescendo do topo.', 'conexao-br-irlanda' );
+?>
+<div class="ce-easter-hero ce-hero">
+	<figure class="ce-easter-hero__art">
+		<?php
+		get_template_part(
+			'template-parts/commemorative/easter/motif',
+			null,
+			array(
+				'id'    => 'hero',
+				'class' => 'ce-easter-hero__motif',
+			)
+		);
+		?>
+		<figcaption class="screen-reader-text"><?php echo esc_html( $ce_art_alt ); ?></figcaption>
+	</figure>
+	<div class="ce-easter-hero__body">
+		<p class="ce-easter-hero__kicker"><?php echo esc_html( $ce_kicker ); ?></p>
+		<h2 class="ce-easter-hero__title" id="ce-easter-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
+		<p class="ce-easter-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
+		<div class="ce-easter-hero__actions">
+			<a class="btn btn-primary ce-easter-hero__cta" href="<?php echo esc_url( $ce_cta_href ); ?>">
+				<?php echo esc_html( $ce_cta ); ?>
+			</a>
+		</div>
+	</div>
+</div>

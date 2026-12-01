@@ -68,9 +68,12 @@ A package definition is validated before use (`conexao_commemorative_validate_pa
 - an invalid **token** value is dropped (the CSS fallback applies).
 
 Nothing is echoed, warned about or fatal: an incomplete package simply renders
-less. Two packages are implemented (`halloween`, `christmas`); the other four are
-**registered identities with no placements** — a valid `_ce_presentation` value that
-renders nothing until its placement map ships.
+less. **Seven packages are implemented** — `halloween`, `christmas`, `new_year`,
+`st_patricks_day`, `valentines_day`, `easter` and `mothers_day` — each declaring
+`status => 'implemented'`, which `test-commemorative-packages.php` asserts. Two of
+them (`valentines_day`, `mothers_day`) each serve **two separate event records**:
+one package is a shared *visual identity*, never a merged event, and the records keep
+their own windows, occurrence years and copy (`commemorative-content.md` §1.5/§1.7).
 
 ## 2. Presentation rules
 
@@ -358,4 +361,4 @@ Tested with:
 - **Conexão BR Irlanda** (custom theme) — full presentation support
 - **Twenty Twenty-Five** (default WordPress theme) — plugin initializes, event admin works, scheduling works, records accessible, preview works, no fatal errors
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation (the page-owned landing_page precedence invariant was added from conexao_commemorative_placement_context())_
+_Last verified: 2026-12-01 by the seasonal campaign packages change (the implemented-package sentence now names all seven packages and the dual-occasion rule; every other statement re-checked against inc/commemorative-presentations.php)_

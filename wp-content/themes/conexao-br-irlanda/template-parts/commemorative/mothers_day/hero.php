@@ -1,0 +1,106 @@
+<?php
+/**
+ * Mother's Day package — homepage-hero content.
+ *
+ * ONE package, TWO separate occasions with DIFFERENT dates. This template reads the
+ * EVENT KEY and picks the occasion's own copy pair:
+ *
+ *   - `mothering_sunday` / `mothers_day_ie` → Mothering Sunday, fourth Sunday of Lent
+ *     (Ireland). The date moves every year and is maintained by an editor.
+ *   - `dia_das_maes`                        → Dia das Mães, second Sunday of May
+ *     (Brazil).
+ *   - anything else                          → the Irish copy, which is the package
+ *     default for a site served from Ireland.
+ *
+ * It never derives one date from the other, never derives either from Easter, and
+ * never presents the two as a translation pair.
+ *
+ * The inclusive rule this template enforces in BOTH languages: it thanks "the
+ * mothers and mother figures in our lives". It never assumes the reader is a mother,
+ * has a mother, or wants to celebrate — and it contains no "perfect mother" imagery.
+ *
+ * The record's `_ce_heading` / `_ce_subheading` / `_ce_cta_*` always win.
+ *
+ * No modal, no dismissal state, no JavaScript dependency.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$ce = isset( $args['ce'] ) && is_array( $args['ce'] ) ? $args['ce'] : array();
+
+if ( empty( $ce['event'] ) ) {
+	return;
+}
+
+$ce_event   = $ce['event'];
+$ce_locale  = function_exists( 'conexao_current_locale' ) ? conexao_current_locale() : '';
+$ce_english = in_array( $ce_locale, array( 'en_US', 'en_GB', 'en' ), true );
+
+// Normalise the key: `dia-das-maes-2027` and `dia_das_maes` agree.
+$ce_key          = str_replace( '-', '_', strtolower( (string) $ce_event->event_key ) );
+$ce_is_dia_maes  = false !== strpos( $ce_key, 'dia_das_maes' );
+
+if ( $ce_is_dia_maes ) {
+	$ce_default_heading = $ce_english
+		? __( 'Dia das Mães', 'conexao-br-irlanda' )
+		: __( 'Dia das Mães', 'conexao-br-irlanda' );
+	$ce_default_copy    = $ce_english
+		? __( 'In Brazil, Mother\'s Day is always the second Sunday of May. Far from home, the Sunday lunch becomes a video call — so we gathered what you can do in Dublin to mark the day.', 'conexao-br-irlanda' )
+		: __( 'No Brasil, o Dia das Mães é sempre o segundo domingo de maio. Longe de casa, o almoço de domingo vira chamada de vídeo — e a gente junta aqui o que dá para fazer em Dublin para a data não passar em branco.', 'conexao-br-irlanda' );
+	$ce_default_kicker  = $ce_english
+		? __( 'Dia das Mães · second Sunday of May', 'conexao-br-irlanda' )
+		: __( 'Dia das Mães · segundo domingo de maio', 'conexao-br-irlanda' );
+	$ce_default_cta     = $ce_english
+		? __( 'See Dia das Mães ideas', 'conexao-br-irlanda' )
+		: __( 'Ver ideias para o Dia das Mães', 'conexao-br-irlanda' );
+} else {
+	$ce_default_heading = $ce_english
+		? __( 'Mothering Sunday', 'conexao-br-irlanda' )
+		: __( 'Mothering Sunday na Irlanda', 'conexao-br-irlanda' );
+	$ce_default_copy    = $ce_english
+		? __( 'In Ireland, Mothering Sunday falls on the fourth Sunday of Lent, so the date moves every year. It began as the day you walked back to the church where you were baptised; today it is the day we say thank you to the mothers and mother figures in our lives.', 'conexao-br-irlanda' )
+		: __( 'Na Irlanda, o Mothering Sunday cai no quarto domingo da Quaresma, por isso a data muda todo ano. Nasceu como o dia de voltar à igreja onde você foi batizado; hoje é o dia de agradecer às mães e às figuras maternas da nossa vida.', 'conexao-br-irlanda' );
+	$ce_default_kicker  = $ce_english
+		? __( 'Mothering Sunday · fourth Sunday of Lent', 'conexao-br-irlanda' )
+		: __( 'Mothering Sunday · quarto domingo da Quaresma', 'conexao-br-irlanda' );
+	$ce_default_cta     = $ce_english
+		? __( 'See Mothering Sunday ideas', 'conexao-br-irlanda' )
+		: __( 'Ver ideias para o Mothering Sunday', 'conexao-br-irlanda' );
+}
+
+$ce_heading  = '' !== (string) $ce_event->heading ? (string) $ce_event->heading : $ce_default_heading;
+$ce_copy     = '' !== (string) $ce_event->subheading ? (string) $ce_event->subheading : $ce_default_copy;
+$ce_cta      = '' !== (string) $ce_event->cta_label ? (string) $ce_event->cta_label : $ce_default_cta;
+$ce_cta_href = '' !== (string) $ce_event->cta_url ? (string) $ce_event->cta_url : conexao_lang_url( '/eventos/' );
+
+// The artwork is decorative SVG; this caption is its text alternative.
+$ce_art_alt = $ce_english
+	? __( 'A single drawn line forming a shallow cradle, rising in the middle into a sprig with two green leaves and two warm seeds resting inside.', 'conexao-br-irlanda' )
+	: __( 'Um único traço desenhado formando um berço raso, que sobe ao centro num ramo com duas folhas verdes e duas sementes quentes dentro dele.', 'conexao-br-irlanda' );
+?>
+<div class="ce-cradle-hero ce-hero" data-ce-occasion="<?php echo esc_attr( $ce_is_dia_maes ? 'dia_das_maes' : 'mothering_sunday' ); ?>">
+	<figure class="ce-cradle-hero__art">
+		<?php
+		get_template_part(
+			'template-parts/commemorative/mothers_day/motif',
+			null,
+			array( 'class' => 'ce-cradle-hero__motif' )
+		);
+		?>
+		<figcaption class="screen-reader-text"><?php echo esc_html( $ce_art_alt ); ?></figcaption>
+	</figure>
+	<div class="ce-cradle-hero__body">
+		<p class="ce-cradle-hero__kicker"><?php echo esc_html( $ce_default_kicker ); ?></p>
+		<h2 class="ce-cradle-hero__title" id="ce-cradle-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
+		<p class="ce-cradle-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
+		<div class="ce-cradle-hero__actions">
+			<a class="btn btn-primary ce-cradle-hero__cta" href="<?php echo esc_url( $ce_cta_href ); ?>">
+				<?php echo esc_html( $ce_cta ); ?>
+			</a>
+		</div>
+	</div>
+</div>

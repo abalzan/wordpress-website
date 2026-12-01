@@ -482,7 +482,32 @@
 	}
 
 	/**
-	 * Boot the package: welcome first, then ambient.
+	 * Boot the ambient placement through the SHARED framework.
+	 *
+	 * This was the missing link: `createAmbientDecoration()` has existed since the
+	 * package shipped, but nothing ever handed it to the shared scheduler, so the New
+	 * Year ambient layer never appeared on any page. The framework owns the interval,
+	 * the per-session cap, the visibility pause, the reduced-motion stop and the node
+	 * cleanup; this package only supplies the artwork.
+	 *
+	 * @returns {Object|null} The running scheduler, or null when the shared framework
+	 *                        is unavailable.
+	 */
+	function bootAmbient() {
+		var shared = win && win.ConexaoCommemorative;
+
+		if (!shared || typeof shared.bootAmbientPlacement !== 'function') {
+			return null;
+		}
+
+		return shared.bootAmbientPlacement({
+			packageSlug: 'new_year',
+			decorate: createAmbientDecoration
+		});
+	}
+
+	/**
+	 * Boot the package: welcome first, then the ambient layer.
 	 *
 	 * @returns {void}
 	 */
@@ -496,11 +521,14 @@
 		if (root) {
 			createWelcome(root);
 		}
+
+		bootAmbient();
 	}
 
 	return {
 		createWelcome: createWelcome,
 		createAmbientDecoration: createAmbientDecoration,
+		bootAmbient: bootAmbient,
 		boot: boot
 	};
 });

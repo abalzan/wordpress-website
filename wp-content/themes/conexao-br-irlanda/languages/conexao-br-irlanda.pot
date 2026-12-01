@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01 08:45+0000\n"
+"POT-Creation-Date: 2026-12-01 09:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -474,29 +474,32 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:58
 msgid "Página comemorativa dedicada"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:186
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:198
 msgid "Experiência de Halloween"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:261
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:273
 msgid "Experiência de Natal"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:344
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:356
 msgid "Experiência de Ano Novo"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:419
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:438
 msgid "Experiência do Dia de São Patrício"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:429
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:510
 msgid "Experiência do Dia dos Namorados"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:439
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:582
 msgid "Experiência de Páscoa"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1208
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:653
+msgid "Experiência do Dia das Mães"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1489
 msgid "Pré-visualização"
 msgstr ""
 #. translators: %s: event key.
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1212
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1493
 #, php-format
 msgid ""
 "Você está vendo uma pré-visualização privada do evento \"%s\". Esta página "
@@ -1739,6 +1742,46 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:286
 msgid "Ver o que acontece nesta época"
 msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:39
+msgid "Easter, a season of renewal"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:39
+msgid "Páscoa, tempo de recomeçar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:44
+msgid ""
+"Ireland is waking up to spring while Brazil moves into autumn light. Here, "
+"Easter is family, rest and a fresh start — and not only chocolate. This is "
+"what is happening around Dublin."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:45
+msgid ""
+"A Irlanda acorda na primavera enquanto o Brasil entra na luz do outono. Por "
+"aqui, a Páscoa é família, descanso e recomeço — e não só chocolate. Veja o "
+"que acontece em Dublin."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:49
+msgid "See the Easter calendar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:49
+msgid "Ver a agenda da Páscoa"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:54
+msgid "Easter · Ireland and Brazil"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:55
+msgid "Páscoa · Irlanda e Brasil"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:59
+msgid ""
+"A hand-painted Easter egg banded in soft mint, blush and butter, with a "
+"single green sprig growing from its crown."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:60
+msgid ""
+"Um ovo de Páscoa pintado à mão, com faixas em verde-menta, rosa e amarelo "
+"manteiga, e um ramo verde crescendo do topo."
+msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/halloween/hero.php:29
 msgid "Happy Halloween!"
 msgstr ""
@@ -1766,6 +1809,76 @@ msgid "Close Halloween message"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/halloween/hero.php:37
 msgid "Fechar mensagem de Halloween"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:49
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:50
+msgid "Dia das Mães"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:52
+msgid ""
+"In Brazil, Mother's Day is always the second Sunday of May. Far from home, "
+"the Sunday lunch becomes a video call — so we gathered what you can do in "
+"Dublin to mark the day."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:53
+msgid ""
+"No Brasil, o Dia das Mães é sempre o segundo domingo de maio. Longe de casa, "
+"o almoço de domingo vira chamada de vídeo — e a gente junta aqui o que dá "
+"para fazer em Dublin para a data não passar em branco."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:55
+msgid "Dia das Mães · second Sunday of May"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:56
+msgid "Dia das Mães · segundo domingo de maio"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:58
+msgid "See Dia das Mães ideas"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:59
+msgid "Ver ideias para o Dia das Mães"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:62
+msgid "Mothering Sunday"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:63
+msgid "Mothering Sunday na Irlanda"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:65
+msgid ""
+"In Ireland, Mothering Sunday falls on the fourth Sunday of Lent, so the date "
+"moves every year. It began as the day you walked back to the church where "
+"you were baptised; today it is the day we say thank you to the mothers and "
+"mother figures in our lives."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:66
+msgid ""
+"Na Irlanda, o Mothering Sunday cai no quarto domingo da Quaresma, por isso a "
+"data muda todo ano. Nasceu como o dia de voltar à igreja onde você foi "
+"batizado; hoje é o dia de agradecer às mães e às figuras maternas da nossa "
+"vida."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:68
+msgid "Mothering Sunday · fourth Sunday of Lent"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:69
+msgid "Mothering Sunday · quarto domingo da Quaresma"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:71
+msgid "See Mothering Sunday ideas"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:72
+msgid "Ver ideias para o Mothering Sunday"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:82
+msgid ""
+"A single drawn line forming a shallow cradle, rising in the middle into a "
+"sprig with two green leaves and two warm seeds resting inside."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:83
+msgid ""
+"Um único traço desenhado formando um berço raso, que sobe ao centro num ramo "
+"com duas folhas verdes e duas sementes quentes dentro dele."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:36
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:47
@@ -1829,6 +1942,113 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:39
 msgid ""
 "Um céu, duas cidades: o Rio de Janeiro e Dublin recebem o Ano Novo juntos."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:37
+msgid "St Patrick's Day, Ireland and us"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:37
+msgid "São Patrício, a Irlanda e nós"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:42
+msgid ""
+"On 17 March Ireland opens its doors: parades, sessions and community. We "
+"walk in with it — and we gather here where to follow the celebrations in "
+"Dublin."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:43
+msgid ""
+"No dia 17 de março a Irlanda abre as portas: desfile, música e comunidade. A "
+"gente entra junto — e reúne aqui onde acompanhar a festa em Dublin."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:47
+msgid "See the programme"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:47
+msgid "Ver a programação"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:52
+msgid "St Patrick's Day · 17 March"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:53
+msgid "São Patrício · 17 de março"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:57
+msgid ""
+"A three-leaf shamrock in two shades of green, with a fine gold line through "
+"its veins and a curving stem."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:58
+msgid ""
+"Um trevo de três folhas em dois tons de verde, com um traço dourado nas "
+"nervuras e o caule curvado."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:46
+msgid "Dia dos Namorados: 12 June"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:47
+msgid "Dia dos Namorados: 12 de junho"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:49
+msgid ""
+"In Brazil, June belongs to Santo Antônio — the matchmaker saint — and the "
+"12th is our own day for couples. If you are far from home, here is how to "
+"mark it in Dublin."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:50
+msgid ""
+"No Brasil, junho é o mês de Santo Antônio, o santo casamenteiro, e o dia 12 "
+"é o nosso. Se você está longe de casa, aqui vai um jeito de comemorar em "
+"Dublin sem deixar a data passar."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:52
+msgid "Dia dos Namorados · 12 June"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:53
+msgid "Dia dos Namorados · 12 de junho"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:55
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:71
+msgid "See where to celebrate"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:56
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:72
+msgid "Ver onde comemorar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:58
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:74
+msgid ""
+"A heart drawn in a single continuous dark red line, with a rose-coloured "
+"thread curling away from its tip."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:59
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:75
+msgid ""
+"Um coração desenhado com um único traço contínuo em vermelho escuro, do qual "
+"sai um fio rosado que se enrola."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:62
+msgid "Valentine's Day in Dublin"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:63
+msgid "Valentine's Day: 14 de fevereiro"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:65
+msgid ""
+"The relics of St Valentine are kept in Dublin, at Whitefriar Street Church. "
+"Flowers, dinner and a walk through the city: 14 February has its own "
+"tradition here."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:66
+msgid ""
+"As relíquias de São Valentim estão guardadas em Dublin, na igreja da "
+"Whitefriar Street. Flores, jantar e um passeio pela cidade: o 14 de "
+"fevereiro aqui tem tradição própria."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:68
+msgid "Valentine's Day · 14 February"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:69
+msgid "Valentine's Day · 14 de fevereiro"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/content-none.php:3
 msgid "Nada encontrado"
