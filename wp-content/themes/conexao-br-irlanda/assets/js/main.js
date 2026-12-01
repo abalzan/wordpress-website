@@ -128,22 +128,50 @@
 	//     immediately (the same `(prefers-color-scheme: dark)` query the CSS
 	//     media query uses);
 	//   - a preference chosen in another tab is adopted.
-	// Storage keeps the existing `conexao-theme` key: 'light' | 'dark' |
-	// absent (= system). See docs/frontend.md § Dark Mode.
+	// Storage keeps the existing `conexao-theme` key and holds ONLY manual
+	// choices: 'light' | 'dark'. "System" is the ABSENCE of the key — it is
+	// never written — so an older explicit 'system' value (or any
+	// invalid/outdated string) is migrated away on read: that one key is
+	// removed and the visitor falls back to the OS preference. No other
+	// localStorage entry is ever touched. See docs/frontend.md § Dark Mode.
 	var THEME_KEY = 'conexao-theme';
 
+	// One runtime record for the whole page: a single MediaQueryList and the
+	// two listener references. Re-initialising the control must never stack a
+	// second OS listener (listeners accumulate per document, not per call).
+	var themeRuntime = {
+		initialised: false,
+		query: null,
+		onSystemChange: null,
+		onStorage: null
+	};
+
 	function themePreferenceQuery() {
-		return window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+		if (!themeRuntime.query && window.matchMedia) {
+			themeRuntime.query = window.matchMedia('(prefers-color-scheme: dark)');
+		}
+		return themeRuntime.query;
 	}
 
 	function readThemePreference() {
+		var stored = null;
 		try {
-			var stored = localStorage.getItem(THEME_KEY);
-			if (stored === 'light' || stored === 'dark') {
-				return stored;
-			}
+			stored = localStorage.getItem(THEME_KEY);
 		} catch (e) {
 			// Storage unavailable — fall through to system.
+			return 'system';
+		}
+		if (stored === 'light' || stored === 'dark') {
+			return stored;
+		}
+		// Only a stored non-manual value is touched: preserve every explicit
+		// choice, migrate 'system'/anything invalid to "no override".
+		if (stored !== null) {
+			try {
+				localStorage.removeItem(THEME_KEY);
+			} catch (e) {
+				// Nothing to migrate.
+			}
 		}
 		return 'system';
 	}
@@ -169,6 +197,11 @@
 		var toggle = document.querySelector('.theme-toggle');
 		var reset = document.querySelector('[data-theme-reset]');
 		if (!toggle && !reset) return;
+
+		// Idempotent: this initialiser owns document-level listeners (the OS
+		// media query and cross-tab storage), so a repeated call must not bind a
+		// second pair. The controls are already wired on the first pass.
+		if (themeRuntime.initialised) return;
 
 		// The attribute the pre-paint snippet wrote is the source of truth from
 		// here on; an absent/invalid value means system.
@@ -221,13 +254,17 @@
 		}
 
 		// Keep following the operating system while there is no manual choice.
+		// The listener pair is created once and its references are kept, so a
+		// re-initialisation can never stack a duplicate.
+		var onSystemChange = function() {
+			if (readThemePreference() === 'system') {
+				commit('system');
+			}
+		};
+		themeRuntime.onSystemChange = onSystemChange;
+
 		var query = themePreferenceQuery();
 		if (query) {
-			var onSystemChange = function() {
-				if (readThemePreference() === 'system') {
-					commit('system');
-				}
-			};
 			if (typeof query.addEventListener === 'function') {
 				query.addEventListener('change', onSystemChange);
 			} else if (typeof query.addListener === 'function') {
@@ -236,10 +273,14 @@
 		}
 
 		// Adopt a preference chosen in another tab/window.
-		window.addEventListener('storage', function(event) {
+		var onStorage = function(event) {
 			if (event.key !== null && event.key !== THEME_KEY) return;
 			commit(readThemePreference());
-		});
+		};
+		themeRuntime.onStorage = onStorage;
+		window.addEventListener('storage', onStorage);
+
+		themeRuntime.initialised = true;
 	}
 
 	// ===== Mobile Menu Toggle (Full-Screen) =====

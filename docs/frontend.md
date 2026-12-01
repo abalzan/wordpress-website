@@ -385,16 +385,26 @@ Three states, one engine:
 - **Resolution before paint** — the inline snippet in `header.php`'s `<head>`
   (the documented exception of `docs/engineering-standard.md` §2.2) runs before
   `wp_head()` prints any stylesheet, so the correct theme is the first painted
-  frame on every route. It writes `data-theme="light|dark"` (the resolved
-  theme — the only switch the CSS reads), `data-theme-preference="system|light|dark"`
-  (the visitor's choice) and `color-scheme`, and allowlists the stored value:
-  absence or an invalid value means `system`. Existing visitors' `light`/`dark`
+  frame on every route. Priority is exactly: an allowlisted stored `light`/`dark`
+  preference first, the OS preference otherwise. It writes `data-theme="light|dark"`
+  (the resolved theme — the only switch the CSS reads),
+  `data-theme-preference="system|light|dark"` (the visitor's choice) and
+  `color-scheme`. **Only `light` and `dark` are ever stored**: `system` is the
+  absence of the key, so an explicit stored `system` (an older build) or any
+  invalid value is migrated by removing that one key — a valid manual choice is
+  never overwritten, no preference is written during initialisation, and no
+  other `localStorage` entry is touched. Existing visitors' `light`/`dark`
   values from the previous two-state version keep working.
 - **OS preference** — `matchMedia('(prefers-color-scheme: dark)')`: in the
   snippet for the first paint, and in `main.js`, which subscribes to the query's
   `change` event and re-applies the theme live **while no manual preference
-  exists** — a manual choice always wins. A `storage` listener adopts a choice
-  made in another tab.
+  exists** — a manual choice always wins, and selecting `Usar tema do sistema`
+  re-arms the listener. A `storage` listener adopts a choice made in another tab.
+  Both listeners are registered exactly once: the media query is cached for the
+  page, both handlers are kept by reference, and `initThemeToggle()` is guarded
+  against re-entry, so navigation or a repeated initialisation cannot stack a
+  duplicate listener. `readThemePreference()` applies the same migration rule at
+  runtime.
 - **Manual override / reset** — the toggle writes `light`/`dark`;
   `Usar tema do sistema` removes the key and re-resolves from the OS
   immediately. The reset is always rendered (never JS-hidden) so the escape

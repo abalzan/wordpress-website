@@ -18,6 +18,9 @@
  *   3. drop the `matchMedia('(prefers-color-scheme: dark)')` OS listener, the
  *      allowlist that makes an invalid stored value fall back to "system", the
  *      system reset, or the legacy value compatibility;
+ *   3b. persist "system" as a theme value, migrate a stored non-manual value by
+ *      clearing unrelated storage, or let a repeated initialisation stack a
+ *      second OS listener;
  *   4. lose the CSS half of the feature: `color-scheme`, the
  *      `@media (prefers-color-scheme: dark)` baseline, or the CSS-only
  *      indicator that keeps the state word right on the first painted frame;
@@ -273,6 +276,72 @@ assert_true(
 assert_true(
 	false !== strpos( $editorial, '--ed-radius-pill' ) && false !== strpos( $editorial, 'rgba(255, 255, 255, 0.06)' ),
 	'the footer control reuses the editorial tokens (pill radius) and footer-local colours'
+);
+
+// --- H. System-first storage: absence is the only representation ----------
+test_section( 'H. "System" is the absence of the key; legacy values migrate safely' );
+
+// The pre-paint snippet must migrate a stored non-manual value (an older
+// explicit 'system', or garbage) by deleting THAT ONE KEY. It must never write
+// a preference during initialisation and never touch unrelated storage.
+assert_true(
+	false !== strpos( $snippet, '} else if (stored !== null)' ),
+	'the pre-paint snippet migrates a stored non-manual value instead of ignoring it'
+);
+assert_true(
+	false !== strpos( $snippet, "localStorage.removeItem('conexao-theme')" ),
+	'the snippet removes the legacy key so "system" becomes an absent preference'
+);
+assert_true(
+	false === strpos( $snippet, 'setItem' ),
+	'the snippet never writes a preference during initialisation'
+);
+assert_true(
+	false === strpos( $snippet, 'localStorage.clear' ),
+	'the snippet never clears unrelated localStorage data'
+);
+
+// The runtime controller applies the same rule on every read: a manual choice is
+// returned untouched, and only then is a non-manual value migrated away.
+$manual_return = strpos( $main_js, 'return stored;' );
+$migration     = strpos( $main_js, 'if (stored !== null)' );
+assert_true(
+	false !== $manual_return && false !== $migration && $manual_return < $migration,
+	'main.js returns a manual choice untouched and only then migrates a non-manual value'
+);
+assert_true(
+	false === strpos( $main_js, 'localStorage.clear' ),
+	'main.js never clears unrelated localStorage data'
+);
+
+// Listeners are created once: a cached MediaQueryList, kept references and a
+// re-entry guard, so navigation or a repeated initialisation cannot stack them.
+assert_true(
+	false !== strpos( $main_js, 'if (!themeRuntime.query && window.matchMedia)' ),
+	'the theme media query is cached (one MediaQueryList per page, not one per call)'
+);
+assert_true(
+	false !== strpos( $main_js, 'if (themeRuntime.initialised) return;' ),
+	'a re-entry guard stops initThemeToggle() from binding the listeners twice'
+);
+assert_true(
+	false !== strpos( $main_js, 'themeRuntime.onSystemChange = onSystemChange' )
+		&& false !== strpos( $main_js, 'themeRuntime.onStorage = onStorage' )
+		&& false !== strpos( $main_js, 'window.addEventListener(\'storage\', onStorage)' ),
+	'both document-level listeners are kept by reference (a named, single pair)'
+);
+assert_true(
+	1 === substr_count( $main_js, 'query.addEventListener(\'change\', onSystemChange)' ),
+	'exactly one OS change listener registration exists in the controller'
+);
+
+// Explicit manual choices are never converted to system during initialisation,
+// and nothing outside the theme key is ever removed.
+$theme_removals = substr_count( $main_js, 'localStorage.removeItem(THEME_KEY)' );
+$all_removals   = (int) preg_match_all( '/localStorage\.removeItem\(/', $main_js );
+assert_true(
+	$theme_removals >= 2 && $theme_removals === $all_removals,
+	'every localStorage removal in the controller targets the theme key only (reset + legacy migration)'
 );
 
 test_finish( 'theme-preference' );

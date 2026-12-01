@@ -767,9 +767,13 @@ footer toggle is a ≥40×40px target with a painted focus ring at every viewpor
 that exactly one `.theme-toggle` exists and none is in the header; and that both
 themes actually paint (computed body background, not just the attribute).
 
-The negative control loads the page with `conexao-theme=purple` and requires the
-site to fall back to `system` — never to write an unknown theme into
-`data-theme`. Its browserless halves are the blocking in-process suite
+The migration scenarios load the page with a pre-seeded key: a legacy explicit
+`conexao-theme=system` must become "no preference" (key removed, OS followed, in
+both OS schemes) and a valid manual `conexao-theme=dark` must win over OS light
+and never be overwritten. The negative control loads the page with
+`conexao-theme=purple` and requires the site to fall back to `system` — never to
+write an unknown theme into `data-theme` — and to migrate that value away. Its
+browserless halves are the blocking in-process suite
 `wp-content/themes/conexao-br-irlanda/tests/test-theme-preference.php` and the
 header-actions rows of `scripts/nav-regression-http-verify.py`.
 

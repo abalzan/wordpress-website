@@ -18,6 +18,10 @@ end in a real browser (Chromium via Playwright), on the local stack only:
   9. footer control at 1440/768/375-> one toggle, >=40px target, keyboard focus
                                       ring, both themes reachable;
  10. both themes on an archive route;
+ 11. a legacy stored 'system'     -> migrated to "no preference", follows the
+                                       OS, key removed;
+ 12. a stored manual choice       -> wins over the OS, never overwritten;
+
  negative control                  -> an invalid stored value falls back to
                                       system (never to an unstyled page).
 
@@ -316,6 +320,47 @@ def run(base_url, screenshots=None):
         check(
             "negative control: an invalid stored value falls back to system",
             st["theme"] == "dark" and st["preference"] == "system",
+            json.dumps(st),
+        )
+        check(
+            "negative control 2: the invalid value is migrated away (key removed)",
+            st["stored"] is None,
+            json.dumps(st),
+        )
+        ctx.close()
+
+        # --- 11. Legacy explicit 'system' migrates to "no preference" ------
+        # An older build could persist the word "system". It must not survive as
+        # an override: the key is removed and the OS preference is followed.
+        for os_scheme, expected in (("dark", "dark"), ("light", "light")):
+            ctx = browser.new_context(color_scheme=os_scheme)
+            page = ctx.new_page()
+            page.add_init_script("try { localStorage.setItem('conexao-theme', 'system'); } catch (e) {}")
+            page.goto(home, wait_until="load")
+            st = state(page)
+            check(
+                "11. legacy stored 'system' + OS %s -> follows the OS (%s), key removed"
+                % (os_scheme, expected),
+                st["theme"] == expected
+                and st["preference"] == "system"
+                and st["stored"] is None
+                and st["visibleState"] == ["Sistema"],
+                json.dumps(st),
+            )
+            ctx.close()
+
+        # --- 12. A manual choice is never converted to system on load ------
+        ctx = browser.new_context(color_scheme="light")
+        page = ctx.new_page()
+        page.add_init_script("try { localStorage.setItem('conexao-theme', 'dark'); } catch (e) {}")
+        page.goto(home, wait_until="load")
+        st = state(page)
+        check(
+            "12. a stored manual 'dark' wins over OS light and is not overwritten",
+            st["theme"] == "dark"
+            and st["preference"] == "dark"
+            and st["stored"] == "dark"
+            and st["visibleState"] == ["Escuro"],
             json.dumps(st),
         )
         ctx.close()
