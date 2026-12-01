@@ -2914,6 +2914,87 @@ textarea::placeholder {
   }
 }
 
+/* --- Homepage mobile events heading row.
+   Mirrors the desktop heading row (see §18, "Desktop editorial composition")
+   inside the homepage's one-column mobile stack: "Próximos eventos" on the
+   left, the existing "Ver todos os eventos" link on the right, one row,
+   vertically centred. Same technique as desktop — grid placement on the
+   column, never a markup move — so the anchor keeps its DOM position after the
+   agenda, its URL, label and aria-hidden arrow, and no second link exists.
+
+   Why the heading steps down from the 6vw mobile scale to 5vw here: one row
+   has to hold a 141px CTA (12px label + 14px arrow + 6px gap) beside the
+   heading. At 375–390px the 6vw heading renders 193–200px, so the row would
+   need 342–349px inside a 335–350px container. The 5vw scale keeps the
+   heading at 18–24px — still the section's own clamp family, still reaching
+   the unchanged 24px by 480px — and leaves 12px (360px), 21px (375px) and
+   32px (390px) of slack. At 320px the heading cell is only ~131px, so the
+   title wraps onto a second line inside its own cell: the controlled wrap the
+   brief asks for, with no clipped word and no overlap.
+
+   Spacing: the heading's own 20px bottom margin becomes the grid row gap
+   (20–26px, one definition for the heading→card offset), and the agenda loses
+   the 18px bottom margin it carried to separate itself from the CTA that used
+   to follow it, so the section no longer ends with dead space. */
+
+@media (max-width: 768px) {
+  .home .section--editorial .editorial-col--events,
+  .front-page .section--editorial .editorial-col--events {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(8px, 2.5vw, 16px);
+    row-gap: clamp(20px, 5vw, 26px);
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-head--events,
+  .front-page .section--editorial .editorial-col--events > .editorial-head--events {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .home .section--editorial .editorial-head--events .section-title,
+  .front-page .section--editorial .editorial-head--events .section-title {
+    font-size: clamp(1.125rem, 5vw, 1.5rem);
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-more,
+  .front-page .section--editorial .editorial-col--events > .editorial-more {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: end;
+    min-height: 44px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+    transition: color var(--ed-ease), border-color var(--ed-ease);
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-more:hover,
+  .front-page .section--editorial .editorial-col--events > .editorial-more:hover,
+  .home .section--editorial .editorial-col--events > .editorial-more:focus-visible,
+  .front-page .section--editorial .editorial-col--events > .editorial-more:focus-visible {
+    border-bottom-color: currentColor;
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-events,
+  .front-page .section--editorial .editorial-col--events > .editorial-events,
+  .home .section--editorial .editorial-col--events > .editorial-empty,
+  .front-page .section--editorial .editorial-col--events > .editorial-empty {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-events,
+  .front-page .section--editorial .editorial-col--events > .editorial-events {
+    gap: 12px;
+  }
+}
+
 /* ===== 19. REDUCED MOTION =====
    The editorial layer only animates colour, shadow and a 2% image scale, but
    a reader who asks for less motion gets none of it. */

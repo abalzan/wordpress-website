@@ -8,7 +8,7 @@
 get_header();
 
 // Get dynamic content or use defaults
-$hero_title    = get_theme_mod( 'conexao_hero_title', __( 'Informação, apoio e comunidade para a sua jornada na <span>Irlanda</span>', 'conexao-br-irlanda' ) );
+$hero_title    = get_theme_mod( 'conexao_hero_title', __( 'Tudo que o brasileiro precisa para viver melhor na <span>Irlanda</span>', 'conexao-br-irlanda' ) );
 $hero_subtitle = get_theme_mod( 'conexao_hero_subtitle', __( 'Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda.', 'conexao-br-irlanda' ) );
 // The hero background is a responsive <picture> element (see below) that
 // selects the correct asset based on viewport:

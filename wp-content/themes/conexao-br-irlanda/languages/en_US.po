@@ -2050,8 +2050,8 @@ msgstr "Close"
 
 # Editorial redesign (2026-11-29): homepage hero, editorial block, newsletter, footer.
 #: wp-content/themes/conexao-br-irlanda
-msgid "Informação, apoio e comunidade para a sua jornada na <span>Irlanda</span>"
-msgstr "Information, support and community for your journey in <span>Ireland</span>"
+msgid "Tudo que o brasileiro precisa para viver melhor na <span>Irlanda</span>"
+msgstr "Everything the Brazilian needs to live better in <span>Ireland</span>"
 
 #: wp-content/themes/conexao-br-irlanda
 msgid "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda."

@@ -4,7 +4,8 @@
  *
  * Pins the homepage-only markup and mobile cascade correction for the Blog,
  * Oportunidades and Eventos headers. Desktop events markup retains one heading
- * and its existing after-list CTA.
+ * and its existing after-list CTA; the mobile events heading row is CSS
+ * placement only (tests/test-homepage-mobile-events-heading-row.php).
  *
  * @package conexao-br-irlanda
  */

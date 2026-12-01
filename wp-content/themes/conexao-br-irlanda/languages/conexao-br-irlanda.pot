@@ -219,7 +219,7 @@ msgid "Cookies"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/front-page.php:11
 msgid ""
-"Informação, apoio e comunidade para a sua jornada na <span>Irlanda</span>"
+"Tudo que o brasileiro precisa para viver melhor na <span>Irlanda</span>"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/front-page.php:12
 msgid ""

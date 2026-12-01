@@ -1983,8 +1983,8 @@ msgstr "até %1$d %2$s"
 
 # Editorial redesign (2026-11-29): homepage hero, editorial block, newsletter, footer.
 #: wp-content/themes/conexao-br-irlanda
-msgid "Informação, apoio e comunidade para a sua jornada na <span>Irlanda</span>"
-msgstr "Informação, apoio e comunidade para a sua jornada na <span>Irlanda</span>"
+msgid "Tudo que o brasileiro precisa para viver melhor na <span>Irlanda</span>"
+msgstr "Tudo que o brasileiro precisa para viver melhor na <span>Irlanda</span>"
 
 #: wp-content/themes/conexao-br-irlanda
 msgid "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda."

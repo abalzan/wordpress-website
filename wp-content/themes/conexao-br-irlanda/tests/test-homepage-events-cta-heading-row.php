@@ -6,12 +6,14 @@
  * "Próximos eventos" heading (heading left, link right) and rebalances the
  * three editorial columns. Both are CSS-only: the WordPress markup, the anchor
  * and the anchor's position in the DOM are untouched, which is what keeps the
- * tablet/mobile column rendering the link after the agenda list.
+ * tablet column rendering the link after the agenda list (the mobile column
+ * lifts the same anchor into the heading row through
+ * tests/test-homepage-mobile-events-heading-row.php).
  *
  * This suite pins that split so a future edit cannot:
  *
  *   1. duplicate the CTA, or move it in the markup (which would silently move
- *      it above the cards on mobile/tablet);
+ *      it above the cards on tablet);
  *   2. drop the language-aware URL or the decorative arrow attributes;
  *   3. delete or un-scope the desktop composition rules, so the desktop
  *      heading row silently disappears;
@@ -56,7 +58,7 @@ $events_cta_position  = strpos( $front_page, 'class="editorial-more"' );
 
 assert_true(
 	false !== $events_list_end && false !== $events_cta_position && $events_list_end < $events_cta_position,
-	'the CTA still follows the agenda list in the DOM, so mobile/tablet keep it under the cards'
+	'the CTA still follows the agenda list in the DOM, so tablet keeps it under the cards and mobile lifts it by CSS only'
 );
 
 assert_true(
