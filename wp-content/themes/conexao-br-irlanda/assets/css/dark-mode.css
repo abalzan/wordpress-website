@@ -707,7 +707,6 @@
 [data-theme="dark"] .card-cta,
 [data-theme="dark"] .event-card-cta,
 [data-theme="dark"] .course-card-cta,
-[data-theme="dark"] .provider-card-cta,
 [data-theme="dark"] .leisure-card-cta {
   background: var(--color-primary-50);
   /* Green text on the dark primary-50 tint: var(--color-primary) resolves to
@@ -718,9 +717,23 @@
 [data-theme="dark"] .card-cta:hover,
 [data-theme="dark"] .event-card-cta:hover,
 [data-theme="dark"] .course-card-cta:hover,
-[data-theme="dark"] .provider-card-cta:hover,
 [data-theme="dark"] .leisure-card-cta:hover {
   background: var(--color-primary);
+  color: var(--conexao-white);
+}
+
+/* The Cursos provider CTA is a TEXT action in the card footer, not a filled
+   button (see main.css), so dark mode keeps it transparent and only has to
+   supply the dark-adjusted green text colour: var(--color-primary) resolves to
+   #0e6b3a here (2.27:1 — fail), --conexao-primary-text is #3ab875 (5.94:1). */
+[data-theme="dark"] .provider-card-cta {
+  background: transparent;
+  color: var(--conexao-primary-text);
+}
+
+[data-theme="dark"] .provider-card:hover .provider-card-cta,
+[data-theme="dark"] .provider-card-link:focus-visible .provider-card-cta {
+  background: transparent;
   color: var(--conexao-white);
 }
 
@@ -946,8 +959,12 @@
 }
 
 /* ===== 13. COURSES ===== */
+/* The logo plate stays a LIGHT plate in dark mode. Brand logos are authored
+   against white (Skillnet's and the ETB crest's own backgrounds, and the
+   placeholder's green/orange mark), so a dark plate would hide or wash out
+   real logos. --conexao-white is deliberately NOT re-pointed in dark mode. */
 [data-theme="dark"] .provider-card-logo {
-  background: var(--color-surface-muted);
+  background: var(--conexao-white);
   border-bottom-color: var(--color-border);
 }
 

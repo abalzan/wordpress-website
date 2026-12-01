@@ -1,0 +1,30 @@
+{
+  "/eventos/": {
+    "grid": "394.656px 394.672px 394.656px",
+    "gap": "28px",
+    "cards": 10,
+    "firstCardClass": "event-card post-4169 event type-event status-publish hentry conexao_county-laois",
+    "radius": "20px"
+  },
+  "/guias/": {
+    "grid": "394.656px 394.672px 394.656px",
+    "gap": "28px",
+    "cards": 10,
+    "firstCardClass": "archive-card post-165 guide type-guide status-publish hentry conexao_category-documentos conexao_category-trabalho",
+    "radius": "14px"
+  },
+  "/blog/": {
+    "grid": "394.656px 394.672px 394.656px",
+    "gap": "28px",
+    "cards": 10,
+    "firstCardClass": "archive-card post-167 post type-post status-publish format-standard hentry category-comunidade",
+    "radius": "14px"
+  },
+  "/lazer/": {
+    "grid": "394.656px 394.672px 394.656px",
+    "gap": "28px",
+    "cards": 10,
+    "firstCardClass": "leisure-card post-153 leisure type-leisure status-publish hentry conexao_category-natureza conexao_county-wicklow",
+    "radius": "20px"
+  }
+}

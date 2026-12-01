@@ -5026,6 +5026,7 @@ input[type="button"] {
   .quick-access-card:hover,
   .event-card:hover,
   .event-preview:hover,
+  .provider-card:hover,
   .news-card:hover,
   .business-card:hover,
   .sponsor-tile:hover,
@@ -6038,40 +6039,96 @@ input[type="button"] {
   margin-bottom: 28px;
 }
 
+/* Legacy auto-fill grid (unused by the Cursos archive, which renders through
+   the shared .events-grid — see the scoped rules below). Kept untouched. */
 .provider-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
 }
 
-.provider-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  transition: all var(--transition);
-  overflow: hidden;
-  height: 100%;
+/* --- Cursos archive grid (scoped) ---
+   The Cursos archive reuses the shared .events-grid wrapper, so its column
+   contract is stated HERE, scoped under .courses-page, instead of editing
+   .events-grid itself — /eventos/, /guias/, /blog/ and /lazer/ keep their own
+   grids. 3-up desktop, 2-up tablet, 1-up mobile, using the documented 1199px
+   (archive-grid) and 768px (mobile) thresholds. minmax(0, 1fr) keeps a long
+   unbroken word from widening a column and forcing horizontal scroll. */
+.courses-page .events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 28px);
+  align-items: stretch;
 }
 
-.provider-card:hover {
+@media (max-width: 1199px) {
+  .courses-page .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .courses-page .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* --- Provider card ---
+   One anatomy for every card: logo plate → category → title → description →
+   footer (location + CTA). Same "border, no shadow" resting surface as
+   .event-card / .archive-card (UI audit T1.7), with a restrained hover.
+
+   The card is the flex column and the link fills it, so the body's
+   margin-top:auto footer never depends on how long the description is. */
+.provider-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  /* Same corner as the sibling .events-grid archive card (.events-page
+     .event-card) and .leisure-card — the Cursos grid shares their wrapper, so
+     it shares their radius rather than introducing a third value. */
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  overflow: hidden;
+  height: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.provider-card:hover,
+.provider-card:focus-within {
   border-color: var(--color-primary);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .provider-card-link {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  min-width: 0;
   height: 100%;
   text-decoration: none;
   color: inherit;
 }
 
+.provider-card-link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+
+/* Logo plate: a fixed height for EVERY card, so categories and titles start at
+   the same y even when logos have different aspect ratios. The image is
+   contained (never cover), centred, and capped to the plate's content box —
+   it can be scaled down but is never cropped, stretched or distorted. */
 .provider-card-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 140px;
+  flex: 0 0 auto;
+  height: 150px;
   padding: var(--space-5);
   background: var(--color-surface-muted);
   border-bottom: 1px solid var(--color-border);
@@ -6079,64 +6136,99 @@ input[type="button"] {
 }
 
 .provider-card-logo-img {
-  max-width: 100%;
-  max-height: 100px;
+  display: block;
   width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
+  object-position: center;
 }
 
+/* The placeholder is the same kind of mark as a real logo: it inherits the
+   plate background instead of painting its own (see the asset, which carries
+   no opaque backing rectangle) and is held a touch quieter. */
 .provider-card-logo-img--fallback {
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .provider-card-body {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  flex: 1;
+  gap: var(--space-3);
+  min-width: 0;
   padding: var(--space-5);
 }
 
 .provider-card-category {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
   align-self: flex-start;
+  max-width: 100%;
+  gap: var(--space-1);
   background: var(--color-primary-50);
   color: var(--color-primary);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
   font-weight: 600;
+  line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  margin-bottom: var(--space-2);
+  overflow-wrap: break-word;
 }
 
 /* Type comes from the shared card-title rule in design-system.css: the 700
-   weight declared here was the third card-title treatment (UI audit T1.4). */
+   weight declared here was the third card-title treatment (UI audit T1.4).
+
+   min-height reserves a consistent TWO-LINE title area (2 × the shared 1.3
+   line-height = 2.6em), so a one-line and a two-line provider name put the
+   description at the same position. The title itself is never clamped: a
+   provider name is identity and must never be visually cut. */
 .provider-card-title {
-  margin-bottom: var(--space-2);
+  margin: 0;
+  min-height: 2.6em;
+  overflow-wrap: break-word;
 }
 
 .provider-card-link:hover .provider-card-title {
   color: var(--color-primary);
 }
 
+/* Description: a real paragraph, --text-sm, clamped to three lines. The full
+   text stays in the DOM (and in the card's accessible name), so the clamp is
+   purely visual — nothing is removed from the markup. */
 .provider-card-excerpt {
+  margin: 0;
   font-size: var(--text-sm);
+  line-height: 1.6;
   color: var(--color-text-secondary);
-  line-height: 1.5;
-  margin: 0 0 var(--space-3);
-  flex: 1;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
 
+/* Bottom row: location on the left, CTA on the right, separated from the
+   description by a hairline. margin-top:auto pins it to the card bottom, so
+   every CTA in a row sits at the same height. */
+.provider-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  min-width: 0;
+}
+
 .provider-card-meta {
-  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  min-width: 0;
 }
 
 .provider-card-detail {
@@ -6145,6 +6237,7 @@ input[type="button"] {
   gap: var(--space-1);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+  overflow-wrap: break-word;
 }
 
 .provider-card-detail svg {
@@ -6152,26 +6245,33 @@ input[type="button"] {
   color: var(--color-primary);
 }
 
+/* The CTA is the card's one action, so it is a brand-green text action inside
+   the footer row (not a second filled button competing with the whole-card
+   link). It keeps the 44px target floor and never shrinks below its label. */
 .provider-card-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
   gap: var(--space-1);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
-  background: var(--color-primary-50);
-  color: var(--color-primary);
+  margin-left: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--conexao-primary-text, var(--color-primary));
   font-weight: 600;
   font-size: var(--text-sm);
   text-decoration: none;
-  transition: background var(--transition), color var(--transition);
-  align-self: flex-start;
-  margin-top: auto;
+  white-space: nowrap;
   min-height: 44px;
+  transition: color var(--transition);
 }
 
-.provider-card-cta:hover {
-  background: var(--color-primary);
-  color: var(--conexao-white);
+.provider-card:hover .provider-card-cta,
+.provider-card-link:focus-visible .provider-card-cta {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .provider-card-cta svg {

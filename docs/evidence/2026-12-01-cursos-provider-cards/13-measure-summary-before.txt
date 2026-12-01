@@ -1,0 +1,180 @@
+
+== light-320 == theme=light cards=8 sw/cw=320/320 grid=280px
+   heights: [493, 516, 520, 547]
+   cta bottoms: [1004, 1542, 2107, 2646, 3211, 3722, 4233, 4767]
+   title tops: [710, 1248, 1787, 2352, 2890, 3455, 3966, 4477]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(278, 140)]
+
+== dark-320 == theme=dark cards=8 sw/cw=320/320 grid=280px
+   heights: [493, 516, 520, 547]
+   cta bottoms: [1004, 1542, 2107, 2646, 3211, 3722, 4233, 4767]
+   title tops: [710, 1248, 1787, 2352, 2890, 3455, 3966, 4477]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(278, 140)]
+
+== light-360 == theme=light cards=8 sw/cw=360/360 grid=320px
+   heights: [466, 489, 493, 520]
+   cta bottoms: [977, 1461, 1972, 2510, 3021, 3504, 4015, 4522]
+   title tops: [710, 1221, 1705, 2216, 2754, 3265, 3749, 4260]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(318, 140)]
+
+== dark-360 == theme=dark cards=8 sw/cw=360/360 grid=320px
+   heights: [466, 489, 493, 520]
+   cta bottoms: [977, 1461, 1972, 2510, 3021, 3504, 4015, 4522]
+   title tops: [710, 1221, 1705, 2216, 2754, 3265, 3749, 4260]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(318, 140)]
+
+== light-375 == theme=light cards=8 sw/cw=375/375 grid=335px
+   heights: [466, 489, 493, 520]
+   cta bottoms: [977, 1461, 1972, 2510, 3021, 3504, 4015, 4522]
+   title tops: [710, 1221, 1705, 2216, 2754, 3265, 3749, 4260]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(333, 140)]
+
+== dark-375 == theme=dark cards=8 sw/cw=375/375 grid=335px
+   heights: [466, 489, 493, 520]
+   cta bottoms: [977, 1461, 1972, 2510, 3021, 3504, 4015, 4522]
+   title tops: [710, 1221, 1705, 2216, 2754, 3265, 3749, 4260]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(333, 140)]
+
+== light-390 == theme=light cards=8 sw/cw=390/390 grid=350px
+   heights: [466, 489, 493]
+   cta bottoms: [949, 1433, 1943, 2454, 2965, 3449, 3960, 4467]
+   title tops: [682, 1193, 1677, 2188, 2699, 3210, 3693, 4204]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(348, 140)]
+
+== dark-390 == theme=dark cards=8 sw/cw=390/390 grid=350px
+   heights: [466, 489, 493]
+   cta bottoms: [949, 1433, 1943, 2454, 2965, 3449, 3960, 4467]
+   title tops: [682, 1193, 1677, 2188, 2699, 3210, 3693, 4204]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(348, 140)]
+
+== light-430 == theme=light cards=8 sw/cw=430/430 grid=390px
+   heights: [462, 466, 493]
+   cta bottoms: [884, 1368, 1879, 2362, 2846, 3330, 3813, 4293]
+   title tops: [645, 1128, 1612, 2123, 2607, 3090, 3574, 4058]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(388, 140)]
+
+== dark-430 == theme=dark cards=8 sw/cw=430/430 grid=390px
+   heights: [462, 466, 493]
+   cta bottoms: [884, 1368, 1879, 2362, 2846, 3330, 3813, 4293]
+   title tops: [645, 1128, 1612, 2123, 2607, 3090, 3574, 4058]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(388, 140)]
+
+== light-768 == theme=light cards=8 sw/cw=768/768 grid=728px
+   heights: [411]
+   cta bottoms: [768, 1197, 1627, 2056, 2485, 2915, 3344, 3773]
+   title tops: [583, 1012, 1442, 1871, 2300, 2730, 3159, 3588]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(726, 140)]
+
+== dark-768 == theme=dark cards=8 sw/cw=768/768 grid=728px
+   heights: [411]
+   cta bottoms: [768, 1197, 1627, 2056, 2485, 2915, 3344, 3773]
+   title tops: [583, 1012, 1442, 1871, 2300, 2730, 3159, 3588]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(726, 140)]
+
+== light-1024 == theme=light cards=8 sw/cw=1024/1024 grid=976px
+   heights: [411]
+   cta bottoms: [791, 1223, 1655, 2087, 2519, 2950, 3382, 3814]
+   title tops: [606, 1038, 1470, 1902, 2334, 2765, 3197, 3629]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(974, 140)]
+
+== dark-1024 == theme=dark cards=8 sw/cw=1024/1024 grid=976px
+   heights: [411]
+   cta bottoms: [791, 1223, 1655, 2087, 2519, 2950, 3382, 3814]
+   title tops: [606, 1038, 1470, 1902, 2334, 2765, 3197, 3629]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(974, 140)]
+
+== light-1280 == theme=light cards=8 sw/cw=1280/1280 grid=603.203px 603.203px
+   heights: [411, 439]
+   cta bottoms: [858, 1322, 1786, 2223]
+   title tops: [646, 1110, 1574, 2038]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(601, 140)]
+
+== dark-1280 == theme=dark cards=8 sw/cw=1280/1280 grid=603.203px 603.203px
+   heights: [411, 439]
+   cta bottoms: [858, 1322, 1786, 2223]
+   title tops: [646, 1110, 1574, 2038]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(601, 140)]
+
+== light-1440 == theme=light cards=8 sw/cw=1440/1440 grid=606px 606px
+   heights: [411, 439]
+   cta bottoms: [861, 1328, 1794, 2233]
+   title tops: [649, 1115, 1582, 2048]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(604, 140)]
+
+== dark-1440 == theme=dark cards=8 sw/cw=1440/1440 grid=606px 606px
+   heights: [411, 439]
+   cta bottoms: [861, 1328, 1794, 2233]
+   title tops: [649, 1115, 1582, 2048]
+   desc tops: []
+   desc parents: ['TEXT_NODE_AFTER_h2']
+   empty p: [1] breaks: [0]
+   img boxes: [(100, 100), (178, 100), (190, 100)]
+   logo boxes: [(604, 140)]

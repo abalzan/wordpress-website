@@ -368,6 +368,45 @@ Implemented in `template-parts/event-card.php`, `assets/css/main.css`, `assets/c
 
 No query, recurrence-calculation, timezone, caching, filtering or pagination behaviour changes — presentation only.
 
+### Course-provider card (Cursos archive, 2026-12-01)
+
+Implemented in `template-parts/provider-card.php`, `assets/css/main.css` and
+`assets/css/dark-mode.css`. The contract:
+
+1. **Anatomy.** `.provider-card` is a flex column, `.provider-card-link` fills
+   it, and `.provider-card-body` is a flex column (`gap: var(--space-3)`) that
+   holds `.provider-card-category` → `.provider-card-title` →
+   `.provider-card-excerpt` → `.provider-card-footer` (which wraps
+   `.provider-card-meta` and `.provider-card-cta`). The footer is
+   `margin-top: auto` behind a hairline, so location and CTA share one baseline
+   in every card of a row — no fixed heights, no absolute positioning.
+2. **Logo plate.** `.provider-card-logo` has ONE fixed height (150px) and
+   centres its image; `.provider-card-logo-img` is `object-fit: contain` with
+   `max-width/max-height: 100%`, so a 12:1 wordmark, a square icon and the
+   placeholder all fit without cropping, stretching or changing the card
+   geometry. Light mode uses `--color-surface-muted`; **dark mode deliberately
+   keeps a light (`--conexao-white`) plate**, because brand logos are authored
+   against white and would otherwise disappear on a dark plate. The placeholder
+   SVG paints no background of its own, so it reads exactly like a real logo in
+   both themes.
+3. **Title.** Shared `.card-title` type from `design-system.css`; `min-height:
+   2.6em` reserves a two-line area (2 × the shared 1.3 line-height) so a
+   one-line and a two-line provider name put the description at the same
+   position. The title is never clamped — a provider name is identity.
+4. **Description.** Exactly one `<p class="provider-card-excerpt">`,
+   `var(--text-sm)`, `line-clamp: 3`, rendered **only when non-empty** (never an
+   empty paragraph). The untruncated text stays in the DOM.
+5. **Grid.** Scoped `.courses-page .events-grid`: 3 columns at ≥1200px,
+   2 columns at ≤1199px, 1 column at ≤768px, every column `minmax(0, 1fr)` so no
+   card can be widened by a long word. The global `.events-grid` is untouched,
+   so `/eventos/`, `/guias/`, `/blog/` and `/lazer/` keep their own grids.
+6. **Regression note (do not "tidy" this line).** The heading's closing tag must
+   be emitted **with** its `>`. A `</h2` without `>` makes the browser absorb
+   the following `<p class="provider-card-excerpt">` as attributes of the end
+   tag: the description paragraph never enters the DOM (its text becomes a bare
+   node after the heading) and the orphaned `</p>` adds an empty paragraph to
+   every card. Gated by `tests/test-course-provider-card-structure.php`.
+
 ## Dark Mode
 
 Three states, one engine:

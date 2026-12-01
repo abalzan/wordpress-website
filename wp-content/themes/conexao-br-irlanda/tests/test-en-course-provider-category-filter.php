@@ -259,6 +259,14 @@ $temp_id = wp_insert_post(
 		'post_status'  => 'publish',
 		'post_title'   => 'STAGE 9 Temporary Provider',
 		'post_content' => '',
+		// The provider card renders its description paragraph only when the
+		// provider HAS a description (an empty <p> is never emitted), so this
+		// fixture carries one: "the description block is still rendered" is
+		// otherwise asserted against a card that legitimately has no
+		// description. Before the 2026-12-01 card fix the assertion passed on
+		// the raw class string even though the browser discarded the paragraph
+		// (the unclosed </h2 swallowed its opening tag).
+		'post_excerpt' => 'Descrição temporária do provedor STAGE 9, usada para verificar que o bloco de descrição do cartão continua sendo renderizado.',
 		'post_name'    => 'stage9-temp-provider',
 		'lang'         => $default_lang,
 	),

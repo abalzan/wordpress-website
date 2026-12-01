@@ -1,0 +1,10 @@
+# Failure proof: the permanent gate fails when the heading close tag loses its >
+# Procedure: remove the trailing > from the </h2> emission, run the suite, restore the file.
+
+  FAIL: the card title is a closed <hN class="provider-card-title">…</hN> element
+  FAIL: no heading end tag is followed by another tag without its ">" (the defect that ate the description paragraph)
+  FAIL: the parsed DOM contains exactly one description paragraph
+  FAIL: the description paragraph is non-empty in the parsed DOM
+course-provider-card-structure: 29 passed, 4 failed
+--- restored; suite re-run:
+course-provider-card-structure: 33 passed, 0 failed
