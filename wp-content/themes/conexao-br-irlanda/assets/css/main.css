@@ -6677,6 +6677,38 @@ input[type="button"] {
   line-height: 1.2;
 }
 
+/* --- Band grid columns (scoped — the same contract as the directory) ---
+   The band reuses the shared `.events-grid` wrapper, and editorial.css
+   (loaded after this file) declares that wrapper as two columns — one
+   below 1024px — so the three resources rendered 2-up on desktop and
+   1-up across the whole tablet range. The section states its own column
+   contract here, scoped under .empregos-job-resources: 3-up desktop,
+   2-up at ≤1199px, 1-up at ≤768px, `minmax(0, 1fr)` tracks and the same
+   clamp gap as the "Oportunidades de emprego" directory below, so the two
+   grids on /empregos/ read as one system. (0,2,0) beats editorial.css's
+   `.events-grid` without `!important`, exactly like the directory rule.
+   The global `.events-grid` and the homepage preview (`.jobs-home-grid`,
+   a different container scope) are untouched. */
+.empregos-job-resources .events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 28px);
+  align-items: stretch;
+}
+
+@media (max-width: 1199px) {
+  .empregos-job-resources .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .empregos-job-resources .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
 /* Cards stretch to equal height so the CTA rows align across the row. */
 .empregos-job-resources .event-card {
   display: flex;
@@ -6821,8 +6853,45 @@ input[type="button"] {
    descriptions, missing rows) are absorbed by the flexible space between
    the details and the CTA — no reserved or fixed block heights, no
    JavaScript height calculations. */
-.empregos-opportunities-grid {
+
+/* --- Directory grid columns (scoped to the Jobs landing) ---
+   /empregos/ is a STATIC page template (page-empregos.php), so it carries
+   none of the archive scope classes (.events-page / .courses-page /
+   .leisure-page). Its grid therefore states its own column contract HERE,
+   scoped under .empregos-opportunities — never by editing the shared
+   `.events-grid` rule: editorial.css loads AFTER this file and declares
+   two columns for that wrapper, and /eventos/, /guias/, /blog/ and
+   /lazer/ still depend on it unchanged.
+
+   Cascade note: `.empregos-opportunities .events-grid` is (0,2,0), so it
+   wins over editorial.css's `.events-grid` (0,1,0) and its 1024px
+   single-column collapse without any `!important` — exactly how
+   `.courses-page .events-grid` above is scoped. No fixed widths, so the
+   three tracks share whatever content width the container gives them.
+
+   Columns: 3-up desktop, 2-up at ≤1199px, 1-up at ≤768px — the documented
+   archive thresholds (docs/frontend.md: the 1199px intermediate range and
+   the 768px mobile-to-tablet transition, where archive grids are already
+   single column). `minmax(0, 1fr)` keeps a long, unbroken agency name from
+   widening a track and forcing horizontal scroll. */
+.empregos-opportunities .events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 28px);
   align-items: stretch;
+}
+
+@media (max-width: 1199px) {
+  .empregos-opportunities .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .empregos-opportunities .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
 }
 
 .empregos-opportunities .event-card {

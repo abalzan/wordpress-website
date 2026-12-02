@@ -423,6 +423,35 @@ Implemented in `template-parts/provider-card.php`, `assets/css/main.css` and
    node after the heading) and the orphaned `</p>` adds an empty paragraph to
    every card. Gated by `tests/test-course-provider-card-structure.php`.
 
+### Jobs landing grids (`/empregos/`)
+
+The same "scope it, never edit the shared rule" discipline applies to the Jobs
+landing, which is a **static page** (`page-empregos.php`) and therefore carries
+none of the archive scope classes `archive.php` adds. Both of its card grids
+reuse the shared `.events-grid` wrapper, and `editorial.css` — which loads after
+`main.css` — declares that wrapper as two columns (one below 1024px). Without a
+scoped rule of their own they rendered 2-up (or 1-up) on desktop:
+
+| Grid | Markup | Own scope |
+|---|---|---|
+| Unified "Oportunidades de emprego" directory | `.events-grid empregos-opportunities-grid` — `template-parts/employment-opportunities.php` | `.empregos-opportunities` |
+| "Onde procurar emprego" resource band | `.events-grid empregos-job-resources-grid` — `template-parts/job-resources.php` | `.empregos-job-resources` |
+
+Each contract lives in `main.css` under its section scope
+(`.empregos-opportunities .events-grid`, `.empregos-job-resources .events-grid`)
+and they are identical on purpose: 3 columns at ≥1200px, 2 at ≤1199px, 1 at
+≤768px (the documented thresholds above), `gap: clamp(20px, 2vw, 28px)` (20px on
+mobile), every track `minmax(0, 1fr)`, `align-items: stretch` for common row
+heights. At 1440px both grids compute the same 395px track and 28px gap, so the
+two sections read as one system. Each selector is (0,2,0), so it wins over
+`editorial.css` without `!important`.
+
+Scope boundaries that must hold: the global `.events-grid` (both files), the
+homepage's compact preview (`.jobs-home-grid`, a different container scope) and
+the two `/empregos/` scopes themselves are independent — neither /empregos/ rule
+can reach the other section or the homepage. Gated by
+`tests/test-empregos-opportunities-grid.php`.
+
 ## Dark Mode
 
 Three states, one engine:

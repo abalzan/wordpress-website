@@ -1,0 +1,1614 @@
+{
+  "label": "after",
+  "baseUrl": "http://localhost:8080",
+  "capturedAt": "2026-12-02T09:12:07+00:00",
+  "viewports": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1200,
+    1280,
+    1440
+  ],
+  "routes": {
+    "/empregos/": {
+      "path": "/empregos/",
+      "widths": {
+        "320": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "280px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 280,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              280
+            ],
+            "minCardWidth": 280,
+            "maxCardWidth": 280,
+            "rowHeights": [
+              342,
+              341,
+              320
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "280px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 280,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              280
+            ],
+            "minCardWidth": 280,
+            "maxCardWidth": 280,
+            "rowHeights": [
+              340,
+              361,
+              361
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 320,
+            "bodyScrollWidth": 320,
+            "clientWidth": 320,
+            "innerWidth": 320
+          },
+          "horizontalScroll": false
+        },
+        "360": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "320px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 320,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              320
+            ],
+            "minCardWidth": 320,
+            "maxCardWidth": 320,
+            "rowHeights": [
+              342,
+              320,
+              320
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "320px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 320,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              320
+            ],
+            "minCardWidth": 320,
+            "maxCardWidth": 320,
+            "rowHeights": [
+              362,
+              362,
+              383
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 360,
+            "bodyScrollWidth": 360,
+            "clientWidth": 360,
+            "innerWidth": 360
+          },
+          "horizontalScroll": false
+        },
+        "390": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 350,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              350
+            ],
+            "minCardWidth": 350,
+            "maxCardWidth": 350,
+            "rowHeights": [
+              342,
+              320,
+              320
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 350,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              350
+            ],
+            "minCardWidth": 350,
+            "maxCardWidth": 350,
+            "rowHeights": [
+              379,
+              379,
+              379
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "clientWidth": 390,
+            "innerWidth": 390
+          },
+          "horizontalScroll": false
+        },
+        "430": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "390px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 390,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              390
+            ],
+            "minCardWidth": 390,
+            "maxCardWidth": 390,
+            "rowHeights": [
+              342,
+              320,
+              320
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "390px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 390,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              390
+            ],
+            "minCardWidth": 390,
+            "maxCardWidth": 390,
+            "rowHeights": [
+              402,
+              402,
+              402
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 430,
+            "bodyScrollWidth": 430,
+            "clientWidth": 430,
+            "innerWidth": 430
+          },
+          "horizontalScroll": false
+        },
+        "768": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 728,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              728
+            ],
+            "minCardWidth": 728,
+            "maxCardWidth": 728,
+            "rowHeights": [
+              321,
+              299,
+              299
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 728,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              728
+            ],
+            "minCardWidth": 728,
+            "maxCardWidth": 728,
+            "rowHeights": [
+              571,
+              571,
+              571
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 768,
+            "bodyScrollWidth": 768,
+            "clientWidth": 768,
+            "innerWidth": 768
+          },
+          "horizontalScroll": false
+        },
+        "1024": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "477.766px 477.766px",
+            "columnCount": 2,
+            "columnGap": "20.48px",
+            "rowGap": "20.48px",
+            "gridWidth": 976,
+            "cardCount": 24,
+            "rowCount": 12,
+            "firstRowCards": 2,
+            "firstRowWidths": [
+              478
+            ],
+            "minCardWidth": 478,
+            "maxCardWidth": 478,
+            "rowHeights": [
+              317,
+              316,
+              316
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "976px",
+            "columnCount": 1,
+            "columnGap": "20.48px",
+            "rowGap": "20.48px",
+            "gridWidth": 976,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              976
+            ],
+            "minCardWidth": 976,
+            "maxCardWidth": 976,
+            "rowHeights": [
+              706,
+              706,
+              706
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 1024,
+            "bodyScrollWidth": 1024,
+            "clientWidth": 1024,
+            "innerWidth": 1024
+          },
+          "horizontalScroll": false
+        },
+        "1200": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "368px 368px 368px",
+            "columnCount": 3,
+            "columnGap": "24px",
+            "rowGap": "24px",
+            "gridWidth": 1152,
+            "cardCount": 24,
+            "rowCount": 8,
+            "firstRowCards": 3,
+            "firstRowWidths": [
+              368
+            ],
+            "minCardWidth": 368,
+            "maxCardWidth": 368,
+            "rowHeights": [
+              338,
+              337,
+              338
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "564px 564px",
+            "columnCount": 2,
+            "columnGap": "24px",
+            "rowGap": "24px",
+            "gridWidth": 1152,
+            "cardCount": 3,
+            "rowCount": 2,
+            "firstRowCards": 2,
+            "firstRowWidths": [
+              564
+            ],
+            "minCardWidth": 564,
+            "maxCardWidth": 564,
+            "rowHeights": [
+              475,
+              496
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 1200,
+            "bodyScrollWidth": 1200,
+            "clientWidth": 1200,
+            "innerWidth": 1200
+          },
+          "horizontalScroll": false
+        },
+        "1280": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "393.594px 393.609px 393.594px",
+            "columnCount": 3,
+            "columnGap": "25.6px",
+            "rowGap": "25.6px",
+            "gridWidth": 1232,
+            "cardCount": 24,
+            "rowCount": 8,
+            "firstRowCards": 3,
+            "firstRowWidths": [
+              394
+            ],
+            "minCardWidth": 394,
+            "maxCardWidth": 394,
+            "rowHeights": [
+              338,
+              316,
+              338
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "603.203px 603.203px",
+            "columnCount": 2,
+            "columnGap": "25.6px",
+            "rowGap": "25.6px",
+            "gridWidth": 1232,
+            "cardCount": 3,
+            "rowCount": 2,
+            "firstRowCards": 2,
+            "firstRowWidths": [
+              603
+            ],
+            "minCardWidth": 603,
+            "maxCardWidth": 603,
+            "rowHeights": [
+              497,
+              518
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 1280,
+            "bodyScrollWidth": 1280,
+            "clientWidth": 1280,
+            "innerWidth": 1280
+          },
+          "horizontalScroll": false
+        },
+        "1440": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "394.656px 394.672px 394.656px",
+            "columnCount": 3,
+            "columnGap": "28px",
+            "rowGap": "28px",
+            "gridWidth": 1240,
+            "cardCount": 24,
+            "rowCount": 8,
+            "firstRowCards": 3,
+            "firstRowWidths": [
+              395
+            ],
+            "minCardWidth": 395,
+            "maxCardWidth": 395,
+            "rowHeights": [
+              338,
+              316,
+              338
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "606px 606px",
+            "columnCount": 2,
+            "columnGap": "28px",
+            "rowGap": "28px",
+            "gridWidth": 1240,
+            "cardCount": 3,
+            "rowCount": 2,
+            "firstRowCards": 2,
+            "firstRowWidths": [
+              606
+            ],
+            "minCardWidth": 606,
+            "maxCardWidth": 606,
+            "rowHeights": [
+              498,
+              519
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "clientWidth": 1440,
+            "innerWidth": 1440
+          },
+          "horizontalScroll": false
+        }
+      }
+    },
+    "/en/empregos/": {
+      "path": "/en/empregos/",
+      "widths": {
+        "320": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "280px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 280,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              280
+            ],
+            "minCardWidth": 280,
+            "maxCardWidth": 280,
+            "rowHeights": [
+              342,
+              341,
+              320
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "280px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 280,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              280
+            ],
+            "minCardWidth": 280,
+            "maxCardWidth": 280,
+            "rowHeights": [
+              340,
+              361,
+              361
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 320,
+            "bodyScrollWidth": 320,
+            "clientWidth": 320,
+            "innerWidth": 320
+          },
+          "horizontalScroll": false
+        },
+        "360": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "320px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 320,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              320
+            ],
+            "minCardWidth": 320,
+            "maxCardWidth": 320,
+            "rowHeights": [
+              342,
+              320,
+              320
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "320px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 320,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              320
+            ],
+            "minCardWidth": 320,
+            "maxCardWidth": 320,
+            "rowHeights": [
+              362,
+              362,
+              383
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 360,
+            "bodyScrollWidth": 360,
+            "clientWidth": 360,
+            "innerWidth": 360
+          },
+          "horizontalScroll": false
+        },
+        "390": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 350,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              350
+            ],
+            "minCardWidth": 350,
+            "maxCardWidth": 350,
+            "rowHeights": [
+              342,
+              320,
+              320
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 350,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              350
+            ],
+            "minCardWidth": 350,
+            "maxCardWidth": 350,
+            "rowHeights": [
+              379,
+              379,
+              379
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "clientWidth": 390,
+            "innerWidth": 390
+          },
+          "horizontalScroll": false
+        },
+        "430": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "390px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 390,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              390
+            ],
+            "minCardWidth": 390,
+            "maxCardWidth": 390,
+            "rowHeights": [
+              342,
+              320,
+              320
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "390px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 390,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              390
+            ],
+            "minCardWidth": 390,
+            "maxCardWidth": 390,
+            "rowHeights": [
+              402,
+              402,
+              402
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 430,
+            "bodyScrollWidth": 430,
+            "clientWidth": 430,
+            "innerWidth": 430
+          },
+          "horizontalScroll": false
+        },
+        "768": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "columnGap": "20px",
+            "rowGap": "20px",
+            "gridWidth": 728,
+            "cardCount": 24,
+            "rowCount": 24,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              728
+            ],
+            "minCardWidth": 728,
+            "maxCardWidth": 728,
+            "rowHeights": [
+              321,
+              299,
+              299
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "columnGap": "18px",
+            "rowGap": "18px",
+            "gridWidth": 728,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              728
+            ],
+            "minCardWidth": 728,
+            "maxCardWidth": 728,
+            "rowHeights": [
+              571,
+              571,
+              571
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 768,
+            "bodyScrollWidth": 768,
+            "clientWidth": 768,
+            "innerWidth": 768
+          },
+          "horizontalScroll": false
+        },
+        "1024": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "477.766px 477.766px",
+            "columnCount": 2,
+            "columnGap": "20.48px",
+            "rowGap": "20.48px",
+            "gridWidth": 976,
+            "cardCount": 24,
+            "rowCount": 12,
+            "firstRowCards": 2,
+            "firstRowWidths": [
+              478
+            ],
+            "minCardWidth": 478,
+            "maxCardWidth": 478,
+            "rowHeights": [
+              317,
+              316,
+              316
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "976px",
+            "columnCount": 1,
+            "columnGap": "20.48px",
+            "rowGap": "20.48px",
+            "gridWidth": 976,
+            "cardCount": 3,
+            "rowCount": 3,
+            "firstRowCards": 1,
+            "firstRowWidths": [
+              976
+            ],
+            "minCardWidth": 976,
+            "maxCardWidth": 976,
+            "rowHeights": [
+              706,
+              706,
+              706
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 1024,
+            "bodyScrollWidth": 1024,
+            "clientWidth": 1024,
+            "innerWidth": 1024
+          },
+          "horizontalScroll": false
+        },
+        "1200": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "368px 368px 368px",
+            "columnCount": 3,
+            "columnGap": "24px",
+            "rowGap": "24px",
+            "gridWidth": 1152,
+            "cardCount": 24,
+            "rowCount": 8,
+            "firstRowCards": 3,
+            "firstRowWidths": [
+              368
+            ],
+            "minCardWidth": 368,
+            "maxCardWidth": 368,
+            "rowHeights": [
+              338,
+              337,
+              338
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "564px 564px",
+            "columnCount": 2,
+            "columnGap": "24px",
+            "rowGap": "24px",
+            "gridWidth": 1152,
+            "cardCount": 3,
+            "rowCount": 2,
+            "firstRowCards": 2,
+            "firstRowWidths": [
+              564
+            ],
+            "minCardWidth": 564,
+            "maxCardWidth": 564,
+            "rowHeights": [
+              496,
+              496
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 1200,
+            "bodyScrollWidth": 1200,
+            "clientWidth": 1200,
+            "innerWidth": 1200
+          },
+          "horizontalScroll": false
+        },
+        "1280": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "393.594px 393.609px 393.594px",
+            "columnCount": 3,
+            "columnGap": "25.6px",
+            "rowGap": "25.6px",
+            "gridWidth": 1232,
+            "cardCount": 24,
+            "rowCount": 8,
+            "firstRowCards": 3,
+            "firstRowWidths": [
+              394
+            ],
+            "minCardWidth": 394,
+            "maxCardWidth": 394,
+            "rowHeights": [
+              338,
+              337,
+              338
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "603.203px 603.203px",
+            "columnCount": 2,
+            "columnGap": "25.6px",
+            "rowGap": "25.6px",
+            "gridWidth": 1232,
+            "cardCount": 3,
+            "rowCount": 2,
+            "firstRowCards": 2,
+            "firstRowWidths": [
+              603
+            ],
+            "minCardWidth": 603,
+            "maxCardWidth": 603,
+            "rowHeights": [
+              497,
+              497
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 1280,
+            "bodyScrollWidth": 1280,
+            "clientWidth": 1280,
+            "innerWidth": 1280
+          },
+          "horizontalScroll": false
+        },
+        "1440": {
+          "main": {
+            "selector": ".empregos-opportunities-grid",
+            "display": "grid",
+            "gridTemplateColumns": "394.656px 394.672px 394.656px",
+            "columnCount": 3,
+            "columnGap": "28px",
+            "rowGap": "28px",
+            "gridWidth": 1240,
+            "cardCount": 24,
+            "rowCount": 8,
+            "firstRowCards": 3,
+            "firstRowWidths": [
+              395
+            ],
+            "minCardWidth": 395,
+            "maxCardWidth": 395,
+            "rowHeights": [
+              338,
+              337,
+              338
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "sibling": {
+            "selector": ".empregos-job-resources-grid",
+            "display": "grid",
+            "gridTemplateColumns": "606px 606px",
+            "columnCount": 2,
+            "columnGap": "28px",
+            "rowGap": "28px",
+            "gridWidth": 1240,
+            "cardCount": 3,
+            "rowCount": 2,
+            "firstRowCards": 2,
+            "firstRowWidths": [
+              606
+            ],
+            "minCardWidth": 606,
+            "maxCardWidth": 606,
+            "rowHeights": [
+              498,
+              498
+            ],
+            "cardOverflow": false,
+            "overflowRight": false
+          },
+          "document": {
+            "scrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "clientWidth": 1440,
+            "innerWidth": 1440
+          },
+          "horizontalScroll": false
+        }
+      }
+    }
+  },
+  "regression": {
+    "/cursos/": {
+      "path": "/cursos/",
+      "widths": {
+        "1440": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "394.656px 394.672px 394.656px",
+            "columnCount": 3,
+            "cardCount": 8,
+            "width": 1240
+          },
+          "document": {
+            "scrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "clientWidth": 1440,
+            "innerWidth": 1440
+          }
+        },
+        "1200": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "368px 368px 368px",
+            "columnCount": 3,
+            "cardCount": 8,
+            "width": 1152
+          },
+          "document": {
+            "scrollWidth": 1200,
+            "bodyScrollWidth": 1200,
+            "clientWidth": 1200,
+            "innerWidth": 1200
+          }
+        },
+        "1024": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "477.766px 477.766px",
+            "columnCount": 2,
+            "cardCount": 8,
+            "width": 976
+          },
+          "document": {
+            "scrollWidth": 1024,
+            "bodyScrollWidth": 1024,
+            "clientWidth": 1024,
+            "innerWidth": 1024
+          }
+        },
+        "768": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "cardCount": 8,
+            "width": 728
+          },
+          "document": {
+            "scrollWidth": 768,
+            "bodyScrollWidth": 768,
+            "clientWidth": 768,
+            "innerWidth": 768
+          }
+        },
+        "390": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "cardCount": 8,
+            "width": 350
+          },
+          "document": {
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "clientWidth": 390,
+            "innerWidth": 390
+          }
+        }
+      }
+    },
+    "/eventos/": {
+      "path": "/eventos/",
+      "widths": {
+        "1440": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "394.656px 394.672px 394.656px",
+            "columnCount": 3,
+            "cardCount": 10,
+            "width": 1240
+          },
+          "document": {
+            "scrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "clientWidth": 1440,
+            "innerWidth": 1440
+          }
+        },
+        "1200": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "365.328px 365.328px 365.344px",
+            "columnCount": 3,
+            "cardCount": 10,
+            "width": 1152
+          },
+          "document": {
+            "scrollWidth": 1200,
+            "bodyScrollWidth": 1200,
+            "clientWidth": 1200,
+            "innerWidth": 1200
+          }
+        },
+        "1024": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "476px 476px",
+            "columnCount": 2,
+            "cardCount": 10,
+            "width": 976
+          },
+          "document": {
+            "scrollWidth": 1024,
+            "bodyScrollWidth": 1024,
+            "clientWidth": 1024,
+            "innerWidth": 1024
+          }
+        },
+        "768": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "cardCount": 10,
+            "width": 728
+          },
+          "document": {
+            "scrollWidth": 768,
+            "bodyScrollWidth": 768,
+            "clientWidth": 768,
+            "innerWidth": 768
+          }
+        },
+        "390": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "cardCount": 10,
+            "width": 350
+          },
+          "document": {
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "clientWidth": 390,
+            "innerWidth": 390
+          }
+        }
+      }
+    },
+    "/guias/": {
+      "path": "/guias/",
+      "widths": {
+        "1440": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "394.656px 394.672px 394.656px",
+            "columnCount": 3,
+            "cardCount": 10,
+            "width": 1240
+          },
+          "document": {
+            "scrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "clientWidth": 1440,
+            "innerWidth": 1440
+          }
+        },
+        "1200": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "368px 368px 368px",
+            "columnCount": 3,
+            "cardCount": 10,
+            "width": 1152
+          },
+          "document": {
+            "scrollWidth": 1200,
+            "bodyScrollWidth": 1200,
+            "clientWidth": 1200,
+            "innerWidth": 1200
+          }
+        },
+        "1024": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "477.766px 477.766px",
+            "columnCount": 2,
+            "cardCount": 10,
+            "width": 976
+          },
+          "document": {
+            "scrollWidth": 1024,
+            "bodyScrollWidth": 1024,
+            "clientWidth": 1024,
+            "innerWidth": 1024
+          }
+        },
+        "768": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "cardCount": 10,
+            "width": 728
+          },
+          "document": {
+            "scrollWidth": 768,
+            "bodyScrollWidth": 768,
+            "clientWidth": 768,
+            "innerWidth": 768
+          }
+        },
+        "390": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "cardCount": 10,
+            "width": 350
+          },
+          "document": {
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "clientWidth": 390,
+            "innerWidth": 390
+          }
+        }
+      }
+    },
+    "/blog/": {
+      "path": "/blog/",
+      "widths": {
+        "1440": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "394.656px 394.672px 394.656px",
+            "columnCount": 3,
+            "cardCount": 10,
+            "width": 1240
+          },
+          "document": {
+            "scrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "clientWidth": 1440,
+            "innerWidth": 1440
+          }
+        },
+        "1200": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "368px 368px 368px",
+            "columnCount": 3,
+            "cardCount": 10,
+            "width": 1152
+          },
+          "document": {
+            "scrollWidth": 1200,
+            "bodyScrollWidth": 1200,
+            "clientWidth": 1200,
+            "innerWidth": 1200
+          }
+        },
+        "1024": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "477.766px 477.766px",
+            "columnCount": 2,
+            "cardCount": 10,
+            "width": 976
+          },
+          "document": {
+            "scrollWidth": 1024,
+            "bodyScrollWidth": 1024,
+            "clientWidth": 1024,
+            "innerWidth": 1024
+          }
+        },
+        "768": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "cardCount": 10,
+            "width": 728
+          },
+          "document": {
+            "scrollWidth": 768,
+            "bodyScrollWidth": 768,
+            "clientWidth": 768,
+            "innerWidth": 768
+          }
+        },
+        "390": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "cardCount": 10,
+            "width": 350
+          },
+          "document": {
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "clientWidth": 390,
+            "innerWidth": 390
+          }
+        }
+      }
+    },
+    "/lazer/": {
+      "path": "/lazer/",
+      "widths": {
+        "1440": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "394.656px 394.672px 394.656px",
+            "columnCount": 3,
+            "cardCount": 10,
+            "width": 1240
+          },
+          "document": {
+            "scrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "clientWidth": 1440,
+            "innerWidth": 1440
+          }
+        },
+        "1200": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "365.328px 365.328px 365.344px",
+            "columnCount": 3,
+            "cardCount": 10,
+            "width": 1152
+          },
+          "document": {
+            "scrollWidth": 1200,
+            "bodyScrollWidth": 1200,
+            "clientWidth": 1200,
+            "innerWidth": 1200
+          }
+        },
+        "1024": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "474px 474px",
+            "columnCount": 2,
+            "cardCount": 10,
+            "width": 976
+          },
+          "document": {
+            "scrollWidth": 1024,
+            "bodyScrollWidth": 1024,
+            "clientWidth": 1024,
+            "innerWidth": 1024
+          }
+        },
+        "768": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "cardCount": 10,
+            "width": 728
+          },
+          "document": {
+            "scrollWidth": 768,
+            "bodyScrollWidth": 768,
+            "clientWidth": 768,
+            "innerWidth": 768
+          }
+        },
+        "390": {
+          "firstGrid": {
+            "className": "events-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "cardCount": 10,
+            "width": 350
+          },
+          "document": {
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "clientWidth": 390,
+            "innerWidth": 390
+          }
+        }
+      }
+    },
+    "/apoiadores/": {
+      "path": "/apoiadores/",
+      "widths": {
+        "1440": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "394.656px 394.672px 394.656px",
+            "columnCount": 3,
+            "cardCount": 4,
+            "width": 1240
+          },
+          "document": {
+            "scrollWidth": 1440,
+            "bodyScrollWidth": 1440,
+            "clientWidth": 1440,
+            "innerWidth": 1440
+          }
+        },
+        "1200": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "368px 368px 368px",
+            "columnCount": 3,
+            "cardCount": 4,
+            "width": 1152
+          },
+          "document": {
+            "scrollWidth": 1200,
+            "bodyScrollWidth": 1200,
+            "clientWidth": 1200,
+            "innerWidth": 1200
+          }
+        },
+        "1024": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "477.766px 477.766px",
+            "columnCount": 2,
+            "cardCount": 4,
+            "width": 976
+          },
+          "document": {
+            "scrollWidth": 1024,
+            "bodyScrollWidth": 1024,
+            "clientWidth": 1024,
+            "innerWidth": 1024
+          }
+        },
+        "768": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "728px",
+            "columnCount": 1,
+            "cardCount": 4,
+            "width": 728
+          },
+          "document": {
+            "scrollWidth": 768,
+            "bodyScrollWidth": 768,
+            "clientWidth": 768,
+            "innerWidth": 768
+          }
+        },
+        "390": {
+          "firstGrid": {
+            "className": "archive-grid",
+            "display": "grid",
+            "gridTemplateColumns": "350px",
+            "columnCount": 1,
+            "cardCount": 4,
+            "width": 350
+          },
+          "document": {
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "clientWidth": 390,
+            "innerWidth": 390
+          }
+        }
+      }
+    }
+  },
+  "themes": {
+    "light": {
+      "card": {
+        "background-color": "rgb(255, 255, 255)",
+        "border-color": "rgb(229, 234, 229)",
+        "border-radius": "14px",
+        "color": "rgb(24, 37, 31)"
+      },
+      "title": {
+        "color": "rgb(24, 37, 31)",
+        "font-size": "18px",
+        "font-weight": "600"
+      },
+      "typePill": {
+        "background-color": "rgb(233, 236, 239)",
+        "color": "rgb(74, 90, 82)"
+      },
+      "flagPill": {
+        "background-color": "rgb(243, 248, 244)",
+        "color": "rgb(14, 107, 58)"
+      },
+      "cta": {
+        "color": "rgb(14, 107, 58)",
+        "border-color": "rgb(14, 107, 58)"
+      },
+      "resolvedAttribute": "light"
+    },
+    "dark": {
+      "card": {
+        "background-color": "rgb(18, 36, 29)",
+        "border-color": "rgb(40, 66, 54)",
+        "border-radius": "14px",
+        "color": "rgb(183, 199, 190)"
+      },
+      "title": {
+        "color": "rgb(234, 241, 236)",
+        "font-size": "18px",
+        "font-weight": "600"
+      },
+      "typePill": {
+        "background-color": "rgb(51, 68, 85)",
+        "color": "rgb(210, 222, 214)"
+      },
+      "flagPill": {
+        "background-color": "rgb(20, 41, 31)",
+        "color": "rgb(58, 184, 117)"
+      },
+      "cta": {
+        "color": "rgb(58, 184, 117)",
+        "border-color": "rgb(58, 184, 117)"
+      },
+      "resolvedAttribute": "dark"
+    }
+  }
+}

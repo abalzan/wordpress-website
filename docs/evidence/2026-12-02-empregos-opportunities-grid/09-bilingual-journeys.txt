@@ -1,0 +1,19 @@
+tests/browser/verify-bilingual-journeys-browser.py (PT + EN journeys, incl. the /empregos/ filter click)
+
+  PASS  the language switcher is exposed consistently across both languages (states seen: ['ok'])
+
+163 passed, 0 failed
+
+jobs-specific lines:
+  PASS  pt-jobs 1440x1000: no horizontal overflow (scrollWidth 1440 <= viewport 1440)
+  PASS  pt-jobs 1440x1000: the page renders at least one card (.agency-card)
+  PASS  pt-jobs 390x844: no horizontal overflow (scrollWidth 390 <= viewport 390)
+  PASS  pt-jobs 390x844: the page renders at least one card (.agency-card)
+  PASS  pt-jobs filter: the unfiltered page answers 200
+  PASS  pt-jobs filter: the page offers at least one real filter link (33 found)
+  PASS  pt-jobs filter: following the filter (rendered href) changes the URL (http://localhost:8080/empregos/?tipo=agency#empregos-opportunities-title)
+  PASS  pt-jobs filter: the filtered URL carries a query string
+  PASS  pt-jobs filter: the filter stays inside the same language archive
+  PASS  pt-jobs filter: the filtered page renders a heading
+  PASS  pt-jobs filter: no uncaught browser error while filtering
+  PASS  en-jobs 1440x1000: no horizontal overflow (scrollWidth 1440 <= viewport 1440)
