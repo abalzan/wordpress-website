@@ -11,13 +11,14 @@
  *      and `editorial.css` for every other route — exactly one each, and never
  *      both.
  *   2. `home.css` carries the restored blocks (hero · Featured Apoiadores
- *      composition, the newsletter band in both themes, the mobile section
- *      hierarchy, and the footer/theme-control parity the shared footer needs).
+ *      composition, the mobile section hierarchy, and the footer/theme-control
+ *      parity the shared footer needs).
  *   3. Section order matches the live reference: Hero → Acesso Rápido →
  *      Últimas Publicações → Precisa de ajuda? → Últimas novidades →
- *      Próximos Eventos → Onde procurar emprego → Newsletter → Quote.
+ *      Próximos Eventos → Onde procurar emprego → Quote.
  *   4. The redesign-only bands (`section--editorial`, `section--sponsors`) are
- *      gone, and the deleted newsletter part is rendered again.
+ *      gone, and so is the retired newsletter band: no call site, no part file
+ *      and no homepage CSS (removed 2026-12-02).
  *   5. The dynamic data paths the restoration had to preserve are untouched:
  *      featured Apoiadores, featured publications, most-read, latest blog,
  *      upcoming events and the job resources.
@@ -61,7 +62,6 @@ assert_true(
 foreach ( array(
 	'.hero-content--with-sponsors {' => 'the two-column hero composition',
 	'.hero-sponsors {'            => 'the Featured Apoiadores panel',
-	'.newsletter-section {'       => 'the newsletter band',
 	'.footer-theme {'             => 'the footer theme control',
 ) as $selector => $label ) {
 	assert_true(
@@ -70,12 +70,6 @@ foreach ( array(
 		'selector: ' . $selector
 	);
 }
-
-assert_true(
-	false !== strpos( $home_css, '[data-theme="dark"] .newsletter-form {' )
-	&& false !== strpos( $home_css, '[data-theme="dark"] .newsletter-input {' ),
-	'home.css restores the newsletter dark-theme surfaces'
-);
 
 assert_true(
 	false !== strpos( $home_css, '@media (max-width: 768px)' )
@@ -93,7 +87,6 @@ $anchors = array(
 	'latest'      => 'section--latest-news"',
 	'events'      => '<section class="section section--events"',
 	'jobs'        => 'section--jobs"',
-	'newsletter'  => "get_template_part( 'template-parts/newsletter-section' )",
 	'quote'       => "get_template_part( 'template-parts/quote-section' )",
 );
 
@@ -112,7 +105,7 @@ foreach ( $positions as $key => $position ) {
 	$previous = false === $position ? $previous : $position;
 }
 
-// --- 4. Redesign-only bands are gone; the deleted part is back. ------------
+// --- 4. Redesign-only bands and the retired newsletter band are gone. ------
 
 assert_true(
 	false === strpos( $front_page, 'section--editorial' )
@@ -121,9 +114,21 @@ assert_true(
 );
 
 assert_true(
-	1 === substr_count( $front_page, "get_template_part( 'template-parts/newsletter-section' )" )
-	&& is_file( $theme_dir . '/template-parts/newsletter-section.php' ),
-	'the newsletter section part is restored and rendered exactly once'
+	1 === substr_count( $front_page, "get_template_part( 'template-parts/quote-section' )" ),
+	'the quote section is rendered exactly once, closing the homepage'
+);
+
+// The retired newsletter band (removed 2026-12-02): no call site, no part file
+// and no homepage CSS. An assertion, not prose: a future re-introduction has to
+// update this contract on purpose instead of drifting back in.
+assert_true(
+	false === strpos( $front_page, 'newsletter-section' )
+	&& ! is_file( $theme_dir . '/template-parts/newsletter-section.php' )
+	&& false === strpos( $home_css, 'newsletter' ),
+	'the retired newsletter band leaves no markup, no part file and no homepage CSS',
+	'call site: ' . substr_count( $front_page, 'newsletter-section' )
+		. ', part file: ' . ( is_file( $theme_dir . '/template-parts/newsletter-section.php' ) ? 'present' : 'absent' )
+		. ', home.css mentions: ' . substr_count( $home_css, 'newsletter' )
 );
 
 // --- 5. Dynamic data paths are untouched. ---------------------------------

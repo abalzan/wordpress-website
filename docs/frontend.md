@@ -26,8 +26,8 @@ Defined in `assets/css/design-system.css`. Uses CSS custom properties mapped fro
 > `--color-text-muted` was aliased to `--conexao-gray-500` (`#adb5bd`), which
 > measures **2.07:1 on white** and **1.93:1** on `--color-surface-muted` — a
 > WCAG AA failure for normal text across *every* element resolving through the
-> token (card meta, newsletter privacy, filter result counts, pagination
-> ellipsis, breadcrumb separators). It now aliases `--conexao-gray-600`
+> token (card meta, filter result counts, pagination ellipsis, breadcrumb
+> separators). It now aliases `--conexao-gray-600`
 > (`#6c757d`, **4.69:1**), matching its sibling `--color-text-secondary`.
 >
 > **Do not reintroduce gray-500 as a text colour.** Direct
@@ -73,7 +73,6 @@ Two scales are authoritative, both token-based, both defined **once** in
 | **Section title** | `clamp(1.5rem, 3vw, 2rem)` / 700 | `.section-title` + `.landing-section-title`, `.related-posts-title`, `.comments-title` |
 | **Card title** | `var(--text-lg)` (18px) / 600 / 1.3 | `.card-title`, `.event-card-title`, `.course-card-title`, `.provider-card-title`, `.archive-card-title`, `.post-card-title`, `.news-card-title`, `.leisure-card-title`, `.business-name`, `.landing-card-title`, `.related-post-title`, `.featured-article-title`, `.directory-card-title` |
 | Component heading | scoped component rule | the component, with a comment explaining the exception |
-| Deliberate hero-band exception | `clamp(1.75rem, 3vw, 2.5rem)` / 700 white-on-green | `.newsletter-title` (newsletter band only — never section-scale) |
 | Deliberate feature-slot exception | 24px / 700 | `.featured-article-title` (homepage feature slot only) |
 
 > **Component-heading remainder (UI polish P3, 2026-10-10).** Four component
@@ -230,7 +229,10 @@ so a Customizer change still wins for the brand pair.
 
 `front-page.php` renders, in order: hero → quick access (8 canonical tiles) →
 three-column editorial block (*Em destaque* / *Mais recentes* / *Próximos
-eventos*) → latest blog news → jobs band → newsletter → sponsor strip → footer.
+eventos*) → latest blog news → jobs band → sponsor strip → footer. The
+newsletter band that used to sit between the jobs band and the quote section
+was removed on 2026-12-02: the markup, its template part and its CSS are gone,
+so the jobs band now hands over to the closing quote section directly.
 
 - **Quick access**: the array `$quick_access_cards` in `front-page.php` is the
   single source of truth for eight destinations (Moradia, Saúde, Empregos,
@@ -368,7 +370,6 @@ All in `template-parts/`:
 | `provider-card.php` | Course providers archive/grid |
 | `quick-access-card.php` | Homepage quick access grid |
 | `help-shortcut-card.php` | Homepage "Precisa de ajuda?" compact utility shortcut chip (reuses Quick Access card data) |
-| `newsletter-section.php` | Newsletter CTA section (homepage + archives) |
 | `quote-section.php` | Testimonial/quote section (homepage + archives) |
 | `pagination.php` | Archive pagination (renders nothing when the query has one page — e.g. the single-page Apoiadores directory) |
 | `content-none.php` | Empty state |
@@ -663,4 +664,4 @@ surprises and disables any in-flight CSS animation. The system adds no
 persistent preference, sound, asset request, or animation loop. The cadence and
 bounds above are the contract, asserted by the seasonal theme tests.
 
-_Last verified: 2026-12-01 by the three-state theme preference change (dark-mode contract, JavaScript feature list and footer control documented)_
+_Last verified: 2026-12-02 by the homepage newsletter-band removal (the template-part table, the heading-scale table, the muted-token usage list and the homepage-structure line no longer describe the removed band; the three-state theme preference change of 2026-12-01 was not re-reviewed by this change)_

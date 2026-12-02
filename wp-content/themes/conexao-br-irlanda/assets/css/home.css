@@ -29,13 +29,10 @@
    -----------------------------------------------------------------------
    1. Featured Apoiadores carousel — hero variant + responsive composition
       (verbatim from master `assets/css/main.css` lines 330-1003).
-   2. Newsletter band (verbatim from master `main.css` lines 2951-3063).
-   3. Newsletter — dark theme (verbatim from master `dark-mode.css`
-      section "21. NEWSLETTER", which the redesign deleted).
-   4. Homepage mobile section hierarchy (verbatim from master `main.css`
+   2. Homepage mobile section hierarchy (verbatim from master `main.css`
       lines 6661-6730): Hero → Quick Access → Events → Featured →
-      "Precisa de ajuda?" → Latest News → Jobs on ≤768px.
-   5. Footer parity — the homepage renders the SHARED branch footer
+      "Precisa de ajuda?" → Latest News → Jobs → Quote on ≤768px.
+   3. Footer parity — the homepage renders the SHARED branch footer
       (three link columns + the theme control, `footer.php`), whose
       presentation lives in `editorial.css` §14. Because that layer is
       not loaded here, the minimum needed to render that footer correctly
@@ -725,161 +722,7 @@
   }
 }
 
-/* ===== 2. Newsletter band ===== */
-/* ===== Newsletter ===== */
-.newsletter-section {
-  background: linear-gradient(135deg, var(--conexao-primary-dark) 0%, var(--conexao-primary) 100%);
-  padding: 80px 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.newsletter-section::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -10%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(246, 139, 31, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
-}
-
-.newsletter-content {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.newsletter-text {
-  color: var(--conexao-white);
-}
-
-.newsletter-title {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  color: var(--conexao-white);
-  margin-bottom: 16px;
-}
-
-.newsletter-description {
-  font-size: 1.0625rem;
-  opacity: 0.9;
-  line-height: 1.6;
-}
-
-.newsletter-form {
-  background: var(--conexao-white);
-  border-radius: var(--conexao-radius-lg);
-  padding: 32px;
-  box-shadow: var(--conexao-shadow-xl);
-}
-
-.newsletter-form-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-  color: var(--conexao-dark);
-}
-
-.newsletter-form-subtitle {
-  font-size: 0.875rem;
-  color: var(--conexao-gray-600);
-  margin-bottom: 20px;
-}
-
-.newsletter-input-group {
-  display: flex;
-  gap: 12px;
-}
-
-.newsletter-input {
-  flex: 1;
-  padding: 14px 20px;
-  border: 1px solid var(--conexao-border);
-  border-radius: var(--conexao-radius-full);
-  font-size: 0.9375rem;
-  transition: all var(--conexao-transition);
-}
-
-.newsletter-input:focus {
-  outline: none;
-  border-color: var(--conexao-primary);
-  box-shadow: 0 0 0 4px rgba(14, 107, 58, 0.1);
-}
-
-.newsletter-btn {
-  padding: 14px 28px;
-  background: var(--conexao-primary);
-  color: var(--conexao-white);
-  border: none;
-  border-radius: var(--conexao-radius-full);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  cursor: pointer;
-  transition: all var(--conexao-transition);
-  white-space: nowrap;
-}
-
-.newsletter-btn:hover {
-  background: var(--conexao-primary-dark);
-  transform: translateY(-2px);
-  box-shadow: var(--conexao-shadow-md);
-}
-
-.newsletter-privacy {
-  font-size: 0.75rem;
-  /* T1.13 (audit D3/I13) — gray-500 (#adb5bd) is only 2.07:1 on white and
-     fails WCAG AA for text. gray-600 (#6c757d) is 4.83:1 (AA). This is
-     the same decision already recorded for .featured-article-meta above;
-     dark mode is overridden separately in dark-mode.css. */
-  color: var(--conexao-gray-600);
-  margin-top: 12px;
-}
-
-/* ===== 3. Newsletter — dark theme ===== */
-/* Verbatim from master `assets/css/dark-mode.css` "21. NEWSLETTER", which the
-   redesign deleted together with the section. The band is already dark, so only
-   the form surface and its text follow the theme. */
-[data-theme="dark"] .newsletter-section {
-  background: linear-gradient(135deg, #073B2F 0%, #0E6B3A 100%);
-}
-
-[data-theme="dark"] .newsletter-form {
-  background: var(--color-surface);
-}
-
-[data-theme="dark"] .newsletter-form-title {
-  color: var(--color-text);
-}
-
-[data-theme="dark"] .newsletter-form-subtitle {
-  color: var(--color-text-secondary);
-}
-
-[data-theme="dark"] .newsletter-input {
-  background: var(--color-surface-muted);
-  border-color: var(--color-border);
-  color: var(--color-text);
-}
-
-[data-theme="dark"] .newsletter-input::placeholder {
-  color: var(--color-text-muted);
-}
-
-[data-theme="dark"] .newsletter-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(46, 158, 99, 0.15);
-}
-
-[data-theme="dark"] .newsletter-privacy {
-  color: var(--color-text-muted);
-}
-
-/* ===== 4. Homepage mobile section hierarchy ===== */
+/* ===== 2. Homepage mobile section hierarchy ===== */
 /* ============================================================
    Homepage Mobile Hierarchy
    -------------------------
@@ -940,18 +783,13 @@
     order: 7;
   }
 
-  .home .site-main .newsletter-section,
-  .front-page .site-main .newsletter-section {
-    order: 8;
-  }
-
   .home .site-main .quote-section,
   .front-page .site-main .quote-section {
-    order: 9;
+    order: 8;
   }
 }
 
-/* ===== 5. Footer parity — shared branch footer on the restored homepage =====
+/* ===== 3. Footer parity — shared branch footer on the restored homepage =====
    `footer.php` is shared chrome that the branch extended with three link
    columns and the theme preference control (Sistema / Claro / Escuro + "Usar
    tema do sistema"). Its presentation lives in `editorial.css` §14, which this

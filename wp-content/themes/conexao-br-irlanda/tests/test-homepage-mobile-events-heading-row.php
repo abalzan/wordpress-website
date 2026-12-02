@@ -6,8 +6,7 @@
  * what the community offers and where to go, before any editorial feed:
  *
  *   Hero → Quick Access → Próximos Eventos → Últimas Publicações →
- *   Precisa de ajuda? → Últimas novidades → Onde procurar emprego →
- *   Newsletter → Quote
+ *   Precisa de ajuda? → Últimas novidades → Onde procurar emprego → Quote
  *
  * That order is pure presentation (flex `order` on the section elements) and
  * lives ONLY in the homepage layer (assets/css/home.css), scoped to
@@ -83,8 +82,7 @@ foreach ( array(
 	'help-section'               => 5,
 	'section--latest-news'       => 6,
 	'section--jobs'              => 7,
-	'newsletter-section'         => 8,
-	'quote-section'              => 9,
+	'quote-section'              => 8,
 ) as $section => $order ) {
 	assert_true(
 		1 === preg_match(
