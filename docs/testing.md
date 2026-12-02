@@ -143,6 +143,17 @@ A permanent gate **fails closed**: a real violation exits non-zero, and a
 missing prerequisite prints `insufficient data:` and also fails. A gate is never
 downgraded to a warning, never skipped, and never satisfied by an allowlist.
 
+The **aggregate** (`scripts/verify-permanent-gates.py`) has the same rule at its
+own level, and three outcomes only: `pass`, `fail`, `blocked`. When its *setup*
+cannot run at all — no isolated credential file, **no generated
+`CONEXAO_TEST_DB_NAME` identity**, no Docker, no bootstrapped WordPress — it
+records **every** gate as `blocked` in `gate.json`, prints the
+prerequisite that failed and the step to fix, and exits non-zero. A blocked gate
+was never evaluated, so it is never counted as passed; the artifact is still
+written so the job summary can say `0 passed, 0 failed, N blocked` instead of the
+step dying with an unexplained setup error. Skipping the gates to obtain a green
+run is not an option this script offers.
+
 Each gate separates **pre-existing debt** from a **new regression**:
 
 - `tests/baseline/permanent-gates.json` records the violations that already
@@ -1013,20 +1024,44 @@ measured inventory, the size budget and the rules are in
   configures `pt`/`en`, activates the required test plugins, builds the
   deterministic synthetic site from the committed fixtures, and runs
   `./scripts/run-tests.sh`.
-- The activation step **verifies** what it activated instead of trusting the
-  report. The shared `conexao-translation-rollout` engine and the
-  `conexao-en-translation` stage plugin — without which no English stage can run
-  — are activated in one ordered call and then checked by exit status
-  (`wp plugin is-active`), plus a `wp eval` that requires the engine class and
-  the stage registrar to be **loadable**, which is the exact predicate
-  `scripts/run-en-translation.php` checks before it will run a stage.
-  `scripts/bootstrap-ci-fixtures.php` repeats the assertion as its **step 0**
-  and fails before writing anything: engine loaded, every stage it drives
-  declared **and registered** with the engine, Polylang active. A failed English
-  stage is fatal **at that stage**. Run `46925980798` is why: a silently inert
-  activation left the engine unloaded, all seven stages failed, the bootstrap
-  still reported `created=121`, and the failure surfaced in an unrelated step as
-  82 `translation_completeness` violations over a half-built site.
+- The activation step **verifies** what it activated instead of trusting either
+  report it can get from WP-CLI. The shared `conexao-translation-rollout` engine
+  and the `conexao-en-translation` stage plugin — without which no English stage
+  can run — are activated in one ordered call, and then ONE `wp eval` proves, in
+  a **normal** WordPress bootstrap, that both plugin files are in
+  `active_plugins`, that the engine class and the stage registrar are loaded, and
+  that every stage `conexao_en_translation_stage_ids()` declares is registered
+  with the engine. The stage list is read from the plugin, never copied into the
+  workflow. `scripts/bootstrap-ci-fixtures.php` repeats the assertion as its
+  **step 0** and fails before writing anything. A failed English stage is fatal
+  **at that stage**.
+- **`wp plugin activate` and `wp plugin is-active` are NOT evidence.** Both were
+  observed lying here, and both lies had the same cause. WP-CLI **3** executes
+  every `wp plugin …` command inside a **faked wp-admin request**: it reads
+  `wp-admin/admin.php` as text, strips `wp-load.php`, `auth_redirect()` and
+  `nocache_headers()`, and `eval()`s the rest at `wp_loaded`, which fires
+  `admin_init`. Polylang's activation hook arms a **30-second**
+  `pll_activation_redirect` transient, and its wizard then calls
+  `wp_safe_redirect()`; WP-CLI aborts the process on a redirect — silently, with
+  exit status **0** — before the command runs. For 30 seconds after
+  `wp plugin activate polylang`, therefore, every `wp plugin …` command is a
+  no-op that reports success: `activate` writes nothing, `is-active` exits 0 for
+  an *inactive* plugin, and `list` prints nothing. `wp eval` and `wp eval-file`
+  use context `auto`, so they are unaffected and told the truth.
+  `scripts/run-polylang-setup.php` now clears that transient and asserts its
+  absence — the wizard's own work is what that script performs — and the
+  verification above no longer depends on any `wp plugin …` exit status.
+  Runs `46925980798` (silent activation: 82 `translation_completeness`
+  violations downstream) and `46936383602` (fake-green `is-active`) are the
+  recorded incidents.
+- **The WP-CLI image is pinned by digest** (`WP_CLI_IMAGE` in the workflow), and
+  `tests/scripts/verify-ci-workflow-contract.py` fails if it is not. The floating
+  `wordpress:cli` tag was rebuilt 2026-12-01 23:06 UTC moving WP-CLI 2.12.0 →
+  3.0.1, which changed CI behaviour with **no repository change**. Current pin:
+  `wordpress:cli@sha256:28fe4007…f16a` = WP-CLI 3.0.1. To bump it, pull the tag,
+  read `docker run --rm --entrypoint wp <ref> --version`, replace the digest in
+  `WP_CLI_IMAGE`, and re-run the gate — never replace it with a floating tag.
+
 - The job was `workflow_dispatch`-only until the content-dependent suites had a
   deterministic synthetic site — previously they either 404'd on page 2 or, worse,
   passed **vacuously** over an empty population. That requirement is now

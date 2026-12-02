@@ -21,7 +21,16 @@
  *      Translated post types / taxonomies are NOT stored here: they are
  *      declared in code (theme inc/i18n/guard.php, `pll_get_post_types` /
  *      `pll_get_taxonomies`) so local, staging and production cannot drift.
- *   3. Assigns the default language (pt_BR) to every pre-existing
+ *   3. Asserts that Polylang's pending SETUP-WIZARD REDIRECT is cleared. The
+ *      activation hook arms `pll_activation_redirect` for 30 seconds; while it is
+ *      set, `admin_init` performs `wp_safe_redirect()`. WP-CLI 3 runs
+ *      `wp plugin …` inside a faked admin request and aborts the process on a
+ *      redirect — silently, exit 0 — so leaving it armed makes every later
+ *      `wp plugin activate` a no-op that still reports success. A
+ *      CLI-provisioned site has no browser session to redirect, and this script
+ *      performs the wizard's own work.
+ *   4. Assigns the default language (pt_BR) to every pre-existing
+
  *      post/term that has no language yet, using Polylang's own
  *      `PLL_Model::set_language_in_mass()` — the exact routine the Polylang
  *      setup wizard uses for "assign untranslated contents". Nothing is
@@ -158,7 +167,43 @@ if ( $changed ) {
 	echo "  options saved\n";
 }
 
-echo "\n-- 3. Existing content language assignment --\n";
+echo "\n-- 3. Setup-wizard state --\n";
+// Polylang's activation hook (PLL_Wizard::start_wizard()) arms the
+// `pll_activation_redirect` transient for 30 seconds so that a freshly
+// activated plugin sends the administrator to the setup wizard once. While that
+// transient is set, PLL_Wizard::redirect_to_wizard() — hooked to `admin_init` —
+// calls wp_safe_redirect().
+//
+// That is a browser affordance, but it is FATAL to a CLI-provisioned site.
+// WP-CLI 3 runs `wp plugin …` commands inside a FAKED admin request: it reads
+// wp-admin/admin.php as text, strips wp-load.php / auth_redirect() /
+// nocache_headers() and evals the rest at `wp_loaded`, which fires admin_init
+// (WP_CLI\Context\Admin::load_admin_environment()). WP-CLI aborts the process on
+// any redirect — silently, with exit status 0 — so for 30 seconds after
+// `wp plugin activate polylang` EVERY `wp plugin …` command is a no-op that
+// still reports success. That is exactly how CI came to "successfully" activate
+// conexao-translation-rollout / conexao-en-translation while neither was in
+// `active_plugins`, and why `wp plugin is-active` printed exit 0 for both.
+//
+// This script performs the wizard's own work — languages, URL configuration and
+// content-language assignment — so leaving the redirect armed is the defect.
+// It is cleared here and its absence asserted. Idempotent; deletes exactly one
+// transient and reads nothing else.
+$wizard_transient = 'pll_activation_redirect';
+$wizard_pending   = (bool) get_transient( $wizard_transient );
+if ( $dry_run ) {
+	echo '  pending setup-wizard redirect: ' . ( $wizard_pending ? 'SET — WOULD be cleared' : 'clear' ) . "\n";
+} else {
+	delete_transient( $wizard_transient );
+	if ( get_transient( $wizard_transient ) ) {
+		echo "  ERROR: the setup-wizard redirect could not be cleared; every `wp plugin ...` command may silently do nothing until it expires\n";
+	} else {
+		echo '  setup-wizard redirect: ' . ( $wizard_pending ? 'was pending, cleared' : 'already clear' ) . "\n";
+	}
+}
+
+echo "\n-- 4. Existing content language assignment --\n";
+
 $translated_post_types = PLL()->model->get_translated_post_types();
 $translated_taxonomies = PLL()->model->get_translated_taxonomies();
 echo '  translated post types: ' . implode( ', ', $translated_post_types ) . "\n";

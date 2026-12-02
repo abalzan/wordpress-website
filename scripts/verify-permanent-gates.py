@@ -213,6 +213,18 @@ def prepare_test_secret() -> bool:
     if php_command() == ["php"] or not any(spec["kind"] == "php" for spec in GATES):
         return False
 
+    # The generated database IDENTITY comes from the same step that writes the
+    # credential file (`isolated-test-database.sh create`, exported to
+    # $GITHUB_ENV). A credential file without it means that step did not
+    # complete, and every PHP gate would then fail on its own prerequisite
+    # message — eleven failures that describe the harness, not the repository.
+    # It is reported as ONE blocked prerequisite instead.
+    if not os.environ.get("CONEXAO_TEST_DB_NAME", "").strip():
+        raise RuntimeError(
+            "CONEXAO_TEST_DB_NAME is unset: the isolated test database step did "
+            "not complete, so the PHP gates have no generated schema to connect to"
+        )
+
     try:
         mode = os.stat(TEST_DB_SECRET_FILE).st_mode & 0o777
     except OSError as error:
@@ -337,6 +349,96 @@ def run_gate(spec: dict) -> dict:
     return record
 
 
+def write_report(payload: dict, out_path: str | None) -> str:
+    """Write the gate report and print where it landed. Returns the path."""
+    if not out_path:
+        evidence_date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+        out_path = os.path.join(
+            REPO_ROOT, "docs", "evidence", f"{evidence_date}-stage-l", "gate.json"
+        )
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    shown = (
+        os.path.relpath(out_path, REPO_ROOT)
+        if out_path.startswith(REPO_ROOT)
+        else out_path
+    )
+    print(f"gate.json written: {shown}")
+    return out_path
+
+
+def report_blocked(reason: str, out_path: str | None) -> int:
+    """Report BLOCKED for a setup failure: an unevaluated gate never passed.
+
+    A missing prerequisite (no isolated credential file, no Docker, no
+    bootstrapped WordPress) means NO permanent invariant was evaluated. Crashing
+    with a bare setup error produced no `gate.json` at all, so the job summary had
+    nothing to read and a skipped gate looked like an unexplained red step.
+
+    This writes the artifact with every gate `blocked`, names the prerequisite and
+    still exits non-zero: the run stays red, and the report can never be read as a
+    pass. Permanent gates are NOT skipped to obtain a green result.
+    """
+    print(f"Stage L setup failed: {reason}", file=sys.stderr)
+
+    records = {
+        spec["gate"]: {
+            "gate": spec["gate"],
+            "domain": spec["domain"],
+            "kind": spec["kind"],
+            "command": " ".join(spec["command"]),
+            "exit_code": None,
+            "status": "blocked",
+            "passed": 0,
+            "failed": 0,
+            "violations": 0,
+            "pre_existing": 0,
+            "new": 0,
+            "allowlisted": 0,
+            "prerequisites": [],
+            "details": [],
+            "blocked_reason": reason,
+            "output_tail": [],
+        }
+        for spec in GATES
+    }
+
+    print()
+    print("----------------------------------------")
+    print(f"PREREQUISITE FAILED: {reason}")
+    print("BLOCKED: no permanent invariant gate was evaluated, so none of them")
+    print("passed. This is NOT a gate failure and NOT a pass.")
+    print("In CI the usual cause is an earlier step that did not complete: the")
+    print("isolated test database step writes .conexao-test.env (mode 0600) and the")
+    print("in-process PHP gates need it plus a bootstrapped WordPress. Fix that step")
+    print("and re-run; do not skip these gates to obtain a green run.")
+    print(f"Gates: {len(GATES)} total, 0 passed, 0 failed, {len(GATES)} blocked")
+    print("AGGREGATE: BLOCKED")
+    print("----------------------------------------")
+
+    write_report(
+        {
+            "stage": "L — permanent invariant gates",
+            "generated_at": datetime.datetime.now(datetime.timezone.utc)
+                .replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "repository_sha": repo_sha(),
+            "status": "blocked",
+            "blocked_reason": reason,
+            "gates": records,
+            "total_passed": 0,
+            "total_failed": 0,
+            "total_violations": 0,
+            "total_pre_existing": 0,
+            "total_new": 0,
+            "total_blocked": len(GATES),
+        },
+        out_path,
+    )
+    return 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run the Stage L permanent invariant gates.")
     parser.add_argument("--list", action="store_true", help="list the gates and exit")
@@ -359,8 +461,7 @@ def main() -> int:
         secret_copied = prepare_test_secret()
         records = [run_gate(spec) for spec in GATES]
     except RuntimeError as error:
-        print(f"Stage L setup failed: {error}", file=sys.stderr)
-        return 1
+        return report_blocked(str(error), args.out)
     finally:
         if secret_copied and not remove_test_secret():
             print("Stage L cleanup failed: could not remove the container-side test credential file",
@@ -416,20 +517,7 @@ def main() -> int:
         "total_blocked": gates_blocked,
     }
 
-    evidence_date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
-    out_path = args.out or os.path.join(
-        REPO_ROOT, "docs", "evidence", f"{evidence_date}-stage-l", "gate.json"
-    )
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as handle:
-        json.dump(payload, handle, indent=2, ensure_ascii=False)
-        handle.write("\n")
-    shown = (
-        os.path.relpath(out_path, REPO_ROOT)
-        if out_path.startswith(REPO_ROOT)
-        else out_path
-    )
-    print(f"gate.json written: {shown}")
+    write_report(payload, args.out)
 
     if overall != "pass":
         print("\nOne or more permanent invariant gates FAILED. This is a real "

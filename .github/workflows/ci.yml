@@ -439,6 +439,19 @@ jobs:
       # Pinned third-party dependency, per docs/development.md and the Stage 2
       # report. Not "latest".
       POLYLANG_VERSION: 3.8.9
+      # Pinned WP-CLI image, by DIGEST. NEVER a floating tag.
+      #
+      # On 2026-12-01 23:06 UTC the floating `wordpress:cli` tag was rebuilt with
+      # WP-CLI 3.0.1 (previously 2.12.0) and, with NO repository change, the
+      # integration job started failing: WP-CLI 3 executes `wp plugin …` inside a
+      # FAKED admin request (it evals a stripped copy of wp-admin/admin.php at
+      # `wp_loaded`, firing admin_init), Polylang's setup-wizard redirect then
+      # aborted the process, and every activation silently became a no-op that
+      # still reported success. A digest is immutable, so no third party can
+      # change how this job behaves again. docs/testing.md owns the current
+      # digest → WP-CLI version mapping and the rule for bumping it.
+      WP_CLI_IMAGE: wordpress:cli@sha256:28fe400705f700be0f48cb7c0c7f3d408a2bff742acc75560076d74183a7f16a
+
       # Local test administrator credentials for the HTTP acceptance suites.
       # These authenticate against http://localhost:8080 only — never production.
       # Override via repository variables (WP_USERNAME, WP_TEST_USER_PASSWORD)
@@ -576,7 +589,7 @@ jobs:
               --user 33:33 -e HOME=/tmp \
               -e WORDPRESS_DB_HOST -e WORDPRESS_DB_NAME \
               -e WORDPRESS_DB_USER -e WORDPRESS_DB_PASSWORD \
-              --entrypoint wp wordpress:cli --path=/var/www/html --allow-root "$@"
+              --entrypoint wp "$WP_CLI_IMAGE" --path=/var/www/html --allow-root "$@"
           }
           # The CI workflow has no wp-config.php yet; the image generates it
           # from the environment on first boot, so the core install is only
@@ -613,7 +626,7 @@ jobs:
               --user 33:33 -e HOME=/tmp \
               -e WORDPRESS_DB_HOST -e WORDPRESS_DB_NAME \
               -e WORDPRESS_DB_USER -e WORDPRESS_DB_PASSWORD \
-              --entrypoint wp wordpress:cli --path=/var/www/html --allow-root "$@"
+              --entrypoint wp "$WP_CLI_IMAGE" --path=/var/www/html --allow-root "$@"
           }
           wp theme activate conexao-br-irlanda
           # The repository's own plugins, mounted by compose.yaml.
@@ -663,29 +676,44 @@ jobs:
           # the stage registrations owned by `conexao-en-translation`. Both must
           # be genuinely ACTIVE.
           #
-          # "wp plugin activate printed Success" is NOT proof of that. In run
-          # 46925980798 these two activate calls and the `wp plugin list` after
-          # them produced no output at all and had no effect, the step still
-          # reported success, and the bootstrap failed seven stages later with
-          # 82 translation-completeness violations. So the activation is now
-          # followed by an EXIT-STATUS VERIFICATION of exactly the same list:
-          # `wp plugin is-active` exits non-zero when the plugin is not active.
+          # "wp plugin activate printed Success" is NOT proof of that, and NEITHER
+          # is `wp plugin is-active`. Both were observed lying in this repository:
+          #
+          #   run 46925980798 — the activate calls printed nothing and had no
+          #     effect, yet the step reported success and the bootstrap failed
+          #     seven stages later with 82 translation-completeness violations.
+          #   run 46936383602 — `wp plugin is-active` exited 0 for BOTH plugins
+          #     while a genuine WordPress bootstrap showed neither in
+          #     `active_plugins`.
+          #
+          # Root cause (docs/testing.md): WP-CLI 3 runs every `wp plugin …`
+          # command inside a FAKED wp-admin request, which fires `admin_init`.
+          # Polylang's activation hook arms a 30-second `pll_activation_redirect`
+          # transient and the wizard then calls wp_safe_redirect(); WP-CLI aborts
+          # the process on a redirect — silently, exit 0 — before the command
+          # runs. `wp eval-file scripts/run-polylang-setup.php` above clears that
+          # transient, so the commands below are real; the verification below is
+          # then made immune to the whole class of failure by asking WordPress
+          # itself, in a NORMAL bootstrap, what is active and what is loaded.
           FIXTURE_PLUGINS=(conexao-translation-rollout conexao-en-translation)
           wp plugin activate "${FIXTURE_PLUGINS[@]}"
 
-          for slug in "${FIXTURE_PLUGINS[@]}"; do
-            if ! wp plugin is-active "$slug"; then
-              echo "::error::'${slug}' is NOT active after 'wp plugin activate', so the deterministic synthetic site cannot be built: scripts/run-en-translation.php refuses to run without the shared engine. Re-run the job; if it persists run: wp plugin activate ${FIXTURE_PLUGINS[*]}"
-              wp plugin list
-              exit 1
-            fi
-            echo "verified active: ${slug}"
-          done
-
-          # Active in `active_plugins` is necessary but not sufficient: assert
-          # that the engine class and the stage registrar are actually LOADABLE,
-          # which is the exact predicate `scripts/run-en-translation.php` checks
-          # at startup before it will run a stage.
+          # The verification is a SINGLE `wp eval`: a NORMAL WordPress bootstrap
+          # (WP-CLI context `auto`, no faked admin request), so no command in this
+          # check can be silently aborted the way `wp plugin …` can. It asserts
+          # the postcondition the rest of the job actually depends on — DB truth,
+          # loaded symbols, and every stage this plugin declares registered with
+          # the shared engine:
+          #
+          #   1. both plugin files are in `active_plugins` (what WordPress loads);
+          #   2. `Conexao_Translation_Rollout_Engine` is loaded;
+          #   3. `conexao_en_translation_register_stages()` is loaded;
+          #   4. EVERY stage `conexao_en_translation_stage_ids()` declares is
+          #      registered with the engine — the stage list is READ FROM THE
+          #      PLUGIN, never copied here, so there is exactly one owner of it.
+          #
+          # Any failure is named precisely on one `::error::` line and exits 1:
+          # this check can fail, and it cannot pass vacuously.
           wp eval '
             require_once ABSPATH . "wp-admin/includes/plugin.php";
             $problems = array();
@@ -700,12 +728,36 @@ jobs:
                 $problems[] = $plugin_file . " is not in active_plugins";
               }
             }
+            $declared     = array();
+            $unregistered = array();
+            if ( function_exists( "conexao_en_translation_stage_ids" ) ) {
+              $declared = (array) conexao_en_translation_stage_ids();
+            }
+            if ( $declared && class_exists( "Conexao_Translation_Rollout_Engine" ) ) {
+              conexao_en_translation_register_stages();
+              foreach ( $declared as $stage_id ) {
+                if ( null === Conexao_Translation_Rollout_Engine::get_stage( (string) $stage_id ) ) {
+                  $unregistered[] = (string) $stage_id;
+                }
+              }
+            }
+            if ( ! $declared ) {
+              $problems[] = "the EN translation plugin declares no stages";
+            } elseif ( $unregistered ) {
+              $problems[] = "EN stages declared but not registered with the shared engine: " . implode( ", ", $unregistered );
+            }
             if ( $problems ) {
-              fwrite( STDERR, "::error::" . implode( "; ", $problems ) . "\n" );
+              fwrite( STDERR, "::error::" . implode( "; ", $problems ) . ". The deterministic synthetic site cannot be built: scripts/run-en-translation.php refuses to run without the shared engine, so every English stage would fail downstream.\n" );
               exit( 1 );
             }
-            echo "verified: translation engine loaded, stage registrar loaded, both plugins active\n";
+            printf(
+              "verified: engine %s loaded, registrar loaded, both plugins active, %d EN stages registered (%s)\n",
+              defined( "CONEXAO_TRANSLATION_ROLLOUT_VERSION" ) ? CONEXAO_TRANSLATION_ROLLOUT_VERSION : "?",
+              count( $declared ),
+              implode( ", ", $declared )
+            );
           '
+          # Diagnostic only — this output is never the evidence (see above).
           wp plugin list
           END=$(date +%s)
           echo "WordPress installation and configuration duration: $((END - START))s"
