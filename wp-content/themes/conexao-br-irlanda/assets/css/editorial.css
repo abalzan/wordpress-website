@@ -237,15 +237,6 @@
     --ed-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
     --ed-shadow-2: 0 12px 30px -18px rgba(0, 0, 0, 0.7);
   }
-
-  /* Theme-aware header logo — mirror of dark-mode.css's attribute swap. */
-  :root:not([data-theme]) .site-header .site-logo-img--light {
-    display: none;
-  }
-
-  :root:not([data-theme]) .site-header .site-logo-img--dark {
-    display: block;
-  }
 }
 
 /* ===== 4. BASE ===== */
@@ -313,251 +304,21 @@ summary:focus-visible,
   }
 }
 
-/* ===== 6. HEADER =====
-   Compact, quiet, sticky: 72px of off-white with one hairline under it.
-   The logo, the PT/EN switcher, the search form and the Anuncie CTA keep their
-   existing markup and behaviour. The theme control no longer lives here: the
-   single .theme-toggle sits in the footer (see §14a) and header.php only runs
-   the pre-paint preference resolution. */
-.site-header {
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: none;
-  backdrop-filter: saturate(140%) blur(10px);
-}
+/* ===== 6. HEADER — intentionally NOT restyled by this layer =====
+   The site header is SHARED CHROME: one component, one appearance on every
+   route. It is owned entirely by `header-nav.css` (row, logo, primary nav,
+   search, "Anuncie Aqui" CTA, mobile drawer) on top of the classic token layer
+   that `design-system.css` / `main.css` / `dark-mode.css` provide.
 
-@supports not (backdrop-filter: blur(10px)) {
-  .site-header {
-    background: var(--color-surface);
-  }
-}
+   This file restyles CONTENT, never the header. Do not add header rules here:
+   a route-scoped header restyle is exactly what made the header differ between
+   the homepage and every other page (row height, container width, logo box,
+   nav type scale, control order). `tests/test-header-shared-consistency.php`
+   fails if header selectors come back into this file.
 
-.main-header {
-  padding: 0;
-}
-
-.main-header .site-container {
-  min-height: 76px;
-  gap: clamp(12px, 2vw, 28px);
-}
-
-/* Logo: the wordmark keeps its own proportions inside one 72px row. The
-   light and dark assets differ in ratio, so the box is set to the LIGHT
-   artwork's 12:5 and object-fit:contain letterboxes the dark one — toggling
-   themes never changes the header height or shifts the navigation. */
-.site-header .logo img,
-.site-header .site-logo-img {
-  max-height: 48px;
-}
-
-.site-header .site-logo-img {
-  aspect-ratio: 12 / 5;
-  height: 48px;
-  width: auto;
-}
-
-/* --- Primary navigation: centred, quiet, one hairline underline --- */
-.primary-navigation ul {
-  gap: clamp(2px, 1vw, 18px);
-}
-
-.primary-navigation .nav-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 76px;
-  padding: 0 2px;
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  color: var(--color-text);
-  text-decoration: none;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  position: relative;
-  transition: color var(--ed-ease);
-}
-
-/* The underline is a pseudo-element, so no layout box ever moves. */
-.primary-navigation .nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 20px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--conexao-primary-text, var(--ed-green-700));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--ed-ease);
-}
-
-.primary-navigation .nav-link:hover::after,
-.primary-navigation .nav-link:focus-visible::after,
-.primary-navigation .current-menu-item > .nav-link::after,
-.primary-navigation .current-menu-parent > .nav-link::after,
-.primary-navigation .current-menu-ancestor > .nav-link::after {
-  transform: scaleX(1);
-}
-
-.primary-navigation .nav-link:hover,
-.primary-navigation .current-menu-item > .nav-link {
-  color: var(--conexao-primary-text, var(--ed-green-700));
-  background: none;
-}
-
-/* Dropdowns: a white editorial card with a hairline, not a colour block. */
-.primary-navigation .sub-menu {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--ed-radius);
-  box-shadow: var(--ed-shadow-2);
-  padding: 8px;
-  min-width: 240px;
-}
-
-.primary-navigation .sub-menu a {
-  min-height: 40px;
-  padding: 8px 12px;
-  border-radius: var(--ed-radius-xs);
-  font-size: 0.9375rem;
-}
-
-.primary-navigation .sub-menu a::after {
-  display: none;
-}
-
-.primary-navigation .sub-menu a:hover,
-.primary-navigation .sub-menu a:focus-visible {
-  background: var(--ed-green-50);
-  color: var(--conexao-primary-text, var(--ed-green-700));
-}
-
-/* --- Header actions: one rhythm for search / PT-EN / CTA --- */
-.header-actions {
-  gap: 8px;
-}
-
-.header-actions .language-switcher {
-  border-color: var(--color-border);
-  background: var(--color-surface);
-  padding: 3px;
-}
-
-/* Search: a quiet pill, never a loud field.
-   Overrides header-nav.css's absolute-icon layout so the icon sits inline
-   with the input in a compact pill. */
-.header-search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-  min-width: 0;
-  padding: 0 12px;
-  height: 40px;
-  box-sizing: border-box;
-  border: 1px solid var(--color-border);
-  border-radius: var(--ed-radius-pill);
-  background: var(--color-surface);
-  transition: border-color var(--ed-ease), box-shadow var(--ed-ease);
-}
-
-.header-search:focus-within {
-  border-color: var(--ed-green-700);
-  box-shadow: 0 0 0 2px rgba(14, 107, 58, 0.12);
-}
-
-.header-search .header-search-icon {
-  position: static;
-  flex: none;
-  color: var(--ed-muted);
-}
-
-.header-search form {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  flex: 0 1 auto;
-  width: auto;
-  min-width: 0;
-  margin: 0;
-  border: 0;
-  background: none;
-}
-
-.header-search .search-form input[type="search"] {
-  flex: 0 1 140px;
-  width: 140px;
-  min-width: 0;
-  max-width: 140px;
-  height: 38px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: 0.875rem;
-  font-family: var(--font-body);
-  color: var(--color-text);
-}
-
-.header-search .search-field::placeholder {
-  color: var(--ed-muted);
-  opacity: 1;
-}
-
-.header-search:focus-within .search-form .search-field {
-  outline: none;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-@media (min-width: 1025px) {
-  .header-search .header-search-icon {
-    transform: none;
-  }
-}
-
-@media (min-width: 1281px) {
-  .main-header .site-container {
-    gap: clamp(12px, 0.85vw, 18px);
-  }
-
-  .primary-navigation ul {
-    gap: clamp(4px, 0.4vw, 6px);
-  }
-
-  .header-actions {
-    gap: 6px;
-  }
-
-  .header-search .search-form input[type="search"] {
-    flex-basis: 120px;
-    width: 120px;
-    max-width: 120px;
-  }
-}
-
-/* Anuncie Aqui stays the single orange accent in the header. */
-.header-actions .header-cta {
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: var(--ed-radius-pill);
-  font-size: 0.875rem;
-  font-weight: 600;
-  box-shadow: none;
-}
-
-.mobile-menu-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--ed-radius-pill);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
+   The header still follows the route palette, because §2/§3 map the shared
+   semantic tokens (`--color-*`) onto the editorial palette — that is the
+   documented, intended behaviour for every component, chrome included. */
 
 /* ===== 7. HERO — full-bleed editorial cover =====
    The full-bleed photograph stays beneath the copy and optional Featured
@@ -2445,19 +2206,6 @@ textarea::placeholder {
    Mobile is composed, not shrunk: the hero restacks, the category band
    becomes 4x2, the editorial block becomes one column. */
 
-/* --- Large laptop: keep the header row on one line --- */
-@media (max-width: 1280px) {
-  .primary-navigation .nav-link {
-    font-size: 0.875rem;
-  }
-}
-
-@media (max-width: 1280px) and (min-width: 1025px) {
-  .header-search {
-    display: none;
-  }
-}
-
 /* --- Desktop editorial composition (min-width 1200px)
    The three columns only sit side by side from 1200px up; below that the
    editorial grid drops to two tracks and the agenda spans the full width
@@ -2558,43 +2306,8 @@ textarea::placeholder {
 }
 
 /* --- Tablet: the drawer takes over the navigation (header-nav.css), so the
-   editorial header only has to stay one compact row. --- */
+   editorial composition only has to restack the hero and the grids. --- */
 @media (max-width: 1024px) {
-  .main-header .site-container {
-    min-height: 64px;
-  }
-
-  /* Editorial header row at drawer widths: logo LEFT, controls RIGHT,
-     hamburger LAST (the legacy row put the hamburger first). */
-  .main-header .site-container {
-    justify-content: flex-start;
-  }
-
-  .logo {
-    order: 1;
-  }
-
-  .header-actions {
-    order: 2;
-    margin-left: auto;
-  }
-
-  .mobile-menu-toggle {
-    order: 3;
-  }
-
-  .primary-navigation .nav-link {
-    min-height: 64px;
-  }
-
-  .header-actions .header-cta {
-    display: none;
-  }
-
-  .header-search {
-    display: none;
-  }
-
   .hero-section {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
@@ -2615,47 +2328,6 @@ textarea::placeholder {
 
 /* --- Mobile --- */
 @media (max-width: 768px) {
-  .main-header .site-container {
-    min-height: 60px;
-    gap: 8px;
-  }
-
-  .site-header .logo img,
-  .site-header .site-logo-img {
-    max-height: 40px;
-  }
-
-  /* Editorial mobile header: logo LEFT, controls RIGHT, hamburger LAST.
-     The legacy row put the hamburger first; the brief's mobile header reads
-     logo → search/lang/theme → menu. Source order is unchanged — only the
-     flex order and the auto margin move the controls. */
-  .main-header .site-container {
-    justify-content: flex-start;
-    column-gap: 8px;
-  }
-
-  .logo {
-    order: 1;
-  }
-
-  .header-actions {
-    order: 2;
-    margin-left: auto;
-  }
-
-  .mobile-menu-toggle {
-    order: 3;
-  }
-
-  .header-actions {
-    gap: 6px;
-  }
-
-  .mobile-menu-toggle {
-    width: 38px;
-    height: 38px;
-  }
-
   .hero-section {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3175,8 +2847,7 @@ textarea::placeholder {
   .event-card,
   .event-preview-arrow,
   .event-preview-link,
-  .quick-access-card,
-  .primary-navigation .nav-link::after {
+  .quick-access-card {
     transition: none;
   }
 
@@ -3198,7 +2869,6 @@ textarea::placeholder {
 /* ===== 20. PRINT =====
    Articles print as an editorial page: no chrome, no colour fields. */
 @media print {
-  .site-header,
   .site-footer,
   .quick-access-section,
   .share-buttons,

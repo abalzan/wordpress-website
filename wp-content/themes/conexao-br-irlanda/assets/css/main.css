@@ -74,8 +74,17 @@
   --conexao-transition: 250ms ease;
   --conexao-transition-slow: 400ms ease;
 
-  /* Container */
-  --conexao-container: 1200px;
+  /* Container.
+
+     `--conexao-container-base` is the ROUTE-INDEPENDENT content width, and it is
+     the single place this value is written. The route-scoped presentation layer
+     (assets/css/editorial.css) re-points `--conexao-container` to its wider
+     1240px measure on every non-front-page route — correct for page bodies, but
+     it must never move SHARED CHROME. The header row therefore reads this base
+     token (see `header-nav.css`), so the logo, the navigation and the CTA sit at
+     exactly the same x on every route, with or without the editorial layer. */
+  --conexao-container-base: 1200px;
+  --conexao-container: var(--conexao-container-base);
   --conexao-container-narrow: 960px;
 }
 
