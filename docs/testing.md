@@ -993,6 +993,28 @@ component's `tests/fixtures/`), and are excluded from release ZIPs. The
 measured inventory, the size budget and the rules are in
 [tests/fixtures/README.md](../tests/fixtures/README.md).
 
+### Fixture dates are derived, never literal
+
+A fixture carrying a hard-coded calendar date is a self-expiring test. On
+2026-12-02 the importer's healthy control (`test-source-fetch-failure.php`, whose
+synthetic Eventbrite events were dated `2026-12-01`) crossed into the past:
+`Conexao_Event_Date_Filter` correctly classified both events as PAST, the engine
+recorded them as `skipped`, the run's status moved from `success` to `warning`,
+and the only symptom was a bare status assertion — with no transport, parser or
+classification defect anywhere. The suite passed on every run before that date
+and failed on every run after it.
+
+Two rules follow:
+
+- Derive any date a test's outcome depends on from "now" (for example
+  `gmdate( 'Y-m-d', strtotime( '+45 days' ) )`), never from a literal. Assert the
+  **consequence** as well as the status: an expired fixture still parses, still
+  counts as `found` and still reports no fatal error, so the assertion that
+  names the real cause is "no event was skipped".
+- A suite whose only write path is a real (non-dry) run must delete the records
+  it creates, so a later run in the same database cannot see them as
+  `duplicate`/`unchanged` and silently change its own outcome.
+
 ---
 
 ## CI
@@ -1133,4 +1155,4 @@ Documented special handling, never run by default.
 test-plugin-separation.php requires deliberate plugin-activation change.
 *Counting method: suites classified as MANUAL in `scripts/run-tests.sh --list`, excluding the section header line.*
 
-_Last verified: 2026-12-01 by the three-state theme preference change (the opt-in theme browser suite added; test layers and isolation claims re-checked)_
+_Last verified: 2026-12-02 by the importer healthy-control fixture-date fix (the expired-fixture rule and the write-cleanup rule added to §Fixtures; test layers and isolation claims re-checked)_

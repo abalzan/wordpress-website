@@ -28,6 +28,23 @@
  * itself is asserted in full below, and its per-status classification is
  * updated by G4B (502/504 became retried; 401/403/404/408 remain not).
  *
+ * ## Control fixture dates are DERIVED, never literal
+ *
+ * The healthy control's fixtures used the literal date `2026-12-01` until
+ * 2026-12-02, when the past-event filter began (correctly) classifying both
+ * synthetic events as PAST. They were then recorded as `skipped`, which raised
+ * the run status from `success` to `warning` and broke this suite's first
+ * assertion — with no transport, parser or classification defect anywhere.
+ * A literal date in a fixture is a self-expiring test, so every date here now
+ * comes from `g1_future_date()`.
+ *
+ * The control also asserts the CONSEQUENCE of that failure directly: both
+ * events must reach the per-event pipeline and be classified for import, so a
+ * future recurrence reports "an event was skipped" instead of only a status
+ * mismatch. The real-run block additionally proves the Import History row and
+ * the absence of cooldown state, because a dry run returns before either is
+ * written.
+ *
  * @package Conexao_Event_Importer
  */
 
@@ -173,20 +190,51 @@ function g1_register_source( $type, $url, $extra = array() ) {
 }
 
 /**
+ * A discovery-page date the past-event filter can never classify as PAST.
+ *
+ * ## Why this is derived, and not a literal date
+ *
+ * Both fixtures in this file used the literal `'2026-12-01'`. The importer's
+ * past-event filter (`Conexao_Event_Date_Filter`) treats a date-only event as
+ * running until 23:59 on its final day, so from 2026-12-02 00:00 Dublin onward
+ * those two synthetic events were — correctly — classified PAST. The engine
+ * then recorded them as `skipped` (a warning-severity outcome), which raised
+ * the run's status from `success` to `warning`, and the healthy control failed
+ * on `'success' === $result['status']`.
+ *
+ * Nothing was wrong with the transport (the double was intercepted exactly
+ * once), the parser (both events were extracted, `found` stayed 2) or the
+ * status classification (a run whose every event was skipped is genuinely not
+ * a clean success). The FIXTURE had expired: a literal date in a fixture is a
+ * self-expiring test, and the day the suite ran decided whether it passed.
+ *
+ * The offset is therefore derived from "now" and is far larger than any
+ * scheduling edge a test can hit, so the same fixture keeps producing the same
+ * OUTCOME — two importable events — on every run, on any run date.
+ *
+ * @param int $days_ahead Days from today. Must stay comfortably positive.
+ * @return string Y-m-d date string, in the future for any run date.
+ */
+function g1_future_date( $days_ahead = 45 ) {
+	return gmdate( 'Y-m-d', strtotime( '+' . max( 1, (int) $days_ahead ) . ' days' ) );
+}
+
+/**
  * Create a minimal valid Eventbrite discovery page.
  *
  * @param int $event_count Number of events to embed.
  * @return string HTML.
  */
 function g1_eventbrite_page_html( $event_count = 1 ) {
-	$events = array();
+	$event_date = g1_future_date();
+	$events     = array();
 	for ( $i = 0; $i < $event_count; $i++ ) {
 		$events[] = array(
 			'id'         => '900000000' . $i,
 			'name'       => 'G1 probe event ' . $i,
 			'url'        => 'https://www.eventbrite.ie/e/g1-probe-' . $i,
-			'start_date' => '2026-12-01',
-			'end_date'   => '2026-12-01',
+			'start_date' => $event_date,
+			'end_date'   => $event_date,
 			'timezone'   => 'Europe/Dublin',
 			'locations'  => array( array( 'type' => 'region', 'name' => 'Laois' ) ),
 		);
@@ -230,11 +278,126 @@ g1_install_http_double(
 
 $result = $plugin->importer->run_source( $source_id, true );
 
+// Read the double's request log BEFORE removing it: g1_install_http_double()
+// resets the log, so this is the only place this case's requests are visible.
+$control_requests = (array) $GLOBALS['g1_http_requests'];
+
 g1_remove_http_double();
 
-assert_true( 'success' === $result['status'], 'Control: HTTP 200 first page records status=success' );
+// 1. The double really intercepted the outbound request, and only the intended
+//    one — the control can never reach the network (an unmatched URL would
+//    return WP_Error( 'g1_unmocked_url' ) and fail the case loudly).
+assert_equals(
+	1,
+	count( $control_requests ),
+	'Control: exactly one HTTP request is issued for the first page'
+);
+assert_true(
+	isset( $control_requests[0] ) && false !== strpos( (string) $control_requests[0], $eb_url ),
+	'Control: the intercepted request is the configured first-page URL'
+);
+
+// 2. The healthy response is a clean success, not a failure and not a caveat.
+assert_true(
+	'success' === $result['status'],
+	'Control: HTTP 200 first page records status=success (got "' . $result['status'] . '")'
+);
 assert_true( 2 === (int) $result['found'], 'Control: both events are counted as found' );
 assert_true( 0 === count( $result['fatal_errors'] ), 'Control: no fatal errors on a healthy first page' );
+assert_true( true === (bool) $result['complete'], 'Control: a healthy first page is a COMPLETE enumeration' );
+
+// 3. Both parsed events reached the per-event pipeline AND were classified for
+//    import. This is the anti-rot assertion for the fixture itself: a fixture
+//    whose date has expired still parses cleanly (found stays 2) but every
+//    event is SKIPPED, which downgrades the run to `warning` with no fatal
+//    error at all. That is exactly how this suite failed on 2026-12-02, and
+//    without this check the only symptom is the bare status assertion above,
+//    which says nothing about why.
+assert_equals(
+	2,
+	count( (array) $result['event_results'] ),
+	'Control: both parsed events reached the per-event pipeline'
+);
+assert_equals(
+	2,
+	(int) $result['created'],
+	'Control: both parsed events are classified for import (none was skipped)'
+);
+assert_equals(
+	0,
+	(int) $result['skipped'],
+	'Control: no event is skipped (a skipped event is a warning-severity outcome)'
+);
+
+// ===========================================================================
+// Test 1b: the same healthy first page through the REAL (writing) path — the
+// only path that records Import History and touches the cooldown store.
+//
+// A dry run returns before `Conexao_Import_History::record()`, so Import
+// History can only be proven by a real run. It is the production path: the
+// end-to-end claim "a healthy first page is recorded as a success" is worth
+// exactly as much as this row.
+// ===========================================================================
+test_section( 'Control: a healthy first page is recorded as a success history row' );
+
+$history_source = g1_register_source( 'eventbrite', $eb_url, $eb_cfg );
+
+g1_install_http_double(
+	array(
+		$eb_url => array(
+			'code' => 200,
+			'body' => g1_eventbrite_page_html( 2 ),
+		),
+	)
+);
+
+$real_result = $plugin->importer->run_source( $history_source, false );
+
+g1_remove_http_double();
+
+$control_history = Conexao_Import_History::get_for_source( $history_source, 1 );
+
+assert_true(
+	'success' === $real_result['status'],
+	'Control (real run): HTTP 200 first page records status=success (got "' . $real_result['status'] . '")'
+);
+assert_true( 2 === (int) $real_result['found'], 'Control (real run): both events are counted as found' );
+assert_true( 2 === (int) $real_result['created'], 'Control (real run): both events are created' );
+assert_true( 0 === count( $real_result['fatal_errors'] ), 'Control (real run): no fatal errors on a healthy first page' );
+
+assert_true( ! empty( $control_history ), 'Control (real run): the run is recorded in Import History' );
+assert_true(
+	! empty( $control_history ) && 'success' === $control_history[0]['status'],
+	'Control (real run): Import History records status=success'
+);
+assert_true(
+	! empty( $control_history ) && 2 === (int) $control_history[0]['found'],
+	'Control (real run): Import History records found=2'
+);
+assert_true(
+	! empty( $control_history ) && ! empty( $control_history[0]['complete'] ),
+	'Control (real run): Import History records a complete enumeration'
+);
+
+// A healthy source is never left cooling down — neither the dry-run control
+// nor the real run above may leave cooldown state behind.
+assert_true(
+	! Conexao_Source_Cooldown::is_cooling_down( $source_id )
+	&& ! Conexao_Source_Cooldown::is_cooling_down( $history_source ),
+	'Control: neither control source is left in cooldown'
+);
+
+// This block is the only part of the suite that writes events, so it removes
+// them: docs/testing.md ("Test isolation") requires a write-capable suite to
+// clean up every post it created and to not depend on a previous run having
+// done so. It also keeps the suite repeatable — a leftover event could be
+// re-classified as `duplicate` by a later run in the same database, which
+// would silently turn a `success` control into a `warning` one.
+foreach ( (array) $real_result['event_results'] as $control_event ) {
+	if ( ! empty( $control_event['post_id'] ) ) {
+		wp_delete_post( (int) $control_event['post_id'], true );
+	}
+}
 
 // ===========================================================================
 // Test 2: the provider/error matrix, applied to the FIRST PAGE.
@@ -424,6 +587,8 @@ assert_true( $malformed_threw, 'G1: a malformed 200 first page fails closed rath
 // ===========================================================================
 test_section( 'G1: later-page failure stays tolerant and keeps the events it fetched' );
 
+$multi_page_date = g1_future_date();
+
 $multi_page = array(
 	'search_data' => array(
 		'events' => array(
@@ -432,8 +597,8 @@ $multi_page = array(
 					'id'         => '9100000001',
 					'name'       => 'G1 page one event',
 					'url'        => 'https://www.eventbrite.ie/e/g1-page-one',
-					'start_date' => '2026-12-01',
-					'end_date'   => '2026-12-01',
+					'start_date' => $multi_page_date,
+					'end_date'   => $multi_page_date,
 					'timezone'   => 'Europe/Dublin',
 					'locations'  => array( array( 'type' => 'region', 'name' => 'Laois' ) ),
 				),

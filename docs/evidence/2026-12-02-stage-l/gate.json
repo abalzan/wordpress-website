@@ -1,14 +1,14 @@
 {
   "stage": "L — permanent invariant gates",
-  "generated_at": "2026-12-02T15:12:47Z",
-  "repository_sha": "9af90076e01ed7dc8ce6584889196231a88be8ff",
+  "generated_at": "2026-12-02T21:36:33Z",
+  "repository_sha": "a0e55428cb567164e8ff4887098b8c0c03a8e2db",
   "status": "pass",
   "gates": {
     "taxonomy_policy": {
       "gate": "taxonomy_policy",
       "domain": "taxonomy",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-taxonomy-policy.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-taxonomy-policy.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 18,
@@ -122,7 +122,7 @@
       "gate": "translation_completeness",
       "domain": "translation_completeness",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-translation-completeness.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-translation-completeness.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 23,
@@ -130,7 +130,7 @@
       "violations": 0,
       "pre_existing": 0,
       "new": 0,
-      "allowlisted": 1079,
+      "allowlisted": 1083,
       "prerequisites": [
         "polylang",
         "published PT content"
@@ -160,9 +160,9 @@
           "count": 0,
           "label": "event: eligible public PT records missing a linked EN translation = 0",
           "detail": {
-            "eligible": 813,
+            "eligible": 817,
             "translated": 1,
-            "allowlisted": 812,
+            "allowlisted": 816,
             "sample": []
           }
         },
@@ -326,16 +326,16 @@
         "  PASS: every discovered content type was evaluated (no type silently skipped)",
         "",
         "23 passed, 0 failed",
-        "  allowlisted: 1079 (by documented policy)",
-        "    first 20: course_provider:etbi, course_provider:courses-ie, course_provider:local-enterprise-office, course_provider:solas-ecollege, course_provider:skillnet-ireland, course_provider:springboard-plus, course_provider:qualifax, course_provider:fetch-courses, event:cleanup-test-no-date, event:cleanup-test-capacity-300, event:cleanup-test-capacity-217-2, event:rec-test-1-one-time-future, event:rec-test-4-weekly-tuesday-not-started, event:test-cache-event-15, event:test-cache-event-14, event:evento-ci-all-day-laois, event:evento-ci-serie-semanal-laois, event:cleanup-test-retry-cap-16, event:test-cache-event-13, event:test-cache-event-12",
-        "GATE-RESULT {\"gate\":\"translation_completeness\",\"status\":\"pass\",\"passed\":23,\"failed\":0,\"violations\":0,\"pre_existing\":0,\"new\":0,\"prerequisites\":[\"polylang\",\"published PT content\"],\"allowlisted\":[\"course_provider:etbi\",\"course_provider:courses-ie\",\"course_provider:local-enterprise-office\",\"course_provider:solas-ecollege\",\"course_provider:skillnet-ireland\",\"course_provider:springboard-plus\",\"course_provider:qualifax\",\"course_provider:fetch-courses\",\"event:cleanup-test-no-date\",\"event:cleanup-test-capacity-300\",\"event:cleanup-test-capacity-217-2\",\"event:rec-test-1-one-time-future\",\"event:rec-test-4-weekly-tuesday-not-started\",\"event:test-cache-event-15\",\"event:test-cache-event-14\",\"event:evento-ci-all-day-laois\",\"event:evento-ci-serie-semanal-laois\",\"event:cleanup-test-retry-cap-16\",\"event:test-cache-event-13\",\"event:test-cache-event-12\"],\"allowlisted_count\":1079,\"details\":[{\"key\":\"post_type:course_provider:missing_en\",\"count\":0,\"label\":\"course_provider: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":8,\"translated\":0,\"allowlisted\":8,\"sample\":[]}},{\"key\":\"post_type:course_provider:malformed_relationships\",\"count\":0,\"label\":\"course_provider: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:event:missing_en\",\"count\":0,\"label\":\"event: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":813,\"translated\":1,\"allowlisted\":812,\"sample\":[]}},{\"key\":\"post_type:event:malformed_relationships\",\"count\":0,\"label\":\"event: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:guide:empty_population\",\"count\":0,\"label\":\"guide: the B1 population has enough PT records for the invariant to be non-vacuous (eligible PT >= 11)\",\"detail\":{\"eligible\":51,\"floor\":11}},{\"key\":\"post_type:guide:missing_en\",\"count\":0,\"label\":\"guide: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":51,\"translated\":51,\"allowlisted\":0,\"sample\":[]}},{\"key\":\"post_type:guide:malformed_relationships\",\"count\":0,\"label\":\"guide: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:job:missing_en\",\"count\":0,\"label\":\"job: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":2,\"translated\":1,\"allowlisted\":1,\"sample\":[]}},{\"key\":\"post_type:job:malformed_relationships\",\"count\":0,\"label\":\"job: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:leisure:missing_en\",\"count\":0,\"label\":\"leisure: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":246,\"translated\":1,\"allowlisted\":245,\"sample\":[]}},{\"key\":\"post_type:leisure:malformed_relationships\",\"count\":0,\"label\":\"leisure: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:page:empty_population\",\"count\":0,\"label\":\"page: the B1 population has enough PT records for the invariant to be non-vacuous (eligible PT >= 1)\",\"detail\":{\"eligible\":43,\"floor\":1}},{\"key\":\"post_type:page:missing_en\",\"count\":0,\"label\":\"page: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":43,\"translated\":33,\"allowlisted\":10,\"sample\":[]}},{\"key\":\"post_type:page:malformed_relationships\",\"count\":0,\"label\":\"page: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:post:empty_population\",\"count\":0,\"label\":\"post: the B1 population has enough PT records for the invariant to be non-vacuous (eligible PT >= 11)\",\"detail\":{\"eligible\":35,\"floor\":11}},{\"key\":\"post_type:post:missing_en\",\"count\":0,\"label\":\"post: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":35,\"translated\":35,\"allowlisted\":0,\"sample\":[]}},{\"key\":\"post_type:post:malformed_relationships\",\"count\":0,\"label\":\"post: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:sponsor:missing_en\",\"count\":0,\"label\":\"sponsor: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":4,\"translated\":1,\"allowlisted\":3,\"sample\":[]}},{\"key\":\"post_type:sponsor:malformed_relationships\",\"count\":0,\"label\":\"sponsor: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}}]}"
+        "  allowlisted: 1083 (by documented policy)",
+        "    first 20: course_provider:etbi, course_provider:courses-ie, course_provider:local-enterprise-office, course_provider:solas-ecollege, course_provider:skillnet-ireland, course_provider:springboard-plus, course_provider:qualifax, course_provider:fetch-courses, event:cleanup-test-future, event:cleanup-test-ongoing-multi-day, event:cleanup-test-no-date-2, event:cleanup-test-today-date-only, event:cleanup-test-no-date, event:cleanup-test-capacity-300, event:cleanup-test-capacity-217-2, event:rec-test-1-one-time-future, event:rec-test-4-weekly-tuesday-not-started, event:test-cache-event-15, event:test-cache-event-14, event:evento-ci-all-day-laois",
+        "GATE-RESULT {\"gate\":\"translation_completeness\",\"status\":\"pass\",\"passed\":23,\"failed\":0,\"violations\":0,\"pre_existing\":0,\"new\":0,\"prerequisites\":[\"polylang\",\"published PT content\"],\"allowlisted\":[\"course_provider:etbi\",\"course_provider:courses-ie\",\"course_provider:local-enterprise-office\",\"course_provider:solas-ecollege\",\"course_provider:skillnet-ireland\",\"course_provider:springboard-plus\",\"course_provider:qualifax\",\"course_provider:fetch-courses\",\"event:cleanup-test-future\",\"event:cleanup-test-ongoing-multi-day\",\"event:cleanup-test-no-date-2\",\"event:cleanup-test-today-date-only\",\"event:cleanup-test-no-date\",\"event:cleanup-test-capacity-300\",\"event:cleanup-test-capacity-217-2\",\"event:rec-test-1-one-time-future\",\"event:rec-test-4-weekly-tuesday-not-started\",\"event:test-cache-event-15\",\"event:test-cache-event-14\",\"event:evento-ci-all-day-laois\"],\"allowlisted_count\":1083,\"details\":[{\"key\":\"post_type:course_provider:missing_en\",\"count\":0,\"label\":\"course_provider: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":8,\"translated\":0,\"allowlisted\":8,\"sample\":[]}},{\"key\":\"post_type:course_provider:malformed_relationships\",\"count\":0,\"label\":\"course_provider: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:event:missing_en\",\"count\":0,\"label\":\"event: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":817,\"translated\":1,\"allowlisted\":816,\"sample\":[]}},{\"key\":\"post_type:event:malformed_relationships\",\"count\":0,\"label\":\"event: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:guide:empty_population\",\"count\":0,\"label\":\"guide: the B1 population has enough PT records for the invariant to be non-vacuous (eligible PT >= 11)\",\"detail\":{\"eligible\":51,\"floor\":11}},{\"key\":\"post_type:guide:missing_en\",\"count\":0,\"label\":\"guide: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":51,\"translated\":51,\"allowlisted\":0,\"sample\":[]}},{\"key\":\"post_type:guide:malformed_relationships\",\"count\":0,\"label\":\"guide: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:job:missing_en\",\"count\":0,\"label\":\"job: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":2,\"translated\":1,\"allowlisted\":1,\"sample\":[]}},{\"key\":\"post_type:job:malformed_relationships\",\"count\":0,\"label\":\"job: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:leisure:missing_en\",\"count\":0,\"label\":\"leisure: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":246,\"translated\":1,\"allowlisted\":245,\"sample\":[]}},{\"key\":\"post_type:leisure:malformed_relationships\",\"count\":0,\"label\":\"leisure: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:page:empty_population\",\"count\":0,\"label\":\"page: the B1 population has enough PT records for the invariant to be non-vacuous (eligible PT >= 1)\",\"detail\":{\"eligible\":43,\"floor\":1}},{\"key\":\"post_type:page:missing_en\",\"count\":0,\"label\":\"page: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":43,\"translated\":33,\"allowlisted\":10,\"sample\":[]}},{\"key\":\"post_type:page:malformed_relationships\",\"count\":0,\"label\":\"page: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:post:empty_population\",\"count\":0,\"label\":\"post: the B1 population has enough PT records for the invariant to be non-vacuous (eligible PT >= 11)\",\"detail\":{\"eligible\":35,\"floor\":11}},{\"key\":\"post_type:post:missing_en\",\"count\":0,\"label\":\"post: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":35,\"translated\":35,\"allowlisted\":0,\"sample\":[]}},{\"key\":\"post_type:post:malformed_relationships\",\"count\":0,\"label\":\"post: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}},{\"key\":\"post_type:sponsor:missing_en\",\"count\":0,\"label\":\"sponsor: eligible public PT records missing a linked EN translation = 0\",\"detail\":{\"eligible\":4,\"translated\":1,\"allowlisted\":3,\"sample\":[]}},{\"key\":\"post_type:sponsor:malformed_relationships\",\"count\":0,\"label\":\"sponsor: every translation relationship is a bidirectional link to a PT master\",\"detail\":{\"sample\":[]}}]}"
       ]
     },
     "cache_scoping": {
       "gate": "cache_scoping",
       "domain": "cache_scoping",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-cache-language-scoping.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-cache-language-scoping.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 9,
@@ -457,7 +457,7 @@
       "gate": "redirect_precedence",
       "domain": "redirect_precedence",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-redirect-precedence.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-redirect-precedence.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 15,
@@ -597,7 +597,7 @@
       "prerequisites": [],
       "details": [],
       "output_tail": [
-        "   historical/audit documents without the marker (reported, not gated): 45",
+        "   historical/audit documents without the marker (reported, not gated): 50",
         "",
         "   -- §9.2 no root-level report/evidence file --",
         "   root files scanned: 18, offenders: 0",
@@ -645,7 +645,7 @@
       "gate": "commemorative_no_asset_without_event",
       "domain": "commemorative_assets",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-assets.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-assets.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 5,
@@ -726,7 +726,7 @@
       "gate": "commemorative_no_public_activation",
       "domain": "commemorative_security",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-public-activation.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-public-activation.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 5,
@@ -780,7 +780,7 @@
       "gate": "commemorative_cpt_privacy",
       "domain": "commemorative_privacy",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-cpt-privacy.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-cpt-privacy.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 11,
@@ -834,7 +834,7 @@
           "label": "the sitemap publishes no commemorative CPT URL and no archived landing page",
           "detail": {
             "offenders": [],
-            "bytes": 371521
+            "bytes": 372559
           }
         },
         {
@@ -868,15 +868,15 @@
         "  PASS: the landing page is excluded from the sitemap",
         "",
         "11 passed, 0 failed",
-        "GATE-RESULT {\"gate\":\"commemorative_cpt_privacy\",\"status\":\"pass\",\"passed\":11,\"failed\":0,\"violations\":0,\"pre_existing\":0,\"new\":0,\"prerequisites\":[\"theme-active\",\"conexao-commemorative plugin active\",\"the seeded landing pages\"],\"allowlisted\":[],\"allowlisted_count\":0,\"details\":[{\"key\":\"cpt:public_exposure\",\"count\":0,\"label\":\"the CPT is private on every axis (route, archive, query var, REST, search)\",\"detail\":{\"flags\":{\"public\":false,\"publicly_queryable\":false,\"has_archive\":false,\"query_var\":false,\"show_in_rest\":false,\"show_ui\":true},\"exposure\":[]}},{\"key\":\"cpt:rest_route\",\"count\":0,\"label\":\"no REST route is registered for the commemorative CPT\",\"detail\":{\"routes\":[]}},{\"key\":\"cpt:public_permalink\",\"count\":0,\"label\":\"the CPT exposes no archive link and no public PATH-based permalink\",\"detail\":{\"archive\":\"\",\"public_paths\":[]}},{\"key\":\"sitemap:forbidden_url\",\"count\":0,\"label\":\"the sitemap publishes no commemorative CPT URL and no archived landing page\",\"detail\":{\"offenders\":[],\"bytes\":371521}},{\"key\":\"gate:injected_negative_not_detected\",\"count\":0,\"label\":\"the gate detects a sitemap that DOES publish the forbidden URLs\",\"detail\":{\"fixture_offenders\":[\"sitemap:contains:\\/natal\\/\",\"sitemap:contains:commemorative_event\"]}},{\"key\":\"gate:sitemap_check_is_vacuous\",\"count\":0,\"label\":\"the sitemap check is not vacuous: a normal published page is still listed\",\"detail\":{\"page\":\"documentos\"}}]}",
-        "[02-Dec-2026 15:12:40 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /var/www/html/tests/lib/isolated-db.php:79) in /var/www/html/wp-content/themes/conexao-br-irlanda/inc/seo/sitemap.php on line 119"
+        "GATE-RESULT {\"gate\":\"commemorative_cpt_privacy\",\"status\":\"pass\",\"passed\":11,\"failed\":0,\"violations\":0,\"pre_existing\":0,\"new\":0,\"prerequisites\":[\"theme-active\",\"conexao-commemorative plugin active\",\"the seeded landing pages\"],\"allowlisted\":[],\"allowlisted_count\":0,\"details\":[{\"key\":\"cpt:public_exposure\",\"count\":0,\"label\":\"the CPT is private on every axis (route, archive, query var, REST, search)\",\"detail\":{\"flags\":{\"public\":false,\"publicly_queryable\":false,\"has_archive\":false,\"query_var\":false,\"show_in_rest\":false,\"show_ui\":true},\"exposure\":[]}},{\"key\":\"cpt:rest_route\",\"count\":0,\"label\":\"no REST route is registered for the commemorative CPT\",\"detail\":{\"routes\":[]}},{\"key\":\"cpt:public_permalink\",\"count\":0,\"label\":\"the CPT exposes no archive link and no public PATH-based permalink\",\"detail\":{\"archive\":\"\",\"public_paths\":[]}},{\"key\":\"sitemap:forbidden_url\",\"count\":0,\"label\":\"the sitemap publishes no commemorative CPT URL and no archived landing page\",\"detail\":{\"offenders\":[],\"bytes\":372559}},{\"key\":\"gate:injected_negative_not_detected\",\"count\":0,\"label\":\"the gate detects a sitemap that DOES publish the forbidden URLs\",\"detail\":{\"fixture_offenders\":[\"sitemap:contains:\\/natal\\/\",\"sitemap:contains:commemorative_event\"]}},{\"key\":\"gate:sitemap_check_is_vacuous\",\"count\":0,\"label\":\"the sitemap check is not vacuous: a normal published page is still listed\",\"detail\":{\"page\":\"documentos\"}}]}",
+        "[02-Dec-2026 21:36:26 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /var/www/html/tests/lib/isolated-db.php:79) in /var/www/html/wp-content/themes/conexao-br-irlanda/inc/seo/sitemap.php on line 119"
       ]
     },
     "commemorative_single_package": {
       "gate": "commemorative_single_package",
       "domain": "commemorative_dispatch",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-single-package.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-single-package.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 6,
@@ -927,15 +927,15 @@
         "",
         "6 passed, 0 failed",
         "GATE-RESULT {\"gate\":\"commemorative_single_package\",\"status\":\"pass\",\"passed\":6,\"failed\":0,\"violations\":0,\"pre_existing\":0,\"new\":0,\"prerequisites\":[\"theme-active\",\"conexao-commemorative plugin active\"],\"allowlisted\":[],\"allowlisted_count\":0,\"details\":[{\"key\":\"package:leaked_placement\",\"count\":0,\"label\":\"no plan ever renders a placement that belongs to another package\",\"detail\":{\"violations\":[]}},{\"key\":\"multiple:selected_events\",\"count\":0,\"label\":\"a resolution holds exactly one selected event\",\"detail\":[]},{\"key\":\"gate:injected_negative_not_detected\",\"count\":0,\"label\":\"the gate detects a placement that does not belong to the selected package\",\"detail\":{\"fixture_violations\":[\"placement_not_owned_by_package:landing_page\",\"template_mismatch:landing_page\"]}}]}",
-        "[02-Dec-2026 15:12:45 UTC] PHP Warning:  Undefined array key \"landing_page\" in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-single-package.php on line 64",
-        "[02-Dec-2026 15:12:45 UTC] PHP Warning:  Trying to access array offset on null in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-single-package.php on line 64"
+        "[02-Dec-2026 21:36:31 UTC] PHP Warning:  Undefined array key \"landing_page\" in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-single-package.php on line 64",
+        "[02-Dec-2026 21:36:31 UTC] PHP Warning:  Trying to access array offset on null in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-single-package.php on line 64"
       ]
     },
     "commemorative_ambient_decorative": {
       "gate": "commemorative_ambient_decorative",
       "domain": "commemorative_a11y",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-ambient-decoration.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-ambient-decoration.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 7,
@@ -1013,7 +1013,7 @@
       "gate": "commemorative_placement_assets",
       "domain": "commemorative_assets",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-placement-assets.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-placement-assets.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 4,
@@ -1115,7 +1115,7 @@
       "gate": "commemorative_translation_ownership",
       "domain": "commemorative_polylang",
       "kind": "php",
-      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e GITHUB_ACTIONS=false -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-translation-ownership.php",
+      "command": "docker compose exec -T -e CONEXAO_TEST_DB_NAME=conexao_stage05_test_5bd9ece5c032 -e CONEXAO_TEST_DB_USER=conexao_test -e CONEXAO_TEST_SHARED_DB_NAME=wordpress -e CONEXAO_TEST_DB_ENV_FILE=/var/www/html/scripts/.conexao-test.env wordpress bash /var/www/html/scripts/conexao-test-exec.sh php /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-translation-ownership.php",
       "exit_code": 0,
       "status": "pass",
       "passed": 30,
