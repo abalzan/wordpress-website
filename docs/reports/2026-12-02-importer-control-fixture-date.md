@@ -252,14 +252,16 @@ identical to the CI-run Stage L result quoted in the task (15 gates, 309 asserti
 
 ## 13. Limitations
 
-- At the time of writing, no new GitHub Actions run had completed, so the workflow was
-  **not** yet confirmed green by CI. The change was committed and pushed to
-  `feature/modern-editorial-redesign`, which triggers the PR's workflow; its outcome is
-  recorded in §17 if it finished within this session, otherwise it must be checked on
-  the PR.
-- The HTTP acceptance layer was not run: the local WordPress service is configured
-  against the shared `wordpress` schema, and the acceptance runner refuses a base URL
-  whose server database is not the isolated test database. No route changed.
+- CI confirmation: the fix was committed and pushed to
+  `feature/modern-editorial-redesign`, which triggered workflow run
+  **`46976525947`** (run 180, commit `bfeaf12…`) — **conclusion `success`**, all four
+  jobs green, including **Integration tests (Docker WordPress + run-tests.sh)**, job
+  `143805459026` (started 21:38:41Z, completed 21:46:32Z). The updated-CI question in
+  the brief is therefore answered: the full workflow is green.
+- The HTTP acceptance layer was not run locally: the local WordPress service is
+  configured against the shared `wordpress` schema, and the acceptance runner refuses a
+  base URL whose server database is not the isolated test database. No route changed;
+  the acceptance matrix ran inside the CI integration job instead.
 - The `--php` layer here runs on a slower host than the CI runner, so it was executed
   with `CONEXAO_TEST_TIMEOUT=900` instead of the 300 s default.
 - The first Stage L invocation in this environment printed 11 gate failures with zero
@@ -290,15 +292,15 @@ nothing outside a test file and a document changed.
 
 ## 17. Final status
 
-**Final status: PASS WITH LIMITATION**
+**Final status: PASS**
 
-The defect is fixed and proven by the focused suite (151/0), the failure proof (6
-targeted failures with an expired fixture date), all 11 related importer suites and the
-full PHP layer (167 suites; the only remaining failures are the two pre-existing local
-baseline theme suites, identical on a pristine tree), Stage L is 15/15 with 0
-violations, and lint plus both script-contract layers are green. The limitation is that
-only a completed GitHub Actions run can confirm the workflow itself; the fix was pushed
-to `feature/modern-editorial-redesign` to trigger it, and the run's outcome must be read
-on PR #16.
+Every gate this environment can run passed with real numbers: the focused suite 151/0,
+the failure proof (6 targeted failures with an expired fixture date), all 11 related
+importer suites, the full PHP layer (167 suites — the only remaining failures are the
+two pre-existing local-baseline theme suites, byte-identical on a pristine tree),
+Stage L 15/15 with 0 violations, lint and both script-contract layers. The confirming
+GitHub Actions run **`46976525947`** on commit `bfeaf12…` completed with
+**conclusion `success`** — all four jobs green, including the integration job
+`143805459026` — so the complete workflow is green for PR #16's head.
 
 | `git diff --check` | 0 | clean |
