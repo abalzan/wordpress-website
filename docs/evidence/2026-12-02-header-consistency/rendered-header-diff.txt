@@ -1,0 +1,43 @@
+Rendered header markup: homepage vs every other route
+(href and value attributes normalised; whitespace collapsed)
+
+homepage block length: 6562 bytes
+
+/cursos/       length= 6562  bytes-identical=no   changed fragments=4
+     -<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom curren
+     +<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom menu-i
+     -<li id="menu-item-50" class="menu-item menu-item-type-post_type_archive menu-item-object-course_provider menu-item-50 nav-item">Cursos</a></li
+     +<li id="menu-item-50" class="menu-item menu-item-type-post_type_archive menu-item-object-course_provider current-menu-item menu-item-50 nav-item">Cur
+/eventos/      length= 6562  bytes-identical=no   changed fragments=4
+     -<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom curren
+     +<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom menu-i
+     -<li id="menu-item-49" class="menu-item menu-item-type-post_type_archive menu-item-object-event menu-item-49 nav-item">Eventos</a></li
+     +<li id="menu-item-49" class="menu-item menu-item-type-post_type_archive menu-item-object-event current-menu-item menu-item-49 nav-item">Eventos</a></
+/empregos/     length= 6585  bytes-identical=no   changed fragments=4
+     -<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom curren
+     +<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom menu-i
+     -<li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51 nav-item">Empregos</a></li
+     +<li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page page_item page-item-15 current-menu-item menu-item-51 nav-item"
+/blog/         length= 6562  bytes-identical=no   changed fragments=4
+     -<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom curren
+     +<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom menu-i
+     -<li id="menu-item-52" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-52 nav-item">Blog</a></li
+     +<li id="menu-item-52" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item menu-item-52 nav-item">Blog</a></li
+/guias/        length= 6562  bytes-identical=no   changed fragments=4
+     -<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom curren
+     +<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom menu-i
+     -<li id="menu-item-48" class="menu-item menu-item-type-post_type_archive menu-item-object-guide menu-item-48 nav-item">Guias</a></li
+     +<li id="menu-item-48" class="menu-item menu-item-type-post_type_archive menu-item-object-guide current-menu-item menu-item-48 nav-item">Guias</a></li
+/apoiadores/   length= 6562  bytes-identical=no   changed fragments=4
+     -<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom curren
+     -<li id="menu-item-47" class="menu-item menu-item-type-post_type_archive menu-item-object-sponsor menu-item-47 nav-item">Apoiadores</a></li
+     +<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom menu-i
+     +<li id="menu-item-47" class="menu-item menu-item-type-post_type_archive menu-item-object-sponsor current-menu-item menu-item-47 nav-item">Apoiadores<
+/contato/      length= 6584  bytes-identical=no   changed fragments=4
+     -<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom curren
+     +<ul id="primary-menu" class="primary-menu"><li id="menu-item-46" class="menu-item menu-item-home menu-item-type-custom menu-item-object-custom menu-i
+     -<li id="menu-item-54" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-54 nav-item">Contato</a></li
+     +<li id="menu-item-54" class="menu-item page_item page-item-7 menu-item-type-post_type menu-item-object-page current-menu-item menu-item-54 nav-item">
+
+Only difference anywhere: which menu item carries current-menu-item + aria-current="page"
+(the active state is resolved per page by WordPress, not hardcoded).

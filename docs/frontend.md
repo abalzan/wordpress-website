@@ -180,9 +180,19 @@ file that declares it, and it does so in two moves:
    `--conexao-*` aliases). Because `main.css`, `header-nav.css`, `dark-mode.css`,
    `leisure.css` and `sponsor.css` are all token-based, the whole site adopts the
    new palette without those files being edited.
-2. **Components.** It restyles the shared class names (header, hero, quick
-   access, editorial block, cards, newsletter, sponsor strip, footer, article,
-   archives, search, pagination).
+2. **Components.** It restyles the shared class names (hero, quick access,
+   editorial block, cards, newsletter, sponsor strip, footer, article, archives,
+   search, pagination) — **content, not chrome.** The shared header
+   (`.site-header`, `.main-header`, logo, primary navigation, language switcher,
+   search, "Anuncie Aqui" CTAs, mobile drawer) is owned by `header-nav.css` alone
+   and must render identically on every route; neither route layer may declare a
+   header selector (`tests/test-header-shared-consistency.php`). The header still
+   takes its colours from the semantic tokens, so it follows the route palette in
+   light and dark like every other component — geometry, spacing, type and
+   behaviour stay route-independent. The container width the header row reads is
+   therefore `--conexao-container-base` (declared once in `main.css`), not
+   `--conexao-container`, which this layer re-points to its 1240px content
+   measure.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|

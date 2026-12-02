@@ -265,6 +265,27 @@ The **front page is the exception** (2026-12-01): it loads
 `assets/css/home.css` instead, restoring the previous (live) homepage
 presentation. See "Visual layer per route" above.
 
+**Scope boundary — content, never chrome (2026-12-02).** The **shared header** is
+excluded from that remit. `.site-header` / `.main-header`, the logo box, the
+primary navigation, the language switcher, the search, the "Anuncie Aqui" CTAs and
+the mobile drawer are owned by `header-nav.css` alone, on top of the classic token
+layer (`design-system.css`, `main.css`, `dark-mode.css`). No route-scoped or
+page-specific layer may declare a header selector: `editorial.css` used to
+re-declare the header while loading last on every non-front-page route, which is
+why the header had a different height, container width, logo box, type scale,
+search treatment and mobile control order page by page. `editorial.css` §6 now
+states the boundary and `tests/test-header-shared-consistency.php` fails if a
+header selector returns to any route or page layer.
+
+The header still **consumes the shared semantic tokens** (`--color-*`), so it
+follows the active route's palette in light and dark exactly like every other
+component; what is route-independent is its geometry, spacing, type and behaviour.
+The one geometry token that must also be route-independent is the container width:
+`main.css` declares `--conexao-container-base` (1200px, written once) and the
+header row reads it, because `editorial.css` re-points `--conexao-container` to its
+wider 1240px content measure for page bodies.
+
+
 ## Homepage quick access and the help panel (restored 2026-12-01)
 
 The homepage presents its destinations in **two surfaces built from one source**
@@ -295,7 +316,7 @@ Loaded in order via `inc/assets.php`:
 
 1. **Google Fonts** — Inter + Poppins (external, non-render-blocking)
 2. **design-system.css** — Design tokens, typography, buttons, cards, filters, page headers, empty states, focus, responsive, reduced motion
-3. **header-nav.css** — Header layout, primary nav, mobile menu, search
+3. **header-nav.css** - Header layout, primary nav, mobile menu, search. **Single owner of the shared header**: the row, logo box, navigation, search, "Anuncie Aqui" CTAs and mobile drawer are declared here and nowhere else; the route layers (`home.css`, `editorial.css`) and the page layers (`leisure.css`, `sponsor.css`) declare no header selector (`tests/test-header-shared-consistency.php`)
 4. **main.css** — Hero, sections, grids, cards, footer, responsive breakpoints
 5. **leisure.css** — Leisure archive + single layout (archive/single/taxonomy only)
 6. **sponsor.css** — Apoiador single layout + contact buttons (per-platform icon accents; single Apoiador only)
