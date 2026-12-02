@@ -63,10 +63,10 @@ single place the budget is measured.
 
 | File | Bytes | Records | Purpose |
 |---|---:|---:|---|
-| `scripts/data/ci-fixture-guides.php` | 7,526 | 50 PT guides | PT half of the `en-guide` pairs; covers all 13 authored `conexao_category` terms; excludes the permanently deleted `learner-permit-theory-test-irlanda-cnh-brasileira` source and carries the re-keyed `carteira-motorista-brasileiros` instead of the retired `carteira-de-motorista-2` |
-| `scripts/data/ci-fixture-posts.php` | 6,537 | 40 PT posts | PT half of the `en-post` pairs; makes `/blog/page/2/` and `/en/blog/page/2/` real |
-| `scripts/data/ci-fixture-events.php` | 9,908 | 3 events, 3 sponsors, 6 shared terms | Laois/Adare filter rows, recurrence, sponsor singles, and the SHARED county/town terms |
-| **Total** | **23,971** | | |
+| `scripts/data/ci-fixture-guides.php` | 10,238 | 50 PT guides | PT half of the `en-guide` pairs; covers all 13 authored `conexao_category` terms; excludes the permanently deleted `learner-permit-theory-test-irlanda-cnh-brasileira` source and carries the re-keyed `carteira-motorista-brasileiros` instead of the retired `carteira-de-motorista-2` |
+| `scripts/data/ci-fixture-posts.php` | 7,242 | 34 PT posts | PT half of the `en-post` pairs; makes `/blog/page/2/` and `/en/blog/page/2/` real. The dataset is **derived** from the authored English manifest (`conexao_en_translation_manifest_data_blog_v1()`, shipped by `conexao-en-translation`), so one PT slug list exists in the repository; an unreadable or empty manifest is a **hard failure**, never an empty fixture set |
+| `scripts/data/ci-fixture-events.php` | 31,015 | 3 events, 3 sponsors, 6 shared terms | Laois/Adare filter rows, recurrence, sponsor singles, and the SHARED county/town terms |
+| **Total** | **48,495** | | |
 
 Orchestrated by exactly one script, `scripts/bootstrap-ci-fixtures.php`, which
 is a thin coordinator: it owns **order** and nothing else. Every real unit of

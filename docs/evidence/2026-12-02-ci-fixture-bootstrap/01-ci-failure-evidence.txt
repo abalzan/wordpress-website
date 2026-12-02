@@ -1,0 +1,41 @@
+# Evidence of the failure in run 46925980798 (job 143620827559, commit bece90e)
+# Source: GitHub Actions job log via the REST API (gh api .../jobs/143620827559/logs)
+
+## 1. The two translation-plugin activations produced NO output and NO effect.
+# The log contains exactly 9 "Success: Activated 1 of 1 plugins." lines: the 8 core
+# plugins + Polylang. Neither translation plugin printed an "activated" line, and the
+# diagnostic "wp plugin list" printed nothing at all.
+grep -c "Activated 1 of 1 plugins"  ->  9
+grep -c "conexao-translation-rollout. activated"  ->  0
+grep -c "auto_update" (the wp plugin list header)  ->  0
+
+## 2. Every EN stage then failed (7 of 7).
+ERROR: The shared translation-rollout engine is not loaded. Activate the conexao-translation-rollout plugin.
+ERROR: scripts/run-en-translation.php exited 1   (x7: page, guide, post, blog-page, jobs-page, leisure-description, course-provider-description)
+
+## 3. The PT post dataset silently became EMPTY (the manifest ships with that plugin).
+=== step 3: synthetic PT blog posts ===
+  dataset: 0 posts
+
+## 4. Fixture audit shortfalls.
+  post                2 (floor   11) SHORTFALL
+  guide_en            1 (floor   11) SHORTFALL
+  post_en             1 (floor   11) SHORTFALL
+
+## 5. Stage L verdicts.
+[PASS   ] taxonomy                   exit=0 18 passed, 0 failed, 0 violation(s)
+[FAIL   ] translation_completeness   exit=1 20 passed, 3 failed, 82 violation(s) (81 pre-existing, 1 new), 294 allowlisted
+          - post_type:guide:missing_en: 50
+          - post_type:page:missing_en: 31
+          - post_type:post:empty_population: 1 (eligible 1 < floor 11)
+
+## 6. Control: the last green run (46686368694, commit 501ffd40) shows the same
+#    workflow and fixture code WITH working activation:
+Plugin 'conexao-translation-rollout' activated.
+Plugin 'conexao-en-translation' activated.
+name<TAB>status<TAB>update<TAB>version<TAB>update_version<TAB>auto_update   (the plugin table printed)
+  dataset: 34 posts
+
+# git diff 501ffd40..bece90e -- .github/ scripts/ wp-content/plugins/  =>  1 file changed
+# (a diagnostics Python script). The pipeline had no way to tell "activated" from
+# "silently not activated".

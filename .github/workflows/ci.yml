@@ -656,8 +656,56 @@ jobs:
           wp rewrite structure '/%postname%/' --hard
           wp eval-file /var/www/html/scripts/run-polylang-setup.php dry-run
           wp eval-file /var/www/html/scripts/run-polylang-setup.php
-          wp plugin activate conexao-translation-rollout
-          wp plugin activate conexao-en-translation
+          # The synthetic site is built by `scripts/bootstrap-ci-fixtures.php`,
+          # which drives EVERY English stage through
+          # `scripts/run-en-translation.php` — the thin CLI over the SHARED
+          # `conexao-translation-rollout` engine, with the authored manifests and
+          # the stage registrations owned by `conexao-en-translation`. Both must
+          # be genuinely ACTIVE.
+          #
+          # "wp plugin activate printed Success" is NOT proof of that. In run
+          # 46925980798 these two activate calls and the `wp plugin list` after
+          # them produced no output at all and had no effect, the step still
+          # reported success, and the bootstrap failed seven stages later with
+          # 82 translation-completeness violations. So the activation is now
+          # followed by an EXIT-STATUS VERIFICATION of exactly the same list:
+          # `wp plugin is-active` exits non-zero when the plugin is not active.
+          FIXTURE_PLUGINS=(conexao-translation-rollout conexao-en-translation)
+          wp plugin activate "${FIXTURE_PLUGINS[@]}"
+
+          for slug in "${FIXTURE_PLUGINS[@]}"; do
+            if ! wp plugin is-active "$slug"; then
+              echo "::error::'${slug}' is NOT active after 'wp plugin activate', so the deterministic synthetic site cannot be built: scripts/run-en-translation.php refuses to run without the shared engine. Re-run the job; if it persists run: wp plugin activate ${FIXTURE_PLUGINS[*]}"
+              wp plugin list
+              exit 1
+            fi
+            echo "verified active: ${slug}"
+          done
+
+          # Active in `active_plugins` is necessary but not sufficient: assert
+          # that the engine class and the stage registrar are actually LOADABLE,
+          # which is the exact predicate `scripts/run-en-translation.php` checks
+          # at startup before it will run a stage.
+          wp eval '
+            require_once ABSPATH . "wp-admin/includes/plugin.php";
+            $problems = array();
+            if ( ! class_exists( "Conexao_Translation_Rollout_Engine" ) ) {
+              $problems[] = "the shared translation-rollout engine class is not loaded";
+            }
+            if ( ! function_exists( "conexao_en_translation_register_stages" ) ) {
+              $problems[] = "the EN translation stage registrar is not loaded";
+            }
+            foreach ( array( "conexao-translation-rollout/conexao-translation-rollout.php", "conexao-en-translation/conexao-en-translation.php" ) as $plugin_file ) {
+              if ( ! is_plugin_active( $plugin_file ) ) {
+                $problems[] = $plugin_file . " is not in active_plugins";
+              }
+            }
+            if ( $problems ) {
+              fwrite( STDERR, "::error::" . implode( "; ", $problems ) . "\n" );
+              exit( 1 );
+            }
+            echo "verified: translation engine loaded, stage registrar loaded, both plugins active\n";
+          '
           wp plugin list
           END=$(date +%s)
           echo "WordPress installation and configuration duration: $((END - START))s"

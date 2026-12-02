@@ -1013,6 +1013,20 @@ measured inventory, the size budget and the rules are in
   configures `pt`/`en`, activates the required test plugins, builds the
   deterministic synthetic site from the committed fixtures, and runs
   `./scripts/run-tests.sh`.
+- The activation step **verifies** what it activated instead of trusting the
+  report. The shared `conexao-translation-rollout` engine and the
+  `conexao-en-translation` stage plugin — without which no English stage can run
+  — are activated in one ordered call and then checked by exit status
+  (`wp plugin is-active`), plus a `wp eval` that requires the engine class and
+  the stage registrar to be **loadable**, which is the exact predicate
+  `scripts/run-en-translation.php` checks before it will run a stage.
+  `scripts/bootstrap-ci-fixtures.php` repeats the assertion as its **step 0**
+  and fails before writing anything: engine loaded, every stage it drives
+  declared **and registered** with the engine, Polylang active. A failed English
+  stage is fatal **at that stage**. Run `46925980798` is why: a silently inert
+  activation left the engine unloaded, all seven stages failed, the bootstrap
+  still reported `created=121`, and the failure surfaced in an unrelated step as
+  82 `translation_completeness` violations over a half-built site.
 - The job was `workflow_dispatch`-only until the content-dependent suites had a
   deterministic synthetic site — previously they either 404'd on page 2 or, worse,
   passed **vacuously** over an empty population. That requirement is now
