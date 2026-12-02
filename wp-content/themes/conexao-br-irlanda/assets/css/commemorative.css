@@ -31,7 +31,15 @@
    becomes a static flex child pinned to the bottom edge. A package whose band
    needs room adds `padding-bottom` to `.hero-section` through the generic
    `body.ce-placement-homepage_hero.ce-package-<slug>` classes, so the space is
-   reserved server-side and nothing shifts after load. */
+   reserved server-side and nothing shifts after load.
+
+   A package that opts into an IN-FLOW band must override this to `position:
+   relative` — never `position: static`. The host hero draws its photograph with an
+   absolutely positioned `.hero-background` (`z-index: 0`), and a static box ignores
+   `z-index` completely, so a static band is painted UNDER that photograph: present
+   in the DOM, invisible on screen, and invisible in the signed administrator
+   preview. `relative` keeps the identical flow geometry (no offsets are set) and
+   makes this `z-index` apply. */
 .ce-placement--homepage_hero {
   position: absolute;
   inset: 0;

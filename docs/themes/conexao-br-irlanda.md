@@ -183,8 +183,8 @@ this section is the theme-internals map.
 
 ### The Christmas signature scene (theme internals)
 
-`christmas` is the only package with a user-controlled feature, so its internals are
-worth knowing before touching it:
+`christmas` and `new_year` are the two packages with a user-controlled feature, so
+their internals are worth knowing before touching either:
 
 | Piece | Where | Contract |
 |---|---|---|
@@ -216,6 +216,25 @@ sponsor carousel. The band that used to sit in the hero (and the
 | What without JavaScript / if the script fails? | The dialog stays CLOSED (never an inline card) and the compact fallback card is visible: the heading and the landing CTA in the flow under the hero content. The parse-time guard sets `data-ce-welcome-state="pending"` only when `showModal()` really exists (hiding the fallback before first paint), and its `DOMContentLoaded` fallback reveals the fallback to state `fallback` if the controller never claims it — a controller that arrives later legitimately overrides that state, so the hand-off never races. |
 | What in the signed private preview? | The template marks BOTH the root and the dialog with `data-ce-welcome-preview="1"`. The controller then **auto-opens the same modal** as the public view — no click, no trigger — while its close never reads or writes `ce_christmas_welcome_dismissed_v1`, so a reload (or a preview opened after a public dismissal) shows the popup again. The card is pinned below the preview notice, the WordPress admin bar and the sticky header through the measured `--ce-xmas-welcome-obstruction-top`, and the preview-only backdrop tint keeps the notice readable above the card. Closing leaves state `preview`: nothing in the hero flow, no card, no trigger. Preview authorisation, signatures and WordPress data are untouched; `ConexaoChristmas.openWelcome()` remains available to drive it programmatically. |
 | What about the old `[data-ce-reveal]` hooks? | `template-parts/commemorative/homepage-hero.php` still ships a `<noscript>` block for `[data-ce-reveal]` / `[data-ce-dismiss]`. Those hooks are real for **Halloween** and have always been inert for Christmas (the Christmas hero never carried them), so the welcome ships its own explicit contract above instead of relying on them. |
+
+### The New Year welcome — the same contract, its own identity
+
+`new_year` delivers the same welcome contract with its **own** selectors, tokens,
+storage key and copy voice. It is a separate presentation, not a copy of Christmas:
+
+| Piece | Where | Contract |
+|---|---|---|
+| Homepage welcome | `template-parts/commemorative/new_year/hero.php` | The whole band is rendered ONCE inside a `<dialog>` that ships **CLOSED** (`data-ce-welcome-dialog`), plus a compact fallback card (`[data-ce-welcome-fallback]`) and a never-auto-revealed preview trigger. Both the root and the dialog carry `data-ce-welcome-preview="1"` under a signed preview. |
+| Welcome controller | `assets/js/presentations/new_year/new_year.js` → `createWelcome()` | Opens once per tab session, reveals the close control on open, locks/restores the scroll, restores focus and writes `sessionStorage['ce_new_year_welcome_dismissed_v1']` **only on a public dismissal — never from a signed preview**. A dismissed session sets state `dismissed` instead of leaving the parse-time guard to reveal the fallback card. |
+| Top obstruction | `assets/js/commemorative.js` → `measureTopObstruction()` (SHARED) | The card lives in the top layer, which paints above the admin bar, the sticky header and the signed-preview notice. The controller writes the measured bottom edge to `--ce-new-year-welcome-obstruction-top` on the dialog (re-measured on `load`, `fonts.ready`, `resize` and `orientationchange` while open, cleared on settle), and the stylesheet pins the card below `max(16px, env(safe-area-inset-top), var(--ce-new-year-welcome-obstruction-top))`. The measurement lives in the shared framework so no package ships a second implementation. |
+| Welcome styles | `assets/css/presentations/new_year.css` §4 | Neutralises the closed dialog, hides it in `pending`, draws `.is-welcome-open` in the top layer with a `::backdrop` (lighter under the signed preview), styles the ≥ 44 px close control, sizes the card with `dvh` + safe-area insets, stacks it on phones and drops the band's outer chrome inside the card. The fallback card is visible by default and hidden in the `pending` / `open` / `dismissed` / `preview` states. **§3 (the landing composition) is scoped to `.ce-landing`**, because the landing page reuses the same `.ce-new-year-hero*` element classes: unscoped, its dark landing treatment restyled the welcome card and left the heading near-white on a light card. |
+| Runtime proof | `tests/node/new-year-welcome.test.js` (12 cases) | Opens once, the preview never writes the dismissal key, a dismissal caps the tab session and leaves nothing inline, the obstruction is measured and cleared, incomplete markup and a missing `showModal()` fail closed, a throwing storage never breaks the page, Escape/backdrop close, the trigger drives the same modal, and a repeated boot claims nothing twice. |
+
+The in-flow **band** this package renders outside the dialog is `position: relative`,
+never `static`: the shared framework's `z-index: 20` only applies to a positioned box,
+and the homepage hero's own absolutely positioned photograph would otherwise paint
+over the band — the defect that made this package's signed preview look like a banner
+with no experience (`docs/commemorative-events.md` §2).
 
 ## Homepage Apoiadores Carousel
 

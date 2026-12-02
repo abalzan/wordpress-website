@@ -42,6 +42,72 @@
 	var STORAGE_PREFIX = 'conexao-ce-ambient:';
 	var RESUME_COOLDOWN_MS = 3000;
 
+	/**
+	 * What may occupy the top of the viewport on a real page.
+	 *
+	 * The WordPress admin bar (only for a logged-in editor), the theme's sticky
+	 * header and the non-dismissible signed-preview notice. A top-layer `<dialog>`
+	 * paints ABOVE all of them, so a package that pins a card to the top of the
+	 * screen must offset it by their combined height — otherwise the preview notice
+	 * and the admin bar disappear behind the card they are supposed to explain.
+	 */
+	var TOP_OBSTRUCTION_SELECTORS = ['#wpadminbar', '.site-header', '.conexao-preview-banner'];
+
+	/**
+	 * The height of whatever occupies the top of the viewport, in CSS pixels.
+	 *
+	 * Read-only: `getBoundingClientRect()` on at most three elements, no
+	 * mutation, no observer, no timer. Each candidate must be intersecting the
+	 * TOP HALF of the viewport — an element scrolled out of view, or one that
+	 * starts halfway down the page, is not an obstruction. Returns `0` when
+	 * nothing obstructs (the caller's `max()` then falls back to the safe area).
+	 *
+	 * @param {Document} [doc]       Document to measure (defaults to the page).
+	 * @param {string[]} [selectors] Selectors to measure (defaults to the list above).
+	 * @returns {number} Rounded obstruction height in pixels, never negative.
+	 */
+	function measureTopObstruction(doc, selectors) {
+		var source = doc || (win && win.document) || null;
+
+		if (!source || typeof source.querySelector !== 'function') {
+			return 0;
+		}
+
+		var list = selectors && selectors.length ? selectors : TOP_OBSTRUCTION_SELECTORS;
+		var viewport = win && typeof win.innerHeight === 'number' ? win.innerHeight : 0;
+		var bottom = 0;
+
+		for (var index = 0; index < list.length; index++) {
+			var element = null;
+
+			try {
+				element = source.querySelector(list[index]);
+			} catch (error) {
+				element = null;
+			}
+
+			if (!element || typeof element.getBoundingClientRect !== 'function') {
+				continue;
+			}
+
+			var rect = element.getBoundingClientRect();
+
+			if (!rect || rect.height <= 0 || rect.bottom <= 0) {
+				continue;
+			}
+
+			if (viewport > 0 && rect.top >= viewport / 2) {
+				continue;
+			}
+
+			if (rect.bottom > bottom) {
+				bottom = rect.bottom;
+			}
+		}
+
+		return bottom > 0 ? Math.round(bottom) : 0;
+	}
+
 	function prefersReducedMotion() {
 		if (!win || typeof win.matchMedia !== 'function') {
 			return false;
@@ -371,7 +437,9 @@
 	return {
 		STORAGE_PREFIX: STORAGE_PREFIX,
 		RESUME_COOLDOWN_MS: RESUME_COOLDOWN_MS,
+		TOP_OBSTRUCTION_SELECTORS: TOP_OBSTRUCTION_SELECTORS,
 		prefersReducedMotion: prefersReducedMotion,
+		measureTopObstruction: measureTopObstruction,
 		sessionCounter: sessionCounter,
 		normaliseConfig: normaliseConfig,
 		randomBetween: randomBetween,

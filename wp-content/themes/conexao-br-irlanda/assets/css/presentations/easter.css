@@ -60,11 +60,14 @@
 
 /* ===== 2. Homepage hero band =====
    The shared framework pins `.ce-placement--homepage_hero` over the site hero. An
-   inline band must instead take its own room in the flow, so it is made static for
-   this package only — exactly as `new_year` does. Nothing moves after load: the band
-   is server-rendered at its final size. */
+   inline band must instead take its own room in the flow, so it is made RELATIVE for
+   this package only — never `static`: a static box ignores the framework's
+   `z-index: 20` and is painted under the homepage hero's absolutely-positioned
+   background, which hid the band entirely (homepage and signed preview alike).
+   `relative` keeps the flow geometry identical and paints the band above the hero
+   background. Nothing moves after load: the band is server-rendered at its final size. */
 body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homepage_hero {
-  position: static;
+  position: relative;
   display: block;
 }
 

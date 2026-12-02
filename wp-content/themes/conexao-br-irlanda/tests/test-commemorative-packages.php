@@ -283,5 +283,92 @@ assert_equals(
 );
 assert_equals( array(), $validated['placements']['homepage_hero']['scripts'], 'a missing script is dropped' );
 
+test_section( 'A flow band must stay positioned so the hero cannot paint over it' );
+
+/*
+ * The framework lifts `homepage_hero` with `position: absolute; z-index: 20`.
+ * A package that puts its band IN THE FLOW overrides that positioning — and must
+ * override it to `relative`, never `static`: `z-index` does not apply to a static
+ * box, so a static band is painted UNDER the homepage hero's own
+ * `position: absolute; z-index: 0` photograph. The band stayed in the DOM,
+ * invisible on screen, and the signed administrator preview looked broken (banner,
+ * no experience). The defect shipped in all five flow-band packages.
+ *
+ * `christmas` is deliberately absent: its homepage hero renders nothing inline (a
+ * CLOSED <dialog> plus a fallback card that every wired state hides), so it needs
+ * no stacking of its own.
+ */
+$flow_band_packages = array( 'new_year', 'st_patricks_day', 'valentines_day', 'easter', 'mothers_day' );
+
+foreach ( $flow_band_packages as $slug ) {
+	$css    = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/' . $slug . '.css' );
+	$needle = 'body.ce-active.ce-package-' . $slug . '.ce-placement-homepage-hero .ce-placement--homepage_hero {';
+	$start  = strpos( $css, $needle );
+
+	assert_true( false !== $start, $slug . ': the package declares its own homepage-band override' );
+
+	$block = false !== $start ? substr( $css, (int) $start, 240 ) : '';
+
+	assert_contains( 'position: relative;', $block, $slug . ': the flow band keeps the framework stacking (relative, not static)' );
+	assert_not_contains( 'position: static;', $block, $slug . ': a static band would ignore z-index and hide behind the hero photograph' );
+}
+
+test_section( 'The New Year welcome dialog ships the whole state machine' );
+
+$ce_ny_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/new_year.css' );
+
+assert_true( '' !== $ce_ny_css, 'the New Year stylesheet exists' );
+
+foreach ( array( 'pending', 'open', 'dismissed', 'preview' ) as $state ) {
+	assert_contains(
+		':root[data-ce-welcome-state="' . $state . '"] .ce-new-year-welcome__fallback',
+		$ce_ny_css,
+		'the fallback card is hidden in the "' . $state . '" state'
+	);
+}
+
+assert_contains(
+	':root[data-ce-welcome-state="pending"] .ce-new-year-welcome__dialog',
+	$ce_ny_css,
+	'the parse-time guard can hide the dialog before first paint'
+);
+assert_contains(
+	'.ce-new-year-welcome__dialog:not([open]):not(.is-welcome-open)',
+	$ce_ny_css,
+	'a closed dialog is never painted (fail-closed backstop)'
+);
+assert_contains(
+	'.ce-new-year-welcome__dialog.is-welcome-open::backdrop',
+	$ce_ny_css,
+	'the modal owns a real backdrop, so it is a modal and not an inline card'
+);
+assert_contains(
+	'--ce-new-year-welcome-obstruction-top',
+	$ce_ny_css,
+	'the card is pinned below the admin bar / preview notice / sticky header'
+);
+assert_contains(
+	'.ce-new-year-welcome__close[hidden]',
+	$ce_ny_css,
+	'the close control is only reachable while the card is open'
+);
+
+/*
+ * The landing composition reuses the `.ce-new-year-hero*` element classes, so its
+ * dark declarations MUST be scoped to `.ce-landing`. Unscoped, they restyled the
+ * welcome card with the landing treatment and left its heading near-white on a
+ * light card.
+ */
+assert_contains( '.ce-landing .ce-new-year-hero__title', $ce_ny_css, 'the landing title style is scoped to the landing page' );
+assert_contains( '.ce-landing .ce-new-year-hero__body', $ce_ny_css, 'the landing body style is scoped to the landing page' );
+assert_equals( 1, substr_count( $ce_ny_css, "\n.ce-new-year-hero__title {" ), 'exactly one unscoped band rule styles the shared title class' );
+
+$ce_ny_hero = (string) file_get_contents( dirname( __DIR__ ) . '/template-parts/commemorative/new_year/hero.php' );
+
+assert_contains( 'data-ce-welcome-dialog', $ce_ny_hero, 'the welcome markup carries the dialog hook the controller looks for' );
+assert_contains( 'data-ce-welcome-close', $ce_ny_hero, 'the welcome markup carries the close hook' );
+assert_equals( 0, preg_match( '/<dialog[^>]*\sopen[\s=>]/i', $ce_ny_hero ), 'the dialog ships CLOSED (never a server-rendered open attribute)' );
+
 test_finish( 'commemorative-packages' );
+
 

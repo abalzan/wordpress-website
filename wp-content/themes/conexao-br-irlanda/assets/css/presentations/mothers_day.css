@@ -61,10 +61,15 @@
 }
 
 /* ===== 2. Homepage hero band =====
-   Static in the flow. Art on the RIGHT, copy on the left: a deliberate mirror of the
-   Easter band so the two spring-adjacent campaigns never read as the same design. */
+   In the flow (never an overlay). Art on the RIGHT, copy on the left: a deliberate
+   mirror of the Easter band so the two spring-adjacent campaigns never read as the
+   same design.
+
+   `relative`, not `static`: a static box ignores the framework's `z-index: 20` and is
+   painted under the homepage hero's absolutely-positioned background image, which hid
+   the band on the homepage and in the signed administrator preview. */
 body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
-  position: static;
+  position: relative;
   display: block;
 }
 

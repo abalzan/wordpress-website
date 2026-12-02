@@ -59,10 +59,15 @@
 }
 
 /* ===== 2. Homepage hero band =====
-   Static in the flow. The wrapper carries the warm surface and the two hairlines; the
-   inner grid carries the composition. */
+   In the flow. The wrapper carries the warm surface and the two hairlines; the inner
+   grid carries the composition.
+
+   `relative`, not `static`: a static box ignores `z-index` and is painted under the
+   homepage hero's absolutely-positioned background image, which hid the whole band on
+   the homepage and in the signed administrator preview. `relative` keeps the same flow
+   geometry and honours the framework's `z-index: 20`. */
 body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
-  position: static;
+  position: relative;
   display: block;
 }
 

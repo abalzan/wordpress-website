@@ -159,22 +159,96 @@ def contrast_samples(page):
     )
 
 
-def find_preview_url(page):
-    """Take the signed preview link the engine prints in the event editor."""
+def find_preview_url(page, event_key):
+    """Take the signed preview link the engine prints for ONE event key.
+
+    Every implemented package with a calendar record prints its own signed link in
+    its editor, so the review asks for each one by name instead of assuming
+    Halloween.
+    """
     page.goto(BASE + "/wp-admin/edit.php?post_type=commemorative_event&post_status=all", wait_until="networkidle")
 
     ids = sorted(set(re.findall(r"post=(\d+)&(?:amp;)?action=edit", page.content())))
 
     for post_id in ids:
         page.goto(BASE + "/wp-admin/post.php?post=%s&action=edit" % post_id, wait_until="networkidle")
-        match = re.search(r"https?://[^\"'<> ]*\?[^\"'<> ]*conexao_preview=halloween[^\"'<> ]*", page.content())
+        match = re.search(
+            r"https?://[^\"'<> ]*\?[^\"'<> ]*conexao_preview=%s[^\"'<> ]*" % re.escape(event_key),
+            page.content(),
+        )
 
         if match:
             return match.group(0).replace("&#038;", "&").replace("&amp;", "&")
 
     return None
 
-    return order
+
+def hero_visibility(page):
+    """Prove the previewed experience is VISIBLE, not merely present in the DOM.
+
+    A package whose band is painted behind the homepage's hero photograph is in
+    every DOM assertion and invisible to the editor — the exact defect that made
+    four packages' previews look broken. So this asks the browser what is really on
+    top at the centre of the placement, and, for a welcome package, whether the
+    dialog is a real modal inside the viewport and below the preview notice.
+    """
+    return page.evaluate(
+        """() => {
+            const band = document.querySelector('[data-ce-placement="homepage_hero"]');
+            if (!band) {
+                return { present: false };
+            }
+
+            const rect = band.getBoundingClientRect();
+            const centreX = Math.round(rect.x + rect.width / 2);
+            const centreY = Math.round(Math.min(rect.y + rect.height / 2, window.innerHeight - 1));
+            const top = document.elementFromPoint(centreX, centreY);
+            const insideBand = !!(top && top.closest && top.closest('[data-ce-placement="homepage_hero"]'));
+
+            const dialog = document.querySelector('dialog');
+            const isModal = !!(dialog && dialog.matches && dialog.matches(':modal'));
+            const dialogRect = dialog ? dialog.getBoundingClientRect() : null;
+
+            const banner = document.querySelector('[data-preview="1"]');
+            const bannerBottom = banner ? Math.round(banner.getBoundingClientRect().bottom) : 0;
+            const obstruction = dialog && dialog.style
+                ? dialog.style.getPropertyValue('--ce-new-year-welcome-obstruction-top')
+                : '';
+
+            return {
+                present: true,
+                rect: { x: Math.round(rect.x), y: Math.round(rect.y), w: Math.round(rect.width), h: Math.round(rect.height) },
+                topElement: top ? top.tagName + '.' + (top.className || '').toString().slice(0, 40) : null,
+                insideBand: insideBand,
+                modalOpen: isModal,
+                modalRect: dialogRect
+                    ? { x: Math.round(dialogRect.x), y: Math.round(dialogRect.y), w: Math.round(dialogRect.width), h: Math.round(dialogRect.height) }
+                    : null,
+                modalInsideViewport: dialogRect
+                    ? dialogRect.top >= 0 && dialogRect.left >= -1 && dialogRect.bottom <= window.innerHeight + 1
+                    : null,
+                modalBelowNotice: dialogRect ? dialogRect.top >= bannerBottom - 1 : null,
+                obstructionTop: obstruction,
+                previewBannerBottom: bannerBottom
+            };
+        }"""
+    )
+
+
+def preview_packages():
+    """The implemented packages that carry a calendar record, and their hero marker.
+
+    A package that renders the banner without its own experience (the shipped defect
+    for new_year / st_patricks_day / easter / valentines_day) fails here.
+    """
+    return (
+        ("halloween", "seasonal-halloween-presentation"),
+        ("christmas", "ce-xmas-welcome"),
+        ("new_year", "ce-new-year-welcome"),
+        ("st_patricks_day", "ce-shamrock-hero"),
+        ("valentines_day", "ce-heart-hero"),
+        ("easter", "ce-easter-hero"),
+    )
 
 
 def main():
@@ -280,36 +354,86 @@ def preview_review(browser, report, out_dir):
     admin_page.click("#wp-submit")
     admin_page.wait_for_load_state("networkidle")
 
-    preview_url = find_preview_url(admin_page)
+    preview_urls = {}
 
-    if not preview_url:
-        check(False, "the signed preview link was found in the event editor")
+    for event_key, _marker in preview_packages():
+        preview_url = find_preview_url(admin_page, event_key)
+        check(preview_url is not None, "the engine prints a signed preview link for " + event_key)
+
+        if preview_url:
+            preview_urls[event_key] = preview_url
+
+    if "halloween" not in preview_urls:
+        check(False, "the Halloween preview link is available for the interaction rows")
         return
 
-    check(True, "the signed preview link was found in the event editor")
+    # One row per package: the banner, the package itself, its own assets and — the
+    # assertion that would have caught the shipped defect — a genuinely VISIBLE
+    # experience above the fold.
+    for event_key, marker in preview_packages():
+        if event_key not in preview_urls:
+            continue
 
-    preview_home = collect(admin_page, preview_url, "preview-homepage-desktop-light", out_dir)
-    report["rows"].append(preview_home)
+        row = collect(admin_page, preview_urls[event_key], "preview-homepage-" + event_key, out_dir)
+        report["rows"].append(row)
 
-    check(preview_home["status"] == 200, "preview homepage returns 200")
-    check(preview_home["preview_banner"] >= 1, "preview banner is rendered")
-    check("homepage_hero" in preview_home["placements"], "preview renders the homepage hero", preview_home["placements"])
-    check("site_wide_ambient" in preview_home["placements"], "preview renders the ambient layer")
-    check(
-        any("presentations/halloween" in r for r in preview_home["commemorative_requests"]),
-        "preview requests the Halloween package asset",
-        preview_home["commemorative_requests"],
-    )
-    check(
-        not any("presentations/christmas" in r for r in preview_home["commemorative_requests"]),
-        "preview does not request the other package's assets",
-    )
-    check(not preview_home["overflow_x"], "preview homepage has no horizontal overflow")
+        visibility = hero_visibility(admin_page)
+        report["rows"].append({"url": preview_urls[event_key], "visibility": visibility})
 
-    ambient = preview_home["ambient_nodes"][0] if preview_home["ambient_nodes"] else None
+        check(row["status"] == 200, event_key + ": preview homepage returns 200")
+        check(row["preview_banner"] >= 1, event_key + ": the preview banner is rendered")
+        check("homepage_hero" in row["placements"], event_key + ": the homepage hero is rendered", row["placements"])
+        check("site_wide_ambient" in row["placements"], event_key + ": the ambient layer is rendered", row["placements"])
+        check(marker in admin_page.content(), event_key + ": the package's OWN hero template rendered")
+        check(
+            any("presentations/" + event_key in r for r in row["commemorative_requests"]),
+            event_key + ": its own package asset was requested",
+            row["commemorative_requests"],
+        )
+        check(
+            not [
+                other
+                for other, _ in preview_packages()
+                if other != event_key and any("presentations/" + other in r for r in row["commemorative_requests"])
+            ],
+            event_key + ": no other package's asset was requested",
+            row["commemorative_requests"],
+        )
+        check(not row["overflow_x"], event_key + ": the preview has no horizontal overflow")
+
+        if visibility.get("modalOpen"):
+            check(
+                visibility.get("modalInsideViewport"),
+                event_key + ": the welcome modal renders inside the viewport",
+                visibility.get("modalRect"),
+            )
+            check(
+                visibility.get("modalBelowNotice"),
+                event_key + ": the welcome modal sits below the signed-preview notice",
+                visibility,
+            )
+        else:
+            check(
+                visibility.get("insideBand"),
+                event_key + ": the package experience is the element on top of its placement",
+                visibility,
+            )
+
+    ambient = None
+    halloween_row = next((row for row in report["rows"] if row.get("url") == preview_urls["halloween"]), None)
+
+    if halloween_row and halloween_row["ambient_nodes"]:
+        ambient = halloween_row["ambient_nodes"][0]
+
     check(ambient is not None and ambient["ariaHidden"] == "true", "the ambient layer is aria-hidden", ambient)
     check(ambient is not None and ambient["pointerEvents"] == "none", "the ambient layer ignores pointer events", ambient)
     check(ambient is not None and ambient["focusable"] == 0, "the ambient layer contains no focusable node", ambient)
+
+    # Halloween's own interaction contract (unchanged): a dismissible card with a
+    # keyboard-reachable close control. It is NOT a requirement for any other
+    # package — each keeps its own presentation model.
+    admin_page.goto(preview_urls["halloween"], wait_until="networkidle")
+    admin_page.wait_for_timeout(600)
 
     order = focus_order(admin_page)
     report["rows"].append({"preview_focus_order": order})
@@ -326,8 +450,60 @@ def preview_review(browser, report, out_dir):
     report["rows"].append({"dismissed": dismissed})
     check(dismissed >= 1, "the hero is dismissible and stays dismissed in the session")
 
+    # The New Year welcome is a REAL modal: it must open through showModal(), its
+    # close must never write the visitor's dismissal key, and a reload must show it
+    # again — the documented preview contract, verified in a real browser.
+    if "new_year" in preview_urls:
+        admin_page.emulate_media(reduced_motion="no-preference")
+        admin_page.goto(preview_urls["new_year"], wait_until="networkidle")
+        admin_page.wait_for_timeout(900)
+
+        welcome = hero_visibility(admin_page)
+        report["rows"].append({"url": preview_urls["new_year"], "welcome": welcome})
+
+        check(welcome.get("modalOpen") is True, "the New Year welcome opens as a real modal (showModal)")
+        check(
+            welcome.get("modalInsideViewport") is True,
+            "the New Year card is fully inside the viewport",
+            welcome.get("modalRect"),
+        )
+        check(
+            welcome.get("modalBelowNotice") is True,
+            "the New Year card sits below the signed-preview notice",
+            welcome,
+        )
+
+        read_store = (
+            "() => { try { return window.sessionStorage.getItem('ce_new_year_welcome_dismissed_v1'); }"
+            " catch (e) { return 'denied'; } }"
+        )
+
+        check(admin_page.evaluate(read_store) in (None, ""), "opening the New Year preview writes no dismissal key")
+
+        admin_page.eval_on_selector("[data-ce-welcome-close]:not([hidden])", "el => el.click()")
+        admin_page.wait_for_timeout(250)
+
+        check(admin_page.evaluate(read_store) in (None, ""), "closing the New Year preview writes no dismissal key")
+        check(
+            admin_page.evaluate(
+                """() => {
+                    const dialog = document.querySelector('dialog');
+                    return !(dialog && dialog.matches && dialog.matches(':modal'));
+                }"""
+            ),
+            "closing the New Year preview leaves no modal open",
+        )
+
+        admin_page.reload(wait_until="networkidle")
+        admin_page.wait_for_timeout(900)
+
+        check(
+            hero_visibility(admin_page).get("modalOpen") is True,
+            "reloading the preview shows the New Year welcome again",
+        )
+
     admin_page.emulate_media(reduced_motion="reduce")
-    admin_page.reload(wait_until="networkidle")
+    admin_page.goto(preview_urls["halloween"], wait_until="networkidle")
     admin_page.wait_for_timeout(2500)
     check(
         admin_page.eval_on_selector_all(".ce-ambient-decoration", "els => els.length") == 0,

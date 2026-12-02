@@ -136,8 +136,20 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   the exact visitor experience) while never touching the dismissal key — a
   reload shows the popup again — and its card is positioned so the
   non-dismissible preview banner, the admin bar and the header all stay visible
-  above it. Only `christmas` does this today
+  above it. `christmas` and `new_year` do this today
   ([theme internals](themes/conexao-br-irlanda.md#the-homepage-welcome--display-frequency-and-failure-behaviour)).
+- **A band that sits in the flow must stay POSITIONED.** The framework lifts
+  `homepage_hero` with `position: absolute; z-index: 20`. A package that prefers an
+  in-flow band overrides the positioning — and must override it to
+  **`position: relative`**, never `position: static`: `z-index` does not apply to a
+  static box, so a static band is painted *under* the homepage hero's own
+  `position: absolute; z-index: 0` photograph. The band is present in the DOM,
+  invisible on screen, and the signed administrator preview looks like a banner with
+  no experience. `new_year`, `st_patricks_day`, `valentines_day`, `easter` and
+  `mothers_day` are in-flow bands; `halloween` keeps the absolute overlay and
+  `christmas` renders only inside a `showModal()` dialog, so neither needs it.
+  Proven by `test-commemorative-packages.php` ("A flow band must stay positioned")
+  and the browser review.
 
 ## 3. Timing and caps
 

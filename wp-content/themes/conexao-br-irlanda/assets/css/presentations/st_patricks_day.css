@@ -58,10 +58,20 @@
 }
 
 /* ===== 2. Homepage hero band =====
-   Static in the flow, never an overlay: the shared framework's absolute positioning
-   is replaced for this package only, exactly as `new_year` does. */
+   IN THE FLOW, never an overlay: the shared framework's `position: absolute` is
+   replaced for this package only, so the band takes its own room instead of covering
+   the hero copy.
+
+   It must stay `relative`, NOT `static`. `z-index` does not apply to a static box, so
+   a static band is painted in the normal flow layer — UNDER the homepage hero's own
+   `position: absolute; z-index: 0` background image, which made the whole package
+   invisible on the homepage (and therefore in the signed administrator preview: the
+   banner rendered and the band did not). `relative` keeps the identical flow geometry
+   and restores the framework's `z-index: 20`, so the band paints above the hero
+   background. Proven by `test-commemorative-packages.php`
+   ("A flow band must stay positioned") and the browser review. */
 body.ce-active.ce-package-st_patricks_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
-  position: static;
+  position: relative;
   display: block;
 }
 

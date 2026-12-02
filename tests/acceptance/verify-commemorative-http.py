@@ -25,6 +25,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import http.cookiejar
+from collections import OrderedDict
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -166,50 +167,103 @@ def main():
 
     results.check(True, "the local test administrator can log in")
 
-    preview_url, post_id = find_preview_url(opener, base, "halloween")
-
-    if not preview_url:
-        results.check(False, "the engine prints a signed preview link", "no preview link found in the event editor")
-        return results.finish()
-
-    results.check(True, "the engine prints a signed preview link (event post %s)" % post_id)
-
-    status, body = get(opener, preview_url)
-    results.check(status == 200, "the preview homepage returns 200", "got %s" % status)
-    results.check('data-preview="1"' in body, "the preview banner is rendered for the administrator")
-    results.check(
-        "ce-placement--homepage_hero" in body and "seasonal-halloween-pumpkin" in body,
-        "the homepage hero placement renders the Halloween package for the administrator",
-    )
-    results.check("ce-placement--site_wide_ambient" in body, "the site-wide ambient placement renders")
-    results.check(
-        "conexao-ce-css-presentations-halloween" in body and "conexao-ce-css-presentations-christmas" not in body,
-        "only the previewed package's stylesheet is enqueued",
+    # -- Authenticated preview layer ---------------------------------------
+    #
+    # EVERY implemented package with a calendar record, not just Halloween: the
+    # preview is a shared mechanism and this layer must prove it per package. A
+    # package that renders the banner without its own experience (the shipped
+    # defect for new_year / st_patricks_day / easter / valentines_day) fails here.
+    preview_packages = OrderedDict(
+        (
+            ("halloween", "seasonal-halloween-presentation"),
+            ("christmas", "ce-xmas-welcome"),
+            ("new_year", "ce-new-year-welcome"),
+            ("st_patricks_day", "ce-shamrock-hero"),
+            ("valentines_day", "ce-heart-hero"),
+            ("easter", "ce-easter-hero"),
+        )
     )
 
-    query = urllib.parse.urlparse(preview_url).query
-    status, internal_body = get(opener, base + "/guias/?" + query)
+    for event_key, marker in preview_packages.items():
+        preview_url, post_id = find_preview_url(opener, base, event_key)
 
-    results.check(status == 200, "the preview on an internal page returns 200", "got %s" % status)
-    results.check(
-        "ce-placement--site_wide_ambient" in internal_body and "ce-placement--homepage_hero" not in internal_body,
-        "an internal page previews the ambient placement and never the homepage hero",
-    )
-    results.check('data-preview="1"' in internal_body, "the preview is visibly marked on internal pages too")
+        if not preview_url:
+            results.check(
+                False,
+                "the engine prints a signed preview link for %s" % event_key,
+                "no preview link found in the event editor",
+            )
+            continue
 
-    # The very same URL without the session must activate nothing.
-    anonymous = urllib.request.build_opener()
-    anonymous_status, anonymous_body = get(anonymous, preview_url)
+        results.check(True, "the engine prints a signed preview link for %s (post %s)" % (event_key, post_id))
 
-    results.check(
-        anonymous_status == 200,
-        "the preview URL still serves the public page anonymously",
-        "got %s" % anonymous_status,
-    )
-    results.check(
-        'data-preview="1"' not in anonymous_body and "ce-package--halloween" not in anonymous_body,
-        "the same preview URL is inert for an unauthenticated visitor",
-    )
+        status, body = get(opener, preview_url)
+
+        results.check(status == 200, "%s: the preview homepage returns 200" % event_key, "got %s" % status)
+        results.check(
+            'data-preview="1"' in body,
+            "%s: the preview banner is rendered for the administrator" % event_key,
+        )
+        results.check(
+            "ce-package--" + event_key in body,
+            "%s: the previewed package identity is rendered" % event_key,
+        )
+        results.check(
+            "ce-placement--homepage_hero" in body and marker in body,
+            "%s: the homepage hero placement renders this package's own experience" % event_key,
+        )
+        results.check(
+            "ce-placement--site_wide_ambient" in body,
+            "%s: the site-wide ambient placement renders" % event_key,
+        )
+        results.check(
+            "conexao-ce-css-presentations-" + event_key in body,
+            "%s: the package stylesheet is enqueued" % event_key,
+        )
+        results.check(
+            "conexao-ce-js-presentations-" + event_key in body,
+            "%s: the package script is enqueued" % event_key,
+        )
+
+        other_stylesheets = [
+            other
+            for other in preview_packages
+            if other != event_key and "conexao-ce-css-presentations-" + other in body
+        ]
+
+        results.check(
+            not other_stylesheets,
+            "%s: no other package's stylesheet is enqueued" % event_key,
+            other_stylesheets,
+        )
+
+        query = urllib.parse.urlparse(preview_url).query
+        status, internal_body = get(opener, base + "/guias/?" + query)
+
+        results.check(status == 200, "%s: the preview on an internal page returns 200" % event_key, "got %s" % status)
+        results.check(
+            "ce-placement--site_wide_ambient" in internal_body
+            and "ce-placement--homepage_hero" not in internal_body,
+            "%s: an internal page previews the ambient placement and never the homepage hero" % event_key,
+        )
+        results.check(
+            'data-preview="1"' in internal_body,
+            "%s: the preview is visibly marked on internal pages too" % event_key,
+        )
+
+        # The very same URL without the session must activate nothing.
+        anonymous = urllib.request.build_opener()
+        anonymous_status, anonymous_body = get(anonymous, preview_url)
+
+        results.check(
+            anonymous_status == 200,
+            "%s: the preview URL still serves the public page anonymously" % event_key,
+            "got %s" % anonymous_status,
+        )
+        results.check(
+            'data-preview="1"' not in anonymous_body and "ce-package--" + event_key not in anonymous_body,
+            "%s: the same preview URL is inert for an unauthenticated visitor" % event_key,
+        )
 
     return results.finish()
 
