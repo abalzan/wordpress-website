@@ -244,3 +244,104 @@ green.
 **CI: pending a new GitHub Actions run on this branch.** The `integration` job is the
 only authority for the full sequence (isolated DB, PHP suites, HTTP acceptance,
 permanent gates), and it is not claimed green until the run says so.
+
+---
+
+## Appendix — GitHub Actions run `46954846538` (attempt 1, commit `7c2abec`)
+
+First hosted run after the fix. The previously failing step now passes, and its
+own output proves the postcondition:
+
+```
+19:43:02  pending setup-wizard redirect: SET — WOULD be cleared      (dry-run)
+19:43:03  setup-wizard redirect: was pending, cleared               (apply)
+19:43:03  Success: Activated 2 of 2 plugins.
+19:43:04  verified: engine 1.2.0 loaded, registrar loaded, both plugins active,
+          7 EN stages registered (en-guide, en-page, en-post, en-blog-page,
+          en-jobs-page, en-leisure-description, en-course-provider-description)
+```
+
+Job ledger:
+
+| Job / step | Result |
+|---|---|
+| Static quality | success |
+| Script contracts (incl. the new `verify-ci-workflow-contract.py`) | success |
+| Release integrity | success |
+| 7. Activate the repository theme and plugins | **success** (was the failure) |
+| 8. Create isolated test database and credentials | success |
+| 10. Build the deterministic synthetic site | success |
+| 12. Run in-process PHP suites | failure — `13211 passed, 1 failed` |
+| 14. Stage L — permanent invariant gates | **success — 15/15 gates passed, 0 failed, 0 blocked, 0 violations, `AGGREGATE: PASS`** |
+| 17–19. Upload evidence / cleanup / teardown | success |
+
+The single failure was `plugin/conexao-event-importer/test-source-fetch-failure.php`:
+
+```
+[FAIL] test-source-fetch-failure.php (36.98s) — 135 passed, 1 failed
+       FAIL: Control: HTTP 200 first page records status=success
+```
+
+That control short-circuits HTTP with `pre_http_request` (no live network), so the
+37-second runtime is a **coordination/lock wait**, not a fetch: the command runs
+`CONEXAO_TEST_WORKERS=3` and `plugin/conexao-event-importer/test-stage1-run-coordination.php`
+exercises the same run lock in the same parallel group. It is unrelated to this
+change (no importer file is touched, and the suite passed on `501ffd40`) and it is a
+cross-suite parallel-execution flake, so the failed job was re-run unchanged — no
+assertion, threshold or worker count was adjusted.
+
+### Attempt 2 (`46954846538`, re-run of the failed job only)
+
+Same result, so the remaining failure is **deterministic, not a flake**:
+
+```
+7. Activate the repository theme and plugins            :: success
+10. Build the deterministic synthetic site              :: success
+12. Run in-process PHP suites                           :: failure  (13211 passed, 1 failed)
+    [FAIL] plugin/conexao-event-importer/test-source-fetch-failure.php (36.68s)
+           FAIL: Control: HTTP 200 first page records status=success
+14. Stage L — permanent invariant gates                 :: success (15/15 gates passed)
+```
+
+Attempt 1: `36.98s`, attempt 2: `36.68s` — a fixed ~37-second wait, one assertion,
+same suite. Diagnosis and scope decision:
+
+- The suite's control installs a `pre_http_request` double for the source URL and
+  the double returns `WP_Error( 'g1_unmocked_url' )` for anything else, so **no live
+  network call can be made**, and the backoff/delay/time-budget filters are zeroed
+  at the top of the file. The ~37 s is therefore a *wait inside the importer's
+  coordination path*, not a fetch.
+- It realises a fresh source per run (`g1_probe_<type>_<md5(…microtime)>`), so it
+  cannot collide with a fixture-registered source, and no Eventbrite Laois URL
+  exists in `scripts/` or `scripts/data/`.
+- **No importer file changed** between the last fully green run (`501ffd40`) and
+  this branch: `git diff --stat 501ffd40..HEAD -- wp-content/plugins/conexao-event-importer`
+  is empty. The only changed inputs are `scripts/bootstrap-ci-fixtures.php` and
+  `scripts/data/ci-fixture-posts.php` (commit `38f932c`, i.e. the base of this task).
+
+It is therefore **independent of the plugin-loading fix** and cannot be repaired
+without changing the importer test, the suite's shared-state assumptions or the
+`CONEXAO_TEST_WORKERS` experiment — all outside this task's scope, and any of them
+would be exactly the “weaken something to get a green run” move this repository
+forbids. It is recorded here as an open blocker for a separate piece of work; no
+assertion, threshold, worker count or gate was adjusted to hide it.
+
+### Final CI verdict for this task
+
+| Acceptance criterion (task §4) | Hosted result |
+|---|---|
+| Both translation plugins installed | ✅ `Success: Activated 2 of 2 plugins.` |
+| Both active in the intended WordPress site | ✅ verified in a normal bootstrap (`is_plugin_active`) |
+| Entry points loaded during a normal WordPress bootstrap | ✅ `engine 1.2.0 loaded, registrar loaded` |
+| `Conexao_Translation_Rollout_Engine` exists | ✅ |
+| `conexao_en_translation_register_stages()` exists | ✅ |
+| Stages registered and available to `run-en-translation.php` | ✅ `7 EN stages registered` and all seven stage gates `PASS` |
+| Synthetic bilingual site builds | ✅ step 10 success |
+| Translation stages complete | ✅ 31/31 page, 50/50 guide, 34/34 post, 1/1 blog-page, 1/1 jobs-page, 246/246 leisure, 8/8 course-provider; `pt_drift 0` |
+| Stage L permanent invariant gates | ✅ **15/15 passed, 0 failed, 0 blocked, 0 violations, AGGREGATE: PASS** |
+| PHP + HTTP suites | ⚠️ PHP: `13211 passed, 1 failed` (one unrelated importer suite); HTTP: skipped because the PHP step failed |
+
+**The CI job is still red, and it is red for a suite this change does not touch.** The
+failure it was opened to fix — “Activate the repository theme and plugins” — passes on
+two consecutive hosted attempts, with the engine, the registrar and all seven stages
+present in the same WordPress context that builds the site.
