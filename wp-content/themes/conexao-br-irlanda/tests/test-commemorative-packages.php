@@ -369,6 +369,106 @@ assert_contains( 'data-ce-welcome-dialog', $ce_ny_hero, 'the welcome markup carr
 assert_contains( 'data-ce-welcome-close', $ce_ny_hero, 'the welcome markup carries the close hook' );
 assert_equals( 0, preg_match( '/<dialog[^>]*\sopen[\s=>]/i', $ce_ny_hero ), 'the dialog ships CLOSED (never a server-rendered open attribute)' );
 
+test_section( 'The seasonal packages present their hero as the SHARED welcome dialog' );
+
+/*
+ * `valentines_day`, `st_patricks_day`, `easter` and `mothers_day` used to render a
+ * plain band in the normal flow, so the signed administrator preview showed a large
+ * card under the homepage hero instead of a popup — the reported defect. They now
+ * declare `options.welcome` on the `homepage_hero` placement, which makes the SHARED
+ * shell render the same single content template inside a CLOSED <dialog> and lets the
+ * SHARED controller promote it with `showModal()`.
+ *
+ * The contract is asserted here from its source of truth: the registry, the shell, the
+ * shared stylesheet and the package scripts. The rendered markup is asserted in
+ * `test-commemorative-admin-preview.php` and the interaction at runtime in
+ * `tests/node/homepage-welcome.test.js`.
+ */
+$ce_welcome_packages = array(
+	'valentines_day'  => 'ce-heart-hero',
+	'st_patricks_day' => 'ce-shamrock-hero',
+	'easter'          => 'ce-easter-hero',
+	'mothers_day'     => 'ce-cradle-hero',
+);
+
+$ce_shell = (string) file_get_contents( dirname( __DIR__ ) . '/template-parts/commemorative/homepage-hero.php' );
+
+assert_contains( 'options\'][\'welcome\']', $ce_shell, 'the shared shell reads the per-placement welcome declaration' );
+assert_contains( 'data-ce-welcome-dialog', $ce_shell, 'the shell owns the dialog hook the controller looks for' );
+assert_contains( 'data-ce-welcome-close', $ce_shell, 'the shell owns the close hook' );
+assert_contains( 'data-ce-welcome-fallback', $ce_shell, 'the shell owns the fallback card' );
+assert_contains( 'data-ce-welcome-preview', $ce_shell, 'the shell marks the signed preview' );
+assert_contains( 'data-ce-welcome-state', $ce_shell, 'the shell ships the parse-time capability guard' );
+assert_equals( 0, preg_match( '/<dialog[^>]*\sopen[\s=>]/i', $ce_shell ), 'the shared dialog ships CLOSED (never a server-rendered open attribute)' );
+assert_equals( 1, (int) preg_match_all( '/<dialog\s/', $ce_shell ), 'exactly ONE dialog per placement: no second copy of the celebration' );
+assert_equals( 2, substr_count( $ce_shell, 'get_template_part( $ce_content' ), 'the content template has one call site per branch — band and dialog — never two inside one' );
+
+$ce_shared_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/commemorative.css' );
+
+foreach ( array( 'pending', 'open', 'dismissed', 'preview' ) as $ce_state ) {
+	assert_contains(
+		':root[data-ce-welcome-state="' . $ce_state . '"] .ce-welcome__fallback',
+		$ce_shared_css,
+		'the shared fallback card is hidden in the "' . $ce_state . '" state'
+	);
+}
+
+assert_contains( ':root[data-ce-welcome-state="pending"] .ce-welcome__dialog', $ce_shared_css, 'the guard can hide the dialog before first paint' );
+assert_contains( '.ce-welcome__dialog:not([open]):not(.is-welcome-open)', $ce_shared_css, 'a closed dialog is never painted (fail-closed backstop)' );
+assert_contains( '.ce-welcome__dialog.is-welcome-open::backdrop', $ce_shared_css, 'the card owns a real backdrop, so it is a modal and not an inline card' );
+assert_contains( '.ce-welcome__dialog[data-ce-welcome-preview].is-welcome-open::backdrop', $ce_shared_css, 'the signed preview keeps its notice readable through a lighter tint' );
+assert_contains( '--ce-welcome-obstruction-top', $ce_shared_css, 'the card is pinned below the admin bar / preview notice / sticky header' );
+assert_contains( '.ce-welcome__close[hidden]', $ce_shared_css, 'the close control is reachable only while the card is open' );
+assert_contains( 'min-width: 44px', $ce_shared_css, 'the close control meets the 44 px touch target' );
+assert_contains( 'html.ce-welcome-locked', $ce_shared_css, 'the page behind the modal cannot scroll' );
+assert_contains( 'prefers-reduced-motion: reduce', $ce_shared_css, 'the shared chrome ships a reduced-motion path' );
+
+foreach ( $ce_welcome_packages as $ce_slug => $ce_marker ) {
+	$ce_package = conexao_commemorative_package( $ce_slug );
+
+	assert_true( null !== $ce_package, $ce_slug . ': the package is registered' );
+
+	$ce_welcome = isset( $ce_package['placements']['homepage_hero']['options']['welcome'] )
+		? $ce_package['placements']['homepage_hero']['options']['welcome']
+		: null;
+
+	assert_true( is_array( $ce_welcome ), $ce_slug . ': the homepage hero opts into the shared welcome dialog' );
+	assert_equals( $ce_marker . '-title', isset( $ce_welcome['labelledby'] ) ? $ce_welcome['labelledby'] : '', $ce_slug . ': the dialog is named by its own heading' );
+	assert_equals( $ce_marker . '-copy', isset( $ce_welcome['describedby'] ) ? $ce_welcome['describedby'] : '', $ce_slug . ': the dialog is described by its own paragraph' );
+
+	$ce_hero = (string) file_get_contents( dirname( __DIR__ ) . '/template-parts/commemorative/' . $ce_slug . '/hero.php' );
+
+	assert_contains( 'id="' . $ce_marker . '-title"', $ce_hero, $ce_slug . ': the labelledby target exists in its content template' );
+	assert_contains( 'id="' . $ce_marker . '-copy"', $ce_hero, $ce_slug . ': the describedby target exists in its content template' );
+	assert_contains( 'class="' . $ce_marker . ' ce-hero"', $ce_hero, $ce_slug . ': the celebration keeps its own hero component' );
+
+	$ce_package_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/' . $ce_slug . '.css' );
+
+	assert_contains( '--ce-welcome-radius', $ce_package_css, $ce_slug . ': the card keeps the celebration corner radius' );
+	assert_contains( '--ce-welcome-backdrop', $ce_package_css, $ce_slug . ': the veil belongs to the celebration' );
+	assert_contains( '--ce-welcome-surface', $ce_package_css, $ce_slug . ': the fallback card keeps the celebration surface' );
+	assert_not_contains( '.ce-welcome__dialog', $ce_package_css, $ce_slug . ': the modal chrome is not re-implemented per package' );
+
+	$ce_script = (string) file_get_contents( dirname( __DIR__ ) . '/assets/js/presentations/' . $ce_slug . '/' . $ce_slug . '.js' );
+
+	assert_contains( 'bootWelcomeDialogs', $ce_script, $ce_slug . ': the package claims the SHARED welcome controller' );
+	assert_not_contains( 'showModal', $ce_script, $ce_slug . ': the package ships no second modal implementation' );
+}
+
+/*
+ * The two packages that already owned their welcome (christmas, new_year) must stay
+ * out of this component: they keep their own controller, their own selectors and
+ * their own stylesheet, and no change here may claim their roots.
+ */
+foreach ( array( 'christmas', 'new_year' ) as $ce_own_controller ) {
+	$ce_package = conexao_commemorative_package( $ce_own_controller );
+
+	assert_true(
+		! isset( $ce_package['placements']['homepage_hero']['options']['welcome'] ),
+		$ce_own_controller . ': keeps its own welcome implementation (no shared-component opt-in)'
+	);
+}
+
 test_finish( 'commemorative-packages' );
 
 

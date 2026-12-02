@@ -304,3 +304,22 @@ body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homep
     vertical-align: -6px;
   }
 }
+
+/* ===== 8. The welcome card (shared `.ce-welcome` component) =====
+   The modal chrome, the closed/open states, the backdrop, the close control and the
+   no-JS fallback card belong to `assets/css/commemorative.css`. This package owns only
+   what makes the popup feel like THIS celebration: the hero keeps its linen surface,
+   the mint and blush washes, the sage ink, the painted-egg mark and the 20 px corner
+   radius, so the popup is the band's own material rather than a generic card. */
+.ce-package--easter {
+  --ce-welcome-radius: var(--ce-ea-radius, 20px);
+  --ce-welcome-backdrop: rgba(18, 26, 18, 0.6);
+  --ce-welcome-surface: #f7f4ec;
+  --ce-welcome-ink: #3f5a3f;
+}
+
+:root[data-theme="dark"] .ce-package--easter {
+  --ce-welcome-backdrop: rgba(6, 10, 7, 0.74);
+  --ce-welcome-surface: #161d17;
+  --ce-welcome-ink: #e7ecdf;
+}

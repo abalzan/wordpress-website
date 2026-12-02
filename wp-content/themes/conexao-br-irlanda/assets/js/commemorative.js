@@ -15,6 +15,14 @@
  *      most one decoration at a time, node removal after each occurrence, a
  *      visibility pause with a fresh interval plus a cooldown, and a hard stop
  *      under reduced motion.
+ *   4. `createWelcomeDialog()` — the homepage welcome dialog used by every package
+ *      that presents its hero as a welcome (`options.welcome` in the package
+ *      registry): a real `showModal()` modal with tab-session dismissal, scroll
+ *      lock/restore, focus restore, the measured top obstruction, preview auto-open
+ *      and a no-modal fallback. ONE implementation, so no package ships a second.
+ *   5. `measureTopObstruction()` — the shared top-of-viewport measurement used by
+ *      any card that must stay below the admin bar, the sticky header and the
+ *      signed-preview notice.
  *
  * The module is dependency-injected (document, timers, clock, storage, media
  * query) so the same code is executed by the Node runtime test in
@@ -355,6 +363,546 @@
 	}
 
 
+	/* ===== 4. The homepage welcome dialog (shared) ===== */
+
+	/*
+	 * ONE controller for every package that presents its homepage hero as a welcome.
+	 *
+	 * The server (`template-parts/commemorative/homepage-hero.php`, when the placement
+	 * declares `options.welcome`) renders the celebration ONCE inside a native <dialog>
+	 * that ships CLOSED, plus a compact fallback card; this controller calls
+	 * `showModal()` on the first eligible homepage view of a TAB SESSION, locks the
+	 * background scroll, restores focus on close and records the tab-session dismissal
+	 * (never from a signed preview). It creates no timer, no interval, no
+	 * `requestAnimationFrame` loop and no network request, reads no clock, and never
+	 * decides whether an event is active — the server does that.
+	 *
+	 * This lives in the SHARED framework because the contract is identical for every
+	 * package: the package supplies only a selector and its own stylesheet. A package
+	 * script that shipped its own copy would be a second implementation of the same
+	 * interaction, which the commemorative rules forbid.
+	 */
+	var WELCOME_SELECTOR = '[data-ce-welcome]';
+	var WELCOME_DIALOG_SELECTOR = '[data-ce-welcome-dialog]';
+	var WELCOME_CLOSE_SELECTOR = '[data-ce-welcome-close]';
+	var WELCOME_PREVIEW_OPEN_SELECTOR = '[data-ce-welcome-preview-open]';
+	var WELCOME_STATE = 'data-ce-welcome-state';
+	var WELCOME_PREVIEW = 'data-ce-welcome-preview';
+	var WELCOME_CLAIMED = 'data-ce-welcome-claimed';
+	var WELCOME_KEY_ATTRIBUTE = 'data-ce-welcome-key';
+	var WELCOME_OPEN_CLASS = 'is-welcome-open';
+	var WELCOME_LOCK_CLASS = 'ce-welcome-locked';
+	var WELCOME_DEFAULT_KEY = 'ce_welcome_dismissed';
+	var WELCOME_OBSTRUCTION_PROPERTY = '--ce-welcome-obstruction-top';
+
+	/**
+	 * The tab-scoped store, or null when the browser denies it.
+	 *
+	 * Merely reading `window.sessionStorage` throws in some private modes, so even the
+	 * property access is guarded.
+	 *
+	 * @param {Object} view The window-like object.
+	 * @returns {Object|null} A Storage, or null.
+	 */
+	function welcomeStorage(view) {
+		if (!view) {
+			return null;
+		}
+
+		try {
+			return view.sessionStorage || null;
+		} catch (error) {
+			return null;
+		}
+	}
+
+	/**
+	 * A per-tab-session flag with an in-memory fallback.
+	 *
+	 * `sessionStorage` is cleared when the session ends, so a genuinely new session is
+	 * eligible again. Nothing leaves the tab: no cookie, no `localStorage`, no server.
+	 *
+	 * @param {Object|null} storage A Storage, or null.
+	 * @param {string}      key     The namespaced key.
+	 * @returns {Object} `{key, read, write}`.
+	 */
+	function createSessionFlag(storage, key) {
+		var memory = false;
+
+		function read() {
+			if (!storage) {
+				return memory;
+			}
+
+			try {
+				return '1' === storage.getItem(key);
+			} catch (error) {
+				return memory;
+			}
+		}
+
+		function write() {
+			memory = true;
+
+			if (!storage) {
+				return;
+			}
+
+			try {
+				storage.setItem(key, '1');
+			} catch (error) {
+				// Storage denied or full: the in-memory flag still caps this document.
+			}
+		}
+
+		return { key: key, read: read, write: write };
+	}
+
+	/**
+	 * Read one attribute without assuming the element came from a real DOM.
+	 *
+	 * @param {Element} element Element.
+	 * @param {string}  name    Attribute name.
+	 * @returns {string|null} The value, or null.
+	 */
+	function welcomeAttribute(element, name) {
+		return element && typeof element.getAttribute === 'function' ? element.getAttribute(name) : null;
+	}
+
+	/**
+	 * Build the welcome controller for one `[data-ce-welcome]` root.
+	 *
+	 * Page states (`data-ce-welcome-state` on <html>): `pending` (parse-time guard) →
+	 * `open` / `dismissed` / `fallback` / `preview`. Every state the controller owns
+	 * hides the fallback card, so the card never sits in the hero flow beside the modal.
+	 * Fails closed: no dialog, no close control or no `showModal()` keeps the dialog
+	 * closed and leaves the compact fallback card as the usable state.
+	 *
+	 * @param {Element} root    The `[data-ce-welcome]` element.
+	 * @param {Object}  options {document, window, storage, key, lockClass, obstructionProperty}.
+	 * @returns {Object|null} `{open, close, isOpen}`, or null when it must not exist.
+	 */
+	function createWelcomeDialog(root, options) {
+		var opts = options || {};
+		var doc = opts.document || (win && win.document) || null;
+		var view = opts.window || win || null;
+
+		if (!root || typeof root.querySelector !== 'function') {
+			return null;
+		}
+
+		// Idempotence: a repeated boot on an already-claimed root adds nothing.
+		if ('1' === welcomeAttribute(root, WELCOME_CLAIMED)) {
+			return null;
+		}
+
+		var dialog = root.querySelector(WELCOME_DIALOG_SELECTOR);
+		var closeButton = root.querySelector(WELCOME_CLOSE_SELECTOR);
+		var lockClass = opts.lockClass || WELCOME_LOCK_CLASS;
+		var obstructionProperty = opts.obstructionProperty || WELCOME_OBSTRUCTION_PROPERTY;
+
+		function setState(state) {
+			if (doc && doc.documentElement && typeof doc.documentElement.setAttribute === 'function') {
+				doc.documentElement.setAttribute(WELCOME_STATE, state);
+			}
+		}
+
+		function hideClose() {
+			if (closeButton && typeof closeButton.setAttribute === 'function') {
+				closeButton.setAttribute('hidden', 'hidden');
+			}
+		}
+
+		// The close control ships `hidden` and is revealed ONLY while the modal is open,
+		// so a page that never opened it never shows a dead button.
+		function revealClose() {
+			if (closeButton && typeof closeButton.removeAttribute === 'function') {
+				closeButton.removeAttribute('hidden');
+			}
+		}
+
+		// Fail closed: incomplete markup, or an engine without a modal dialog, keeps the
+		// dialog CLOSED (never an inline card) and leaves the compact fallback card as the
+		// usable state — with no control that cannot work.
+		if (
+			!dialog ||
+			!closeButton ||
+			typeof dialog.showModal !== 'function' ||
+			typeof dialog.close !== 'function'
+		) {
+			hideClose();
+			setState('fallback');
+			return null;
+		}
+
+		var keyName = opts.key || welcomeAttribute(root, WELCOME_KEY_ATTRIBUTE) || WELCOME_DEFAULT_KEY;
+		// An explicit `storage` (including `null`, which the tests use to force the
+		// in-memory fallback) wins; otherwise the browser's tab store is read guarded.
+		var flag = createSessionFlag(
+			Object.prototype.hasOwnProperty.call(opts, 'storage') ? opts.storage : welcomeStorage(view),
+			keyName
+		);
+		var modal = false;
+		var previousFocus = null;
+		var scroll = null;
+
+		function isPreview() {
+			return '1' === welcomeAttribute(root, WELCOME_PREVIEW);
+		}
+
+		/**
+		 * Write the measured top obstruction onto the dialog.
+		 *
+		 * The card lives in the browser's top layer, which paints ABOVE the WordPress
+		 * admin bar, the sticky header and the signed-preview notice, so the stylesheet
+		 * pins it below `max(16px, safe-area, var(--ce-welcome-obstruction-top))`. The
+		 * measurement belongs to this shared framework — never to a package.
+		 */
+		function measureObstruction() {
+			if (!modal || !dialog.style || typeof dialog.style.setProperty !== 'function') {
+				return;
+			}
+
+			var top = 0;
+
+			try {
+				top = measureTopObstruction(doc);
+			} catch (error) {
+				top = 0;
+			}
+
+			dialog.style.setProperty(obstructionProperty, top + 'px');
+		}
+
+		function clearObstruction() {
+			if (!dialog.style || typeof dialog.style.removeProperty !== 'function') {
+				return;
+			}
+
+			dialog.style.removeProperty(obstructionProperty);
+		}
+
+		// Layout can still settle AFTER the first measurement (late images, web fonts, a
+		// header that reflows, a resize or an orientation change), so the obstruction is
+		// re-measured while — and only while — the card is open.
+		var obstructionBound = false;
+
+		function bindObstructionListeners() {
+			if (obstructionBound) {
+				return;
+			}
+
+			obstructionBound = true;
+
+			if (view && typeof view.addEventListener === 'function') {
+				view.addEventListener('resize', measureObstruction);
+				view.addEventListener('orientationchange', measureObstruction);
+				view.addEventListener('load', measureObstruction);
+			}
+
+			if (doc && doc.fonts && doc.fonts.ready && typeof doc.fonts.ready.then === 'function') {
+				doc.fonts.ready.then(measureObstruction).catch(function () {
+					// A font set that never resolves only costs the offset.
+				});
+			}
+		}
+
+		function unbindObstructionListeners() {
+			if (!obstructionBound) {
+				return;
+			}
+
+			obstructionBound = false;
+
+			if (view && typeof view.removeEventListener === 'function') {
+				view.removeEventListener('resize', measureObstruction);
+				view.removeEventListener('orientationchange', measureObstruction);
+				view.removeEventListener('load', measureObstruction);
+			}
+		}
+
+		function focusQuietly(target) {
+			if (!target || typeof target.focus !== 'function') {
+				return false;
+			}
+
+			try {
+				target.focus({ preventScroll: true });
+				return true;
+			} catch (error) {
+				try {
+					target.focus();
+					return true;
+				} catch (nested) {
+					return false;
+				}
+			}
+		}
+
+		function lockScroll() {
+			if (!doc || !doc.body) {
+				return;
+			}
+
+			var style = doc.body.style || {};
+			var offset = view && typeof view.pageYOffset === 'number'
+				? view.pageYOffset
+				: (doc.documentElement && doc.documentElement.scrollTop) || 0;
+
+			scroll = {
+				offset: offset,
+				position: style.position,
+				top: style.top,
+				left: style.left,
+				right: style.right,
+				width: style.width,
+				overflow: style.overflow
+			};
+
+			style.position = 'fixed';
+			style.top = '-' + offset + 'px';
+			style.left = '0';
+			style.right = '0';
+			style.width = '100%';
+			style.overflow = 'hidden';
+
+			if (doc.documentElement && doc.documentElement.classList && doc.documentElement.classList.add) {
+				doc.documentElement.classList.add(lockClass);
+			}
+		}
+
+		function unlockScroll() {
+			if (!scroll) {
+				return;
+			}
+
+			var style = doc && doc.body ? doc.body.style || {} : {};
+			var offset = scroll.offset;
+
+			style.position = scroll.position || '';
+			style.top = scroll.top || '';
+			style.left = scroll.left || '';
+			style.right = scroll.right || '';
+			style.width = scroll.width || '';
+			style.overflow = scroll.overflow || '';
+
+			if (doc && doc.documentElement && doc.documentElement.classList && doc.documentElement.classList.remove) {
+				doc.documentElement.classList.remove(lockClass);
+			}
+
+			scroll = null;
+
+			if (view && typeof view.scrollTo === 'function') {
+				view.scrollTo(0, offset);
+			}
+		}
+
+		function restoreFocus() {
+			var target = previousFocus;
+
+			previousFocus = null;
+
+			if (
+				target &&
+				target !== (doc && doc.body) &&
+				target !== (doc && doc.documentElement) &&
+				target.isConnected !== false &&
+				focusQuietly(target)
+			) {
+				return;
+			}
+
+			if (!doc || typeof doc.querySelector !== 'function') {
+				return;
+			}
+
+			var landmark = doc.querySelector('main, [role="main"], #primary');
+
+			if (landmark) {
+				focusQuietly(landmark);
+			}
+		}
+
+		function settle() {
+			if (dialog.classList && typeof dialog.classList.remove === 'function') {
+				dialog.classList.remove(WELCOME_OPEN_CLASS);
+			}
+
+			hideClose();
+
+			if (typeof dialog.removeAttribute === 'function') {
+				dialog.removeAttribute('open');
+			}
+
+			setState(isPreview() ? 'preview' : 'dismissed');
+			clearObstruction();
+			unbindObstructionListeners();
+			unlockScroll();
+			restoreFocus();
+		}
+
+		function open() {
+			if (modal) {
+				return;
+			}
+
+			// A visitor's tab-session dismissal suppresses the PUBLIC welcome only. The
+			// signed private preview is an administrator inspecting the experience, so it
+			// always opens — including after a public dismissal in the same tab (the
+			// documented preview contract: "a reload shows the popup again").
+			if (!isPreview() && flag && flag.read()) {
+				setState('dismissed');
+				return;
+			}
+
+			previousFocus = doc && typeof doc.activeElement !== 'undefined' ? doc.activeElement : null;
+
+			lockScroll();
+
+			dialog.showModal();
+
+			if (dialog.classList && typeof dialog.classList.add === 'function') {
+				dialog.classList.add(WELCOME_OPEN_CLASS);
+			}
+
+			if (typeof dialog.setAttribute === 'function') {
+				dialog.setAttribute('open', 'open');
+			}
+
+			modal = true;
+
+			setState(isPreview() ? 'preview' : 'open');
+
+			// The control ships hidden; it becomes real only now.
+			revealClose();
+
+			// Pin the card below the admin bar, the sticky header and the signed-preview
+			// notice (the top layer would otherwise cover them).
+			measureObstruction();
+			bindObstructionListeners();
+
+			focusQuietly(closeButton);
+		}
+
+		function close() {
+			if (!modal) {
+				return;
+			}
+
+			if (!isPreview() && flag && typeof flag.write === 'function') {
+				flag.write();
+			}
+
+			if (typeof dialog.close === 'function') {
+				dialog.close();
+			}
+
+			settle();
+			modal = false;
+		}
+
+		if (closeButton && typeof closeButton.addEventListener === 'function') {
+			closeButton.addEventListener('click', function (event) {
+				if (event && typeof event.preventDefault === 'function') {
+					event.preventDefault();
+				}
+
+				close();
+			});
+		}
+
+		if (typeof dialog.addEventListener === 'function') {
+			dialog.addEventListener('click', function (event) {
+				if (event && event.target === dialog) {
+					close();
+				}
+			});
+
+			dialog.addEventListener('cancel', function (event) {
+				if (event && typeof event.preventDefault === 'function') {
+					event.preventDefault();
+				}
+
+				close();
+			});
+		}
+
+		// The fallback card's own trigger. It ships `hidden` and is never revealed
+		// automatically (the signed preview auto-opens the modal), but it stays wired so a
+		// maintainer who reveals it by hand drives the SAME modal — and so no dead control
+		// can ever exist in the fallback.
+		var previewTrigger = root.querySelector(WELCOME_PREVIEW_OPEN_SELECTOR);
+
+		if (previewTrigger && typeof previewTrigger.addEventListener === 'function') {
+			previewTrigger.addEventListener('click', function (event) {
+				if (event && typeof event.preventDefault === 'function') {
+					event.preventDefault();
+				}
+
+				open();
+			});
+		}
+
+		// Auto-open on the first eligible homepage view of a tab session.
+		if (!isPreview() && !flag.read()) {
+			if (doc && doc.readyState === 'loading') {
+				doc.addEventListener('DOMContentLoaded', function () {
+					open();
+				});
+			} else {
+				open();
+			}
+		}
+
+		// A dismissal in THIS tab session suppresses the public welcome and leaves
+		// nothing inline: no band, no card, no reserved height.
+		if (!isPreview() && flag.read()) {
+			setState('dismissed');
+		}
+
+		// The signed private preview auto-opens the SAME modal and never touches the
+		// visitor dismissal key, so a reload shows the popup again.
+		if (isPreview()) {
+			open();
+		}
+
+		if (typeof root.setAttribute === 'function') {
+			root.setAttribute(WELCOME_CLAIMED, '1');
+		}
+
+		return {
+			open: open,
+			close: close,
+			isOpen: function () {
+				return modal;
+			}
+		};
+	}
+
+	/**
+	 * Boot the welcome dialog rendered on this page -- at most one, because the
+	 * dispatcher renders one package per request.
+	 *
+	 * @param {Object} options {document, window, storage, root, selector}.
+	 * @returns {Object|null} The controller, or null.
+	 */
+	function bootWelcomeDialogs(options) {
+		var opts = options || {};
+		var doc = opts.document || (win && win.document) || null;
+
+		if (!doc || typeof doc.querySelector !== 'function') {
+			return null;
+		}
+
+		var root = opts.root || doc.querySelector(opts.selector || WELCOME_SELECTOR);
+
+		if (!root) {
+			return null;
+		}
+
+		return createWelcomeDialog(root, opts);
+	}
+
 	/**
 	 * Boot every ambient placement rendered on the page.
 	 *
@@ -436,6 +984,14 @@
 
 	return {
 		STORAGE_PREFIX: STORAGE_PREFIX,
+		WELCOME_SELECTOR: WELCOME_SELECTOR,
+		WELCOME_STATE: WELCOME_STATE,
+		WELCOME_OPEN_CLASS: WELCOME_OPEN_CLASS,
+		WELCOME_OBSTRUCTION_PROPERTY: WELCOME_OBSTRUCTION_PROPERTY,
+		createSessionFlag: createSessionFlag,
+		welcomeStorage: welcomeStorage,
+		createWelcomeDialog: createWelcomeDialog,
+		bootWelcomeDialogs: bootWelcomeDialogs,
 		RESUME_COOLDOWN_MS: RESUME_COOLDOWN_MS,
 		TOP_OBSTRUCTION_SELECTORS: TOP_OBSTRUCTION_SELECTORS,
 		prefersReducedMotion: prefersReducedMotion,

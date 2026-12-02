@@ -86,7 +86,7 @@ to be regenerated: enlarging the current file is a defect, not a fix.
 | **Palette / tokens** | `--ce-primary #123e2c` (deep pine) · `--ce-secondary #2f6b4f` (moss) · `--ce-accent #c8a24a` (antique gold) · `--ce-surface #f6f4ea` (limestone white). Cream text on pine measures about 11:1; the gold kicker about 5:1. |
 | **Motion / energy** | **moderate**: ambient 45–90 s apart, 3–6 s, one at a time, **session cap 5**. The shamrock settles once on first view in a 120 ms lobe stagger — opacity only, because each lobe already carries its own `rotate()` and a transform animation would tear the plant apart. Nothing loops. |
 | **Copy voice** | Welcoming and civic: the day is Ireland's and this community is a guest at it. PT: "**São Patrício, a Irlanda e nós** — no dia 17 de março a Irlanda abre as portas." CTA: **Ver a programação**. EN: "**St Patrick's Day, Ireland and us**." CTA: **See the programme**. |
-| **Modules** | Homepage band + site-wide ambient. **No landing page**: three non-duplicative modules cannot be populated yet without duplicating the events archive, so the empty-landing-page rule (§3.7) applies. |
+| **Modules** | Homepage **welcome dialog** (opens once per tab session; the signed preview auto-opens it) + site-wide ambient. **No landing page**: three non-duplicative modules cannot be populated yet without duplicating the events archive, so the empty-landing-page rule (§3.7) applies. |
 | **Do not** | No leprechauns, no pots of gold, no cartoon rainbows. Never reduce Irish culture to a green costume. Never reuse the Carnival palette. Never state or imply that this community organises the parade. |
 ### 1.5 `valentines_day` — implemented, ONE package and TWO occasions
 
@@ -97,7 +97,7 @@ to be regenerated: enlarging the current file is a defect, not a fix.
 | **Palette / tokens** | `--ce-primary #6b1f2e` (wine) · `--ce-secondary #b76b81` (dusty rose) · `--ce-accent #d9a08d` (rose gold) · `--ce-surface #fdf5f2` (cream). `--ce-secondary` reaches only ~3.6:1 on cream, so it is used for hairlines and artwork only; kicker text uses the private `--ce-vd-kicker` (~6:1). |
 | **Motion / energy** | **calm**: ambient 60–120 s apart, 2–4 s, one at a time, **session cap 3**. The line draws itself once in 900 ms using `pathLength="1"` and a `stroke-dashoffset` animation — no measurement, no layout read, no loop, no replay. |
 | **Copy voice** | Warm and understated, and each occasion keeps its **own** name. International PT: "**Valentine's Day: 14 de fevereiro** — as relíquias de São Valentim estão em Dublin, na Whitefriar Street." CTA: **Ver onde comemorar**. EN: "**Valentine's Day in Dublin**." Dia dos Namorados PT: "**Dia dos Namorados: 12 de junho** — junho é o mês de Santo Antônio, o santo casamenteiro." EN: "**Dia dos Namorados, 12 June**". |
-| **Modules** | Homepage band + site-wide ambient, per occasion. **No landing page yet**: neither occasion has three non-duplicative modules. |
+| **Modules** | Homepage **welcome dialog** (one per occasion, each with its own tab-session dismissal) + site-wide ambient. **No landing page yet**: neither occasion has three non-duplicative modules. |
 | **Do not** | Never merge the two records or treat them as translations of each other. **Never translate "Dia dos Namorados" as "Valentine's Day"**: in Brazil they are different dates, and 14 February is called "Valentine's Day" there. No glossy hearts, no cupids, no pink-on-pink contrast failures. Never reuse the Carnival or the Christmas palette. |
 
 ### 1.6 `easter` — implemented
@@ -109,7 +109,7 @@ to be regenerated: enlarging the current file is a defect, not a fix.
 | **Palette / tokens** | `--ce-primary #3f5a3f` (sage ink) · `--ce-secondary #a3677d` (muted rose) · `--ce-accent #c9a24d` (wheat) · `--ce-surface #f7f4ec` (linen). The pastels (mint `#cfe3d4`, blush `#f0d3da`, butter `#f5e7c2`) live in private art tokens. `--ce-secondary` is artwork-only (~4.3:1); kicker text uses `--ce-ea-kicker` (~6:1). |
 | **Motion / energy** | **calm**: ambient 60–120 s apart, 2–4 s, one at a time, **session cap 3**. The sprig unfurls once in 1000 ms with the leaves settling last (180 ms stagger). Nothing loops, nothing replays. |
 | **Copy voice** | Gentle and hopeful, and honest about the two hemispheres. PT: "**Páscoa, tempo de recomeçar** — a Irlanda acorda na primavera enquanto o Brasil entra na luz do outono." CTA: **Ver a agenda da Páscoa**. EN: "**Easter, a season of renewal**." CTA: **See the Easter calendar**. |
-| **Modules** | Homepage band + site-wide ambient. **No landing page yet**: the empty-landing-page rule (§3.7) applies until three real modules exist. |
+| **Modules** | Homepage **welcome dialog** (opens once per tab session; the signed preview auto-opens it) + site-wide ambient. **No landing page yet**: the empty-landing-page rule (§3.7) applies until three real modules exist. |
 | **Do not** | Never reduce Easter to chocolate eggs. **Never call it spring for Brazil**: Easter falls in autumn there. No bunny mascot as the main motif and no Halloween-style darkness. The copy states traditions and never preaches at the visitor. |
 ### 1.7 `mothers_day` — implemented, ONE package and TWO occasions
 
@@ -120,7 +120,7 @@ to be regenerated: enlarging the current file is a defect, not a fix.
 | **Palette / tokens** | `--ce-primary #1f3d43` (deep pine-teal) · `--ce-secondary #9c6a4e` (clay) · `--ce-accent #c98b3f` (ochre) · `--ce-surface #fbf6ee` (warm linen). `--ce-secondary` is artwork-only (~4.3:1); text uses `--ce-md-kicker` (~5.7:1). |
 | **Motion / energy** | **calm**: ambient 60–120 s apart, 2–4 s, one at a time, **session cap 3**. The line draws itself once in 1100 ms. The ambient decoration is the smallest and most outboard in the whole set — a requirement, not a preference, because this occasion can land on someone who is grieving. |
 | **Copy voice** | Quiet and inclusive. Irish EN: "**Mothering Sunday** — in Ireland it falls on the fourth Sunday of Lent, so the date moves every year." CTA: **See Mothering Sunday ideas**. PT: "**Mothering Sunday na Irlanda**." Brazilian PT: "**Dia das Mães** — no Brasil é sempre o segundo domingo de maio." CTA: **Ver ideias para o Dia das Mães**. EN: "**Dia das Mães**." |
-| **Modules** | Homepage band + site-wide ambient, per occasion. **No landing page yet.** |
+| **Modules** | Homepage **welcome dialog** (one per occasion, each with its own tab-session dismissal) + site-wide ambient. **No landing page yet.** |
 | **Do not** | Never assume the two dates coincide, never derive either from the other or from Easter, never merge the records. No "perfect mother" idealisation, no pink-ribbon aesthetics, no gift-shop clichés. Never assume the reader is a mother, has a mother, or wants to celebrate. |
 
 ## 2. Planned briefs (not implemented)

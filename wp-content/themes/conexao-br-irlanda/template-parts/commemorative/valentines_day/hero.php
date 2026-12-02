@@ -17,8 +17,11 @@
  * The record's `_ce_heading` / `_ce_subheading` / `_ce_cta_*` always win over these
  * defaults, which is how an editor adds a year-specific line without a code change.
  *
- * No modal, no dismissal state, no JavaScript dependency: the shared hero shell owns
- * the no-JS rules and this template is a plain server-rendered band.
+ * No modal, no dismissal state, no JavaScript dependency of its OWN: the homepage
+ * presentation is the shared welcome dialog, so this template renders the celebration
+ * ONCE inside the closed `<dialog>` that
+ * `template-parts/commemorative/homepage-hero.php` owns (`options.welcome` in the
+ * package registry), and the shell owns the no-JS fallback.
  *
  * @package Conexao_BR_Irlanda
  */
@@ -120,7 +123,7 @@ $ce_cta_href = '' !== (string) $ce_event->cta_url ? (string) $ce_event->cta_url 
 			<span class="ce-heart-hero__kicker-text"><?php echo esc_html( $ce_kicker ); ?></span>
 		</p>
 		<h2 class="ce-heart-hero__title" id="ce-heart-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
-		<p class="ce-heart-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
+		<p class="ce-heart-hero__copy" id="ce-heart-hero-copy"><?php echo esc_html( $ce_copy ); ?></p>
 		<div class="ce-heart-hero__actions">
 			<a class="btn btn-primary ce-heart-hero__cta" href="<?php echo esc_url( $ce_cta_href ); ?>">
 				<?php echo esc_html( $ce_cta ); ?>

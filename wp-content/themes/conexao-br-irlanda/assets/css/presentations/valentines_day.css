@@ -323,3 +323,26 @@ body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placemen
     justify-content: center;
   }
 }
+
+/* ===== 8. The welcome card (shared `.ce-welcome` component) =====
+   The modal chrome, the closed/open states, the backdrop, the close control and the
+   no-JS fallback card belong to `assets/css/commemorative.css`. This package owns only
+   what makes the popup feel like THIS celebration: the hero keeps its own cream
+   surface, wine ink, hairline rules and composition, so the card is the same material
+   as the band it replaced. `--ce-welcome-radius` matches the artwork corner and
+   `--ce-welcome-backdrop` is a wine-black veil rather than a neutral grey.
+
+   The dispatcher emits `--ce-surface` INLINE on the placement wrapper, so the fallback
+   card's surface is a separate token the dark block below can win. */
+.ce-package--valentines_day {
+  --ce-welcome-radius: 18px;
+  --ce-welcome-backdrop: rgba(43, 12, 20, 0.62);
+  --ce-welcome-surface: #fdf5f2;
+  --ce-welcome-ink: #6b1f2e;
+}
+
+:root[data-theme="dark"] .ce-package--valentines_day {
+  --ce-welcome-backdrop: rgba(6, 3, 4, 0.74);
+  --ce-welcome-surface: #1a1113;
+  --ce-welcome-ink: #f3e3e7;
+}

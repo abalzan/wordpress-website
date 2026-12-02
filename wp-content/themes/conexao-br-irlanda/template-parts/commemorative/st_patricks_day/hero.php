@@ -2,9 +2,10 @@
 /**
  * St Patrick's Day package — homepage-hero content ("São Patrício, a Irlanda e nós").
  *
- * A server-rendered strip at the foot of the homepage hero; no modal, no
- * JavaScript dependency, no dismissal state. The shared hero shell owns the no-JS
- * rules, so this template adds none.
+ * The celebration is rendered ONCE, inside the closed `<dialog>` that the shared
+ * shell `template-parts/commemorative/homepage-hero.php` owns (`options.welcome` in
+ * the package registry); the shell and the shared controller own the modal, the
+ * tab-session dismissal and the no-JS fallback, so this template adds none of them.
  *
  * Copy contract: the event record's `_ce_heading` / `_ce_subheading` / `_ce_cta_*`
  * always win; otherwise the bilingual default below applies. Every word is real
@@ -95,7 +96,7 @@ $ce_art_alt = $ce_english
 			<span class="ce-shamrock-hero__kicker-text"><?php echo esc_html( $ce_kicker ); ?></span>
 		</p>
 		<h2 class="ce-shamrock-hero__title" id="ce-shamrock-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
-		<p class="ce-shamrock-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
+		<p class="ce-shamrock-hero__copy" id="ce-shamrock-hero-copy"><?php echo esc_html( $ce_copy ); ?></p>
 		<div class="ce-shamrock-hero__actions">
 			<a class="btn btn-primary ce-shamrock-hero__cta" href="<?php echo esc_url( $ce_cta_href ); ?>">
 				<?php echo esc_html( $ce_cta ); ?>

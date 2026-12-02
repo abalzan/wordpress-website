@@ -236,6 +236,29 @@ and the homepage hero's own absolutely positioned photograph would otherwise pai
 over the band — the defect that made this package's signed preview look like a banner
 with no experience (`docs/commemorative-events.md` §2).
 
+### The shared welcome component — `valentines_day`, `st_patricks_day`, `easter`, `mothers_day`
+
+These four packages present their homepage hero as the **same** welcome dialog, through
+one implementation instead of four copies. The package supplies the celebration; the
+framework supplies the modal.
+
+| Piece | Where | Contract |
+|---|---|---|
+| Opt-in | `inc/commemorative-presentations.php` → the placement's `options.welcome` | `labelledby` and `describedby` name the package's own heading and paragraph ids. Absent option = the package keeps whatever presentation it had (Christmas, New Year, Halloween). Validated `options` are already preserved by `conexao_commemorative_validate_package()`, so this is configuration, not a new mechanism. |
+| Homepage welcome | `template-parts/commemorative/homepage-hero.php` (the shared shell) | Renders the root (`class="ce-welcome" data-ce-welcome data-ce-welcome-key="ce_welcome_dismissed_<event_key>"`), the parse-time capability guard, the `<dialog data-ce-welcome-dialog>` shipping **CLOSED**, the `[data-ce-welcome-close]` control and the `[data-ce-welcome-fallback]` card — around the package's own single content template, included once. `data-ce-welcome-preview="1"` on the root and the dialog under a signed preview. The **dismissal key is derived from the event key**, so the two occasions that share one visual identity keep separate tab sessions. |
+| Welcome controller | `assets/js/commemorative.js` → `createWelcomeDialog()` (SHARED) | The whole interaction: `showModal()`, the scroll lock and exact restore, focus restore, the measured top obstruction through `measureTopObstruction()`, the tab-session dismissal, the preview auto-open that never writes the dismissal key, the idempotent claim (`data-ce-welcome-claimed`), and fail-closed behaviour when the markup or the modal API is incomplete. Package scripts only call `bootWelcomeDialogs({selector})`; **no package ships its own `showModal()`**. The page states are the same six (`pending`, `open`, `dismissed`, `fallback`, `preview`, absent). |
+| Welcome styles | `assets/css/commemorative.css` §5 | Neutralises the closed dialog, hides it in `pending`, draws `.is-welcome-open` in the top layer (pinned to the **top**, never vertically centred, `dvh` + safe-area + `--ce-welcome-obstruction-top`), a real `::backdrop` (lighter under the signed preview), the ≥ 44 px translucent close control over the card's top-right corner, the fallback card and its hidden states, `html.ce-welcome-locked`, the phone layout and the reduced-motion path. The component paints **no surface of its own**: the package hero keeps its own background, palette, artwork and composition inside the card (only its outer box is re-fitted, and its top padding reserves the strip the close control floats over). |
+| Package identity | `assets/css/presentations/<package>.css` | Only four tokens: `--ce-welcome-radius`, `--ce-welcome-backdrop`, and — for the no-JS fallback card — `--ce-welcome-surface` and `--ce-welcome-ink`. Nothing else about the modal is per-package. |
+| Runtime proof | `tests/node/homepage-welcome.test.js` (12 cases) | Opens once; the server-rendered key is the key that is written; the preview auto-opens and never writes it (a reload opens it again); a public dismissal caps the tab session and leaves nothing inline; the obstruction is measured and cleared; incomplete markup, a missing `showModal()` and a throwing storage all fail closed without breaking the page; Escape and a genuine backdrop click close; a click inside the card does not; the trigger drives the same modal; a repeated boot claims nothing twice; no root means no controller. |
+| Rendering proof | `tests/test-commemorative-admin-preview.php`, `tests/test-commemorative-packages.php`, `tests/acceptance/verify-commemorative-http.py`, `scripts/diagnostics/commemorative-browser-review.py` | Exactly one CLOSED `<dialog>` per preview, the celebration inside it, its own assets and no other package's, the preview mark, the fallback card, and — in Chromium — that the popup is really a `:modal` inside the viewport below the preview notice with no inline card left behind. |
+
+**Christmas and New Year deliberately keep their own implementations** for now: they were
+built first, their behaviour is regression-locked by 19 and 12 Node cases, and migrating
+them onto `createWelcomeDialog()` is a behaviour-preserving refactor that must travel in
+its own change (`.agents/skills/wp-commemorative-event/SKILL.md`), not mixed into a
+presentation change.
+
+
 ## Homepage Apoiadores Carousel
 
 The Featured Apoiadores carousel is rendered once inside `.hero-sponsors` in the

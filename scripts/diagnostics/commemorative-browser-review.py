@@ -212,8 +212,17 @@ def hero_visibility(page):
             const banner = document.querySelector('[data-preview="1"]');
             const bannerBottom = banner ? Math.round(banner.getBoundingClientRect().bottom) : 0;
             const obstruction = dialog && dialog.style
-                ? dialog.style.getPropertyValue('--ce-new-year-welcome-obstruction-top')
+                ? (dialog.style.getPropertyValue('--ce-welcome-obstruction-top')
+                    || dialog.style.getPropertyValue('--ce-new-year-welcome-obstruction-top')
+                    || dialog.style.getPropertyValue('--ce-xmas-welcome-obstruction-top'))
                 : '';
+
+            // The shared welcome renders a no-JS fallback card next to the dialog. While
+            // the modal owns the page it must be invisible: a visible card beside an open
+            // modal would be the "welcome rendered inline" defect coming back.
+            const fallback = document.querySelector('[data-ce-welcome-fallback]');
+            const fallbackDisplay = fallback ? window.getComputedStyle(fallback).display : null;
+            const fallbackVisible = !!(fallback && fallbackDisplay !== 'none' && fallback.getClientRects().length > 0);
 
             return {
                 present: true,
@@ -229,7 +238,8 @@ def hero_visibility(page):
                     : null,
                 modalBelowNotice: dialogRect ? dialogRect.top >= bannerBottom - 1 : null,
                 obstructionTop: obstruction,
-                previewBannerBottom: bannerBottom
+                previewBannerBottom: bannerBottom,
+                fallbackVisible: fallbackVisible
             };
         }"""
     )
@@ -242,12 +252,12 @@ def preview_packages():
     for new_year / st_patricks_day / easter / valentines_day) fails here.
     """
     return (
-        ("halloween", "seasonal-halloween-presentation"),
-        ("christmas", "ce-xmas-welcome"),
-        ("new_year", "ce-new-year-welcome"),
-        ("st_patricks_day", "ce-shamrock-hero"),
-        ("valentines_day", "ce-heart-hero"),
-        ("easter", "ce-easter-hero"),
+        ("halloween", "seasonal-halloween-presentation", False),
+        ("christmas", "ce-xmas-welcome", False),
+        ("new_year", "ce-new-year-welcome", False),
+        ("st_patricks_day", "ce-shamrock-hero", True),
+        ("valentines_day", "ce-heart-hero", True),
+        ("easter", "ce-easter-hero", True),
     )
 
 
@@ -356,7 +366,7 @@ def preview_review(browser, report, out_dir):
 
     preview_urls = {}
 
-    for event_key, _marker in preview_packages():
+    for event_key, _marker, _welcome in preview_packages():
         preview_url = find_preview_url(admin_page, event_key)
         check(preview_url is not None, "the engine prints a signed preview link for " + event_key)
 
@@ -370,7 +380,7 @@ def preview_review(browser, report, out_dir):
     # One row per package: the banner, the package itself, its own assets and — the
     # assertion that would have caught the shipped defect — a genuinely VISIBLE
     # experience above the fold.
-    for event_key, marker in preview_packages():
+    for event_key, marker, shared_welcome in preview_packages():
         if event_key not in preview_urls:
             continue
 
@@ -393,13 +403,25 @@ def preview_review(browser, report, out_dir):
         check(
             not [
                 other
-                for other, _ in preview_packages()
+                for other, _marker, _welcome in preview_packages()
                 if other != event_key and any("presentations/" + other in r for r in row["commemorative_requests"])
             ],
             event_key + ": no other package's asset was requested",
             row["commemorative_requests"],
         )
         check(not row["overflow_x"], event_key + ": the preview has no horizontal overflow")
+
+        if shared_welcome:
+            check(
+                visibility.get("modalOpen") is True,
+                event_key + ": the signed preview AUTO-OPENS the welcome popup (showModal)",
+                visibility,
+            )
+            check(
+                visibility.get("fallbackVisible") is False,
+                event_key + ": no inline welcome card is left under the hero",
+                visibility,
+            )
 
         if visibility.get("modalOpen"):
             check(

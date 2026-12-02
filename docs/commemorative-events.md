@@ -136,20 +136,38 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   the exact visitor experience) while never touching the dismissal key — a
   reload shows the popup again — and its card is positioned so the
   non-dismissible preview banner, the admin bar and the header all stay visible
-  above it. `christmas` and `new_year` do this today
-  ([theme internals](themes/conexao-br-irlanda.md#the-homepage-welcome--display-frequency-and-failure-behaviour)).
-- **A band that sits in the flow must stay POSITIONED.** The framework lifts
-  `homepage_hero` with `position: absolute; z-index: 20`. A package that prefers an
-  in-flow band overrides the positioning — and must override it to
+  above it.
+  **Six packages do this today.** `christmas` and `new_year` ship their own
+  template, controller (`createWelcome()` in their own package script) and
+  stylesheet. `valentines_day`, `st_patricks_day`, `easter` and `mothers_day` opt
+  into the **shared component** instead: the placement declares
+  `options.welcome` in the registry (its heading id and paragraph id, for
+  `aria-labelledby` / `aria-describedby`), and
+  `template-parts/commemorative/homepage-hero.php` renders the root, the
+  parse-time capability guard, the CLOSED dialog, the close control and the
+  fallback card around the package's own single content template, while
+  `assets/js/commemorative.js` → `createWelcomeDialog()` owns the interaction and
+  `assets/css/commemorative.css` → `.ce-welcome` owns the chrome. Each package
+  contributes only its own artwork, palette, copy and four identity tokens
+  (`--ce-welcome-radius`, `--ce-welcome-backdrop`, `--ce-welcome-surface`,
+  `--ce-welcome-ink`), so the popup is native to the celebration and no package
+  re-implements the modal. The dismissal key is derived from the **event key**, so
+  the two occasions that share one visual identity keep separate sessions.
+  ([theme internals](themes/conexao-br-irlanda.md#the-homepage-welcome--display-frequency-and-failure-behaviour))
+- **A package that keeps a band in the flow must stay POSITIONED.** The framework
+  lifts `homepage_hero` with `position: absolute; z-index: 20`. A package that
+  overrides the positioning for its own in-flow card overrides it to
   **`position: relative`**, never `position: static`: `z-index` does not apply to a
-  static box, so a static band is painted *under* the homepage hero's own
-  `position: absolute; z-index: 0` photograph. The band is present in the DOM,
-  invisible on screen, and the signed administrator preview looks like a banner with
-  no experience. `new_year`, `st_patricks_day`, `valentines_day`, `easter` and
-  `mothers_day` are in-flow bands; `halloween` keeps the absolute overlay and
-  `christmas` renders only inside a `showModal()` dialog, so neither needs it.
-  Proven by `test-commemorative-packages.php` ("A flow band must stay positioned")
-  and the browser review.
+  static box, so a static card is painted *under* the homepage hero's own
+  `position: absolute; z-index: 0` photograph. It is present in the DOM, invisible
+  on screen, and the signed administrator preview looks like a banner with no
+  experience. `new_year`, `st_patricks_day`, `valentines_day`, `easter` and
+  `mothers_day` keep that override because their no-JS fallback card is rendered in
+  the flow (the open card is in the browser's top layer and needs no stacking);
+  `halloween` keeps the absolute overlay and `christmas` renders only inside a
+  `showModal()` dialog, so neither needs it. Proven by
+  `test-commemorative-packages.php` ("A flow band must stay positioned") and the
+  browser review.
 
 ## 3. Timing and caps
 

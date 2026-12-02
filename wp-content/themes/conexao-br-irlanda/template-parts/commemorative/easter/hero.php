@@ -2,10 +2,11 @@
 /**
  * Easter package — homepage-hero content ("Páscoa, tempo de recomeçar").
  *
- * The band is a real, server-rendered strip at the foot of the homepage hero. It
- * is NOT a modal: Easter does not auto-open a welcome, so nothing here depends on
- * JavaScript and there is no dismissal state to get wrong. The shared hero shell
- * already carries the no-JS rules; this template adds none.
+ * The celebration is rendered ONCE, inside the closed `<dialog>` that the shared
+ * shell `template-parts/commemorative/homepage-hero.php` owns (`options.welcome` in
+ * the package registry). The shell and the shared controller promote it to a modal
+ * on the homepage and own the no-JS fallback, so nothing here depends on JavaScript
+ * and there is no dismissal state to get wrong.
  *
  * Copy contract:
  *   - the event record's `_ce_heading` / `_ce_subheading` / `_ce_cta_*` always win;
@@ -101,7 +102,7 @@ $ce_art_alt = $ce_english
 			<span class="ce-easter-hero__kicker-text"><?php echo esc_html( $ce_kicker ); ?></span>
 		</p>
 		<h2 class="ce-easter-hero__title" id="ce-easter-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
-		<p class="ce-easter-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
+		<p class="ce-easter-hero__copy" id="ce-easter-hero-copy"><?php echo esc_html( $ce_copy ); ?></p>
 		<div class="ce-easter-hero__actions">
 			<a class="btn btn-primary ce-easter-hero__cta" href="<?php echo esc_url( $ce_cta_href ); ?>">
 				<?php echo esc_html( $ce_cta ); ?>

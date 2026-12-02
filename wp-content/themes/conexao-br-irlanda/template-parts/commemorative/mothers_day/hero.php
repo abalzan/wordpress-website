@@ -21,7 +21,11 @@
  *
  * The record's `_ce_heading` / `_ce_subheading` / `_ce_cta_*` always win.
  *
- * No modal, no dismissal state, no JavaScript dependency.
+ * No modal, no dismissal state and no JavaScript dependency of its OWN: the homepage
+ * presentation is the shared welcome dialog, so this template renders the celebration
+ * ONCE inside the closed `<dialog>` that
+ * `template-parts/commemorative/homepage-hero.php` owns (`options.welcome` in the
+ * package registry), and the shell owns the no-JS fallback.
  *
  * @package Conexao_BR_Irlanda
  */
@@ -122,7 +126,7 @@ $ce_art_alt = $ce_english
 			<span class="ce-cradle-hero__kicker-text"><?php echo esc_html( $ce_default_kicker ); ?></span>
 		</p>
 		<h2 class="ce-cradle-hero__title" id="ce-cradle-hero-title"><?php echo esc_html( $ce_heading ); ?></h2>
-		<p class="ce-cradle-hero__copy"><?php echo esc_html( $ce_copy ); ?></p>
+		<p class="ce-cradle-hero__copy" id="ce-cradle-hero-copy"><?php echo esc_html( $ce_copy ); ?></p>
 		<div class="ce-cradle-hero__actions">
 			<a class="btn btn-primary ce-cradle-hero__cta" href="<?php echo esc_url( $ce_cta_href ); ?>">
 				<?php echo esc_html( $ce_cta ); ?>

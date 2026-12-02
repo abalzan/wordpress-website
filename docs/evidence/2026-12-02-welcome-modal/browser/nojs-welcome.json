@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "ok": true,
+      "label": "a signed preview link is available",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "no-JS: the dialog is never left OPEN (no inline card)",
+      "detail": "{'dialogOpen': False, 'dialogShown': False, 'fallbackShown': True, 'fallbackRect': {'w': 720, 'h': 123}, 'stateAttr': None}"
+    },
+    {
+      "ok": true,
+      "label": "no-JS: the dialog itself paints nothing",
+      "detail": "{'dialogOpen': False, 'dialogShown': False, 'fallbackShown': True, 'fallbackRect': {'w': 720, 'h': 123}, 'stateAttr': None}"
+    },
+    {
+      "ok": true,
+      "label": "no-JS: the compact fallback card carries the celebration",
+      "detail": "{'dialogOpen': False, 'dialogShown': False, 'fallbackShown': True, 'fallbackRect': {'w': 720, 'h': 123}, 'stateAttr': None}"
+    },
+    {
+      "ok": true,
+      "label": "no-JS: the fallback card carries the same CTA",
+      "detail": ""
+    }
+  ],
+  "passed": 5,
+  "failed": 0
+}

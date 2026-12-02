@@ -511,6 +511,71 @@ foreach ( $ce_prev_packages as $ce_slug => $ce_meta ) {
 }
 
 
+test_section( 'The welcome packages render ONE closed dialog in the signed preview' );
+
+/*
+ * THE REPORTED DEFECT: `valentines_day` (and `st_patricks_day`/`easter`) rendered their
+ * homepage hero as an inline band, so the administrator preview showed a large card
+ * under the homepage hero instead of a popup. The packages now opt into the SHARED
+ * welcome component through `options.welcome`, and this section proves the rendering
+ * half of that contract for every one of them: one dialog, shipped CLOSED, carrying the
+ * celebration ONCE inside it, with the preview mark and the no-JS fallback card.
+ *
+ * `christmas` and `new_year` implement the same contract in their own templates; they
+ * are asserted in their own suites and in the shared package gate.
+ */
+$ce_prev_welcome_slugs = array( 'valentines_day', 'st_patricks_day', 'easter' );
+
+foreach ( $ce_prev_welcome_slugs as $ce_prev_index => $ce_slug ) {
+	$ce_key = 'ce_prev_' . $ce_slug;
+
+	ce_prev_request( $ce_key, wp_create_nonce( ce_prev_nonce_action( $ce_key ) ) );
+
+	$ce_welcome_plan = ce_prev_plan( $ce_slug, 'homepage', 30 + (int) $ce_prev_index );
+
+	assert_true( null !== $ce_welcome_plan['event'], $ce_slug . ': the preview event resolves' );
+
+	$ce_welcome_hero = ce_prev_render( 'homepage_hero' );
+	$ce_welcome_html = $ce_welcome_hero['markup'];
+
+	assert_true( $ce_welcome_hero['rendered'], $ce_slug . ': the hero placement renders' );
+	assert_contains( 'data-ce-welcome', $ce_welcome_html, $ce_slug . ': the placement is the welcome component' );
+	assert_contains( 'data-ce-welcome-dialog', $ce_welcome_html, $ce_slug . ': it renders a real <dialog> node' );
+	assert_contains( 'data-ce-welcome-close', $ce_welcome_html, $ce_slug . ': it renders the shared close control' );
+	assert_contains( 'data-ce-welcome-fallback', $ce_welcome_html, $ce_slug . ': it renders the no-JS fallback card' );
+	assert_contains( 'data-ce-welcome-preview="1"', $ce_welcome_html, $ce_slug . ': the signed preview marks the dialog' );
+	assert_contains( 'data-ce-welcome-key=', $ce_welcome_html, $ce_slug . ': the dismissal key is rendered by the server' );
+
+	assert_equals( 1, (int) preg_match_all( '/<dialog\\s/', $ce_welcome_html ), $ce_slug . ': exactly ONE dialog is rendered (the modal never appears twice)' );
+	assert_equals( 0, preg_match( '/<dialog[^>]*\\sopen[\\s=>]/i', $ce_welcome_html ), $ce_slug . ': the dialog ships CLOSED, never as an inline open card' );
+
+	$ce_dialog_start = strpos( $ce_welcome_html, '<dialog' );
+	$ce_dialog_end   = strpos( $ce_welcome_html, '</dialog>' );
+	$ce_dialog_html  = ( false !== $ce_dialog_start && false !== $ce_dialog_end )
+		? substr( $ce_welcome_html, (int) $ce_dialog_start, (int) $ce_dialog_end - (int) $ce_dialog_start )
+		: '';
+
+	assert_contains( $ce_prev_packages[ $ce_slug ]['marker'], $ce_dialog_html, $ce_slug . ': its OWN celebration is rendered INSIDE the dialog' );
+	assert_contains( 'ce-hero', $ce_dialog_html, $ce_slug . ': the shared hero component wraps the content' );
+	assert_not_contains( '<img', substr( $ce_welcome_html, 0, (int) $ce_dialog_start ), $ce_slug . ': the fallback card carries no second copy of the artwork' );
+	assert_not_contains( '.showModal()', $ce_welcome_html, $ce_slug . ': the server never opens the modal itself (only the capability guard runs inline)' );
+
+	/*
+	 * Nothing from another celebration may leak into the dialog, and the dismissal key
+	 * is scoped to THIS event: the two occasions that share the Valentine's Day / Mother's
+	 * Day identity keep separate sessions.
+	 */
+	assert_contains( 'data-ce-welcome-key="ce_welcome_dismissed_' . $ce_key . '"', $ce_welcome_html, $ce_slug . ': the dismissal key is derived from the event key' );
+
+	foreach ( array_keys( $ce_prev_packages ) as $ce_other ) {
+		if ( $ce_other === $ce_slug ) {
+			continue;
+		}
+
+		assert_not_contains( 'ce-package--' . $ce_other, $ce_welcome_html, $ce_slug . ': no ' . $ce_other . ' markup leaks into the popup' );
+	}
+}
+
 test_section( 'The preview works on an internal page: ambient only, never the hero' );
 
 foreach ( $ce_prev_packages as $ce_slug => $ce_meta ) {

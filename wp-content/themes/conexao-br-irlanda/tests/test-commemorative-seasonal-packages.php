@@ -153,7 +153,7 @@ foreach ( $seasonal as $slug ) {
 	);
 }
 
-test_section( 'The homepage band is real HTML with sized artwork, and needs no JavaScript' );
+test_section( 'The homepage presentation is real HTML with sized artwork, and needs no JavaScript' );
 
 $easter_pt = conexao_seasonal_hero( 'easter', 'easter' );
 
@@ -165,8 +165,18 @@ assert_contains( 'id="ce-easter-hero-title"', $easter_pt, 'the heading is addres
 assert_contains( 'alt="Um ovo de casca marfim pintado com folhas verdes', $easter_pt, 'the artwork carries accurate localised alternative text' );
 assert_contains( 'aria-hidden="true"', $easter_pt, 'the decorative drawn motif is hidden from assistive technology' );
 assert_contains( 'focusable="false"', $easter_pt, 'the decorative drawn motif is unreachable by keyboard' );
-assert_not_contains( '<dialog', $easter_pt, 'Easter does not ship a modal dialog' );
-assert_not_contains( 'data-dismiss-key', $easter_pt, 'Easter ships no dismissal state to get wrong' );
+/*
+ * Easter is presented as the SHARED welcome dialog, like every other seasonal package
+ * that opts in through `options.welcome`: the server ships the markup once inside a
+ * <dialog> that is CLOSED (so the popup only ever exists in the browser's top layer,
+ * never as an inline card), and the no-JS fallback card covers a browser without
+ * `showModal()`. It still ships no dismissal state of its own — the shared controller
+ * owns the tab-session key.
+ */
+assert_contains( '<dialog', $easter_pt, 'Easter is presented through the shared welcome dialog' );
+assert_equals( 0, preg_match( '/<dialog[^>]*\sopen[\s=>]/i', $easter_pt ), 'the dialog ships CLOSED, never as a server-rendered open card' );
+assert_contains( 'data-ce-welcome-fallback', $easter_pt, 'a compact no-JS fallback card carries the same destination' );
+assert_not_contains( 'data-dismiss-key', $easter_pt, 'Easter ships no dismissal state of its own to get wrong' );
 
 // The band's own opening tag must carry nothing that hides it or defers it to
 // script: no `hidden`, no `data-ce-reveal`. (The shared hero shell still emits a

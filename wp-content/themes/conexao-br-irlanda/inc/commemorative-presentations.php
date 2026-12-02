@@ -493,6 +493,18 @@ function conexao_commemorative_package_definitions() {
 					'styles'   => array( 'assets/css/presentations/st_patricks_day.css' ),
 					'scripts'  => array( 'assets/js/presentations/st_patricks_day/st_patricks_day.js' ),
 					'energy'   => 'moderate',
+
+					/*
+					 * The homepage presentation is the SHARED welcome dialog: the shell renders
+					 * this placement once inside a CLOSED <dialog> and the shared controller
+					 * promotes it with showModal(). No second modal, no package-specific JS.
+					 */
+					'options'  => array(
+						'welcome' => array(
+							'labelledby'  => 'ce-shamrock-hero-title',
+							'describedby' => 'ce-shamrock-hero-copy',
+						),
+					),
 				),
 				'site_wide_ambient' => array(
 					'template' => 'template-parts/commemorative/ambient-layer',
@@ -569,6 +581,18 @@ function conexao_commemorative_package_definitions() {
 					'styles'   => array( 'assets/css/presentations/valentines_day.css' ),
 					'scripts'  => array( 'assets/js/presentations/valentines_day/valentines_day.js' ),
 					'energy'   => 'calm',
+
+					/*
+					 * The homepage presentation is the SHARED welcome dialog: the shell renders
+					 * this placement once inside a CLOSED <dialog> and the shared controller
+					 * promotes it with showModal(). No second modal, no package-specific JS.
+					 */
+					'options'  => array(
+						'welcome' => array(
+							'labelledby'  => 'ce-heart-hero-title',
+							'describedby' => 'ce-heart-hero-copy',
+						),
+					),
 				),
 				'site_wide_ambient' => array(
 					'template' => 'template-parts/commemorative/ambient-layer',
@@ -643,6 +667,18 @@ function conexao_commemorative_package_definitions() {
 					'styles'   => array( 'assets/css/presentations/easter.css' ),
 					'scripts'  => array( 'assets/js/presentations/easter/easter.js' ),
 					'energy'   => 'calm',
+
+					/*
+					 * The homepage presentation is the SHARED welcome dialog: the shell renders
+					 * this placement once inside a CLOSED <dialog> and the shared controller
+					 * promotes it with showModal(). No second modal, no package-specific JS.
+					 */
+					'options'  => array(
+						'welcome' => array(
+							'labelledby'  => 'ce-easter-hero-title',
+							'describedby' => 'ce-easter-hero-copy',
+						),
+					),
 				),
 				'site_wide_ambient' => array(
 					'template' => 'template-parts/commemorative/ambient-layer',
@@ -723,6 +759,18 @@ function conexao_commemorative_package_definitions() {
 					'styles'   => array( 'assets/css/presentations/mothers_day.css' ),
 					'scripts'  => array( 'assets/js/presentations/mothers_day/mothers_day.js' ),
 					'energy'   => 'calm',
+
+					/*
+					 * The homepage presentation is the SHARED welcome dialog: the shell renders
+					 * this placement once inside a CLOSED <dialog> and the shared controller
+					 * promotes it with showModal(). No second modal, no package-specific JS.
+					 */
+					'options'  => array(
+						'welcome' => array(
+							'labelledby'  => 'ce-cradle-hero-title',
+							'describedby' => 'ce-cradle-hero-copy',
+						),
+					),
 				),
 				'site_wide_ambient' => array(
 					'template' => 'template-parts/commemorative/ambient-layer',

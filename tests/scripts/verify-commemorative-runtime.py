@@ -43,6 +43,7 @@ TEST_FILES = (
     {"path": os.path.join("tests", "node", "christmas-welcome.test.js"), "min_cases": 19},
     {"path": os.path.join("tests", "node", "christmas-micro-animations.test.js"), "min_cases": 14},
     {"path": os.path.join("tests", "node", "new-year-welcome.test.js"), "min_cases": 12},
+    {"path": os.path.join("tests", "node", "homepage-welcome.test.js"), "min_cases": 13},
 )
 
 PASS_RE = re.compile(r"^(?:# |ℹ )pass (\d+)$", re.M)

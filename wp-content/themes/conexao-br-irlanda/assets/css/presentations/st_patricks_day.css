@@ -303,3 +303,23 @@ body.ce-active.ce-package-st_patricks_day.ce-placement-homepage-hero .ce-placeme
     vertical-align: -6px;
   }
 }
+
+/* ===== 8. The welcome card (shared `.ce-welcome` component) =====
+   The modal chrome, the closed/open states, the backdrop, the close control and the
+   no-JS fallback card belong to `assets/css/commemorative.css`. This package owns only
+   what makes the popup feel like THIS celebration: the hero keeps its deep-pine panel,
+   the ritual gold left rule, the clover mark and the clover artwork, so the popup is the
+   band's own material rather than a generic card. The fallback card uses the same panel
+   with cream ink (about 11:1). */
+.ce-package--st_patricks_day {
+  --ce-welcome-radius: var(--ce-sp-radius, 8px);
+  --ce-welcome-backdrop: rgba(6, 20, 14, 0.66);
+  --ce-welcome-surface: #123e2c;
+  --ce-welcome-ink: #f6f4ea;
+}
+
+:root[data-theme="dark"] .ce-package--st_patricks_day {
+  --ce-welcome-backdrop: rgba(3, 10, 7, 0.78);
+  --ce-welcome-surface: #0f3423;
+  --ce-welcome-ink: #f2f4ec;
+}

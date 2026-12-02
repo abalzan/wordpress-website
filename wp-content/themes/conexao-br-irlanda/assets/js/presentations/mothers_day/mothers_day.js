@@ -5,10 +5,14 @@
  * this script is deliberately occasion-blind: the same small sprig appears on both,
  * because the difference between the dates belongs to the copy.
  *
- * No modal, no welcome dialog, no timer of its own. The homepage band is
- * server-rendered and complete without JavaScript. `boot()` delegates the ambient
- * layer to the SHARED scheduler in `assets/js/commemorative.js`, which owns the
- * interval, the per-session cap, the visibility pause, the reduced-motion stop and the
+ * The homepage presentation is the SHARED welcome dialog: `bootWelcome()` claims the
+ * dialog the server renders (closed, with a compact no-JS fallback card) and the
+ * controller in `assets/js/commemorative.js` owns the interaction, so this package
+ * ships no modal of its own. The hero is server-rendered and complete without
+ * JavaScript; the only thing script adds besides the dialog is the ambient
+ * decoration, and even that is not this file's decision. `boot()` delegates the
+ * ambient layer to the SHARED scheduler in `assets/js/commemorative.js`, which owns
+ * the interval, the per-session cap, the visibility pause, the reduced-motion stop and the
  * cleanup — so a second ambient scheduler cannot exist.
  *
  * The restraint in the numbers below is a requirement, not a preference: this
@@ -39,6 +43,7 @@
 
 	var MARKER_SELECTOR = '.ce-cradle-ambient-marker';
 	var PACKAGE_SLUG = 'mothers_day';
+	var WELCOME_SELECTOR = '.ce-welcome[data-ce-welcome]';
 
 	// A shallow cradle with a two-leaf sprig. No heart, no ribbon, no silhouette.
 	var DECORATION_SVG = '<svg viewBox="0 0 76 76" focusable="false" aria-hidden="true">'
@@ -80,12 +85,36 @@
 	}
 
 	/**
+	 * Claim the SHARED homepage welcome dialog for this package.
+	 *
+	 * The server renders the celebration ONCE inside a CLOSED `<dialog>` (the shared
+	 * shell `homepage-hero.php`, opted in through `options.welcome` in the package
+	 * registry). This package contributes no modal of its own: the controller that
+	 * promotes it lives in `assets/js/commemorative.js` and owns the tab-session
+	 * dismissal, the scroll lock, the focus handling, the top obstruction and the
+	 * preview auto-open. Fails closed when the shared framework did not load.
+	 *
+	 * @returns {Object|null} The controller, or null when there is nothing to claim.
+	 */
+	function bootWelcome() {
+		var shared = win && win.ConexaoCommemorative;
+
+		if (!shared || typeof shared.bootWelcomeDialogs !== 'function') {
+			return null;
+		}
+
+		return shared.bootWelcomeDialogs({ selector: WELCOME_SELECTOR });
+	}
+
+	/**
 	 * Boot the package: delegate the ambient layer to the shared framework.
 	 *
 	 * @returns {Object|null} The running scheduler, or null when the shared
 	 *                        framework is unavailable.
 	 */
 	function boot() {
+		bootWelcome();
+
 		var shared = win && win.ConexaoCommemorative;
 
 		if (!shared || typeof shared.bootAmbientPlacement !== 'function') {
@@ -101,6 +130,8 @@
 	return {
 		MARKER_SELECTOR: MARKER_SELECTOR,
 		PACKAGE_SLUG: PACKAGE_SLUG,
+		WELCOME_SELECTOR: WELCOME_SELECTOR,
+		bootWelcome: bootWelcome,
 		createAmbientDecoration: createAmbientDecoration,
 		boot: boot
 	};

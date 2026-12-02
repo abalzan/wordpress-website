@@ -25,7 +25,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import http.cookiejar
-from collections import OrderedDict
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -173,18 +172,18 @@ def main():
     # preview is a shared mechanism and this layer must prove it per package. A
     # package that renders the banner without its own experience (the shipped
     # defect for new_year / st_patricks_day / easter / valentines_day) fails here.
-    preview_packages = OrderedDict(
-        (
-            ("halloween", "seasonal-halloween-presentation"),
-            ("christmas", "ce-xmas-welcome"),
-            ("new_year", "ce-new-year-welcome"),
-            ("st_patricks_day", "ce-shamrock-hero"),
-            ("valentines_day", "ce-heart-hero"),
-            ("easter", "ce-easter-hero"),
-        )
+    preview_packages = (
+        # event_key, its own hero marker, and whether the package renders the SHARED
+        # welcome dialog (so the preview must open a real modal, not an inline card).
+        ("halloween", "seasonal-halloween-presentation", False),
+        ("christmas", "ce-xmas-welcome", False),
+        ("new_year", "ce-new-year-welcome", False),
+        ("st_patricks_day", "ce-shamrock-hero", True),
+        ("valentines_day", "ce-heart-hero", True),
+        ("easter", "ce-easter-hero", True),
     )
 
-    for event_key, marker in preview_packages.items():
+    for event_key, marker, shared_welcome in preview_packages:
         preview_url, post_id = find_preview_url(opener, base, event_key)
 
         if not preview_url:
@@ -225,9 +224,33 @@ def main():
             "%s: the package script is enqueued" % event_key,
         )
 
+        # The homepage presentation must be a POPUP, not an inline card under the hero.
+        # `valentines_day`, `st_patricks_day` and `easter` opt into the SHARED welcome
+        # component, so exactly one CLOSED <dialog> ships and the fallback card is
+        # present for a browser without `showModal()`. This is the assertion that would
+        # have caught the reported defect (the hero rendered as a band in the flow).
+        if shared_welcome:
+            results.check(
+                "ce-welcome" in body and "data-ce-welcome-dialog" in body,
+                "%s: the homepage presentation is the shared welcome dialog" % event_key,
+            )
+            results.check(
+                body.count("<dialog") == 1,
+                "%s: exactly one dialog is rendered (the popup never appears twice)" % event_key,
+                body.count("<dialog"),
+            )
+            results.check(
+                "<dialog open" not in body,
+                "%s: the dialog ships CLOSED, never as an inline open card" % event_key,
+            )
+            results.check(
+                "data-ce-welcome-fallback" in body,
+                "%s: the no-JS fallback card carries the same destination" % event_key,
+            )
+
         other_stylesheets = [
             other
-            for other in preview_packages
+            for other, _marker, _welcome in preview_packages
             if other != event_key and "conexao-ce-css-presentations-" + other in body
         ]
 

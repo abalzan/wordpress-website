@@ -1,9 +1,12 @@
 /**
  * Easter experience package — package behaviour.
  *
- * This package has NO modal, NO welcome dialog and NO timer of its own. The homepage
- * band is server-rendered and complete without JavaScript; the only thing script adds
- * is the ambient decoration, and even that is not this file's decision.
+ * The homepage presentation is the SHARED welcome dialog: `bootWelcome()` claims the
+ * dialog the server renders (closed, with a compact no-JS fallback card) and the
+ * controller in `assets/js/commemorative.js` owns the interaction, so this package
+ * ships no modal of its own. The hero is server-rendered and complete without
+ * JavaScript; the only thing script adds besides the dialog is the ambient
+ * decoration, and even that is not this file's decision.
  *
  * `createAmbientDecoration()` is the whole surface: it returns ONE small painted egg
  * for the SHARED scheduler in `assets/js/commemorative.js`, which owns the interval,
@@ -36,6 +39,7 @@
 
 	var MARKER_SELECTOR = '.ce-easter-ambient-marker';
 	var PACKAGE_SLUG = 'easter';
+	var WELCOME_SELECTOR = '.ce-welcome[data-ce-welcome]';
 
 	// A painted egg with three pastel dots and a single green shoot. Flat fills only,
 	// so it costs nothing to paint and cannot force a filter on a low-end phone.
@@ -80,12 +84,36 @@
 	}
 
 	/**
+	 * Claim the SHARED homepage welcome dialog for this package.
+	 *
+	 * The server renders the celebration ONCE inside a CLOSED `<dialog>` (the shared
+	 * shell `homepage-hero.php`, opted in through `options.welcome` in the package
+	 * registry). This package contributes no modal of its own: the controller that
+	 * promotes it lives in `assets/js/commemorative.js` and owns the tab-session
+	 * dismissal, the scroll lock, the focus handling, the top obstruction and the
+	 * preview auto-open. Fails closed when the shared framework did not load.
+	 *
+	 * @returns {Object|null} The controller, or null when there is nothing to claim.
+	 */
+	function bootWelcome() {
+		var shared = win && win.ConexaoCommemorative;
+
+		if (!shared || typeof shared.bootWelcomeDialogs !== 'function') {
+			return null;
+		}
+
+		return shared.bootWelcomeDialogs({ selector: WELCOME_SELECTOR });
+	}
+
+	/**
 	 * Boot the package: delegate the ambient layer to the shared framework.
 	 *
 	 * @returns {Object|null} The running scheduler, or null when the shared
 	 *                        framework is unavailable (no script error either way).
 	 */
 	function boot() {
+		bootWelcome();
+
 		var shared = win && win.ConexaoCommemorative;
 
 		if (!shared || typeof shared.bootAmbientPlacement !== 'function') {
@@ -101,6 +129,8 @@
 	return {
 		MARKER_SELECTOR: MARKER_SELECTOR,
 		PACKAGE_SLUG: PACKAGE_SLUG,
+		WELCOME_SELECTOR: WELCOME_SELECTOR,
+		bootWelcome: bootWelcome,
 		createAmbientDecoration: createAmbientDecoration,
 		boot: boot
 	};

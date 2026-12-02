@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01 21:02+0000\n"
+"POT-Creation-Date: 2026-12-02 15:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -34,8 +34,7 @@ msgid "Guias Práticos"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/404.php:17
 #: wp-content/themes/conexao-br-irlanda/footer.php:112
-#: wp-content/themes/conexao-br-irlanda/front-page.php:184
-#: wp-content/themes/conexao-br-irlanda/front-page.php:361
+#: wp-content/themes/conexao-br-irlanda/front-page.php:176
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:111
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:849
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:431
@@ -61,12 +60,13 @@ msgstr ""
 msgid "Carteira de Motorista"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/404.php:60
+#: wp-content/themes/conexao-br-irlanda/front-page.php:528
 #: wp-content/themes/conexao-br-irlanda/page-landing.php:184
 #: wp-content/themes/conexao-br-irlanda/template-parts/hero-events.php:74
 msgid "Próximos Eventos"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/404.php:108
-#: wp-content/themes/conexao-br-irlanda/front-page.php:414
+#: wp-content/themes/conexao-br-irlanda/front-page.php:592
 msgid "Nenhum evento próximo no momento."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/archive.php:36
@@ -171,6 +171,7 @@ msgstr ""
 msgid "Explorar"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:110
+#: wp-content/themes/conexao-br-irlanda/front-page.php:193
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:110
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:848
 #: wp-content/themes/conexao-br-irlanda/template-parts/guide-filters.php:36
@@ -186,13 +187,14 @@ msgstr ""
 msgid "Cursos"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:114
+#: wp-content/themes/conexao-br-irlanda/front-page.php:172
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:113
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:408
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:850
 msgid "Lazer e turismo"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:115
-#: wp-content/themes/conexao-br-irlanda/front-page.php:180
+#: wp-content/themes/conexao-br-irlanda/front-page.php:173
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:114
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:854
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:432
@@ -201,6 +203,7 @@ msgstr ""
 msgid "Empregos"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:116
+#: wp-content/themes/conexao-br-irlanda/front-page.php:184
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:109
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:855
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:433
@@ -243,121 +246,141 @@ msgstr ""
 msgid "Tudo que o brasileiro precisa para viver melhor na <span>Irlanda</span>"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/front-page.php:12
+#: wp-content/themes/conexao-br-irlanda/inc/customizer.php:50
 msgid ""
-"Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros "
-"que vivem na Irlanda."
+"Conectando a comunidade brasileira com informações, eventos, guias práticos "
+"e muito mais."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:38
+#: wp-content/themes/conexao-br-irlanda/front-page.php:40
 msgid "Destaque da Comunidade"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:107
-msgid "Brasileiros na Irlanda"
+#: wp-content/themes/conexao-br-irlanda/front-page.php:115
+msgid "Portal da Comunidade Brasileira"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:117
+#: wp-content/themes/conexao-br-irlanda/front-page.php:125
 msgid "Explorar Guias"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:120
+#: wp-content/themes/conexao-br-irlanda/front-page.php:128
 msgid "Ver Eventos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:126
-#: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:71
-msgid "Apoiadores em destaque"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:148
+#: wp-content/themes/conexao-br-irlanda/front-page.php:160
 msgid "Acesso Rápido"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:178
+#: wp-content/themes/conexao-br-irlanda/front-page.php:170
 msgid "Moradia"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:178
+#: wp-content/themes/conexao-br-irlanda/front-page.php:170
 msgid "Casas e apartamentos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:179
+#: wp-content/themes/conexao-br-irlanda/front-page.php:171
 msgid "Saúde"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:179
+#: wp-content/themes/conexao-br-irlanda/front-page.php:171
 msgid "Acesso à saúde"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:180
+#: wp-content/themes/conexao-br-irlanda/front-page.php:172
+#: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:59
+#: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:131
+msgid "Lazer"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:173
 msgid "Oportunidades de trabalho"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:181
-msgid "Documentos"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:181
-msgid "Vistos e PPS Number"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:182
+#: wp-content/themes/conexao-br-irlanda/front-page.php:174
 msgid "Finanças"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:182
+#: wp-content/themes/conexao-br-irlanda/front-page.php:174
 msgid "Bancos e impostos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:183
+#: wp-content/themes/conexao-br-irlanda/front-page.php:175
 msgid "Benefícios"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:183
+#: wp-content/themes/conexao-br-irlanda/front-page.php:175
 msgid "Auxílios e subsídios"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:184
+#: wp-content/themes/conexao-br-irlanda/front-page.php:176
 msgid "Agenda da comunidade"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:185
-msgid "Ver todos os guias"
+#: wp-content/themes/conexao-br-irlanda/front-page.php:177
+msgid "Educação"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:185
-msgid "Guias práticos"
+#: wp-content/themes/conexao-br-irlanda/front-page.php:177
+msgid "Cursos e escolas"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:240
-msgid "Conteúdo em destaque"
+#: wp-content/themes/conexao-br-irlanda/front-page.php:178
+msgid "Documentos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:247
-msgid "Em destaque"
+#: wp-content/themes/conexao-br-irlanda/front-page.php:178
+msgid "Vistos e PPS Number"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:294
-msgid "Novos conteúdos serão publicados em breve."
+#: wp-content/themes/conexao-br-irlanda/front-page.php:184
+msgid "Negócios parceiros"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:301
-msgid "Mais recentes"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:303
-#: wp-content/themes/conexao-br-irlanda/front-page.php:453
-msgid "Ver todos"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:362
-#: wp-content/themes/conexao-br-irlanda/single-leisure.php:381
-msgid "Próximos eventos"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:419
-#: wp-content/themes/conexao-br-irlanda/template-parts/hero-events.php:180
-msgid "Ver todos os eventos"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:449
+#: wp-content/themes/conexao-br-irlanda/front-page.php:188
+#: wp-content/themes/conexao-br-irlanda/front-page.php:465
 #: wp-content/themes/conexao-br-irlanda/home.php:29
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:435
 #: wp-content/themes/conexao-br-irlanda/index.php:7
 msgid "Blog"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:450
+#: wp-content/themes/conexao-br-irlanda/front-page.php:188
+msgid "Novidades e artigos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:193
+msgid "Guias práticos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:235
+msgid "Conteúdo em Destaque"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:236
+msgid "Últimas Publicações"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:239
+msgid "Ver todas"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:346
+msgid "Novos conteúdos serão publicados em breve."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:358
+msgid "Mais Lidos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:433
+msgid "Precisa de ajuda?"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:434
+msgid "Atalhos para as principais áreas do site"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:466
 msgid "Últimas novidades"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:511
+#: wp-content/themes/conexao-br-irlanda/front-page.php:469
+#: wp-content/themes/conexao-br-irlanda/front-page.php:532
+msgid "Ver todos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:527
+msgid "Agenda"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:529
+msgid "Não perca os eventos da comunidade brasileira na Irlanda."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:598
+#: wp-content/themes/conexao-br-irlanda/template-parts/hero-events.php:180
+msgid "Ver todos os eventos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/front-page.php:613
 #: wp-content/themes/conexao-br-irlanda/page-empregos.php:35
 msgid "Oportunidades"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:512
+#: wp-content/themes/conexao-br-irlanda/front-page.php:614
 #: wp-content/themes/conexao-br-irlanda/inc/job-resources.php:143
 #: wp-content/themes/conexao-br-irlanda/inc/job-resources.php:144
 #: wp-content/themes/conexao-br-irlanda/inc/job-resources.php:170
 #: wp-content/themes/conexao-br-irlanda/template-parts/job-resources.php:25
 msgid "Onde procurar emprego"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:514
+#: wp-content/themes/conexao-br-irlanda/front-page.php:616
 #: wp-content/themes/conexao-br-irlanda/template-parts/leisure-card.php:231
 msgid "Ver mais"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/front-page.php:539
-msgid "Apoiadores que fortalecem a nossa comunidade"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/header.php:102
 #: wp-content/themes/conexao-br-irlanda/inc/ui.php:36
@@ -442,17 +465,18 @@ msgid ""
 "Imagem da vaga: use uma imagem vertical, preferencialmente 1080 × 1920 px "
 "(formato Instagram Stories)."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/assets.php:149
+#: wp-content/themes/conexao-br-irlanda/inc/assets.php:163
 #: wp-content/themes/conexao-br-irlanda/inc/i18n.php:145
 msgid "Feliz Natal!"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/assets.php:150
+#: wp-content/themes/conexao-br-irlanda/inc/assets.php:164
 #: wp-content/themes/conexao-br-irlanda/inc/i18n.php:146
 msgid "Que esta época traga alegria, união e momentos especiais."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/assets.php:151
+#: wp-content/themes/conexao-br-irlanda/inc/assets.php:165
 #: wp-content/themes/conexao-br-irlanda/inc/i18n.php:147
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:109
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:100
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:70
 msgid "Fechar"
 msgstr ""
@@ -486,20 +510,20 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:438
 msgid "Experiência do Dia de São Patrício"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:514
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:526
 msgid "Experiência do Dia dos Namorados"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:589
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:613
 msgid "Experiência de Páscoa"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:663
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:699
 msgid "Experiência do Dia das Mães"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1503
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1551
 msgid "Pré-visualização"
 msgstr ""
 #. translators: %s: event key.
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1507
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1555
 #, php-format
 msgid ""
 "Você está vendo uma pré-visualização privada do evento \"%s\". Esta página "
@@ -542,11 +566,6 @@ msgid "Hero Section"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/customizer.php:47
 msgid "Título do Hero"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/customizer.php:50
-msgid ""
-"Conectando a comunidade brasileira com informações, eventos, guias práticos "
-"e muito mais."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/customizer.php:54
 msgid "Subtítulo do Hero"
@@ -1083,10 +1102,6 @@ msgstr ""
 #, php-format
 msgid " em %s"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:59
-#: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:131
-msgid "Lazer"
-msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:76
 msgid "Empregos para Brasileiros na Irlanda"
 msgstr ""
@@ -1279,6 +1294,9 @@ msgstr ""
 #, php-format
 msgid "Ver mais lugares na categoria %s"
 msgstr ""
+#: wp-content/themes/conexao-br-irlanda/single-leisure.php:381
+msgid "Próximos eventos"
+msgstr ""
 #: wp-content/themes/conexao-br-irlanda/single-sponsor.php:72
 msgid "Todos os apoiadores"
 msgstr ""
@@ -1344,15 +1362,18 @@ msgstr ""
 msgid "Natal · Brasil e Irlanda"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:109
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:100
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:70
 msgid "Close"
 msgstr ""
 #. translators: preview-only trigger label.
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:116
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:103
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:172
 msgid "Open the welcome preview"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:117
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:104
 msgid "Abrir a pré-visualização do boas-vindas"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:40
@@ -1742,43 +1763,43 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:286
 msgid "Ver o que acontece nesta época"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:39
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:40
 msgid "Easter, a season of renewal"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:39
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:40
 msgid "Páscoa, tempo de recomeçar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:44
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:45
 msgid ""
 "Ireland is waking up to spring while Brazil moves into autumn light. Here, "
 "Easter is family, rest and a fresh start — and not only chocolate. This is "
 "what is happening around Dublin."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:45
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:46
 msgid ""
 "A Irlanda acorda na primavera enquanto o Brasil entra na luz do outono. Por "
 "aqui, a Páscoa é família, descanso e recomeço — e não só chocolate. Veja o "
 "que acontece em Dublin."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:49
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:50
 msgid "See the Easter calendar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:49
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:50
 msgid "Ver a agenda da Páscoa"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:54
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:55
 msgid "Easter · Ireland and Brazil"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:55
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:56
 msgid "Páscoa · Irlanda e Brasil"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:71
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:72
 msgid ""
 "A painted ivory egg, banded with green leaves, cracked open around a green "
 "sprout; white lilies and pink blossom in the grass in front, with an Irish "
 "round tower and a Rio de Janeiro mountain across the bay behind at sunrise."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:72
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:73
 msgid ""
 "Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um "
 "broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao "
@@ -1813,73 +1834,81 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/halloween/hero.php:37
 msgid "Fechar mensagem de Halloween"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:49
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:50
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:122
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:60
+msgid "See the events calendar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:122
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:60
+msgid "Ver a agenda de eventos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:53
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:54
 msgid "Dia das Mães"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:52
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:56
 msgid ""
 "In Brazil, Mother's Day is always the second Sunday of May. Far from home, "
 "the Sunday lunch becomes a video call — so we gathered what you can do in "
 "Dublin to mark the day."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:53
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:57
 msgid ""
 "No Brasil, o Dia das Mães é sempre o segundo domingo de maio. Longe de casa, "
 "o almoço de domingo vira chamada de vídeo — e a gente junta aqui o que dá "
 "para fazer em Dublin para a data não passar em branco."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:55
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:59
 msgid "Dia das Mães · second Sunday of May"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:56
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:60
 msgid "Dia das Mães · segundo domingo de maio"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:58
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:62
 msgid "See Dia das Mães ideas"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:59
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:63
 msgid "Ver ideias para o Dia das Mães"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:62
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:66
 msgid "Mothering Sunday"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:63
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:67
 msgid "Mothering Sunday na Irlanda"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:65
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:69
 msgid ""
 "In Ireland, Mothering Sunday falls on the fourth Sunday of Lent, so the date "
 "moves every year. It began as the day you walked back to the church where "
 "you were baptised; today it is the day we say thank you to the mothers and "
 "mother figures in our lives."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:66
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:70
 msgid ""
 "Na Irlanda, o Mothering Sunday cai no quarto domingo da Quaresma, por isso a "
 "data muda todo ano. Nasceu como o dia de voltar à igreja onde você foi "
 "batizado; hoje é o dia de agradecer às mães e às figuras maternas da nossa "
 "vida."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:68
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:72
 msgid "Mothering Sunday · fourth Sunday of Lent"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:69
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:73
 msgid "Mothering Sunday · quarto domingo da Quaresma"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:71
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:75
 msgid "See Mothering Sunday ideas"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:72
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:76
 msgid "Ver ideias para o Mothering Sunday"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:95
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:99
 msgid ""
 "A golden heart-shaped frame filled with pink and ivory flowers and green "
 "leaves, standing on a stone ledge, with an Irish round tower and a Rio de "
 "Janeiro mountain across the bay at sunset."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:96
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:100
 msgid ""
 "Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas "
 "verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do "
@@ -1913,12 +1942,6 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:59
 msgid "Ver a página de Ano Novo"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:60
-msgid "See the events calendar"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:60
-msgid "Ver a agenda de eventos"
-msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:65
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:34
 msgid ""
@@ -1948,109 +1971,109 @@ msgstr ""
 msgid ""
 "Um céu, duas cidades: o Rio de Janeiro e Dublin recebem o Ano Novo juntos."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:37
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:38
 msgid "St Patrick's Day, Ireland and us"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:37
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:38
 msgid "São Patrício, a Irlanda e nós"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:42
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:43
 msgid ""
 "On 17 March Ireland opens its doors: parades, sessions and community. We "
 "walk in with it — and we gather here where to follow the celebrations in "
 "Dublin."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:43
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:44
 msgid ""
 "No dia 17 de março a Irlanda abre as portas: desfile, música e comunidade. A "
 "gente entra junto — e reúne aqui onde acompanhar a festa em Dublin."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:47
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:48
 msgid "See the programme"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:47
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:48
 msgid "Ver a programação"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:52
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:53
 msgid "St Patrick's Day · 17 March"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:53
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:54
 msgid "São Patrício · 17 de março"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:68
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:69
 msgid ""
 "A fresh green clover with water droplets on its leaves, on a mossy stone "
 "ledge beside the River Liffey, with Dublin's Ha'penny Bridge and the city "
 "skyline behind it in golden evening light."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:69
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:70
 msgid ""
 "Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra "
 "com musgo junto ao rio Liffey, com a Ha'penny Bridge e o casario de Dublin "
 "ao fundo na luz dourada do fim da tarde."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:46
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:49
 msgid "Dia dos Namorados: 12 June"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:47
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:50
 msgid "Dia dos Namorados: 12 de junho"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:49
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:52
 msgid ""
 "In Brazil, June belongs to Santo Antônio — the matchmaker saint — and the "
 "12th is our own day for couples. If you are far from home, here is how to "
 "mark it in Dublin."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:50
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:53
 msgid ""
 "No Brasil, junho é o mês de Santo Antônio, o santo casamenteiro, e o dia 12 "
 "é o nosso. Se você está longe de casa, aqui vai um jeito de comemorar em "
 "Dublin sem deixar a data passar."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:52
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:55
 msgid "Dia dos Namorados · 12 June"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:53
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:56
 msgid "Dia dos Namorados · 12 de junho"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:55
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:68
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:58
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:71
 msgid "See where to celebrate"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:56
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:69
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:59
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:72
 msgid "Ver onde comemorar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:59
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:62
 msgid "Valentine's Day in Dublin"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:60
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:63
 msgid "Valentine's Day: 14 de fevereiro"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:62
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:65
 msgid ""
 "The relics of St Valentine are kept in Dublin, at Whitefriar Street Church. "
 "Flowers, dinner and a walk through the city: 14 February has its own "
 "tradition here."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:63
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:66
 msgid ""
 "As relíquias de São Valentim estão guardadas em Dublin, na igreja da "
 "Whitefriar Street. Flores, jantar e um passeio pela cidade: o 14 de "
 "fevereiro aqui tem tradição própria."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:65
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:68
 msgid "Valentine's Day · 14 February"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:66
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:69
 msgid "Valentine's Day · 14 de fevereiro"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:87
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:90
 msgid ""
 "A red satin ribbon curled into a heart on a stone ledge, with Dublin's "
 "Ha'penny Bridge and a Rio de Janeiro mountain across the water at sunset."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:88
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/valentines_day/hero.php:91
 msgid ""
 "Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de "
 "pedra, com a Ha'penny Bridge de Dublin e um morro do Rio de Janeiro do outro "
@@ -2358,6 +2381,9 @@ msgstr[1] ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/event-filters.php:410
 #: wp-content/themes/conexao-br-irlanda/template-parts/leisure-filters.php:531
 msgid "Nenhum county encontrado"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:71
+msgid "Apoiadores em destaque"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:119
 msgid "Apoiador anterior"
