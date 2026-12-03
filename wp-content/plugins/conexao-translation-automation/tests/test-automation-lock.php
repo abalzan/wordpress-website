@@ -101,6 +101,10 @@ conexao_lock_reset();
 assert_true( ! Lock::is_held(), 'no lock is held on a clean slate' );
 assert_true( 0 === conexao_lock_row_count(), 'the lock occupies no rows on a clean slate' );
 
+wp_cache_set( Lock::OPTION, false, 'options' );
+wp_cache_set( 'alloptions', array( Lock::OPTION => 'stale-cache' ), 'options' );
+wp_cache_set( 'notoptions', array( Lock::OPTION => true ), 'options' );
+
 $first = Lock::acquire( array( 'run_id' => 'run_alpha', 'stage' => 'en-guide', 'environment' => 'local', 'now' => 1000 ) );
 
 assert_true( true === $first['held'], 'the first acquisition succeeds' );
@@ -108,6 +112,13 @@ assert_true( Lock::ACQUIRED === $first['outcome'], 'the first acquisition report
 assert_true( Lock::is_held(), 'the lock is now held' );
 assert_true( 1 === conexao_lock_row_count(), 'the lock occupies exactly one row (site-wide, not per stage)' );
 assert_true( 'run_alpha' === Lock::inspect()['run_id'], 'the lock records its owning run id' );
+$cached_first = json_decode( (string) get_option( Lock::OPTION, '' ), true );
+assert_true( is_array( $cached_first ) && 'run_alpha' === $cached_first['run_id'], 'acquisition invalidates stale option caches' );
+
+wp_cache_set( Lock::OPTION, false, 'options' );
+wp_cache_set( 'notoptions', array( Lock::OPTION => true ), 'options' );
+assert_true( Lock::is_held(), 'a stale negative cache entry cannot make a live lock disappear' );
+assert_true( 'run_alpha' === Lock::inspect()['run_id'], 'the database remains authoritative over stale cache state' );
 
 // ---------------------------------------------------------------------------
 // 2. A second concurrent acquisition fails closed
@@ -118,6 +129,8 @@ $second = Lock::acquire( array( 'run_id' => 'run_beta', 'stage' => 'en-page', 'e
 
 assert_true( false === $second['held'], 'a second acquisition does NOT get the lock' );
 assert_true( Lock::LOCKED === $second['outcome'], 'the second acquisition reports "locked"' );
+assert_true( 0 === $second['storage']['sql_result'], 'the duplicate INSERT returns zero affected rows' );
+assert_true( false === $second['storage']['database_error'], 'the duplicate INSERT is not a database error' );
 assert_true( 'run_alpha' === Lock::inspect()['run_id'], 'the loser did not overwrite the holder' );
 assert_true( 1 === conexao_lock_row_count(), 'the losing attempt created no second row' );
 
@@ -302,5 +315,29 @@ $dup = $wpdb->query(
 assert_true( 0 === (int) $dup, 'a duplicate INSERT affects zero rows (the UNIQUE key is the arbiter)' );
 assert_true( 1 === conexao_lock_row_count(), 'a duplicate INSERT creates no second lock row' );
 conexao_lock_reset();
+
+// ---------------------------------------------------------------------------
+// 8. Database errors fail closed and remain diagnosable
+// ---------------------------------------------------------------------------
+test_section( 'Database errors fail closed' );
+
+$real_options_table = $wpdb->options;
+$missing_table      = $wpdb->prefix . 'conexao_missing_options_' . substr( hash( 'sha256', (string) microtime( true ) ), 0, 12 );
+$wpdb->options      = $missing_table;
+$wpdb->last_error   = '';
+
+try {
+	$db_failure = Lock::acquire( array( 'run_id' => 'run_database_error', 'now' => 15000 ) );
+	$db_error   = (string) $wpdb->last_error;
+} finally {
+	$wpdb->options = $real_options_table;
+}
+
+assert_true( false === $db_failure['held'], 'a database error cannot report a successful lock acquisition' );
+assert_true( Lock::UNAVAILABLE === $db_failure['outcome'], 'a database error is reported as unavailable' );
+assert_true( false === $db_failure['storage']['sql_result'], 'the failure preserves the exact false SQL return value' );
+assert_true( true === $db_failure['storage']['database_error'], 'the failure is identified as a database error' );
+assert_true( '' !== $db_error, 'the underlying database error remains available to the focused test' );
+assert_true( ! Lock::is_held(), 'a failed insert into the unavailable table creates no lock' );
 
 test_finish( 'automation lock' );

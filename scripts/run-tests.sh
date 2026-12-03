@@ -565,6 +565,10 @@ suite_variants() {
 # Default: SERIAL. Every discovered suite that is not listed here is SERIAL.
 suite_classification() {
 	case "$1" in
+		# SERIAL: these suites touch the shared site-wide translation lock.
+		wp-content/plugins/conexao-translation-automation/tests/test-automation-admin-trigger.php|wp-content/plugins/conexao-translation-automation/tests/test-automation-apply-safety.php|wp-content/plugins/conexao-translation-automation/tests/test-automation-batch.php|wp-content/plugins/conexao-translation-automation/tests/test-automation-lock.php|wp-content/plugins/conexao-translation-automation/tests/test-automation-model-a.php|wp-content/plugins/conexao-translation-automation/tests/test-automation-trigger.php)
+			printf 'SERIAL\n'
+			;;
 		# PARALLEL: proven read-only, no shared-state mutation
 		wp-content/themes/conexao-br-irlanda/tests/test-i18n-foundation.php)
 			printf 'PARALLEL\n'
@@ -732,12 +736,6 @@ suite_classification() {
 		wp-content/plugins/conexao-event-importer/tests/test-town-sanitization.php)
 			printf 'PARALLEL\n'
 			;;
-		wp-content/plugins/conexao-translation-automation/tests/test-automation-admin-trigger.php)
-			printf 'PARALLEL\n'
-			;;
-		wp-content/plugins/conexao-translation-automation/tests/test-automation-apply-safety.php)
-			printf 'PARALLEL\n'
-			;;
 		wp-content/plugins/conexao-translation-automation/tests/test-automation-audit.php)
 			printf 'PARALLEL\n'
 			;;
@@ -766,9 +764,6 @@ suite_classification() {
 			printf 'PARALLEL\n'
 			;;
 		wp-content/plugins/conexao-translation-automation/tests/test-automation-transport-shape.php)
-			printf 'PARALLEL\n'
-			;;
-		wp-content/plugins/conexao-translation-automation/tests/test-automation-trigger.php)
 			printf 'PARALLEL\n'
 			;;
 		wp-content/plugins/conexao-translation-automation/tests/test-manual-translation-workflow.php)

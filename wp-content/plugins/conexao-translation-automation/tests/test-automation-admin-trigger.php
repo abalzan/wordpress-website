@@ -17,8 +17,9 @@
  *
  * ## No network, no content
  *
- * The orchestrator seam is replaced for every case, so this suite performs no
- * provider call and touches no post, term, option or relationship.
+ * The orchestrator seam is replaced for authorization and input checks. The
+ * lock case uses the real trigger, which refuses before reading inventory or
+ * calling a provider; its audit option is isolated and restored.
  *
  * @package Conexao_Translation_Automation
  */
@@ -32,6 +33,8 @@ use Conexao_Translation_Automation_Lock as Lock;
 use Conexao_Translation_Automation_Orchestrator as Orchestrator;
 
 test_title( 'conexao-translation-automation — Stage 6 protected production trigger' );
+
+$audit_snapshot = test_options_isolate( array( Audit::OPTION ) );
 
 /**
  * The request an operator submits from the Tools screen.
@@ -121,6 +124,91 @@ function conexao_s6_report(): array {
 function conexao_s6_entry_reset(): void {
 	Entry::reset();
 	$_SERVER['REQUEST_METHOD'] = 'POST';
+}
+
+/**
+ * Capture safe lock-state details for a failure-only assertion message.
+ *
+ * @return array
+ */
+function conexao_s6_lock_snapshot(): array {
+	global $wpdb;
+
+	$option           = Lock::OPTION;
+	$table            = $wpdb->options;
+	$wpdb->last_error = '';
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test diagnostic reads the isolated test database directly.
+	$row_count = $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT COUNT(*) FROM {$table} WHERE option_name = %s",
+			$option
+		)
+	);
+	$count_error = (string) $wpdb->last_error;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test diagnostic reads the isolated test database directly.
+	$raw         = $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT option_value FROM {$table} WHERE option_name = %s LIMIT 1",
+			$option
+		)
+	);
+	$read_error  = (string) $wpdb->last_error;
+	$decoded     = is_string( $raw ) ? json_decode( $raw, true ) : null;
+	$valid       = is_array( $decoded )
+		&& isset( $decoded['v'], $decoded['run_id'], $decoded['acquired_at'], $decoded['ttl'] )
+		&& is_scalar( $decoded['v'] )
+		&& is_scalar( $decoded['run_id'] )
+		&& is_scalar( $decoded['acquired_at'] )
+		&& is_scalar( $decoded['ttl'] )
+		&& Lock::SCHEMA_VERSION === (int) $decoded['v']
+		&& '' !== (string) $decoded['run_id']
+		&& (int) $decoded['acquired_at'] > 0
+		&& (int) $decoded['ttl'] > 0
+		&& (int) $decoded['ttl'] <= Lock::MAX_TTL;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is provided by wpdb; test diagnostic only.
+	$indexes     = $wpdb->get_results(
+		"SHOW INDEX FROM {$table} WHERE Column_name = 'option_name'",
+		ARRAY_A
+	);
+	$index_error = (string) $wpdb->last_error;
+	$unique      = false;
+
+	foreach ( (array) $indexes as $index ) {
+		if ( isset( $index['Non_unique'] ) && '0' === (string) $index['Non_unique'] ) {
+			$unique = true;
+			break;
+		}
+	}
+
+	$cache_found = false;
+	$cache_value = wp_cache_get( $option, 'options', false, $cache_found );
+	$acquired_at = $valid ? (int) $decoded['acquired_at'] : 0;
+	$ttl         = $valid ? (int) $decoded['ttl'] : 0;
+
+	return array(
+		'database'          => (string) $wpdb->dbname,
+		'expected_database' => (string) getenv( 'CONEXAO_TEST_DB_NAME' ),
+		'row_count'         => (int) $row_count,
+		'value_sha256'      => is_string( $raw ) ? hash( 'sha256', $raw ) : '',
+		'valid_json'        => is_array( $decoded ),
+		'schema_valid'      => $valid,
+		'schema_version'    => is_array( $decoded ) && isset( $decoded['v'] ) ? $decoded['v'] : null,
+		'run_id'            => $valid ? (string) $decoded['run_id'] : '',
+		'acquired_at'       => $acquired_at,
+		'ttl'               => $ttl,
+		'stale'             => $valid && time() - $acquired_at > $ttl,
+		'is_held'           => Lock::is_held(),
+		'unique_option_key' => $unique,
+		'cache_found'       => $cache_found,
+		'cache_value_type'  => gettype( $cache_value ),
+		'database_error'    => '' !== $count_error || '' !== $read_error || '' !== $index_error,
+		'db_error'          => '' !== $count_error
+			? $count_error
+			: ( '' !== $read_error ? $read_error : $index_error ),
+	);
 }
 
 // ---------------------------------------------------------------------------
@@ -376,7 +464,19 @@ conexao_s6_entry_reset();
 // ---------------------------------------------------------------------------
 test_section( 'The trigger uses the existing site-wide lock' );
 
-// A lock held by another run is refused by the EXISTING trigger, and the
+global $wpdb;
+$before_lock = conexao_s6_lock_snapshot();
+assert_true(
+	0 === $before_lock['row_count']
+	&& ! $before_lock['is_held']
+	&& empty( $before_lock['database_error'] )
+	&& $before_lock['database'] === $before_lock['expected_database']
+	&& $before_lock['unique_option_key'],
+	'the admin-trigger lock test starts with clean isolated lock state',
+	(string) wp_json_encode( $before_lock )
+);
+
+// A lock held by another run is refused by the real admin path, and the
 // original owner keeps it: the trigger never steals ownership.
 $held = Lock::acquire(
 	array(
@@ -386,13 +486,60 @@ $held = Lock::acquire(
 	)
 );
 
-assert_true( ! empty( $held['held'] ), 'a competing run can take the site-wide lock' );
+assert_true(
+	! empty( $held['held'] ),
+	'a competing run can take the site-wide lock',
+	(string) wp_json_encode(
+		array(
+			'before'   => $before_lock,
+			'attempt'  => array(
+				'held'    => ! empty( $held['held'] ),
+				'outcome' => (string) ( $held['outcome'] ?? '' ),
+				'reason'  => (string) ( $held['reason'] ?? '' ),
+				'storage' => $held['storage'] ?? array(),
+			),
+			'db_error' => (string) $wpdb->last_error,
+			'after'    => conexao_s6_lock_snapshot(),
+		)
+	)
+);
+assert_equals(
+	'run_other_owner',
+	(string) ( Lock::inspect()['run_id'] ?? '' ),
+	'the first owner retains the site-wide lock'
+);
+
+Entry::reset();
+Entry::set_auth_check(
+	static function () {
+		return true;
+	}
+);
+Entry::set_capability_check(
+	static function () {
+		return true;
+	}
+);
+Entry::set_nonce_check(
+	static function () {
+		return true;
+	}
+);
+Entry::set_environment_reader(
+	static function () {
+		return 'local';
+	}
+);
+
+$blocked = Entry::handle_request( conexao_s6_entry_request() );
+assert_equals( 'locked', (string) $blocked['lock_status'], 'the real admin trigger uses the shared lock and refuses a live owner' );
+assert_equals( 'run_other_owner', (string) ( Lock::inspect()['run_id'] ?? '' ), 'the admin trigger does not replace the live lock owner' );
 
 $released = Lock::release( 'run_other_owner' );
 assert_true( ! empty( $released ), 'the original lock owner retains ownership and can release it' );
 
-// The lock is released after a normal trigger-driven run, so a second proof
-// invocation is not permanently blocked.
+// A normal proof invocation still acquires the lock and releases it after the
+// stubbed orchestrator returns.
 $calls = 0;
 conexao_s6_authorise( conexao_s6_report(), $calls );
 $report = Entry::handle_request( conexao_s6_entry_request() );
@@ -409,5 +556,7 @@ assert_true( has_action( 'admin_post_' . Entry::ACTION ), 'the authenticated adm
 assert_true( ! has_action( 'admin_post_nopriv_' . Entry::ACTION ), 'no anonymous admin-post handler is registered' );
 assert_true( ! has_action( 'wp_ajax_' . Entry::ACTION ), 'no logged-in AJAX handler is registered' );
 assert_true( ! has_action( 'wp_ajax_nopriv_' . Entry::ACTION ), 'no anonymous AJAX handler is registered' );
+
+test_options_restore( $audit_snapshot );
 
 test_finish( 'stage 6 protected production trigger' );

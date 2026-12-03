@@ -1,0 +1,267 @@
+conexao test harness
+  repository:    /home/andrei/IdeaProjects/wordpress-website
+  php:           8.5.4
+  environment:   host (docker compose exec)
+  base url:      http://localhost:8080
+
+In-process PHP suites (serial, one process per suite)
+[PASS] plugin/conexao-admin-ux/test-leisure-coordinates.php (1.41s) — 29 passed, 0 failed
+[PASS] plugin/conexao-admin-ux/test-recurrence-admin.php (3.49s) — 60 passed, 0 failed
+[PASS] plugin/conexao-admin-ux/test-translation-state.php (2.03s) — 23 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-admin.php (2.56s) — 41 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-cache-boundary.php (3.55s) — 40 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-migration.php (0.66s) — 39 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-preview.php (4.61s) — 20 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-resolution.php (13.71s) — 27 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-theme-independence.php (3.24s) — 37 passed, 0 failed
+[PASS] plugin/conexao-content/test-shortcodes.php (1.98s) — 20 passed, 0 failed
+[PASS] plugin/conexao-data-model/test-content-type-registration.php (0.62s) — 263 passed, 0 failed
+[PASS] plugin/conexao-data-model/test-leisure-coordinate-rest-permissions.php (1.98s) — 74 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-bulk-actions.php (3.93s) — 149 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-county-registry.php (0.69s) — 482 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-error-handling.php (0.72s) — 55 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-cleanup-batch-runner.php (227.42s) — 226 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-cleanup-purge.php (91.33s) — 749 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-date-contract.php (0.63s) — 37 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-source-dom-hardening.php (0.67s) — 41 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-api-contract.php (0.65s) — 124 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-checkpoint.php (13.44s) — 91 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-importer.php (2.28s) — 68 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-rate-limit.php (2.44s) — 87 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-source-expansion.php (5.56s) — 65 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-token-retirement.php (0.84s) — 57 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-waf-diagnostics.php (0.79s) — 32 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-export-language.php (4.29s) — 58 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-ics-occurrence-dates.php (5.81s) — 172 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-continuation.php (135.42s) — 286 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-history-dashboard.php (21.70s) — 157 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-history-logs.php (0.92s) — 98 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-log-run-correlation.php (0.85s) — 25 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-log.php (3.60s) — 65 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-settings-retirement.php (11.82s) — 33 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-ivvcc-importer.php (1.05s) — 46 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-language-identity.php (1.96s) — 29 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-mondello-park-importer.php (0.89s) — 142 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-multi-file-import.php (29.17s) — 149 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-needs-review-retirement.php (0.53s) — 10 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-operator-log-isolation.php (3.18s) — 286 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-partial-enrichment-preservation.php (12.73s) — 42 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-reappearing-event-lifecycle.php (3.34s) — 5 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-reconciliation-pagination.php (32.43s) — 57 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-request-budget.php (2.44s) — 33 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-request-retry-policy.php (1.16s) — 59 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-request-reuse.php (0.65s) — 53 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-source-county-hint.php (1.31s) — 18 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-source-fetch-contract.php (1.27s) — 55 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-source-fetch-failure.php (40.34s) — 151 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-source-not-found-reconciliation.php (14.32s) — 57 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-source-pagination-completeness.php (10.63s) — 24 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-stage1-run-coordination.php (5.04s) — 47 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-stage3-diagnostics-and-retention.php (3.93s) — 152 passed, 0 failed
+[PASS] plugin/conexao-event-runtime/test-event-language-gate.php (5.73s) — 18 passed, 0 failed
+[PASS] plugin/conexao-event-runtime/test-event-query.php (9.17s) — 41 passed, 0 failed
+[PASS] plugin/conexao-event-runtime/test-event-recurrence.php (10.01s) — 90 passed, 0 failed
+[PASS] plugin/conexao-leisure-migration/test-excerpt-en-roundtrip.php (0.85s) — 9 passed, 0 failed
+[PASS] plugin/conexao-leisure-migration/test-language-uuid.php (1.34s) — 16 passed, 0 failed
+[PASS] plugin/conexao-leisure-migration/test-leisure-coordinate-resolver.php (2.84s) — 29 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-admin-trigger.php (0.64s) — 113 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-apply-safety.php (0.87s) — 107 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-batch.php (3.06s) — 243 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-lock.php (0.85s) — 62 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-model-a.php (2.29s) — 145 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-trigger.php (1.54s) — 99 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-christmas-egg.php (0.59s) — 31 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-admin-preview.php (12.58s) — 449 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-seasonal-packages.php (0.59s) — 253 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-course-provider-card-excerpt-language.php (0.91s) — 45 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-course-provider-card-structure.php (1.24s) — 33 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-empregos-opportunities-grid.php (0.60s) — 57 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-en-course-provider-category-filter.php (3.89s) — 60 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-en-jobs-shared-slug.php (2.71s) — 39 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-event-filter-cache.php (24.85s) — 23 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-event-location-filters.php (6.69s) — 64 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-filter-link-aria-semantics.php (4.91s) — 103 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-guide-breadcrumb-filter.php (3.24s) — 36 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-header-shared-consistency.php (0.62s) — 38 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-events-cta-heading-row.php (0.59s) — 12 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-mobile-events-heading-row.php (0.61s) — 16 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-mobile-section-headers.php (0.71s) — 9 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-restored-layout.php (0.70s) — 33 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-attribute-normalization.php (4.41s) — 22 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-card-excerpt-language.php (3.89s) — 45 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-card-map-action.php (2.72s) — 47 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-location-services.php (3.21s) — 102 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-multiselect-filters.php (1.95s) — 64 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-related-events.php (6.26s) — 19 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-public-rest-write-rejection.php (0.64s) — 43 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-redirect-precedence.php (0.77s) — 15 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-sponsor-archive-ordering.php (2.97s) — 15 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-sponsor-archive-single-page.php (2.54s) — 28 passed, 0 failed
+[FAIL] theme/conexao-br-irlanda/test-stage41-rest-language.php (10.82s) — 185 passed, 37 failed (exit 1)
+         [03-Dec-2026 10:43:39 UTC] PHP Warning:  Attempt to read property "locale" on null in /var/www/html/wp-content/plugins/polylang/src/frontend/frontend-filters.php on line 60
+         [03-Dec-2026 10:43:39 UTC] PHP Warning:  Undefined array key "link" in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage41-rest-language.php on line 410
+         [03-Dec-2026 10:43:39 UTC] PHP Warning:  Undefined array key "link" in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage41-rest-language.php on line 421
+         [03-Dec-2026 10:43:39 UTC] PHP Warning:  Undefined array key "meta" in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage41-rest-language.php on line 611
+         Warning: Attempt to read property "locale" on null in /var/www/html/wp-content/plugins/polylang/src/frontend/frontend-filters.php on line 60
+           FAIL: default collection contains the PT master
+           FAIL: lang=pt contains the PT master
+           FAIL: lang=en contains the untranslated PT event as B2 fallback
+           FAIL: detail ?lang=xx -> 400
+           FAIL: PT master carries conexao_language
+[PASS] theme/conexao-br-irlanda/test-stage7-hero-sponsors.php (1.40s) — 15 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-theme-preference.php (0.61s) — 51 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-ui-convergence-t1.php (8.67s) — 35 passed, 0 failed
+
+In-process PHP suites (parallel, workers=3)
+[PASS] plugin/conexao-commemorative/test-commemorative-schedule.php (0.72s) — 56 passed, 0 failed
+[PASS] plugin/conexao-en-translation/test-shared-slug-newsletter.php (1.22s) — 39 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-address.php (0.71s) — 76 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-image-sync.php (3.98s) — 30 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-volatility.php (0.65s) — 77 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-motorsport-ireland-importer.php (1.67s) — 90 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-multi-file-import-ui.php (0.65s) — 41 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-past-event-filter.php (0.63s) — 29 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-town-sanitization.php (0.69s) — 83 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-audit.php (1.10s) — 80 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-boundary.php (0.86s) — 147 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-change-detection.php (0.74s) — 108 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-promotion.php (1.14s) — 17 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider-implementation.php (11.69s) — 144 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider-secrets.php (0.69s) — 17 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider.php (0.58s) — 222 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-secret-scan.php (0.60s) — 113 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-translation-plan.php (1.43s) — 157 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-transport-shape.php (14.58s) — 64 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-manual-translation-workflow.php (0.55s) — 66 passed, 0 failed
+[PASS] plugin/conexao-translation-rollout/test-future-stage-smoke.php (0.57s) — 13 passed, 0 failed
+[PASS] plugin/conexao-translation-rollout/test-legacy-apply-endpoint-closure.php (0.55s) — 36 passed, 0 failed
+[PASS] plugin/conexao-translation-rollout/test-rollout-failure-proofs.php (2.39s) — 12 passed, 0 failed
+[PASS] plugin/conexao-translation-rollout/test-translation-rollout-engine.php (0.59s) — 36 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-blog-en-translation.php (0.69s) — 28 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-cache-language-scoping.php (0.75s) — 9 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-ambient.php (0.65s) — 53 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-christmas-journey.php (0.58s) — 88 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-christmas-welcome.php (1.49s) — 145 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-ambient-decoration.php (0.63s) — 7 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-assets.php (0.60s) — 5 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-cpt-privacy.php (6.55s) — 11 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-placement-assets.php (0.62s) — 4 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-public-activation.php (0.60s) — 5 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-single-package.php (0.60s) — 6 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-translation-ownership.php (0.58s) — 30 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-landing-page.php (1.81s) — 87 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-packages.php (0.72s) — 388 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-presentation-dispatch.php (0.74s) — 129 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-cursos-infinite-scroll.php (6.93s) — 13 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-empregos-job-resources.php (0.67s) — 89 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-empregos-landing-cta.php (0.63s) — 11 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-en-archive-rewrite-guard.php (0.67s) — 17 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-event-date-badge.php (4.04s) — 60 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-eventos-infinite-scroll.php (6.75s) — 9 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-guide-en-translation.php (0.89s) — 638 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-header-cta-dark-mode.php (0.68s) — 31 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-header-menu-selection.php (pt) (0.70s) — 12 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-header-menu-selection.php (en) (0.67s) — 16 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-hero-preload-fallback.php (0.73s) — 33 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-content-type-label.php (0.75s) — 29 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-shortcut-consolidation.php (1.80s) — 37 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-i18n-foundation.php (0.68s) — 29 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-job-en-translation.php (1.10s) — 34 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-jobs-en-language.php (0.75s) — 104 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-language-switcher-flag.php (1.04s) — 55 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-nav-language-context-logic.php (0.34s) — 49 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-nav-language-context.php (0.67s) — 16 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-nav-menu-regression.php (0.73s) — 41 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-polylang-foundation.php (3.72s) — 62 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-recurrence-i18n.php (0.71s) — 12 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-seasonal-halloween-nav-effects.php (0.70s) — 114 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-seasonal-halloween-presentation.php (0.78s) — 33 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-seasonal-occasion.php (0.74s) — 14 passed, 0 failed
+[FAIL] theme/conexao-br-irlanda/test-stage32-bilingual.php (0.79s) — 41 passed, 9 failed (exit 1)
+         [03-Dec-2026 10:44:35 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 106
+         [03-Dec-2026 10:44:35 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 133
+         [03-Dec-2026 10:44:35 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 145
+         [03-Dec-2026 10:44:35 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 147
+         [03-Dec-2026 10:44:35 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 182
+         [03-Dec-2026 10:44:35 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 196
+         Warning: Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 106
+           FAIL: the PT event master is replaced by its EN translation
+         Warning: Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 133
+           FAIL: the EN event and its PT master share the SAME town term
+[PASS] theme/conexao-br-irlanda/test-stage33-bilingual.php (1.19s) — 268 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-stage45-pages.php (0.85s) — 369 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-taxonomy-policy.php (0.91s) — 18 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-translation-completeness.php (3.92s) — 23 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-ui-convergence-t2.php (0.68s) — 39 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-ui-polish-p3.php (0.67s) — 12 passed, 0 failed
+
+PHP suite timing
+  SERIAL group:   96 suite(s), 898.09s total
+  PARALLEL group: 71 suite(s), 113.47s total (worker-measured)
+  PHP layer total: 96 serial + 71 parallel = 167 suite(s)
+  Ten slowest suites (by measured duration):
+    227.42s  plugin/conexao-event-importer/test-event-cleanup-batch-runner.php
+    135.42s  plugin/conexao-event-importer/test-import-continuation.php
+    91.33s  plugin/conexao-event-importer/test-event-cleanup-purge.php
+    40.34s  plugin/conexao-event-importer/test-source-fetch-failure.php
+    32.43s  plugin/conexao-event-importer/test-reconciliation-pagination.php
+    29.17s  plugin/conexao-event-importer/test-multi-file-import.php
+    24.85s  theme/conexao-br-irlanda/test-event-filter-cache.php
+    21.70s  plugin/conexao-event-importer/test-import-history-dashboard.php
+    14.58s  plugin/conexao-translation-automation/test-automation-transport-shape.php
+    14.32s  plugin/conexao-event-importer/test-source-not-found-reconciliation.php
+
+Script-contract suites (environment: static)
+[PASS] tests/scripts/verify-agent-governance.py
+[PASS] tests/scripts/verify-ci-summary-output.py
+         56 passed, 0 failed
+[PASS] tests/scripts/verify-ci-workflow-contract.py
+         5 passed, 0 failed
+[PASS] tests/scripts/verify-commemorative-runtime.py
+         154 passed, 0 failed
+[PASS] tests/scripts/verify-event-importer-bulk-selection.py
+         20 passed, 0 failed
+[PASS] tests/scripts/verify-eventbrite-token-retirement.py
+[PASS] tests/scripts/verify-i18n-freshness.py
+         3 passed, 0 failed
+[PASS] tests/scripts/verify-leisure-location-migration.py
+         58 passed, 0 failed
+[PASS] tests/scripts/verify-operator-log-isolation.py
+[PASS] tests/scripts/verify-script-conventions.py
+         812 passed, 0 failed
+[PASS] tests/scripts/verify-stage10-batch-boundary.py
+[PASS] tests/scripts/verify-stage17-retirement.py
+         110 passed, 0 failed
+[PASS] tests/scripts/verify-stage18-operator-runbook.py
+[PASS] tests/scripts/verify-stage3-automation.py
+         172 passed, 0 failed
+[PASS] tests/scripts/verify-stage4-provider.py
+         148 passed, 0 failed
+[PASS] tests/scripts/verify-stage6-transport-trigger.py
+         49 passed, 0 failed
+[PASS] tests/scripts/verify-stage7-commissioning.py
+         71 passed, 0 failed
+[PASS] tests/scripts/verify-stage8-control-plane.py
+         147 passed, 0 failed
+[PASS] tests/scripts/verify-stage8-release-consistency.py
+         52 passed, 0 failed
+[PASS] tests/scripts/verify-timing-instrumentation.py
+[PASS] tests/scripts/verify-version-bump-validation.py
+[PASS] tests/scripts/verify-write-endpoint-authorization.py
+         29 passed, 0 failed
+
+HTTP acceptance suites (base: http://localhost:8080)
+BLOCKED: HTTP acceptance server database does not match CONEXAO_TEST_DB_NAME; no request was sent
+
+----------------------------------------
+In-process PHP suites: 167 total, 165 passed, 2 failed
+Assertions: 13280 passed, 46 failed
+Script-contract suites: 22 total, 22 passed, 0 failed
+HTTP acceptance suites: 0 total, 0 passed, 0 failed
+  acceptance environment: BLOCKED
+----------------------------------------
+TESTS FAILED
+failing suites:
+  - theme/conexao-br-irlanda/test-stage41-rest-language.php
+  - theme/conexao-br-irlanda/test-stage32-bilingual.php
+full suite output kept in /tmp/tmp.VqPyCz2lVA

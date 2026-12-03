@@ -1141,18 +1141,23 @@ convention-based, and CI calls the same command you do.
 | `wp-content/themes/conexao-br-irlanda/tests/test-redirect-precedence.php` | `PERMANENT_INVARIANT` (Stage L) | yes — blocking; §6.3 redirect precedence |
 
 ## PHP Suite Classifications (Phase 2)
-The 137 in-process PHP test suites are classified into three categories:
-### PARALLEL (81 suites)
+The 167 in-process PHP test suites are classified into three categories:
+### PARALLEL (70 suites)
 Proven read-only: no wp_insert_post, no update_option, no taxonomy changes, no shared cache writes.
 These suites may execute concurrently via the CONEXAO_TEST_WORKERS worker pool.
 
-### SERIAL (55 suites)
+### SERIAL (96 suites)
 Shared-state writes or not yet reviewed.
 Isolated-write suites may be promoted to PARALLEL after verification.
 Shared-state mutations must remain SERIAL.
+
+Translation-automation suites that acquire or release the shared, site-wide
+`Lock::OPTION` are classified SERIAL in `scripts/run-tests.sh`. Parallel
+execution can make a lock-owning suite observe another suite's valid live lock;
+tests must not clear an unknown owner to compensate.
 ### MANUAL (1 suite)
 Documented special handling, never run by default.
 test-plugin-separation.php requires deliberate plugin-activation change.
 *Counting method: suites classified as MANUAL in `scripts/run-tests.sh --list`, excluding the section header line.*
 
-_Last verified: 2026-12-02 by the importer healthy-control fixture-date fix (the expired-fixture rule and the write-cleanup rule added to §Fixtures; test layers and isolation claims re-checked)_
+_Last verified: 2026-12-03 by the PR #16 translation lock-test isolation fix (the runner classifications and shared-lock rationale checked against `scripts/run-tests.sh`)_
