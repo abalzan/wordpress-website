@@ -1,0 +1,13 @@
+# In-process PHP layer, theme component only (the gate that owns test-translation-completeness.php).
+# Command: ./scripts/run-tests.sh --only conexao-br-irlanda --php  (CONEXAO_TEST_WORKERS=3)
+
+
+----------------------------------------
+In-process PHP suites: 78 total, 78 passed, 0 failed
+Assertions: 5288 passed, 0 failed
+----------------------------------------
+ALL TESTS PASSED
+
+# The completeness gate and the EN blog suite specifically:
+[PASS] theme/conexao-br-irlanda/test-blog-en-translation.php (0.67s) — 28 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-translation-completeness.php (0.95s) — 23 passed, 0 failed

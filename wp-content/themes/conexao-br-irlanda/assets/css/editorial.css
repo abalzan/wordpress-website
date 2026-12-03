@@ -1,0 +1,2898 @@
+/* ============================================
+   Conexão BR Irlanda — Editorial Layer
+   Premium Minimalist + Editorial Magazine
+
+   WHAT THIS FILE IS
+   ----------------
+   The third visual generation of the theme, implemented as an ADDITIVE
+   layer instead of a rewrite. It loads LAST (see inc/assets.php:
+   `conexao-editorial` depends on `conexao-dark-mode`) and does two things:
+
+     1. TOKENS. It introduces the editorial palette (off-white page, deep
+        and brand green, soft green surfaces, restrained orange, charcoal
+        and muted text, light borders) and re-points the EXISTING semantic
+        tokens (`--color-*`, plus the `--conexao-*` aliases the components
+        read). Because every existing component is already token-based,
+        the whole site adopts the new palette at once.
+     2. COMPONENTS. It restyles the shared components by REUSING their
+        existing class names and markup — header, hero, quick access, the
+        editorial three-column block, cards, newsletter band, sponsor
+        strip, footer, single post, archives, search, events, directory
+        and pagination.
+
+   CASCADE CONTRACT (why the token selectors look unusual)
+   ------------------------------------------------------
+   * `[data-theme="dark"]` in dark-mode.css and `:root` here tie on
+     specificity (0,1,0). dark-mode.css loads BEFORE this file, so a plain
+     `:root` block here would silently overwrite the dark theme with light
+     values. Light tokens are therefore scoped to
+     `:root:not([data-theme="dark"])` and dark tokens to
+     `:root[data-theme="dark"]` — both (0,2,0), so each theme is decided by
+     exactly one block and neither can leak into the other.
+   * `conexao_customizer_css()` (inc/customizer.php) emits a `:root` block
+     in wp_head that re-declares ONLY the brand colours
+     (`--conexao-primary*`, `--conexao-accent*`). It lands after every
+     stylesheet, so this file never re-declares those four brand tokens;
+     it composes with them instead.
+   * Nothing here edits main.css / header-nav.css / dark-mode.css: their
+     rules are pinned by the UI-convergence and dark-mode suites. Where an
+     editorial rule must beat one of theirs it is written with a real
+     selector, never `!important`.
+
+   CONTRAST (WCAG AA, measured against the editorial surfaces)
+   ---------------------------------------------------------
+   * --ed-ink #18251F on --ed-bg #F7F8F5 ............. 14.4:1
+   * --ed-muted #65736B on #FFFFFF .................... 4.91:1
+   * --ed-muted #65736B on #F7F8F5 .................... 4.63:1
+   * white on --ed-green-700 #0E6B3A .................. 6.47:1
+   * white on --ed-green-900 #073B2F ................. 11.6:1
+   * --ed-green-700 on --ed-green-50 #EDF4EE ........... 5.9:1
+   * --ed-orange-ink #A0490B on #FFFFFF ................ 4.6:1
+   The vivid --ed-orange #F68B1F is 2.43:1 on white, so it is NEVER used for
+   text — only for surfaces, rules, focus rings and CTA backgrounds, exactly
+   as docs/frontend.md requires.
+   ============================================ */
+
+/* ===== 1. EDITORIAL TOKENS — raw palette (theme-independent) ===== */
+:root {
+  /* Brand */
+  --ed-green-900: #073B2F;  /* deep green — dark sections, CTAs */
+  --ed-green-700: #0E6B3A;  /* brand green — buttons, links, icons */
+  --ed-green-50: #EDF4EE;   /* soft green — card backgrounds, surfaces */
+  --ed-green-100: #E2EDE5;
+  --ed-orange: #F68B1F;     /* warm orange — surfaces, rules, CTA fills */
+  --ed-orange-ink: #A0490B; /* orange TEXT only (AA on white) */
+  --ed-orange-50: #FDF3E7;  /* discovery tile tint */
+  --ed-bg: #F7F8F5;         /* off-white page */
+  --ed-surface: #FFFFFF;    /* cards, content surfaces */
+  --ed-ink: #18251F;        /* headings, primary text */
+  --ed-muted: #65736B;      /* secondary text */
+  --ed-line: #E5EAE5;       /* borders, dividers */
+
+  /* Editorial spacing rhythm (sections breathe) */
+  --ed-gutter: 24px;
+  --ed-gutter-mobile: 20px;
+  --ed-section-space: clamp(48px, 6vw, 88px);
+  --ed-block-space: clamp(20px, 2.4vw, 32px);
+
+  /* Editorial type */
+  --ed-text-eyebrow: 0.72rem;
+  --ed-tracking-eyebrow: 0.16em;
+  --ed-leading-tight: 1.06;
+  --ed-leading-snug: 1.25;
+  --ed-leading-body: 1.7;
+
+  /* Editorial shape — restrained radii, minimal shadows */
+  --ed-radius-xs: 6px;
+  --ed-radius-sm: 10px;
+  --ed-radius: 14px;
+  --ed-radius-lg: 20px;
+  --ed-radius-pill: 999px;
+  --ed-shadow-1: 0 1px 2px rgba(24, 37, 31, 0.05);
+  --ed-shadow-2: 0 10px 30px -18px rgba(24, 37, 31, 0.35);
+  --ed-ease: 180ms cubic-bezier(0.2, 0.6, 0.3, 1);
+
+  /* Editorial container: a touch wider than the legacy 1200px so a 1440px
+     viewport gets true editorial margins, not a shrunken column. */
+  --ed-container: 1240px;
+
+  /* One editorial measure for reading surfaces */
+  --ed-measure: 720px;
+}
+
+/* ===== 2. SEMANTIC TOKENS — LIGHT =====
+   These are the tokens every existing component already consumes. The
+   editorial palette is mapped onto them, so legacy CSS keeps working and
+   simply changes colour with the redesign. */
+:root:not([data-theme="dark"]) {
+  --color-background: var(--ed-bg);
+  --color-surface: var(--ed-surface);
+  --color-surface-muted: var(--ed-green-50);
+  --color-text: var(--ed-ink);
+  --color-text-secondary: var(--ed-muted);
+  --color-text-muted: var(--ed-muted);
+  --color-border: var(--ed-line);
+
+  --conexao-dark: var(--ed-ink);
+  --conexao-border: var(--ed-line);
+  --conexao-gray-600: var(--ed-muted);
+  --conexao-gray-700: #4A5A52;
+  --conexao-gray-900: var(--ed-ink);
+  --conexao-light-gray: #F2F5F1;
+  --conexao-primary-light: var(--ed-green-50);
+  --conexao-primary-50: #F3F8F4;
+  --conexao-container: var(--ed-container);
+  --conexao-radius-sm: var(--ed-radius-sm);
+  --conexao-radius: var(--ed-radius);
+  --conexao-radius-lg: var(--ed-radius-lg);
+  --conexao-radius-xl: var(--ed-radius-lg);
+}
+
+/* ===== 3. SEMANTIC TOKENS — DARK =====
+   Green-tinted dark surfaces (not the legacy blue-grey), so the dark theme
+   reads as the same brand at night. Green TEXT uses --conexao-primary-text
+   (#3ab875, 5.9:1 on the dark surface) exactly as dark-mode.css documents;
+   green BACKGROUNDS keep --color-primary. */
+:root[data-theme="dark"] {
+  --color-background: #0B1A15;
+  --color-surface: #12241D;
+  --color-surface-muted: #172C23;
+  --color-text: #EAF1EC;
+  --color-text-secondary: #B7C7BE;
+  --color-text-muted: #A3B5AB;
+  --color-border: #284236;
+
+  --conexao-dark: #0B1A15;
+  --conexao-border: #284236;
+  --conexao-gray-600: #B7C7BE;
+  --conexao-gray-700: #D2DED6;
+  --conexao-gray-900: #EAF1EC;
+  --conexao-light-gray: #172C23;
+  --conexao-primary-light: #1B3527;
+  --conexao-primary-50: #14291F;
+  --conexao-primary-text: #3ab875;
+  --conexao-accent-text: #f59e42;
+  --conexao-container: var(--ed-container);
+  --conexao-radius-sm: var(--ed-radius-sm);
+  --conexao-radius: var(--ed-radius);
+  --conexao-radius-lg: var(--ed-radius-lg);
+  --conexao-radius-xl: var(--ed-radius-lg);
+
+  --ed-bg: #0B1A15;
+  --ed-surface: #12241D;
+  --ed-green-50: #172C23;
+  --ed-green-100: #1D3629;
+  --ed-ink: #EAF1EC;
+  --ed-muted: #A3B5AB;
+  --ed-line: #284236;
+  --ed-orange-ink: #f59e42;
+  --ed-orange-50: #2A2015;
+  --ed-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ed-shadow-2: 0 12px 30px -18px rgba(0, 0, 0, 0.7);
+}
+
+/* ===== 3a. THEME MODE — OS preference, native UI, no-JS baseline =====
+   The palette switch is the `data-theme` attribute, resolved before first paint
+   by the inline snippet in header.php (the documented exception of standard
+   §2.2). That is what guarantees the correct theme on the FIRST painted frame,
+   on every route, for a manual preference and for the OS preference alike.
+
+   `color-scheme` is the CSS half of the same decision: it makes the browser
+   paint its own UI (canvas, scrollbars, form controls, autofill) in the
+   resolved theme. The snippet also sets it inline; these rules declare the
+   intent for the case where the snippet did not run.
+
+   The `@media (prefers-color-scheme: dark)` block is the operating-system
+   preference expressed in CSS. It is scoped to `:root:not([data-theme])`,
+   which is true only when the inline snippet did NOT run (JavaScript disabled
+   or blocked). The moment the attribute exists the block stops matching, so it
+   can never fight the resolved theme. It mirrors the dark token block of §3
+   plus the header logo swap — the small curated set a readable no-JS dark page
+   needs. It is a FALLBACK, not a second theme system: with JavaScript on
+   (every supported browser) §3 owns the dark palette and no rule here applies.
+   Keep it in sync with §3 if that block changes. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    /* Mirror of §3 — surfaces, text and the editorial aliases */
+    --color-background: #0B1A15;
+    --color-surface: #12241D;
+    --color-surface-muted: #172C23;
+    --color-text: #EAF1EC;
+    --color-text-secondary: #B7C7BE;
+    --color-text-muted: #A3B5AB;
+    --color-border: #284236;
+    --conexao-dark: #0B1A15;
+    --conexao-border: #284236;
+    --conexao-gray-600: #B7C7BE;
+    --conexao-gray-700: #D2DED6;
+    --conexao-gray-900: #EAF1EC;
+    --conexao-light-gray: #172C23;
+    --conexao-primary-light: #1B3527;
+    --conexao-primary-50: #14291F;
+    --conexao-primary-text: #3ab875;
+    --conexao-accent-text: #f59e42;
+    --ed-bg: #0B1A15;
+    --ed-surface: #12241D;
+    --ed-green-50: #172C23;
+    --ed-green-100: #1D3629;
+    --ed-ink: #EAF1EC;
+    --ed-muted: #A3B5AB;
+    --ed-line: #284236;
+    --ed-orange-ink: #f59e42;
+    --ed-orange-50: #2A2015;
+    --ed-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --ed-shadow-2: 0 12px 30px -18px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* ===== 4. BASE ===== */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--ed-leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body h1,
+body h2,
+body h3,
+body h4 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+body a {
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  text-underline-offset: 3px;
+}
+
+body a:hover {
+  color: var(--ed-orange-ink);
+}
+
+::selection {
+  background: var(--ed-green-50);
+  color: var(--ed-green-900);
+}
+
+[data-theme="dark"] ::selection {
+  background: #24493A;
+  color: #EAF1EC;
+}
+
+/* One visible, brand-consistent focus ring everywhere. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--ed-orange);
+  outline-offset: 2px;
+}
+
+/* ===== 5. CONTAINER =====
+   Wider than the legacy 1200px, with gutters that grow with the viewport
+   instead of snapping. */
+.site-container {
+  width: min(var(--ed-container), calc(100% - (2 * var(--ed-gutter))));
+  margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  .site-container {
+    width: min(100%, calc(100% - (2 * var(--ed-gutter-mobile))));
+  }
+}
+
+/* ===== 6. HEADER — intentionally NOT restyled by this layer =====
+   The site header is SHARED CHROME: one component, one appearance on every
+   route. It is owned entirely by `header-nav.css` (row, logo, primary nav,
+   search, "Anuncie Aqui" CTA, mobile drawer) on top of the classic token layer
+   that `design-system.css` / `main.css` / `dark-mode.css` provide.
+
+   This file restyles CONTENT, never the header. Do not add header rules here:
+   a route-scoped header restyle is exactly what made the header differ between
+   the homepage and every other page (row height, container width, logo box,
+   nav type scale, control order). `tests/test-header-shared-consistency.php`
+   fails if header selectors come back into this file.
+
+   The header still follows the route palette, because §2/§3 map the shared
+   semantic tokens (`--color-*`) onto the editorial palette — that is the
+   documented, intended behaviour for every component, chrome included. */
+
+/* ===== 7. HERO — full-bleed editorial cover =====
+   The full-bleed photograph stays beneath the copy and optional Featured
+   Apoiadores panel. The hero content and background share the first grid row;
+   commemorative placements retain their separate row below the cover. */
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  color: #ffffff;
+  background: var(--ed-green-900);
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: visible;
+}
+
+.hero-section > .site-container {
+  grid-column: 1;
+  grid-row: 1;
+  height: auto;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-self: center;
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(32px, 4vw, 56px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-content::before {
+  content: none;
+}
+
+.hero-background {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(420px, 40vw, 560px);
+  margin: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 44, 35, 0.72) 0%, rgba(6, 44, 35, 0.48) 44%, rgba(6, 44, 35, 0.12) 100%);
+  pointer-events: none;
+}
+
+.hero-background picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-background-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* The small orange accent that anchors the cover: a short rule under the
+   eyebrow. Decorative only (the dot span carries no text). */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(16px, 1.6vw, 22px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: var(--ed-text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--ed-tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.hero-badge-dot {
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ed-orange);
+  animation: none;
+}
+
+.hero-title {
+  margin: 0 0 clamp(14px, 1.4vw, 20px);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.3vw, 3rem);
+  font-weight: 600;
+  line-height: var(--ed-leading-tight);
+  letter-spacing: -0.03em;
+}
+
+/* The <span> inside the configured hero title keeps the brand emphasis but
+   never becomes a second decorative colour. */
+.hero-title span {
+  color: #ffffff;
+}
+
+.hero-subtitle {
+  max-width: 46ch;
+  margin: 0 0 clamp(22px, 2.2vw, 30px);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.65;
+  opacity: 1;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-section .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-content--with-sponsors {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.75fr);
+  align-items: stretch;
+  gap: clamp(20px, 3.5vw, 48px);
+}
+
+.hero-content--with-sponsors .hero-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-content--with-sponsors .hero-ctas {
+  margin-top: auto;
+}
+
+.hero-sponsors {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.4vw, 16px);
+  background: linear-gradient(165deg, rgba(6, 44, 35, 0.58), rgba(6, 44, 35, 0.38));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow-2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-sponsors .featured-sponsors-label {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: var(--ed-text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--ed-tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.hero-sponsors .sponsors-carousel {
+  width: 100%;
+  margin-block: auto;
+}
+
+.hero-sponsors .sponsors-carousel-viewport,
+.hero-sponsors .sponsors-carousel-stage {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-sponsors .sponsor-tile {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--ed-radius-sm);
+}
+
+.hero-sponsors .sponsor-tile-name {
+  font-size: 0.8125rem;
+}
+
+.hero-sponsors .sponsors-carousel-arrow--prev {
+  left: 8px;
+}
+
+.hero-sponsors .sponsors-carousel-arrow--next {
+  right: 8px;
+}
+
+.hero-sponsors .sponsors-carousel-dots {
+  bottom: 16px;
+}
+
+/* A commemorative placement renders as a full-width row UNDER the cover, so
+   it can never be squeezed into one grid column. */
+.hero-section > [class*="ce-placement"] {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* ===== 8. BUTTONS =====
+   Brand green is the primary action; orange is reserved for selected CTAs
+   (the header's Anuncie pill and the newsletter button). Rectangular with a
+   restrained 10px radius — a magazine button, not a web-app blob. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--ed-radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  text-decoration: none;
+  transition: background var(--ed-ease), border-color var(--ed-ease),
+    color var(--ed-ease), box-shadow var(--ed-ease);
+}
+
+.btn-primary {
+  background: var(--ed-green-700);
+  border-color: var(--ed-green-700);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--ed-green-900);
+  border-color: var(--ed-green-900);
+  color: #ffffff;
+  transform: none;
+  box-shadow: var(--ed-shadow-1);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--ed-line);
+  color: var(--ed-green-900);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background: var(--ed-green-50);
+  border-color: var(--ed-green-100);
+  color: var(--ed-green-900);
+}
+
+[data-theme="dark"] .btn-outline {
+  color: var(--ed-ink);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+  background: var(--ed-green-50);
+  border-color: var(--ed-line);
+  color: var(--ed-ink);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--ed-green-700);
+  border-color: var(--ed-green-700);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: #127943;
+  border-color: #127943;
+  color: #ffffff;
+}
+
+/* The hero CTAs sit on the page surface, so they get one extra design step of
+   height and breathing room. */
+.hero-ctas .btn {
+  min-height: 50px;
+  padding: 0 24px;
+}
+
+/* ===== 9. QUICK ACCESS =====
+   Eight quiet tiles on soft green, an outline icon and one compact label.
+   The eighth tile is the discovery action ("Ver todos os guias"): it is the
+   LAST card the canonical array renders, so it carries the single orange
+   tint of this band.
+
+   The <h2> stays in the DOM (it labels the section for assistive tech via
+   `aria-labelledby`) but is visually retired — the brief's band needs no
+   visible heading. The main.css mobile rule is left untouched; this rule is
+   simply more specific, so both themes and every breakpoint agree. */
+.quick-access-section {
+  background: transparent;
+  margin-top: 0;
+  padding: clamp(24px, 3vw, 40px) 0 clamp(8px, 1vw, 16px);
+}
+
+.quick-access-section .quick-access-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.quick-access-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 100px;
+  padding: 16px 8px;
+  background: var(--ed-green-50);
+  border: 1px solid transparent;
+  border-radius: var(--ed-radius);
+  color: var(--ed-green-900);
+  text-align: center;
+  text-decoration: none;
+  transition: background var(--ed-ease), border-color var(--ed-ease),
+    color var(--ed-ease);
+}
+
+.quick-access-card:hover,
+.quick-access-card:focus-visible {
+  background: var(--ed-green-100);
+  border-color: var(--ed-green-100);
+  color: var(--ed-green-900);
+  transform: none;
+  box-shadow: none;
+}
+
+.quick-access-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  transition: none;
+}
+
+.quick-access-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.6;
+}
+
+.quick-access-card:hover .quick-access-icon {
+  background: none;
+  transform: none;
+}
+
+.quick-access-card:hover .quick-access-icon svg {
+  color: var(--ed-green-700);
+}
+
+.quick-access-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+/* Compact tiles: the long description is visually retired (the tile is an
+   icon + one label by design) but it stays in the accessibility tree via the
+   clip pattern, never `display:none`. */
+.quick-access-desc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Discovery tile — the LAST canonical card ("Ver todos os guias"). */
+.quick-access-grid > .quick-access-card:last-child {
+  background: var(--ed-orange-50);
+}
+
+.quick-access-grid > .quick-access-card:last-child .quick-access-icon {
+  color: var(--ed-orange-ink);
+}
+
+.quick-access-grid > .quick-access-card:last-child:hover,
+.quick-access-grid > .quick-access-card:last-child:focus-visible {
+  background: color-mix(in srgb, var(--ed-orange) 18%, var(--ed-surface));
+}
+
+/* ===== 10. SECTION SYSTEM =====
+   One vertical rhythm for every band on every surface, and one heading
+   treatment: a strong but not shouty Poppins title with an optional orange
+   rule. The eyebrow is the only uppercase text in the system. */
+.section {
+  padding-block: var(--ed-section-space);
+}
+
+.section--gray {
+  background: var(--color-surface-muted);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+
+.section-header-left {
+  display: block;
+  min-width: 0;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  font-family: var(--font-body);
+  font-size: var(--ed-text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--ed-tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.section-subtitle {
+  max-width: 56ch;
+  margin: 8px 0 0;
+  color: var(--ed-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.section-link,
+.events-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--ed-ease), border-color var(--ed-ease);
+}
+
+.section-link:hover,
+.events-section-link:hover {
+  color: var(--ed-orange-ink);
+  border-bottom-color: currentColor;
+}
+
+/* ===== 11. EDITORIAL BLOCK — three columns =====
+   "Em destaque" / "Mais recentes" / "Próximos eventos" on one baseline grid.
+   Proportions are deliberately asymmetric (the feature carries the weight);
+   every column keeps its own heading so the page still scans as three
+   stories, not one mosaic. */
+.section--editorial {
+  padding-block: clamp(24px, 3vw, 40px) var(--ed-section-space);
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 0.9fr);
+  gap: clamp(24px, 3vw, 52px);
+  align-items: start;
+}
+
+.editorial-col {
+  min-width: 0;
+}
+
+.editorial-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(16px, 1.6vw, 22px);
+}
+
+.editorial-head .section-title {
+  font-size: clamp(1.35rem, 1.9vw, 1.6rem);
+}
+
+.editorial-events-eyebrow {
+  display: none;
+}
+
+/* The orange rule that signs every column heading. */
+.section--editorial .editorial-head .section-title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--ed-orange);
+}
+
+.editorial-head .section-link {
+  flex: none;
+  font-size: 0.8125rem;
+}
+
+/* --- 11a. Featured story --- */
+.featured-article {
+  display: block;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.featured-article-image {
+  overflow: hidden;
+  margin-bottom: clamp(14px, 1.6vw, 20px);
+  border-radius: var(--ed-radius);
+  background: var(--ed-green-50);
+}
+
+.featured-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 400ms var(--ed-ease);
+}
+
+.featured-article:hover .featured-article-image img {
+  transform: scale(1.02);
+}
+
+.featured-article-content {
+  padding: 0;
+}
+
+.featured-article-categories,
+.post-card-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+/* Category badge: one quiet pill in brand green on soft green. */
+.featured-article-category,
+.post-card-category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: var(--ed-radius-pill);
+  background: var(--ed-green-50);
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.featured-article-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.featured-article-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.featured-article-title a:hover {
+  color: var(--conexao-primary-text, var(--ed-green-700));
+}
+
+.featured-article-excerpt {
+  margin: 0 0 14px;
+  color: var(--ed-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.featured-article-meta,
+.post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  color: var(--ed-muted);
+  font-size: 0.8125rem;
+}
+
+.featured-article-meta span,
+.post-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- 11b. Recent list rows ---
+   The same .post-card component in its compact row form: thumbnail left,
+   category, title, reading time. */
+.editorial-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-card--row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0;
+  row-gap: 0;
+  align-items: start;
+  padding: 16px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.editorial-list > li:first-child .post-card--row {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.post-card--row .post-card-image {
+  width: 92px;
+  margin-right: 14px;
+  overflow: hidden;
+  border-radius: var(--ed-radius-sm);
+  background: var(--ed-green-50);
+  aspect-ratio: 1 / 1;
+}
+
+.post-card--row .post-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-card--row .post-card-body {
+  padding: 0;
+}
+
+.post-card--row .post-card-categories {
+  margin-bottom: 6px;
+}
+
+.post-card--row .post-card-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.post-card--row .post-card-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.post-card--row .post-card-title a:hover {
+  color: var(--conexao-primary-text, var(--ed-green-700));
+}
+
+.post-card--row .post-card-excerpt {
+  display: none;
+}
+
+.post-card--row .post-card-meta {
+  font-size: 0.75rem;
+}
+
+/* --- 11c. Upcoming events ---
+   A date block on the left, the story in the middle, an arrow on the right.
+   No photography: this column is a scannable agenda, not a second gallery. */
+.editorial-events {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.event-preview {
+  margin: 0;
+}
+
+.event-preview-link {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ed-radius);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--ed-ease), background var(--ed-ease),
+    box-shadow var(--ed-ease);
+}
+
+.event-preview-link:hover,
+.event-preview-link:focus-visible {
+  border-color: var(--ed-green-100);
+  background: var(--color-surface);
+  box-shadow: var(--ed-shadow-1);
+}
+
+/* The media element stays in the DOM for other layouts but this agenda row
+   is text-first. */
+.event-preview-media {
+  display: none;
+}
+
+.event-preview-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--ed-radius-sm);
+  background: var(--ed-green-50);
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  line-height: 1;
+}
+
+.event-preview-date-day {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.event-preview-date-month {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.event-preview-body {
+  display: block;
+  min-width: 0;
+}
+
+.event-preview-title {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.event-preview-meta,
+.event-preview-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  margin: 0;
+  color: var(--ed-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.event-preview-location svg,
+.event-preview-meta svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  opacity: 0.8;
+}
+
+.event-preview-meta time,
+.event-preview-time,
+.event-preview-recurrence {
+  white-space: nowrap;
+}
+
+.event-preview-meta-sep {
+  margin: 0 1px;
+}
+
+.event-preview-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--ed-radius-pill);
+  background: var(--ed-green-50);
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  transition: background var(--ed-ease), color var(--ed-ease),
+    transform var(--ed-ease);
+}
+
+.event-preview-link:hover .event-preview-arrow {
+  background: var(--ed-green-700);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* Mobile and tablet keep the CTA under the agenda list. From 1200px up it
+   joins the column's heading row instead — see §18, "Desktop editorial
+   composition" — where it takes the same 13px/underline treatment as the
+   "Ver todos" link in the Mais recentes column. */
+.editorial-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.editorial-more:hover {
+  color: var(--ed-orange-ink);
+}
+
+.editorial-empty {
+  margin: 0;
+  color: var(--ed-muted);
+  font-size: 0.875rem;
+}
+
+/* ===== 13. SPONSOR STRIP =====
+   The supporters band above the footer: existing Apoiador records, existing
+   artwork, consistent sizing, no cards. */
+.section--sponsors {
+  padding-block: 0 var(--ed-section-space);
+}
+
+.sponsor-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 40px);
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--color-border);
+}
+
+.sponsor-strip-label {
+  flex: 0 1 auto;
+  margin: 0;
+  color: var(--ed-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.sponsor-strip-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px clamp(16px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sponsor-strip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: opacity var(--ed-ease);
+}
+
+.sponsor-strip-link:hover {
+  color: var(--color-text);
+  opacity: 0.75;
+}
+
+.sponsor-strip-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex: none;
+}
+
+.sponsor-strip-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+/* ===== 14. FOOTER =====
+   Deep green, generous but not endless: brand + three link columns + one
+   legal line. Everything here is existing content or an existing helper. */
+.site-footer {
+  margin-top: 0;
+  background: var(--ed-green-900);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+[data-theme="dark"] .site-footer {
+  background: #0A1712;
+  border-top: 1px solid var(--ed-line);
+}
+
+.footer-main {
+  padding-block: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 40px);
+  background: transparent;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+
+.footer-brand {
+  min-width: 0;
+  max-width: 34ch;
+}
+
+.footer-logo img {
+  max-height: 42px;
+  width: auto;
+}
+
+.footer-about {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.footer-column {
+  min-width: 0;
+}
+
+.footer-column-title {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color var(--ed-ease);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--ed-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.85);
+  transition: background var(--ed-ease), color var(--ed-ease),
+    border-color var(--ed-ease);
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* --- 14a. Footer theme control (Sistema / Claro / Escuro) ---
+   The site's ONLY theme toggle, moved here from the header. The footer is the
+   same dark surface in BOTH themes, so this control is painted with
+   footer-local rgba(255,255,255,…) values instead of the page tokens: a
+   token-based pill (`--color-surface-muted`, as the header used) would become a
+   light green surface on the dark footer in light mode. Geometry, the ≥44px hit
+   area and the sun/moon visibility still come from the location-independent
+   `.theme-toggle` block in dark-mode.css; nothing here changes the icons. */
+.footer-theme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+}
+
+.footer-theme-label,
+.footer-theme-state {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-theme-label {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-theme-state {
+  color: #ffffff;
+  /* Reserve the widest word ("Sistema") so switching state never reflows. */
+  min-width: 7ch;
+}
+
+/* The state word is chosen by CSS from the preference attribute the pre-paint
+   snippet already wrote, so it is correct on the first painted frame and needs
+   no JavaScript. Default (attribute absent) = Sistema. */
+.footer-theme-state-value {
+  display: none;
+}
+
+.footer-theme-state-value[data-theme-state="system"] {
+  display: inline;
+}
+
+[data-theme-preference="light"] .footer-theme-state-value[data-theme-state="light"],
+[data-theme-preference="dark"] .footer-theme-state-value[data-theme-state="dark"] {
+  display: inline;
+}
+
+[data-theme-preference="light"] .footer-theme-state-value[data-theme-state="system"],
+[data-theme-preference="dark"] .footer-theme-state-value[data-theme-state="system"] {
+  display: none;
+}
+
+.footer-theme .theme-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--ed-radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-theme .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.footer-theme .theme-toggle:focus-visible,
+.footer-theme-reset:focus-visible {
+  outline: 3px solid var(--ed-orange);
+  outline-offset: 2px;
+}
+
+/* Text button: the visible way back to the OS preference. Rendered at every
+   state (never JS-hidden) so the escape hatch is always in the same place. */
+.footer-theme-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--ed-ease);
+}
+
+.footer-theme-reset:hover {
+  color: #ffffff;
+}
+
+/* Current state, so the pressed button is visible as well as announced. */
+[data-theme-preference="system"] .footer-theme-reset {
+  color: var(--conexao-accent, #f59e42);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  padding-block: 18px;
+}
+
+.footer-bottom .site-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.footer-copyright {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.8125rem;
+}
+
+.footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.footer-bottom-links a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+}
+
+.footer-bottom-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-bottom-sep {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== 15. INTERNAL PAGES =====
+   One visual language for article reading, archives, search, events and the
+   directory. Everything below is still the existing markup: these rules only
+   restyle the classes the templates already print. */
+
+/* --- 15a. Breadcrumbs --- */
+.conexao-breadcrumbs {
+  width: min(var(--ed-container), calc(100% - (2 * var(--ed-gutter))));
+  margin-inline: auto;
+  padding: 14px 0 0;
+  font-size: 0.75rem;
+  color: var(--ed-muted);
+}
+
+.conexao-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.conexao-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.conexao-breadcrumb-link {
+  color: var(--ed-muted);
+  text-decoration: none;
+}
+
+.conexao-breadcrumb-link:hover {
+  color: var(--conexao-primary-text, var(--ed-green-700));
+}
+
+.conexao-breadcrumb-sep {
+  margin: 0 6px;
+  opacity: 0.6;
+}
+
+.conexao-breadcrumb-current {
+  color: var(--color-text);
+}
+
+/* --- 15b. Page / archive headers --- */
+.page-header,
+.archive-header {
+  padding-block: clamp(24px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
+  max-width: 760px;
+}
+
+.page-header .section-eyebrow {
+  margin-bottom: 10px;
+}
+
+.page-title,
+.archive-title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.archive-title span {
+  color: var(--conexao-primary-text, var(--ed-green-700));
+}
+
+.page-description {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--ed-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* A quiet rule instead of a colour band under every page header. */
+.page-header + .archive-grid,
+.page-header + .events-grid,
+.archive-header + .archive-grid {
+  margin-top: 8px;
+}
+
+/* --- 15c. Archive / search grid --- */
+.archive-grid,
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.archive-card,
+.post-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ed-radius);
+  box-shadow: none;
+  transition: border-color var(--ed-ease), box-shadow var(--ed-ease),
+    transform var(--ed-ease);
+}
+
+.archive-card:hover,
+.post-card:hover {
+  border-color: var(--ed-green-100);
+  box-shadow: var(--ed-shadow-2);
+  transform: translateY(-2px);
+}
+
+.archive-card-image,
+.post-card-image {
+  display: block;
+  overflow: hidden;
+  background: var(--ed-green-50);
+}
+
+.archive-card-image img,
+.post-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.archive-card-body,
+.post-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+}
+
+.archive-card-title,
+.post-card-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.archive-card-title a,
+.post-card-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.archive-card-title a:hover,
+.post-card-title a:hover {
+  color: var(--conexao-primary-text, var(--ed-green-700));
+}
+
+.archive-card-excerpt,
+.post-card-excerpt {
+  margin: 0;
+  color: var(--ed-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.archive-card-category,
+.post-card-category,
+.archive-card-cta {
+  align-self: flex-start;
+}
+
+.archive-card-meta,
+.post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--ed-muted);
+  font-size: 0.75rem;
+}
+
+.archive-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- 15d. Events archive grid: cards keep their date badge, lose the noise --- */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.event-card {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ed-radius);
+  box-shadow: none;
+  transition: border-color var(--ed-ease), box-shadow var(--ed-ease),
+    transform var(--ed-ease);
+}
+
+.event-card:hover {
+  border-color: var(--ed-green-100);
+  box-shadow: var(--ed-shadow-2);
+  transform: translateY(-2px);
+}
+
+.event-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* The compact editorial row is a LIST row, not a card: it must win over the
+   generic .post-card shell defined above (same specificity, so it is stated
+   again here with a scoped selector). */
+.editorial-list > li > .post-card--row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0;
+  row-gap: 0;
+  align-items: start;
+  padding: 16px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.editorial-list > li:first-child > .post-card--row {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.editorial-list > li > .post-card--row:hover {
+  background: transparent;
+  border-color: var(--color-border);
+  border-top-color: var(--color-border);
+  box-shadow: none;
+  transform: none;
+}
+
+/* --- 15e. Single article --- */
+.single-post-header {
+  padding-block: clamp(20px, 2.6vw, 36px) clamp(18px, 2vw, 28px);
+  background: transparent;
+}
+
+.single-post-header .site-container {
+  max-width: 860px;
+}
+
+.post-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.hero-category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: var(--ed-radius-pill);
+  background: var(--ed-green-50);
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.hero-category:hover {
+  background: var(--ed-green-100);
+  color: var(--ed-green-700);
+}
+
+.entry-title {
+  max-width: 22ch;
+  margin: 0 0 16px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  color: var(--ed-muted);
+  font-size: 0.8125rem;
+}
+
+.entry-meta .post-author {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.entry-meta a {
+  color: var(--ed-muted);
+  text-decoration: none;
+}
+
+.entry-meta a:hover {
+  color: var(--conexao-primary-text, var(--ed-green-700));
+}
+
+/* Reading measure: 720px, unchanged (docs/frontend.md "single editorial
+   measure"), with generous line height and real paragraph rhythm. */
+.single-post-content {
+  max-width: var(--ed-measure);
+  margin-inline: auto;
+  padding-bottom: clamp(24px, 3vw, 40px);
+}
+
+.single-post-content .post-thumbnail {
+  margin: 0 0 clamp(20px, 2.4vw, 32px);
+  overflow: hidden;
+  border-radius: var(--ed-radius-lg);
+}
+
+.single-post-content .post-thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.entry-content {
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+}
+
+.entry-content > * + * {
+  margin-top: 1.15em;
+}
+
+.entry-content h2 {
+  margin-top: 1.9em;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.entry-content h3 {
+  margin-top: 1.6em;
+  font-size: clamp(1.2rem, 1.8vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.entry-content h4 {
+  margin-top: 1.4em;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.entry-content a {
+  color: var(--conexao-primary-text, var(--ed-green-700));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.entry-content ul,
+.entry-content ol {
+  padding-left: 1.35em;
+}
+
+.entry-content li + li {
+  margin-top: 0.5em;
+}
+
+.entry-content blockquote {
+  margin: 1.8em 0;
+  padding: 4px 0 4px 22px;
+  border-left: 3px solid var(--ed-orange);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.entry-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--ed-radius);
+}
+
+.entry-content figure {
+  margin: 1.6em 0;
+}
+
+.entry-content figcaption {
+  margin-top: 8px;
+  color: var(--ed-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.entry-content hr {
+  margin: 2.2em 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Tables inside articles scroll instead of breaking the layout. */
+.entry-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.entry-content th,
+.entry-content td {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.entry-content th {
+  background: var(--ed-green-50);
+  font-weight: 600;
+}
+
+/* --- 15f. Share row, tags, related, comments --- */
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: clamp(22px, 2.6vw, 32px) 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.share-label {
+  margin-right: 4px;
+  color: var(--ed-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: var(--ed-radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--ed-muted);
+  transition: background var(--ed-ease), color var(--ed-ease),
+    border-color var(--ed-ease);
+}
+
+.share-btn:hover {
+  background: var(--ed-green-50);
+  border-color: var(--ed-green-100);
+  color: var(--conexao-primary-text, var(--ed-green-700));
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: var(--ed-radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tag-link:hover {
+  background: var(--ed-green-100);
+  color: var(--ed-green-700);
+}
+
+.related-posts {
+  margin-top: clamp(28px, 3vw, 44px);
+  padding-top: clamp(22px, 2.4vw, 32px);
+  border-top: 1px solid var(--color-border);
+}
+
+.related-posts-title {
+  margin: 0 0 18px;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.related-post-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.related-post-date {
+  color: var(--ed-muted);
+  font-size: 0.75rem;
+}
+
+.comments-title {
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+}
+
+/* --- 15g. Pagination --- */
+.conexao-pagination {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.conexao-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conexao-pagination__list .page-numbers,
+.conexao-pagination .page-numbers,
+.conexao-pagination__item a,
+.conexao-pagination__item span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--ed-radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.conexao-pagination__list .page-numbers:hover,
+.conexao-pagination__item a:hover {
+  border-color: var(--ed-green-700);
+  color: var(--conexao-primary-text, var(--ed-green-700));
+}
+
+.conexao-pagination__list .page-numbers.current,
+.conexao-pagination .current {
+  background: var(--ed-green-700);
+  border-color: var(--ed-green-700);
+  color: #ffffff;
+}
+
+.conexao-pagination .dots,
+.conexao-pagination__list .dots {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ed-muted);
+}
+
+/* --- 15h. Empty state --- */
+.no-results,
+.content-none {
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--ed-radius);
+  background: var(--color-surface);
+  color: var(--ed-muted);
+  text-align: center;
+}
+
+.no-results .page-title,
+.content-none .page-title {
+  margin-bottom: 10px;
+  font-size: 1.375rem;
+}
+
+/* --- 15i. Jobs preview band (reuses .section--gray, .job-resources-*) --- */
+.section--jobs .job-resources-grid,
+.section--jobs .job-resource-card {
+  border-radius: var(--ed-radius);
+}
+
+.section--jobs .job-resource-card {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* --- 15j. Forms (search, comments, contact, filters) --- */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="url"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  border-radius: var(--ed-radius-sm);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="search"]::placeholder,
+textarea::placeholder {
+  color: var(--ed-muted);
+  opacity: 1;
+}
+
+/* ===== 16. SEARCH RESULTS =====
+   The search page reuses the archive grid; the header gets the same
+   editorial treatment and the query term keeps the brand emphasis. */
+.search-results .archive-grid {
+  margin-top: 8px;
+}
+
+/* ===== 17. WHATSAPP FLOAT =====
+   Keep the action, quiet it down: a deep-green disc with the brand mark. */
+.whatsapp-float,
+.whatsapp-button {
+  border-radius: var(--ed-radius-pill);
+  box-shadow: var(--ed-shadow-2);
+}
+
+/* ===== 18. RESPONSIVE =====
+   Documented breakpoints (docs/frontend.md): 1280 / 1199 / 1024 / 768 / 480,
+   plus 600 and 380 where the editorial composition genuinely needs them.
+   Mobile is composed, not shrunk: the hero restacks, the category band
+   becomes 4x2, the editorial block becomes one column. */
+
+/* --- Desktop editorial composition (min-width 1200px)
+   The three columns only sit side by side from 1200px up; below that the
+   editorial grid drops to two tracks and the agenda spans the full width
+   (max-width: 1199px block). Every rule here is therefore desktop-only by
+   construction and can never leak into the tablet or mobile stack.
+   Two corrections:
+     1. Column proportions. The agenda column has to hold "Próximos eventos"
+        and its "Ver todos os eventos" CTA on ONE heading row, which the old
+        1.15 / 0.95 / 0.9 split (346px at 1440px) could not. The eighth of a
+        fraction taken from the feature and the recent list buys the agenda
+        the room it needs without changing the type scale.
+     2. One shared column gap. `3vw` grew the gap to 52px and ate the space
+        the columns needed; 24–36px keeps the seams even and the columns
+        wide at every desktop width. */
+@media (min-width: 1200px) {
+  .section--editorial .editorial-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.88fr) minmax(0, 1.04fr);
+    column-gap: clamp(24px, 2.2vw, 36px);
+  }
+
+  /* The events CTA is lifted into the heading row with grid placement, not
+     with markup: the anchor keeps its position, URL and attributes, so the
+     tablet/mobile column still renders it after the agenda list and no
+     second link exists. Row 1 is heading (left) + CTA (right); the agenda
+     starts in row 2 at the same offset as the other two columns' content
+     because the heading's own bottom margin becomes the row gap. Baseline
+     alignment reproduces the Mais recentes "Ver todos" link geometry. */
+  .section--editorial .editorial-col--events {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 12px;
+    row-gap: clamp(16px, 1.6vw, 22px);
+  }
+
+  .section--editorial .editorial-col--events > .editorial-head--events {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+
+  .section--editorial .editorial-col--events > .editorial-more {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 32px;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    border-bottom: 1px solid transparent;
+    transition: color var(--ed-ease), border-color var(--ed-ease);
+  }
+
+  .section--editorial .editorial-col--events > .editorial-more:hover,
+  .section--editorial .editorial-col--events > .editorial-more:focus-visible {
+    border-bottom-color: currentColor;
+  }
+
+  .section--editorial .editorial-col--events > .editorial-events,
+  .section--editorial .editorial-col--events > .editorial-empty {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: start;
+  }
+}
+
+/* --- Small desktop / laptop --- */
+@media (max-width: 1199px) {
+  .quick-access-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .editorial-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .editorial-col--events {
+    grid-column: 1 / -1;
+  }
+
+  .editorial-col--events .editorial-events {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .archive-grid,
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+/* --- Tablet: the drawer takes over the navigation (header-nav.css), so the
+   editorial composition only has to restack the hero and the grids. --- */
+@media (max-width: 1024px) {
+  .hero-section {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .hero-background {
+    min-height: clamp(300px, 46vw, 420px);
+    border-top-left-radius: clamp(56px, 10vw, 120px);
+  }
+
+  .section {
+    padding-block: clamp(40px, 5vw, 64px);
+  }
+
+  .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+  .hero-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-section > .site-container {
+    grid-column: 1;
+    grid-row: 1;
+    padding-block: 20px;
+  }
+
+  .hero-content {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .hero-background {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: clamp(340px, 95vw, 460px);
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .hero-background-img {
+    object-position: center;
+  }
+
+  .hero-content--with-sponsors {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: clamp(8px, 2.5vw, 16px);
+  }
+
+  .hero-content--with-sponsors .hero-badge {
+    align-self: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.625rem;
+  }
+
+  .hero-content--with-sponsors .hero-title {
+    font-size: clamp(1.0625rem, 4.2vw, 1.6rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .hero-content--with-sponsors .hero-subtitle {
+    font-size: clamp(0.8125rem, 2.6vw, 1rem);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .hero-content--with-sponsors .hero-ctas {
+    gap: 8px;
+  }
+
+  .hero-content--with-sponsors .hero-ctas .btn {
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+
+  .hero-sponsors {
+    padding: 6px;
+    border-radius: var(--ed-radius-sm);
+  }
+
+  .hero-sponsors .featured-sponsors-label {
+    margin-bottom: 6px;
+    font-size: 0.625rem;
+    line-height: 1.3;
+  }
+
+  .hero-sponsors .sponsors-carousel-viewport {
+    padding: 4px 2px;
+  }
+
+  .hero-sponsors .sponsors-carousel-dots {
+    bottom: 6px;
+  }
+
+  .hero-sponsors .sponsor-tile {
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero-sponsors .sponsor-tile-name {
+    font-size: 0.75rem;
+    padding: 8px 10px 18px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow--prev {
+    left: 4px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow--next {
+    right: 4px;
+  }
+
+  .hero-badge {
+    font-size: 0.6875rem;
+    letter-spacing: 0.13em;
+    margin-bottom: 12px;
+  }
+
+  .hero-badge-dot {
+    width: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 5.6vw, 2.1rem);
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  .hero-ctas {
+    gap: 8px;
+  }
+
+  .hero-ctas .btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.875rem;
+  }
+
+  .quick-access-section {
+    padding-top: 20px;
+  }
+
+  .quick-access-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* The legacy mobile band showed four "priority" cards and hid the rest.
+     The editorial band shows ALL eight (4x2), so the legacy
+     `.quick-access-card:not(.quick-access-card--mobile-priority)` hide rule
+     is neutralised here — same specificity, later file. */
+  .quick-access-card,
+  .quick-access-card:not(.quick-access-card--mobile-priority) {
+    display: flex;
+    min-height: 88px;
+    padding: 12px 6px;
+    gap: 6px;
+    border-radius: var(--ed-radius-sm);
+  }
+
+  .quick-access-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .quick-access-label {
+    font-size: 0.75rem;
+  }
+
+  .editorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .editorial-col--events {
+    grid-column: auto;
+  }
+
+  .editorial-col--events .editorial-events {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section--editorial .editorial-head .section-title::after {
+    margin-top: 9px;
+    width: 36px;
+  }
+
+  .featured-article-title {
+    font-size: 1.3rem;
+  }
+
+  .featured-article-excerpt {
+    font-size: 0.9375rem;
+  }
+
+  .editorial-list > li > .post-card--row {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .post-card--row .post-card-image {
+    width: 84px;
+    margin-right: 12px;
+  }
+
+  .sponsor-strip {
+    gap: 14px;
+  }
+
+  .sponsor-strip-list {
+    justify-content: flex-start;
+    gap: 14px 20px;
+  }
+
+  .sponsor-strip-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sponsor-strip-name {
+    font-size: 0.75rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom .site-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .archive-grid,
+  .cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .single-post-header .site-container {
+    max-width: none;
+  }
+
+  .entry-title {
+    max-width: none;
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+  }
+
+  .entry-content {
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .entry-content table {
+    font-size: 0.875rem;
+  }
+}
+
+/* --- Small phones: rebalance the overlay without separating it from the image. --- */
+@media (max-width: 600px) {
+  .hero-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-section > .site-container {
+    grid-column: 1;
+    grid-row: 1;
+    padding-block: 20px;
+  }
+
+  .hero-content--with-sponsors {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .hero-background {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: clamp(340px, 95vw, 420px);
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .hero-background-img {
+    object-position: center;
+  }
+
+  .hero-sponsors {
+    padding: 5px;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Homepage section order (mobile) ---
+   Keep this as the single mobile order definition: flex items without an
+   explicit order would otherwise jump ahead of the hero. */
+@media (max-width: 768px) {
+  .home .site-main .hero-section,
+  .front-page .site-main .hero-section {
+    order: 1;
+  }
+
+  .home .site-main .quick-access-section,
+  .front-page .site-main .quick-access-section {
+    order: 2;
+  }
+
+  .home .site-main .section--editorial,
+  .front-page .site-main .section--editorial {
+    order: 3;
+  }
+
+  .home .site-main .section--latest-news,
+  .front-page .site-main .section--latest-news {
+    order: 4;
+  }
+
+  .home .site-main .section--jobs,
+  .front-page .site-main .section--jobs {
+    order: 5;
+  }
+
+  .home .site-main .section--sponsors,
+  .front-page .site-main .section--sponsors {
+    order: 7;
+  }
+}
+
+/* --- 380px and below: keep the 4x2 band readable, no horizontal scroll --- */
+@media (max-width: 380px) {
+  .quick-access-grid {
+    gap: 6px;
+  }
+
+  .quick-access-card,
+  .quick-access-card:not(.quick-access-card--mobile-priority) {
+    min-height: 80px;
+    padding: 10px 4px;
+  }
+
+  .quick-access-label {
+    font-size: 0.6875rem;
+  }
+
+  .quick-access-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+  }
+}
+
+/* Homepage mobile section headers. Editorial loads after main.css, so its
+   generic header alignment otherwise wins over main.css's mobile stack. */
+@media (max-width: 768px) {
+  .home .section--latest-news .section-header--home-editorial,
+  .front-page .section--latest-news .section-header--home-editorial,
+  .home .section--jobs .section-header--home-editorial,
+  .front-page .section--jobs .section-header--home-editorial {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    width: 100%;
+  }
+
+  .home .section--latest-news .section-header--home-editorial .section-header-left,
+  .front-page .section--latest-news .section-header--home-editorial .section-header-left,
+  .home .section--jobs .section-header--home-editorial .section-header-left,
+  .front-page .section--jobs .section-header--home-editorial .section-header-left {
+    width: 100%;
+    text-align: left;
+    align-self: flex-start;
+  }
+
+  .home .section--latest-news .section-header--home-editorial .section-eyebrow,
+  .front-page .section--latest-news .section-header--home-editorial .section-eyebrow,
+  .home .section--latest-news .section-header--home-editorial .section-title,
+  .front-page .section--latest-news .section-header--home-editorial .section-title,
+  .home .section--jobs .section-header--home-editorial .section-eyebrow,
+  .front-page .section--jobs .section-header--home-editorial .section-eyebrow,
+  .home .section--jobs .section-header--home-editorial .section-title,
+  .front-page .section--jobs .section-header--home-editorial .section-title {
+    text-align: left;
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+  }
+
+  .home .section--latest-news .section-header--home-editorial .section-link,
+  .front-page .section--latest-news .section-header--home-editorial .section-link,
+  .home .section--jobs .section-header--home-editorial .section-link,
+  .front-page .section--jobs .section-header--home-editorial .section-link {
+    align-self: flex-start;
+  }
+
+  .home .section--editorial .editorial-head--events,
+  .front-page .section--editorial .editorial-head--events {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .home .section--editorial .editorial-head--events .editorial-events-eyebrow,
+  .front-page .section--editorial .editorial-head--events .editorial-events-eyebrow {
+    display: block;
+  }
+
+  .home .section--editorial .editorial-head--events .section-title,
+  .front-page .section--editorial .editorial-head--events .section-title {
+    width: 100%;
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+    text-align: left;
+  }
+}
+
+/* --- Homepage mobile events heading row.
+   Mirrors the desktop heading row (see §18, "Desktop editorial composition")
+   inside the homepage's one-column mobile stack: "Próximos eventos" on the
+   left, the existing "Ver todos os eventos" link on the right, one row,
+   vertically centred. Same technique as desktop — grid placement on the
+   column, never a markup move — so the anchor keeps its DOM position after the
+   agenda, its URL, label and aria-hidden arrow, and no second link exists.
+
+   Why the heading steps down from the 6vw mobile scale to 5vw here: one row
+   has to hold a 141px CTA (12px label + 14px arrow + 6px gap) beside the
+   heading. At 375–390px the 6vw heading renders 193–200px, so the row would
+   need 342–349px inside a 335–350px container. The 5vw scale keeps the
+   heading at 18–24px — still the section's own clamp family, still reaching
+   the unchanged 24px by 480px — and leaves 12px (360px), 21px (375px) and
+   32px (390px) of slack. At 320px the heading cell is only ~131px, so the
+   title wraps onto a second line inside its own cell: the controlled wrap the
+   brief asks for, with no clipped word and no overlap.
+
+   Spacing: the heading's own 20px bottom margin becomes the grid row gap
+   (20–26px, one definition for the heading→card offset), and the agenda loses
+   the 18px bottom margin it carried to separate itself from the CTA that used
+   to follow it, so the section no longer ends with dead space. */
+
+@media (max-width: 768px) {
+  .home .section--editorial .editorial-col--events,
+  .front-page .section--editorial .editorial-col--events {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(8px, 2.5vw, 16px);
+    row-gap: clamp(20px, 5vw, 26px);
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-head--events,
+  .front-page .section--editorial .editorial-col--events > .editorial-head--events {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .home .section--editorial .editorial-head--events .section-title,
+  .front-page .section--editorial .editorial-head--events .section-title {
+    font-size: clamp(1.125rem, 5vw, 1.5rem);
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-more,
+  .front-page .section--editorial .editorial-col--events > .editorial-more {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: end;
+    min-height: 44px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+    transition: color var(--ed-ease), border-color var(--ed-ease);
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-more:hover,
+  .front-page .section--editorial .editorial-col--events > .editorial-more:hover,
+  .home .section--editorial .editorial-col--events > .editorial-more:focus-visible,
+  .front-page .section--editorial .editorial-col--events > .editorial-more:focus-visible {
+    border-bottom-color: currentColor;
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-events,
+  .front-page .section--editorial .editorial-col--events > .editorial-events,
+  .home .section--editorial .editorial-col--events > .editorial-empty,
+  .front-page .section--editorial .editorial-col--events > .editorial-empty {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .home .section--editorial .editorial-col--events > .editorial-events,
+  .front-page .section--editorial .editorial-col--events > .editorial-events {
+    gap: 12px;
+  }
+}
+
+/* ===== 19. REDUCED MOTION =====
+   The editorial layer only animates colour, shadow and a 2% image scale, but
+   a reader who asks for less motion gets none of it. */
+@media (prefers-reduced-motion: reduce) {
+  .featured-article-image img,
+  .archive-card,
+  .post-card,
+  .event-card,
+  .event-preview-arrow,
+  .event-preview-link,
+  .quick-access-card {
+    transition: none;
+  }
+
+  .featured-article:hover .featured-article-image img {
+    transform: none;
+  }
+
+  .event-preview-link:hover .event-preview-arrow {
+    transform: none;
+  }
+
+  .archive-card:hover,
+  .post-card:hover,
+  .event-card:hover {
+    transform: none;
+  }
+}
+
+/* ===== 20. PRINT =====
+   Articles print as an editorial page: no chrome, no colour fields. */
+@media print {
+  .site-footer,
+  .quick-access-section,
+  .share-buttons,
+  .related-posts,
+  .whatsapp-float,
+  .whatsapp-button {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .single-post-content {
+    max-width: none;
+  }
+
+  .entry-content a {
+    color: #000000;
+  }
+}
+
+
+
+
+

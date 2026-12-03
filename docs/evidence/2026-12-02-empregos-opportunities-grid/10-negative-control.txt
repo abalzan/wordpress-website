@@ -1,0 +1,50 @@
+ISOLATED_DB_PREFLIGHT=PASS database=conexao_stage05_test_5bd9ece5c032 host=db
+WPDB_IDENTITY=PASS login_user=conexao_test@172.18.0.3 matched_account=conexao_test@% selected_database=conexao_stage05_test_5bd9ece5c032
+
+== /empregos/ opportunities grid column contract ==
+
+=== The template keeps ONE grid inside the Jobs directory scope ===
+  PASS: the directory section still renders under its own .empregos-opportunities scope
+  PASS: the cards still render in the shared events-grid wrapper, scoped and paginated by infinite scroll
+  PASS: exactly one grid carries the Jobs directory scope class
+  PASS: the grid is nested INSIDE the scoped section, so the column rule cannot leak to another card group
+  PASS: the Jobs landing still renders the directory exactly once
+
+=== Desktop: three equal columns, scoped, no !important ===
+  PASS: main.css declares a column contract scoped to the Jobs directory
+  PASS: the wrapper is a CSS grid
+  FAIL: three equal columns with minmax(0, 1fr) tracks (a long name can never widen a column)
+  PASS: the gap scales with the viewport instead of a hard-coded width
+  PASS: cards still stretch to a common row height
+
+=== Tablet and mobile collapse at the documented thresholds ===
+  PASS: two columns at the documented 1199px tablet threshold
+  PASS: a single column at the documented 768px mobile threshold
+  PASS: exactly three scoped declarations exist (desktop + two breakpoints) — no other grid was re-scoped
+
+=== Layout only: the card design is untouched ===
+  PASS: the contract needs no !important
+  PASS: the grid rule declares no "background" — it is a layout correction, not a restyle
+  PASS: the grid rule declares no "color" — it is a layout correction, not a restyle
+  PASS: the grid rule declares no "border" — it is a layout correction, not a restyle
+  PASS: the grid rule declares no "radius" — it is a layout correction, not a restyle
+  PASS: the grid rule declares no "font" — it is a layout correction, not a restyle
+  PASS: the grid rule declares no "padding" — it is a layout correction, not a restyle
+  PASS: the grid rule declares no "shadow" — it is a layout correction, not a restyle
+  PASS: the grid rule declares no "width:" — it is a layout correction, not a restyle
+  PASS: the non-colour type label keeps its background
+  PASS: the non-colour type label keeps its text colour
+  PASS: the "Permanente" pill keeps its background
+  PASS: the "Permanente" pill keeps its text colour
+  PASS: the phone link keeps its 44px touch target
+  PASS: the detail block keeps its spacing
+  PASS: the card is still a flex column
+  PASS: the CTA is still anchored to the bottom of the card
+
+=== Scoped: the shared grids and the sibling band are unchanged ===
+  PASS: the historical shared .events-grid rule in main.css is untouched
+  PASS: editorial.css still owns the shared two-column archive grid (Cursos/Eventos/Blog/Guias/Lazer)
+  PASS: the "Onde procurar emprego" band on the same page is NOT inside the Jobs grid scope
+  PASS: the sibling band keeps its own grid classes
+
+empregos-opportunities-grid: 33 passed, 1 failed

@@ -66,6 +66,33 @@ function conexao_enqueue_scripts() {
 
 	wp_enqueue_style( 'conexao-dark-mode', CONEXAO_THEME_URI . '/assets/css/dark-mode.css', array( $dark_mode_dep ), conexao_asset_version( 'assets/css/dark-mode.css' ) );
 
+	/*
+	 * Visual generation layer — exactly one per route family.
+	 *
+	 * The homepage keeps the PREVIOUS (live) presentation: the pre-editorial
+	 * stack plus `home.css`, which restores the homepage rules the redesign
+	 * moved out of main.css (hero + Featured Apoiadores composition, the mobile
+	 * section hierarchy) and the presentation the shared footer needs on that
+	 * route. See the file header
+	 * in assets/css/home.css.
+	 *
+	 * Every other route loads the editorial layer — the current visual
+	 * generation — which depends on dark-mode.css and is the only place the
+	 * editorial palette, spacing and component treatments are declared. It
+	 * re-points the shared semantic tokens for BOTH themes through
+	 * `:root:not([data-theme="dark"])` and `:root[data-theme="dark"]`, which
+	 * are more specific than dark-mode.css's `[data-theme="dark"]` block, so
+	 * dark mode stays correct even though this file is later.
+	 *
+	 * The two layers are mutually exclusive by construction: enqueueing both
+	 * would let the editorial token re-point leak into the restored homepage.
+	 */
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'conexao-home', CONEXAO_THEME_URI . '/assets/css/home.css', array( 'conexao-dark-mode' ), conexao_asset_version( 'assets/css/home.css' ) );
+	} else {
+		wp_enqueue_style( 'conexao-editorial', CONEXAO_THEME_URI . '/assets/css/editorial.css', array( 'conexao-dark-mode' ), conexao_asset_version( 'assets/css/editorial.css' ) );
+	}
+
 	// Load main.js with defer to avoid render-blocking.
 	//
 	// Lazer location services (optional proximity ordering): the pure

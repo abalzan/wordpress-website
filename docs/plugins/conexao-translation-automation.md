@@ -317,12 +317,16 @@ path.
 | Suite | Proves |
 |---|---|
 | `test-automation-boundary.php` | Loading, activation safety, no cron/REST/provider, fail-closed paths, secret containment |
-| `test-automation-lock.php` | Acquisition, contention, ownership, stale reclaim, malformed handling, deterministic race simulation |
+| `test-automation-admin-trigger.php` | Protected admin entry point, isolated clean-lock precondition with failure-only diagnostics, and refusal by the live shared lock without changing its owner |
+| `test-automation-lock.php` | Clean acquisition, contention and ownership, stale reclaim, malformed handling, stale-cache invalidation, exact duplicate-INSERT result, database errors, deterministic race simulation |
 | `test-automation-apply-safety.php` | F7 gate, approval binding, snapshot sequencing, environment guard, the full chain |
 | `test-automation-promotion.php` | Engine digest, promotion classification, separation, no credentials |
 | `tests/scripts/verify-stage2-promotion.py` | Registry promotion, lifecycle invariants, dependency graph, deterministic artifacts, engine byte-identity |
 
 Run with `./scripts/run-tests.sh --only conexao-translation-automation`.
+Suites that acquire or clear this shared lock run serially against the test
+database. Tests report an existing lock rather than deleting it, so a lock
+owned by another live run is never treated as disposable test state.
 
 ## Stage 3: change detection, provider boundary, trigger, audit
 
@@ -542,4 +546,4 @@ the existing code, **unmodified**, operating on a smaller manifest.
 | `tests/scripts/verify-stage10-batch-boundary.py` | **20 injected-negative proofs, 0 missed** |
 | `tests/scripts/verify-stage8-control-plane.py` | 141 -> **149** |
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation (historical stage-report pointers replaced with the enforcing gates)_
+_Last verified: 2026-12-03 by the PR #16 lock-test isolation fix (shared-lock suite serialization, clean-state assertions and ownership regression coverage verified against the test harness)_

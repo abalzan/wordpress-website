@@ -1,0 +1,50 @@
+conexao test harness
+  repository:    /home/andrei/IdeaProjects/wordpress-website
+  php:           not queried (static script mode)
+  environment:   host (static/runtime checks; no Docker)
+  base url:      http://localhost:8080
+
+Script-contract suites (environment: static)
+[PASS] tests/scripts/verify-agent-governance.py
+[PASS] tests/scripts/verify-ci-summary-output.py
+         56 passed, 0 failed
+[PASS] tests/scripts/verify-ci-workflow-contract.py
+         5 passed, 0 failed
+[PASS] tests/scripts/verify-commemorative-runtime.py
+         154 passed, 0 failed
+[PASS] tests/scripts/verify-event-importer-bulk-selection.py
+         20 passed, 0 failed
+[PASS] tests/scripts/verify-eventbrite-token-retirement.py
+[PASS] tests/scripts/verify-i18n-freshness.py
+         3 passed, 0 failed
+[PASS] tests/scripts/verify-leisure-location-migration.py
+         58 passed, 0 failed
+[PASS] tests/scripts/verify-operator-log-isolation.py
+[PASS] tests/scripts/verify-script-conventions.py
+         812 passed, 0 failed
+[PASS] tests/scripts/verify-stage10-batch-boundary.py
+[PASS] tests/scripts/verify-stage17-retirement.py
+         110 passed, 0 failed
+[PASS] tests/scripts/verify-stage18-operator-runbook.py
+[PASS] tests/scripts/verify-stage3-automation.py
+         172 passed, 0 failed
+[PASS] tests/scripts/verify-stage4-provider.py
+         148 passed, 0 failed
+[PASS] tests/scripts/verify-stage6-transport-trigger.py
+         49 passed, 0 failed
+[PASS] tests/scripts/verify-stage7-commissioning.py
+         71 passed, 0 failed
+[PASS] tests/scripts/verify-stage8-control-plane.py
+         147 passed, 0 failed
+[PASS] tests/scripts/verify-stage8-release-consistency.py
+         52 passed, 0 failed
+[PASS] tests/scripts/verify-timing-instrumentation.py
+[PASS] tests/scripts/verify-version-bump-validation.py
+[PASS] tests/scripts/verify-write-endpoint-authorization.py
+         29 passed, 0 failed
+
+----------------------------------------
+In-process PHP suites: 0 total, 0 passed, 0 failed
+Script-contract suites: 22 total, 22 passed, 0 failed
+----------------------------------------
+ALL TESTS PASSED

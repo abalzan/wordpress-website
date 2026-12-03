@@ -22,7 +22,36 @@ test_section( 'Every registered package validates' );
 
 $packages = conexao_commemorative_packages();
 
-assert_equals( 6, count( $packages ), 'six packages validate' );
+assert_equals(
+	count( conexao_commemorative_package_definitions() ),
+	count( $packages ),
+	'every registered definition validates into the registry'
+);
+
+assert_equals( 7, count( $packages ), 'seven packages are registered' );
+
+/**
+ * The packages that ship a full placement map, four tokens, art and assets.
+ *
+ * This list is the contract, and it is deliberately explicit: registering an
+ * identity has never been a claim that it is implemented, so a new package must be
+ * added here or the count and status assertions below fail.
+ */
+$implemented_packages = array(
+	'halloween',
+	'christmas',
+	'new_year',
+	'st_patricks_day',
+	'valentines_day',
+	'easter',
+	'mothers_day',
+);
+
+assert_equals(
+	count( $packages ),
+	count( $implemented_packages ),
+	'every registered package is implemented (no registered identity is left rendering nothing)'
+);
 
 foreach ( $packages as $slug => $package ) {
 	assert_equals( $slug, $package['slug'], $slug . ': the slug round-trips' );
@@ -34,9 +63,10 @@ foreach ( $packages as $slug => $package ) {
 
 test_section( 'Implemented packages carry the full §7.12 brief' );
 
-foreach ( array( 'halloween', 'christmas', 'new_year' ) as $slug ) {
+foreach ( $implemented_packages as $slug ) {
 	$package = $packages[ $slug ];
 
+	assert_equals( 'implemented', $package['status'], $slug . ': the package declares itself implemented' );
 	assert_equals( 4, count( $package['tokens'] ), $slug . ': the four public tokens are present' );
 
 	foreach ( array( 'primary', 'secondary', 'accent', 'surface' ) as $token ) {
@@ -59,7 +89,7 @@ foreach ( array( 'halloween', 'christmas', 'new_year' ) as $slug ) {
 
 test_section( 'Registry tokens agree with the package stylesheet' );
 
-foreach ( array( 'halloween', 'christmas', 'new_year' ) as $slug ) {
+foreach ( $implemented_packages as $slug ) {
 	$package = $packages[ $slug ];
 	$css     = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/' . $slug . '.css' );
 
@@ -74,14 +104,43 @@ foreach ( array( 'halloween', 'christmas', 'new_year' ) as $slug ) {
 	}
 }
 
-test_section( 'Two packages are distinguishable at a glance' );
+test_section( 'Every package is distinguishable at a glance' );
 
+// The original pair-wise comparison, kept for the historical regression it encodes.
 assert_true( $packages['halloween']['motif'] !== $packages['christmas']['motif'], 'the signature motifs differ' );
 assert_true( $packages['halloween']['tokens']['primary'] !== $packages['christmas']['tokens']['primary'], 'the primary colours differ' );
 assert_true( $packages['halloween']['tokens']['secondary'] !== $packages['christmas']['tokens']['secondary'], 'the secondary colours differ' );
 assert_true( $packages['halloween']['tokens']['accent'] !== $packages['christmas']['tokens']['accent'], 'the accent colours differ' );
 assert_true( $packages['halloween']['energy'] !== $packages['christmas']['energy'], 'the energy levels differ' );
 assert_true( $packages['halloween']['motion'] !== $packages['christmas']['motion'], 'the motion languages differ' );
+
+/*
+ * The general invariant the brief states: "Christmas should not look like Halloween",
+ * "St Patrick's Day should not look like New Year", "Brazilian Valentine's Day should
+ * not simply be a translated version of international Valentine's Day". Colour and
+ * motif are the two things a visitor perceives first, so both must be unique across
+ * the WHOLE set — not merely between one hand-picked pair.
+ *
+ * `new_year` shipped with four tokens byte-identical to `christmas` until this
+ * assertion existed; that is the defect it prevents from returning.
+ */
+$motifs   = array();
+$primaries = array();
+$surfaces = array();
+
+foreach ( $implemented_packages as $slug ) {
+	$motif   = (string) $packages[ $slug ]['motif'];
+	$primary = (string) $packages[ $slug ]['tokens']['primary'];
+	$surface = (string) $packages[ $slug ]['tokens']['surface'];
+
+	assert_true( ! isset( $motifs[ $motif ] ), $slug . ': the motif "' . $motif . '" is not shared with ' . ( $motifs[ $motif ] ?? 'another package' ) );
+	assert_true( ! isset( $primaries[ $primary ] ), $slug . ': the primary colour ' . $primary . ' is unique (also used by ' . ( $primaries[ $primary ] ?? 'no one' ) . ')' );
+	assert_true( ! isset( $surfaces[ $surface ] ), $slug . ': the surface colour ' . $surface . ' is unique (also used by ' . ( $surfaces[ $surface ] ?? 'no one' ) . ')' );
+
+	$motifs[ $motif ]     = $slug;
+	$primaries[ $primary ] = $slug;
+	$surfaces[ $surface ]  = $slug;
+}
 
 test_section( 'The energy table matches r10 §7.7 exactly' );
 
@@ -224,5 +283,192 @@ assert_equals(
 );
 assert_equals( array(), $validated['placements']['homepage_hero']['scripts'], 'a missing script is dropped' );
 
+test_section( 'A flow band must stay positioned so the hero cannot paint over it' );
+
+/*
+ * The framework lifts `homepage_hero` with `position: absolute; z-index: 20`.
+ * A package that puts its band IN THE FLOW overrides that positioning — and must
+ * override it to `relative`, never `static`: `z-index` does not apply to a static
+ * box, so a static band is painted UNDER the homepage hero's own
+ * `position: absolute; z-index: 0` photograph. The band stayed in the DOM,
+ * invisible on screen, and the signed administrator preview looked broken (banner,
+ * no experience). The defect shipped in all five flow-band packages.
+ *
+ * `christmas` is deliberately absent: its homepage hero renders nothing inline (a
+ * CLOSED <dialog> plus a fallback card that every wired state hides), so it needs
+ * no stacking of its own.
+ */
+$flow_band_packages = array( 'new_year', 'st_patricks_day', 'valentines_day', 'easter', 'mothers_day' );
+
+foreach ( $flow_band_packages as $slug ) {
+	$css    = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/' . $slug . '.css' );
+	$needle = 'body.ce-active.ce-package-' . $slug . '.ce-placement-homepage-hero .ce-placement--homepage_hero {';
+	$start  = strpos( $css, $needle );
+
+	assert_true( false !== $start, $slug . ': the package declares its own homepage-band override' );
+
+	$block = false !== $start ? substr( $css, (int) $start, 240 ) : '';
+
+	assert_contains( 'position: relative;', $block, $slug . ': the flow band keeps the framework stacking (relative, not static)' );
+	assert_not_contains( 'position: static;', $block, $slug . ': a static band would ignore z-index and hide behind the hero photograph' );
+}
+
+test_section( 'The New Year welcome dialog ships the whole state machine' );
+
+$ce_ny_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/new_year.css' );
+
+assert_true( '' !== $ce_ny_css, 'the New Year stylesheet exists' );
+
+foreach ( array( 'pending', 'open', 'dismissed', 'preview' ) as $state ) {
+	assert_contains(
+		':root[data-ce-welcome-state="' . $state . '"] .ce-new-year-welcome__fallback',
+		$ce_ny_css,
+		'the fallback card is hidden in the "' . $state . '" state'
+	);
+}
+
+assert_contains(
+	':root[data-ce-welcome-state="pending"] .ce-new-year-welcome__dialog',
+	$ce_ny_css,
+	'the parse-time guard can hide the dialog before first paint'
+);
+assert_contains(
+	'.ce-new-year-welcome__dialog:not([open]):not(.is-welcome-open)',
+	$ce_ny_css,
+	'a closed dialog is never painted (fail-closed backstop)'
+);
+assert_contains(
+	'.ce-new-year-welcome__dialog.is-welcome-open::backdrop',
+	$ce_ny_css,
+	'the modal owns a real backdrop, so it is a modal and not an inline card'
+);
+assert_contains(
+	'--ce-new-year-welcome-obstruction-top',
+	$ce_ny_css,
+	'the card is pinned below the admin bar / preview notice / sticky header'
+);
+assert_contains(
+	'.ce-new-year-welcome__close[hidden]',
+	$ce_ny_css,
+	'the close control is only reachable while the card is open'
+);
+
+/*
+ * The landing composition reuses the `.ce-new-year-hero*` element classes, so its
+ * dark declarations MUST be scoped to `.ce-landing`. Unscoped, they restyled the
+ * welcome card with the landing treatment and left its heading near-white on a
+ * light card.
+ */
+assert_contains( '.ce-landing .ce-new-year-hero__title', $ce_ny_css, 'the landing title style is scoped to the landing page' );
+assert_contains( '.ce-landing .ce-new-year-hero__body', $ce_ny_css, 'the landing body style is scoped to the landing page' );
+assert_equals( 1, substr_count( $ce_ny_css, "\n.ce-new-year-hero__title {" ), 'exactly one unscoped band rule styles the shared title class' );
+
+$ce_ny_hero = (string) file_get_contents( dirname( __DIR__ ) . '/template-parts/commemorative/new_year/hero.php' );
+
+assert_contains( 'data-ce-welcome-dialog', $ce_ny_hero, 'the welcome markup carries the dialog hook the controller looks for' );
+assert_contains( 'data-ce-welcome-close', $ce_ny_hero, 'the welcome markup carries the close hook' );
+assert_equals( 0, preg_match( '/<dialog[^>]*\sopen[\s=>]/i', $ce_ny_hero ), 'the dialog ships CLOSED (never a server-rendered open attribute)' );
+
+test_section( 'The seasonal packages present their hero as the SHARED welcome dialog' );
+
+/*
+ * `valentines_day`, `st_patricks_day`, `easter` and `mothers_day` used to render a
+ * plain band in the normal flow, so the signed administrator preview showed a large
+ * card under the homepage hero instead of a popup — the reported defect. They now
+ * declare `options.welcome` on the `homepage_hero` placement, which makes the SHARED
+ * shell render the same single content template inside a CLOSED <dialog> and lets the
+ * SHARED controller promote it with `showModal()`.
+ *
+ * The contract is asserted here from its source of truth: the registry, the shell, the
+ * shared stylesheet and the package scripts. The rendered markup is asserted in
+ * `test-commemorative-admin-preview.php` and the interaction at runtime in
+ * `tests/node/homepage-welcome.test.js`.
+ */
+$ce_welcome_packages = array(
+	'valentines_day'  => 'ce-heart-hero',
+	'st_patricks_day' => 'ce-shamrock-hero',
+	'easter'          => 'ce-easter-hero',
+	'mothers_day'     => 'ce-cradle-hero',
+);
+
+$ce_shell = (string) file_get_contents( dirname( __DIR__ ) . '/template-parts/commemorative/homepage-hero.php' );
+
+assert_contains( 'options\'][\'welcome\']', $ce_shell, 'the shared shell reads the per-placement welcome declaration' );
+assert_contains( 'data-ce-welcome-dialog', $ce_shell, 'the shell owns the dialog hook the controller looks for' );
+assert_contains( 'data-ce-welcome-close', $ce_shell, 'the shell owns the close hook' );
+assert_contains( 'data-ce-welcome-fallback', $ce_shell, 'the shell owns the fallback card' );
+assert_contains( 'data-ce-welcome-preview', $ce_shell, 'the shell marks the signed preview' );
+assert_contains( 'data-ce-welcome-state', $ce_shell, 'the shell ships the parse-time capability guard' );
+assert_equals( 0, preg_match( '/<dialog[^>]*\sopen[\s=>]/i', $ce_shell ), 'the shared dialog ships CLOSED (never a server-rendered open attribute)' );
+assert_equals( 1, (int) preg_match_all( '/<dialog\s/', $ce_shell ), 'exactly ONE dialog per placement: no second copy of the celebration' );
+assert_equals( 2, substr_count( $ce_shell, 'get_template_part( $ce_content' ), 'the content template has one call site per branch — band and dialog — never two inside one' );
+
+$ce_shared_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/commemorative.css' );
+
+foreach ( array( 'pending', 'open', 'dismissed', 'preview' ) as $ce_state ) {
+	assert_contains(
+		':root[data-ce-welcome-state="' . $ce_state . '"] .ce-welcome__fallback',
+		$ce_shared_css,
+		'the shared fallback card is hidden in the "' . $ce_state . '" state'
+	);
+}
+
+assert_contains( ':root[data-ce-welcome-state="pending"] .ce-welcome__dialog', $ce_shared_css, 'the guard can hide the dialog before first paint' );
+assert_contains( '.ce-welcome__dialog:not([open]):not(.is-welcome-open)', $ce_shared_css, 'a closed dialog is never painted (fail-closed backstop)' );
+assert_contains( '.ce-welcome__dialog.is-welcome-open::backdrop', $ce_shared_css, 'the card owns a real backdrop, so it is a modal and not an inline card' );
+assert_contains( '.ce-welcome__dialog[data-ce-welcome-preview].is-welcome-open::backdrop', $ce_shared_css, 'the signed preview keeps its notice readable through a lighter tint' );
+assert_contains( '--ce-welcome-obstruction-top', $ce_shared_css, 'the card is pinned below the admin bar / preview notice / sticky header' );
+assert_contains( '.ce-welcome__close[hidden]', $ce_shared_css, 'the close control is reachable only while the card is open' );
+assert_contains( 'min-width: 44px', $ce_shared_css, 'the close control meets the 44 px touch target' );
+assert_contains( 'html.ce-welcome-locked', $ce_shared_css, 'the page behind the modal cannot scroll' );
+assert_contains( 'prefers-reduced-motion: reduce', $ce_shared_css, 'the shared chrome ships a reduced-motion path' );
+
+foreach ( $ce_welcome_packages as $ce_slug => $ce_marker ) {
+	$ce_package = conexao_commemorative_package( $ce_slug );
+
+	assert_true( null !== $ce_package, $ce_slug . ': the package is registered' );
+
+	$ce_welcome = isset( $ce_package['placements']['homepage_hero']['options']['welcome'] )
+		? $ce_package['placements']['homepage_hero']['options']['welcome']
+		: null;
+
+	assert_true( is_array( $ce_welcome ), $ce_slug . ': the homepage hero opts into the shared welcome dialog' );
+	assert_equals( $ce_marker . '-title', isset( $ce_welcome['labelledby'] ) ? $ce_welcome['labelledby'] : '', $ce_slug . ': the dialog is named by its own heading' );
+	assert_equals( $ce_marker . '-copy', isset( $ce_welcome['describedby'] ) ? $ce_welcome['describedby'] : '', $ce_slug . ': the dialog is described by its own paragraph' );
+
+	$ce_hero = (string) file_get_contents( dirname( __DIR__ ) . '/template-parts/commemorative/' . $ce_slug . '/hero.php' );
+
+	assert_contains( 'id="' . $ce_marker . '-title"', $ce_hero, $ce_slug . ': the labelledby target exists in its content template' );
+	assert_contains( 'id="' . $ce_marker . '-copy"', $ce_hero, $ce_slug . ': the describedby target exists in its content template' );
+	assert_contains( 'class="' . $ce_marker . ' ce-hero"', $ce_hero, $ce_slug . ': the celebration keeps its own hero component' );
+
+	$ce_package_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/' . $ce_slug . '.css' );
+
+	assert_contains( '--ce-welcome-radius', $ce_package_css, $ce_slug . ': the card keeps the celebration corner radius' );
+	assert_contains( '--ce-welcome-backdrop', $ce_package_css, $ce_slug . ': the veil belongs to the celebration' );
+	assert_contains( '--ce-welcome-surface', $ce_package_css, $ce_slug . ': the fallback card keeps the celebration surface' );
+	assert_not_contains( '.ce-welcome__dialog', $ce_package_css, $ce_slug . ': the modal chrome is not re-implemented per package' );
+
+	$ce_script = (string) file_get_contents( dirname( __DIR__ ) . '/assets/js/presentations/' . $ce_slug . '/' . $ce_slug . '.js' );
+
+	assert_contains( 'bootWelcomeDialogs', $ce_script, $ce_slug . ': the package claims the SHARED welcome controller' );
+	assert_not_contains( 'showModal', $ce_script, $ce_slug . ': the package ships no second modal implementation' );
+}
+
+/*
+ * The two packages that already owned their welcome (christmas, new_year) must stay
+ * out of this component: they keep their own controller, their own selectors and
+ * their own stylesheet, and no change here may claim their roots.
+ */
+foreach ( array( 'christmas', 'new_year' ) as $ce_own_controller ) {
+	$ce_package = conexao_commemorative_package( $ce_own_controller );
+
+	assert_true(
+		! isset( $ce_package['placements']['homepage_hero']['options']['welcome'] ),
+		$ce_own_controller . ': keeps its own welcome implementation (no shared-component opt-in)'
+	);
+}
+
 test_finish( 'commemorative-packages' );
+
 

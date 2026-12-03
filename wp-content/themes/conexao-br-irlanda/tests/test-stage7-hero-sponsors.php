@@ -29,6 +29,52 @@ $passed = 0;
 $failed = 0;
 $fixture_ids = array();
 
+$front_page_source = file_get_contents( get_template_directory() . '/front-page.php' );
+assert_true( is_string( $front_page_source ), 'homepage template is readable for placement assertions' );
+if ( is_string( $front_page_source ) ) {
+	$hero_position              = strpos( $front_page_source, '<section class="hero-section"' );
+	$hero_end_position          = false === $hero_position ? false : strpos( $front_page_source, '</section>', $hero_position );
+	// The background element is decorative and therefore carries
+	// aria-hidden="true", so the probe matches the opening tag up to the class
+	// attribute and deliberately does NOT pin the rest of the attribute list.
+	$hero_background_position   = strpos( $front_page_source, '<div class="hero-background"' );
+	$hero_background_end        = false === $hero_background_position ? false : strpos( $front_page_source, '</div>', $hero_background_position );
+	$hero_content_position      = strpos( $front_page_source, 'hero-content--with-sponsors' );
+	$hero_sponsors_position     = strpos( $front_page_source, '<div class="hero-sponsors">' );
+	$quick_access_position      = strpos( $front_page_source, '<section class="quick-access-section"' );
+	$carousel_part_position     = strpos( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" );
+
+	assert_true(
+		is_int( $hero_position ) && is_int( $hero_end_position ) &&
+		is_int( $hero_background_position ) && is_int( $hero_background_end ) &&
+		is_int( $hero_content_position ) && is_int( $hero_sponsors_position ) &&
+		is_int( $carousel_part_position ) && is_int( $quick_access_position ) &&
+		$hero_position < $hero_background_position && $hero_background_end < $hero_content_position &&
+		$hero_content_position < $hero_sponsors_position && $hero_sponsors_position < $carousel_part_position &&
+		$carousel_part_position < $hero_end_position && $hero_end_position < $quick_access_position,
+		'the single featured carousel is inside hero content, outside the background, and before Quick Access'
+	);
+	assert_true(
+		1 === substr_count( $front_page_source, "get_template_part( 'template-parts/featured-sponsors' );" ),
+		'homepage renders the featured carousel template part exactly once'
+	);
+	assert_true(
+		1 === substr_count( $front_page_source, '<div class="hero-sponsors">' ) &&
+		false === strpos( $front_page_source, 'featured-sponsors-section' ) &&
+		false !== strpos( $front_page_source, 'hero-content--with-sponsors' ) &&
+		false !== strpos( $front_page_source, 'if ( $hero_has_sponsors ) :' ),
+		'homepage renders one hero sponsor panel, only when a supporter is featured, and no standalone featured band'
+	);
+	// Restored homepage: the supporter carousel lives ONLY in the hero. The
+	// editorial redesign's separate sponsor band was removed with the
+	// restoration, and the title the panel carries ("Apoiadores em destaque")
+	// is owned by template-parts/featured-sponsors.php, not by the page.
+	assert_true(
+		false === strpos( $front_page_source, 'section--sponsors' ),
+		'the homepage keeps Apoiadores in the hero only (no second sponsor band)'
+	);
+}
+
 function s7_set_language( $slug ) {
 	if ( ! function_exists( 'PLL' ) || ! PLL() || ! isset( PLL()->model ) ) {
 		return false;

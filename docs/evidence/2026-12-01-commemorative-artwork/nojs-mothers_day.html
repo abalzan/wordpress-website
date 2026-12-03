@@ -1,0 +1,1532 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>mothers_day no-JS harness</title><style>body{margin:0}/**
+ * Commemorative presentation framework — shared CSS.
+ *
+ * Loaded ONLY when at least one commemorative placement renders on the request
+ * (r10 §7.9). It contains the reusable capabilities every placement shares — the
+ * placement wrapper, the hero shell, the decorative ambient layer, the focus ring
+ * and the reduced-motion rules — and no package artwork or palette.
+ *
+ * Package files (`presentations/<package>.css`) supply colour and art; they are
+ * declared as dependencies of this handle, so the framework always comes first.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Placement wrapper ===== */
+.ce-placement {
+  position: relative;
+  /* A placement never intercepts interaction outside its own controls. */
+  pointer-events: none;
+}
+
+.ce-placement a,
+.ce-placement button,
+.ce-placement .ce-hero {
+  pointer-events: auto;
+}
+
+/* Homepage hero: the host is an absolute overlay aligned to the hero's bottom.
+   Halloween's own card positions itself against this box (inset: 0), exactly as
+   the previous markup did; a package that renders an inline band (Christmas)
+   becomes a static flex child pinned to the bottom edge. A package whose band
+   needs room adds `padding-bottom` to `.hero-section` through the generic
+   `body.ce-placement-homepage_hero.ce-package-<slug>` classes, so the space is
+   reserved server-side and nothing shifts after load. */
+.ce-placement--homepage_hero {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ce-hero-shell {
+  position: static;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Site-wide ambient: a fixed, inert, viewport-filling decorative layer. It can
+   never move content, change scroll position or capture pointer events. */
+.ce-placement--site_wide_ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Every decoration created by the shared scheduler uses this class. */
+.ce-ambient-decoration {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  max-width: min(36vw, 180px);
+  max-height: 42vh;
+  will-change: transform, opacity;
+}
+
+/* Never let a decoration sit under the mobile chrome (header, bottom bar) or
+   over a form/CTA: the package script also bounds its coordinates, and this is
+   the CSS backstop. */
+.ce-placement--site_wide_ambient .ce-ambient-decoration {
+  z-index: 0;
+}
+
+/* ===== 2. Focus ring (shared) ===== */
+.ce-placement :focus-visible {
+  outline: 3px solid var(--ce-primary, currentColor);
+  outline-offset: 2px;
+}
+
+/* ===== 3. Reduced motion =====
+   Under `prefers-reduced-motion: reduce` no package may start the spontaneous
+   scheduler (r10 §7.7 addendum 3) and every decorative animation is suppressed.
+   The scheduler enforces this in JavaScript as well; this rule is the CSS
+   backstop, so a decoration injected by a stale tab can never animate. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-ambient-decoration {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ce-placement--homepage_hero *,
+  .ce-placement--homepage_hero *::before,
+  .ce-placement--homepage_hero *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ===== 4. Dedicated landing page (shared component) ===== */
+.ce-landing {
+  padding-block: clamp(18px, 3vw, 34px);
+}
+
+.ce-landing__hero {
+  padding-bottom: clamp(12px, 2vw, 20px);
+}
+
+.ce-landing__kicker {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ce-landing__title {
+  margin: 0 0 10px;
+  line-height: 1.15;
+}
+
+.ce-landing__intro {
+  max-width: 68ch;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.ce-module {
+  margin: clamp(22px, 3vw, 36px) 0;
+}
+
+.ce-module__title {
+  margin: 0 0 6px;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.ce-module__intro {
+  margin: 0 0 14px;
+  max-width: 68ch;
+}
+
+.ce-module__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ce-card {
+  height: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--ce-primary, currentColor) 22%, transparent);
+  background: var(--ce-surface, transparent);
+  /* The card is a themed surface, so its text uses the theme's primary text
+     token (WCAG AA on the light surface). `--color-text-secondary` measured
+     2.55:1 on this surface in the Stage 6 browser review, which is why the card
+     does not inherit the body's secondary colour. */
+  color: var(--color-text, #1f2d24);
+}
+
+:root[data-theme="dark"] .ce-card {
+  color: var(--color-text, #e8edf2);
+}
+
+.ce-card__type {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ce-card__meta {
+  margin-left: 8px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.8;
+}
+
+.ce-card__title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.ce-card__summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+
+/**
+ * Easter experience package — package-scoped presentation CSS.
+ *
+ * PÁSCOA, TEMPO DE RECOMEÇAR
+ *
+ * The identity is a painted egg with a single sprig growing out of it: renewal, not
+ * confectionery. The hero's art column is the supplied 16:9 artwork of the same idea
+ * — one decorated egg opening into a sprout, with an Irish round tower and a Rio de
+ * Janeiro mountain across the bay — placed as a sibling of the copy, never behind it.
+ * The drawn egg survives as the kicker mark, so the identity is still drawn by the
+ * package and still costs no request of its own.
+ * The surface is warm linen, the pastels are mint, blush and butter,
+ * and the ink is a deep sage so every sentence stays readable. Easter is spring in
+ * Ireland and autumn in Brazil, and the palette is a light-over-warm wash rather than
+ * a "spring green" statement, because it has to sit on the same site during a
+ * Brazilian autumn without lying about the season.
+ *
+ * The registry's four public tokens (`--ce-primary`, `--ce-secondary`,
+ * `--ce-accent`, `--ce-surface`) are emitted inline by the dispatcher. The mirrors
+ * below are the ambient-layer fallback; everything else is a PRIVATE art token with
+ * a `--ce-ea-` prefix, so a future registry change cannot silently collide with it.
+ * `test-commemorative-packages.php` asserts the four mirrors stay in sync.
+ *
+ * Enqueued ONLY when an Easter placement renders.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Tokens ===== */
+.ce-package--easter,
+.ce-placement--site_wide_ambient.ce-package--easter {
+  --ce-primary: #3f5a3f;
+  --ce-secondary: #a3677d;
+  --ce-accent: #c9a24d;
+  --ce-surface: #f7f4ec;
+
+  /* Private art direction. */
+  --ce-ea-shell: #fdfbf5;
+  --ce-ea-mint: #cfe3d4;
+  --ce-ea-blush: #f0d3da;
+  --ce-ea-butter: #f5e7c2;
+  --ce-ea-ink: #3f5a3f;
+  --ce-ea-body: #43543f;
+  /* `--ce-secondary` (#a3677d) measures only ~4.3:1 on the linen surface, so it is
+     reserved for artwork and hairlines. The kicker text uses this darker tone (~6:1). */
+  --ce-ea-kicker: #8c4f66;
+  --ce-ea-hairline: rgba(63, 90, 63, 0.18);
+  --ce-ea-motion: 1000ms cubic-bezier(0.25, 0.8, 0.3, 1);
+  --ce-ea-radius: 20px;
+}
+
+:root[data-theme="dark"] .ce-package--easter,
+:root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--easter {
+  --ce-surface: #161d17;
+  --ce-ea-ink: #e7ecdf;
+  --ce-ea-body: #d3dbc9;
+  --ce-ea-kicker: #e6a8bd;
+  --ce-ea-hairline: rgba(201, 162, 77, 0.32);
+}
+
+/* ===== 2. Homepage hero band =====
+   The shared framework pins `.ce-placement--homepage_hero` over the site hero. An
+   inline band must instead take its own room in the flow, so it is made static for
+   this package only — exactly as `new_year` does. Nothing moves after load: the band
+   is server-rendered at its final size. */
+body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homepage_hero {
+  position: static;
+  display: block;
+}
+
+.ce-easter-hero {
+  display: grid;
+  /* The supplied 16:9 artwork is the art column. It is proportional rather than a
+     fixed thumbnail so the scene stays legible at desktop, and it is capped at
+     420 px so the image is never rendered wider than its 832 px master. */
+  grid-template-columns: minmax(0, clamp(220px, 34%, 420px)) minmax(0, 1fr);
+  gap: clamp(14px, 2.2vw, 26px);
+  align-items: center;
+  width: min(1120px, calc(100% - 32px));
+  margin: clamp(10px, 1.4vw, 16px) auto clamp(14px, 2vw, 22px);
+  padding: clamp(14px, 2vw, 22px) clamp(16px, 2.4vw, 26px);
+  border: 1px solid var(--ce-ea-hairline);
+  border-radius: var(--ce-ea-radius);
+  background:
+    radial-gradient(120% 150% at 6% 0%, rgba(207, 227, 212, 0.55), transparent 58%),
+    radial-gradient(110% 140% at 100% 100%, rgba(240, 211, 218, 0.5), transparent 62%),
+    linear-gradient(180deg, #fffdf8 0%, var(--ce-surface) 100%);
+  color: var(--ce-ea-ink);
+  box-shadow: 0 16px 38px rgba(63, 90, 63, 0.1);
+}
+
+.ce-easter-hero__art {
+  margin: 0;
+  line-height: 0;
+  min-width: 0;
+}
+
+/* The artwork: one frame, no cropping — the egg and the sprig are the signature
+   motif and are never cut by `object-fit`. Intrinsic width/height on the element
+   reserves the 16:9 box, so the band does not shift while the file arrives. */
+.ce-easter-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 14px;
+  background: var(--ce-ea-shell);
+}
+
+/* The drawn egg is no longer the artwork: it is the package's small decorative
+   mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-easter-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
+}
+
+.ce-easter-hero__kicker {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ce-ea-kicker);
+}
+
+.ce-easter-hero__title {
+  margin: 0 0 6px;
+  font-size: clamp(1.2rem, 2.1vw, 1.62rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--ce-primary);
+}
+
+.ce-easter-hero__copy {
+  margin: 0 0 12px;
+  max-width: 62ch;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ce-ea-body);
+}
+
+.ce-easter-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label would push past a 320 px
+   column. Here the label wraps instead of overflowing. */
+.ce-easter-hero__actions .ce-easter-hero__cta {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* A single, one-shot unfurl of the sprig on first view. The leaves settle last, so
+   the growth reads bottom-up. It never loops and never repeats on scroll. */
+@keyframes ce-easter-sprig-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ce-easter-leaf-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+    transform-origin: 50% 100%;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: 50% 100%;
+  }
+}
+
+.ce-easter-motif__sprig {
+  animation: ce-easter-sprig-in var(--ce-ea-motion) both;
+}
+
+.ce-easter-motif__leaf {
+  animation: ce-easter-leaf-in 700ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+
+.ce-easter-motif__leaf--right {
+  animation-delay: 180ms;
+}
+
+/* ===== 3. Dark mode =====
+   The gradient stops are literal colours: the dispatcher emits the registry's light
+   `--ce-surface` inline on the placement wrapper, so a stylesheet declaration cannot
+   win there and the card would fade from dark to cream under light dark-mode copy. */
+:root[data-theme="dark"] .ce-easter-hero {
+  background:
+    radial-gradient(120% 150% at 6% 0%, rgba(207, 227, 212, 0.14), transparent 58%),
+    radial-gradient(110% 140% at 100% 100%, rgba(163, 103, 125, 0.16), transparent 62%),
+    linear-gradient(180deg, #1b241c 0%, #161d17 100%);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .ce-easter-hero__title {
+  color: var(--ce-ea-ink);
+}
+
+:root[data-theme="dark"] .ce-easter-hero__kicker {
+  color: var(--ce-accent);
+}
+
+/* ===== 3b. Focus ring =====
+   The shared framework draws `outline: 3px solid var(--ce-primary)`, but
+   `--ce-primary` is emitted INLINE by the dispatcher, so no stylesheet can darken or
+   lighten it per theme mode — and sage-on-near-black is not a focus ring. This package
+   therefore supplies its own ring colour per mode: ~6:1 in light, ~8.8:1 in dark. */
+.ce-package--easter {
+  --ce-ea-focus: #8c4f66;
+}
+
+:root[data-theme="dark"] .ce-package--easter {
+  --ce-ea-focus: #e6a8bd;
+}
+
+.ce-package--easter :focus-visible {
+  outline-color: var(--ce-ea-focus);
+}
+
+/* ===== 4. Ambient decoration =====
+   The shared scheduler owns the timing; this is only presentation. One small egg near
+   an edge, rising gently and fading out before the scheduler removes it. */
+.ce-placement--site_wide_ambient.ce-package--easter .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-easter-rise 2s ease-out forwards;
+}
+
+.ce-placement--site_wide_ambient.ce-package--easter .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-easter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1);
+  }
+}
+
+/* ===== 5. Reduced motion =====
+   No unfurl and no rise: the artwork is simply present. The shared framework already
+   refuses to schedule a decoration at all under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-easter-motif__sprig,
+  .ce-easter-motif__leaf {
+    animation: none !important;
+    opacity: 1;
+    transform: none !important;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--easter .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
+  }
+}
+
+/* ===== 6. Small screens =====
+   One column: the artwork keeps the full band width (still far inside its 832 px
+   master) and the copy follows it. Nothing shifts, because the image carries its
+   intrinsic width/height. */
+@media (max-width: 640px) {
+  .ce-easter-hero {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .ce-easter-hero__art {
+    display: block;
+  }
+
+  .ce-easter-hero__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .ce-easter-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
+  }
+}
+
+/**
+ * St Patrick's Day experience package — package-scoped presentation CSS.
+ *
+ * SÃO PATRÍCIO, A IRLANDA E NÓS
+ *
+ * The identity is ONE SHAMROCK on a deep pine panel, with a single antique-gold rule
+ * and a fine gold vein. The hero's art column is the supplied 16:9 artwork — one
+ * fresh clover on a mossy ledge above the Liffey, with Ha'penny Bridge behind it —
+ * placed beside the copy, never behind it; the drawn shamrock survives as the small
+ * kicker mark, so the package still draws its own motif. It is composed like a
+ * cultural poster — square corners, a
+ * hairline frame, generous negative space — because the brief forbids the clichés:
+ * no leprechaun, no pot of gold, no cartoon rainbow, and no flat "green background"
+ * that could belong to any product launch in March.
+ *
+ * Contrast: cream text on pine measures about 11:1, and the gold kicker about 5:1, so
+ * the band is legible in bright daylight and on an OLED phone at night. Deep pine is
+ * ALSO the palette's `primary` token, which keeps the registry and this file honest.
+ *
+ * The four public tokens are emitted inline by the dispatcher; the mirrors below are
+ * the ambient-layer fallback. Everything else is a PRIVATE `--ce-sp-` art token.
+ *
+ * Enqueued ONLY when a St Patrick's Day placement renders.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Tokens ===== */
+.ce-package--st_patricks_day,
+.ce-placement--site_wide_ambient.ce-package--st_patricks_day {
+  --ce-primary: #123e2c;
+  --ce-secondary: #2f6b4f;
+  --ce-accent: #c8a24a;
+  --ce-surface: #f6f4ea;
+
+  /* Private art direction. */
+  --ce-sp-clover: #2f9e63;
+  --ce-sp-clover-deep: #1d7548;
+  --ce-sp-stem: #14563a;
+  --ce-sp-gold: #c8a24a;
+  --ce-sp-panel: #123e2c;
+  --ce-sp-panel-deep: #0d2f21;
+  --ce-sp-on-panel: #f6f4ea;
+  --ce-sp-on-panel-soft: #d8e2d5;
+  --ce-sp-frame: rgba(200, 162, 74, 0.42);
+  --ce-sp-motion: 900ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ce-sp-radius: 8px;
+}
+
+:root[data-theme="dark"] .ce-package--st_patricks_day,
+:root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--st_patricks_day {
+  --ce-surface: #0f1613;
+  --ce-sp-panel: #0f3423;
+  --ce-sp-panel-deep: #0a2418;
+  --ce-sp-on-panel: #f2f4ec;
+  --ce-sp-on-panel-soft: #c6d4c6;
+  --ce-sp-frame: rgba(200, 162, 74, 0.5);
+}
+
+/* ===== 2. Homepage hero band =====
+   Static in the flow, never an overlay: the shared framework's absolute positioning
+   is replaced for this package only, exactly as `new_year` does. */
+body.ce-active.ce-package-st_patricks_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
+  position: static;
+  display: block;
+}
+
+.ce-shamrock-hero {
+  display: grid;
+  /* The supplied 16:9 artwork is the art column: one clover above the Liffey, with
+     Ha'penny Bridge behind it. Proportional, capped at 420 px so the image is never
+     rendered wider than its 832 px master. */
+  grid-template-columns: minmax(0, clamp(220px, 34%, 420px)) minmax(0, 1fr);
+  gap: clamp(14px, 2.2vw, 26px);
+  align-items: center;
+  width: min(1120px, calc(100% - 32px));
+  margin: clamp(10px, 1.4vw, 16px) auto clamp(14px, 2vw, 22px);
+  padding: clamp(16px, 2.2vw, 26px) clamp(18px, 2.6vw, 30px);
+  border: 1px solid var(--ce-sp-frame);
+  border-left: 4px solid var(--ce-accent);
+  border-radius: var(--ce-sp-radius);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(47, 158, 99, 0.24), transparent 56%),
+    linear-gradient(160deg, var(--ce-sp-panel) 0%, var(--ce-sp-panel-deep) 100%);
+  color: var(--ce-sp-on-panel);
+  box-shadow: 0 18px 42px rgba(13, 47, 33, 0.28);
+}
+
+.ce-shamrock-hero__art {
+  margin: 0;
+  line-height: 0;
+  min-width: 0;
+}
+
+/* One frame, no cropping: the clover is the signature motif and is never cut. The
+   hairline keeps a bright photograph from floating on the deep pine panel. */
+.ce-shamrock-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--ce-sp-frame);
+  background: var(--ce-sp-panel-deep);
+}
+
+/* The drawn shamrock is no longer the artwork: it is the package's small decorative
+   mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-shamrock-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
+}
+
+.ce-shamrock-hero__kicker {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ce-accent);
+}
+
+.ce-shamrock-hero__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.24rem, 2.2vw, 1.7rem);
+  line-height: 1.16;
+  letter-spacing: -0.005em;
+  color: var(--ce-sp-on-panel);
+}
+
+.ce-shamrock-hero__copy {
+  margin: 0 0 14px;
+  max-width: 62ch;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ce-sp-on-panel-soft);
+}
+
+.ce-shamrock-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label would push past a 320 px
+   column. Here the label wraps instead of overflowing. */
+.ce-shamrock-hero__actions .ce-shamrock-hero__cta {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* The CTA sits on a dark panel: keep it legible against the pine rather than relying
+   on the site's default primary button, which assumes a light background. */
+.ce-shamrock-hero .ce-shamrock-hero__cta {
+  background: var(--ce-sp-on-panel);
+  color: var(--ce-sp-panel-deep);
+  border-color: var(--ce-sp-on-panel);
+}
+
+.ce-shamrock-hero .ce-shamrock-hero__cta:hover,
+.ce-shamrock-hero .ce-shamrock-hero__cta:focus-visible {
+  background: var(--ce-accent);
+  border-color: var(--ce-accent);
+  color: var(--ce-sp-panel-deep);
+}
+
+/* ===== 3. Motion: the shamrock settles once =====
+   Opacity-only stair on each lobe, plus one gentle scale on the group. Transform is
+   never animated on a lobe, because each lobe already carries its own rotate() and
+   overriding it would tear the plant apart. */
+@keyframes ce-shamrock-settle {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ce-shamrock-assemble {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.ce-shamrock-motif__lobes {
+  animation: ce-shamrock-assemble var(--ce-sp-motion) both;
+  transform-origin: 120px 152px;
+}
+
+.ce-shamrock-motif__lobe {
+  animation: ce-shamrock-settle 600ms ease-out both;
+}
+
+.ce-shamrock-motif__lobe--up {
+  animation-delay: 60ms;
+}
+
+.ce-shamrock-motif__lobe--right {
+  animation-delay: 150ms;
+}
+
+.ce-shamrock-motif__lobe--left {
+  animation-delay: 240ms;
+}
+
+/* ===== 3b. Focus ring =====
+   The panel is deep pine in BOTH themes, so the ring must be light in both. The shared
+   framework's `--ce-primary` ring would be pine-on-pine here; gold measures ~5:1 on the
+   panel and is the package's own accent. */
+.ce-package--st_patricks_day {
+  --ce-sp-focus: #e2c479;
+}
+
+.ce-package--st_patricks_day :focus-visible {
+  outline-color: var(--ce-sp-focus);
+}
+
+/* ===== 4. Ambient decoration =====
+   One small clover near an edge, rising and fading. The shared scheduler owns the
+   interval, the cap, the visibility pause and the removal. */
+.ce-placement--site_wide_ambient.ce-package--st_patricks_day .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-shamrock-drift 2.4s ease-out forwards;
+}
+
+.ce-placement--site_wide_ambient.ce-package--st_patricks_day .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-shamrock-drift {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) rotate(-6deg) scale(0.9);
+  }
+  22% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) rotate(6deg) scale(1);
+  }
+}
+
+/* ===== 5. Reduced motion =====
+   The plant is simply present, upright and still. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-shamrock-motif__lobes,
+  .ce-shamrock-motif__lobe {
+    animation: none !important;
+    opacity: 1;
+    transform: none !important;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--st_patricks_day .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
+    transform: none !important;
+  }
+}
+
+/* ===== 6. Small screens =====
+   320 px is the supported floor: the panel keeps a 16 px gutter, the artwork takes
+   the full width and the shamrock shrinks to a badge beside the kicker. */
+@media (max-width: 640px) {
+  .ce-shamrock-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .ce-shamrock-hero__art {
+    display: block;
+  }
+
+  .ce-shamrock-hero__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .ce-shamrock-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
+  }
+}
+
+/**
+ * Valentine's Day experience package — package-scoped presentation CSS.
+ *
+ * ONE VISUAL IDENTITY, TWO OCCASIONS
+ *
+ * The same sheet dresses international Valentine's Day (7–14 February) and Dia dos
+ * Namorados (12 June). It is composed like a magazine page rather than a card: no
+ * rounded candy panel, no gloss, no pink wash over the whole band. Instead the band
+ * is transparent, held together by a hairline rule above and below, with the copy on
+ * one side and the supplied 16:9 artwork — one red ribbon heart on a stone ledge,
+ * with Ha'penny Bridge and a Rio mountain across the water — on the other, as
+ * siblings and never layered. The drawn heart and thread survive as the small kicker
+ * mark. That restraint is what lets one
+ * identity carry two very different registers — an Irish February and a Brazilian
+ * June — without pretending they are the same event.
+ *
+ * Accessibility note: `--ce-secondary` (#b76b81) does not reach 4.5:1 on this warm
+ * cream surface, so it is used for hairlines and artwork only. The kicker text uses
+ * the darker private `--ce-vd-kicker`, which measures about 6:1.
+ *
+ * The four public tokens are emitted inline by the dispatcher; the mirrors below are
+ * the ambient-layer fallback. Everything else is a PRIVATE `--ce-vd-` art token.
+ *
+ * Enqueued ONLY when a Valentine's Day / Dia dos Namorados placement renders.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Tokens ===== */
+.ce-package--valentines_day,
+.ce-placement--site_wide_ambient.ce-package--valentines_day {
+  --ce-primary: #6b1f2e;
+  --ce-secondary: #b76b81;
+  --ce-accent: #d9a08d;
+  --ce-surface: #fdf5f2;
+
+  /* Private art direction. */
+  --ce-vd-line: #6b1f2e;
+  --ce-vd-thread: #b76b81;
+  --ce-vd-wash: #f7e6e2;
+  --ce-vd-ink: #6b1f2e;
+  --ce-vd-body: #5c3b43;
+  --ce-vd-kicker: #8f4a5c;
+  --ce-vd-rule: rgba(107, 31, 46, 0.22);
+  --ce-vd-motion: 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="dark"] .ce-package--valentines_day,
+:root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--valentines_day {
+  --ce-surface: #1a1113;
+  /* The band's surface flips to `--ce-surface` in dark mode, and `--ce-primary` is a
+     deep wine that measures ~1.5:1 on it. The title therefore uses this ink token,
+     which flips to a light rose instead of leaving dark-on-dark copy. */
+  --ce-vd-ink: #f3e3e7;
+  --ce-vd-body: #e2cdd2;
+  --ce-vd-kicker: #e8a9b8;
+  --ce-vd-rule: rgba(217, 160, 141, 0.3);
+  --ce-vd-wash: #3a2228;
+}
+
+/* ===== 2. Homepage hero band =====
+   Static in the flow. The wrapper carries the warm surface and the two hairlines; the
+   inner grid carries the composition. */
+body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
+  position: static;
+  display: block;
+}
+
+.ce-heart-hero {
+  display: grid;
+  /* Copy first, then the supplied 16:9 artwork. Proportional and capped at 420 px so
+     the scene is legible and the image is never rendered wider than its 832 px
+     master. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(220px, 34%, 420px));
+  gap: clamp(16px, 2.6vw, 32px);
+  align-items: center;
+  width: min(1000px, calc(100% - 32px));
+  margin: clamp(12px, 1.8vw, 20px) auto clamp(14px, 2vw, 22px);
+  padding: clamp(18px, 2.6vw, 30px) clamp(8px, 1.4vw, 16px);
+  border-top: 1px solid var(--ce-vd-rule);
+  border-bottom: 1px solid var(--ce-vd-rule);
+  background: var(--ce-surface);
+  color: var(--ce-primary);
+}
+
+.ce-heart-hero__art {
+  order: 2;
+  margin: 0;
+  line-height: 0;
+  min-width: 0;
+}
+
+/* One frame, no cropping: the ribbon heart is the signature motif and is never cut
+   by `object-fit`. Intrinsic width/height reserves the 16:9 box, so no layout shift. */
+.ce-heart-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 10px;
+  background: var(--ce-vd-wash);
+}
+
+/* The drawn heart and thread are no longer the artwork: they are the package's small
+   decorative mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-heart-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
+}
+
+.ce-heart-hero__body {
+  order: 1;
+}
+
+.ce-heart-hero__kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ce-vd-kicker);
+}
+
+.ce-heart-hero__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--ce-vd-ink);
+}
+
+.ce-heart-hero__copy {
+  margin: 0 0 16px;
+  max-width: 66ch;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ce-vd-body);
+}
+
+.ce-heart-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label would push past a 320 px
+   column. Here the label wraps instead of overflowing. */
+.ce-heart-hero__actions .ce-heart-hero__cta {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ===== 3. Motion: the line draws itself once =====
+   `pathLength="1"` in the motif normalises the outline, so a single dash offset can
+   draw it without measuring anything in JavaScript and without a layout read. */
+@keyframes ce-heart-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ce-heart-motif__line {
+  stroke-dasharray: 1;
+  animation: ce-heart-draw var(--ce-vd-motion) both;
+}
+
+@keyframes ce-heart-thread-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ce-heart-motif__thread {
+  animation: ce-heart-thread-in 500ms ease-out 620ms both;
+}
+
+/* ===== 4. Theme consistency at the occasion level =====
+   Both occasions share this sheet. The only thing the host template marks is which
+   occasion is being shown, and this package uses it for a single, tiny difference —
+   the kicker rule — so a Brazilian June still feels like June and an Irish February
+   still feels like February without either one borrowing the other's imagery. */
+.ce-heart-hero[data-ce-occasion="dia_dos_namorados"] .ce-heart-hero__kicker::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: var(--ce-secondary);
+}
+
+.ce-heart-hero[data-ce-occasion="valentines_day"] .ce-heart-hero__kicker::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: var(--ce-secondary);
+}
+
+/* ===== 5. Ambient decoration =====
+   A single small heart near an edge. The shared scheduler owns the interval, the
+   per-session cap and the removal; this sheet only fades it in and out. */
+.ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-heart-float 2.2s ease-in-out forwards;
+}
+
+.ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-heart-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1);
+  }
+}
+
+/* ===== 5a. Dark-mode band surface =====
+   The band takes `--ce-surface`, but the dispatcher emits the registry's light value
+   inline on the placement wrapper, so the stylesheet's dark token can never win there
+   and the band stayed cream while the copy flipped to its dark-mode colours. The dark
+   surface is therefore a literal colour, exactly as the Easter band does. */
+:root[data-theme="dark"] .ce-heart-hero {
+  background: #1a1113;
+}
+
+/* ===== 5b. Focus ring =====
+   `--ce-primary` is emitted inline by the dispatcher, so no stylesheet can adjust it per
+   theme mode. This package supplies its own ring colour: ~6:1 in light, high in dark. */
+.ce-package--valentines_day {
+  --ce-vd-focus: #8f4a5c;
+}
+
+:root[data-theme="dark"] .ce-package--valentines_day {
+  --ce-vd-focus: #e8a9b8;
+}
+
+.ce-package--valentines_day :focus-visible {
+  outline-color: var(--ce-vd-focus);
+}
+
+/* ===== 6. Reduced motion =====
+   The heart is drawn and finished, the thread is present, nothing floats. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-heart-motif__line,
+  .ce-heart-motif__thread {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
+    transform: none !important;
+  }
+}
+
+/* ===== 7. Small screens =====
+   Art above copy, one column, and the hairline rules keep the composition intact at
+   320 px. The artwork keeps the full band width — still inside its 832 px master. */
+@media (max-width: 720px) {
+  .ce-heart-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+
+  .ce-heart-hero__art {
+    order: 1;
+    display: block;
+  }
+
+  .ce-heart-hero__body {
+    order: 2;
+  }
+
+  .ce-heart-hero__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .ce-heart-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
+  }
+
+  .ce-heart-hero__copy {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ce-heart-hero__actions {
+    justify-content: center;
+  }
+}
+
+/**
+ * Mother's Day experience package — package-scoped presentation CSS.
+ *
+ * ONE IDENTITY, TWO SUNDAYS
+ *
+ * The same sheet dresses Mothering Sunday in Ireland (fourth Sunday of Lent) and Dia
+ * das Mães in Brazil (second Sunday of May). The composition is deliberately quiet:
+ * warm linen, one clay hairline, a soft 28 px card, generous letter-spacing and a lot
+ * of air. The copy sits on one side and the supplied 16:9 artwork — one golden
+ * heart-shaped frame of pink and ivory flowers, with an Irish round tower and a Rio
+ * mountain across the bay — on the other, never layered over it; the drawn cradle
+ * thread survives as the small kicker mark. It stays free of pink-ribbon aesthetics,
+ * of the "perfect mother" pastel wash and of gift-shop cliché, because this band has
+ * to sit calmly on a page that someone grieving may also be reading.
+ *
+ * Accessibility note: `--ce-secondary` (#9c6a4e) reaches only about 4.3:1 on this
+ * linen surface, so it is used for hairlines and artwork only. All text uses the
+ * primary or the darker private `--ce-md-kicker` (about 5.7:1).
+ *
+ * The four public tokens are emitted inline by the dispatcher; the mirrors below are
+ * the ambient-layer fallback. Everything else is a PRIVATE `--ce-md-` art token.
+ *
+ * Enqueued ONLY when a Mothering Sunday / Dia das Mães placement renders.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Tokens ===== */
+.ce-package--mothers_day,
+.ce-placement--site_wide_ambient.ce-package--mothers_day {
+  --ce-primary: #1f3d43;
+  --ce-secondary: #9c6a4e;
+  --ce-accent: #c98b3f;
+  --ce-surface: #fbf6ee;
+
+  /* Private art direction. */
+  --ce-md-thread: #9c6a4e;
+  --ce-md-thread-soft: #b98a6b;
+  --ce-md-stem: #2f5a56;
+  --ce-md-leaf: #2f5a56;
+  --ce-md-leaf-2: #4b7d74;
+  --ce-md-seed: #c98b3f;
+  --ce-md-ink: #1f3d43;
+  --ce-md-body: #4b4740;
+  --ce-md-kicker: #855739;
+  --ce-md-hairline: rgba(156, 106, 78, 0.28);
+  --ce-md-motion: 1100ms cubic-bezier(0.3, 0.05, 0.25, 1);
+  --ce-md-radius: 28px;
+}
+
+:root[data-theme="dark"] .ce-package--mothers_day,
+:root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--mothers_day {
+  --ce-surface: #171a1a;
+  /* The card surface and the title both flip: `--ce-md-ink` was previously
+     `--ce-primary` (deep pine-teal), which is unreadable on the dark surface. */
+  --ce-md-ink: #e7ecea;
+  --ce-md-body: #d6d0c4;
+  --ce-md-kicker: #d8a878;
+  --ce-md-hairline: rgba(201, 139, 63, 0.34);
+  --ce-md-thread: #c08a68;
+}
+
+/* ===== 2. Homepage hero band =====
+   Static in the flow. Art on the RIGHT, copy on the left: a deliberate mirror of the
+   Easter band so the two spring-adjacent campaigns never read as the same design. */
+body.ce-active.ce-package-mothers_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
+  position: static;
+  display: block;
+}
+
+.ce-cradle-hero {
+  display: grid;
+  /* Copy first, then the supplied 16:9 artwork. Proportional and capped at 420 px so
+     the image is never rendered wider than its 832 px master. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(220px, 34%, 420px));
+  gap: clamp(16px, 2.6vw, 34px);
+  align-items: center;
+  width: min(1080px, calc(100% - 32px));
+  margin: clamp(12px, 1.8vw, 20px) auto clamp(14px, 2vw, 22px);
+  padding: clamp(18px, 2.8vw, 32px) clamp(18px, 2.8vw, 34px);
+  border: 1px solid var(--ce-md-hairline);
+  border-radius: var(--ce-md-radius);
+  background:
+    radial-gradient(130% 150% at 100% 0%, rgba(201, 139, 63, 0.12), transparent 58%),
+    linear-gradient(180deg, #fffcf6 0%, var(--ce-surface) 100%);
+  color: var(--ce-primary);
+  box-shadow: 0 14px 34px rgba(31, 61, 67, 0.09);
+}
+
+.ce-cradle-hero__art {
+  order: 2;
+  margin: 0;
+  line-height: 0;
+  min-width: 0;
+}
+
+/* ===== 2b. Dark-mode card =====
+   The card used to keep its hardcoded ivory gradient while the text tokens flipped
+   to their dark-mode values — light copy on a white card. The dark surface is a
+   LITERAL colour on purpose: the dispatcher emits the registry's `--ce-surface`
+   inline on the placement wrapper, so a stylesheet declaration can never win there
+   (the Easter band's dark gradient exists for the same reason). */
+:root[data-theme="dark"] .ce-cradle-hero {
+  background:
+    radial-gradient(130% 150% at 100% 0%, rgba(201, 139, 63, 0.16), transparent 58%),
+    linear-gradient(180deg, #202625 0%, #171a1a 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+
+/* One frame, no cropping: the golden heart and its flowers are the signature motif
+   and are never cut by `object-fit`. Intrinsic width/height reserves the 16:9 box. */
+.ce-cradle-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 18px;
+  background: var(--ce-surface);
+}
+
+/* The drawn cradle thread is no longer the artwork: it is the package's small
+   decorative mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-cradle-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
+}
+
+.ce-cradle-hero__body {
+  order: 1;
+}
+
+.ce-cradle-hero__kicker {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ce-md-kicker);
+}
+
+.ce-cradle-hero__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.26rem, 2.3vw, 1.72rem);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--ce-md-ink);
+}
+
+.ce-cradle-hero__copy {
+  margin: 0 0 16px;
+  max-width: 66ch;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--ce-md-body);
+}
+
+.ce-cradle-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label ("Ver ideias para o
+   Mothering Sunday") can push past a 320 px column. Here the label wraps instead of
+   overflowing; nothing else about the button changes. */
+.ce-cradle-hero__actions .ce-cradle-hero__cta {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ===== 3. Motion: the one line draws itself once =====
+   `pathLength="1"` normalises the outer cradle, so a dash offset draws it with no
+   measurement and no layout read. The stem and leaves follow, so the line appears to
+   grow out of the cradle. It never loops. */
+@keyframes ce-cradle-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ce-cradle-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ce-cradle-motif__thread {
+  stroke-dasharray: 1;
+  animation: ce-cradle-draw var(--ce-md-motion) both;
+}
+
+.ce-cradle-motif__leaf {
+  animation: ce-cradle-fade-in 500ms ease-out 720ms both;
+}
+
+/* ===== 4. Occasion difference =====
+   Both Sundays share this sheet. The host template marks which occasion is shown and
+   the package uses it for one restrained difference — a shorter rule for the Irish
+   Lenten date, a longer one for the Brazilian May date — so neither date silently
+   borrows the other's identity. */
+.ce-cradle-hero[data-ce-occasion="mothering_sunday"] .ce-cradle-hero__kicker::after,
+.ce-cradle-hero[data-ce-occasion="dia_das_maes"] .ce-cradle-hero__kicker::after {
+  content: "";
+  display: inline-block;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: var(--ce-accent);
+}
+
+.ce-cradle-hero[data-ce-occasion="mothering_sunday"] .ce-cradle-hero__kicker::after {
+  width: 16px;
+}
+
+.ce-cradle-hero[data-ce-occasion="dia_das_maes"] .ce-cradle-hero__kicker::after {
+  width: 30px;
+}
+
+/* ===== 5. Ambient decoration =====
+   One small sprig near an edge — the most discreet ambient layer in the set, because
+   this occasion can land on someone who is grieving. The shared scheduler owns the
+   interval, the cap and the removal. */
+.ce-placement--site_wide_ambient.ce-package--mothers_day .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-cradle-breathe 2.6s ease-out forwards;
+}
+
+.ce-placement--site_wide_ambient.ce-package--mothers_day .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-cradle-breathe {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  28% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(1);
+  }
+}
+
+/* ===== 5b. Focus ring =====
+   `--ce-primary` is emitted inline by the dispatcher, so no stylesheet can adjust it per
+   theme mode — and pine-teal on near-black is not a focus ring. This package supplies its
+   own ring colour: ~5.7:1 in light, high in dark. */
+.ce-package--mothers_day {
+  --ce-md-focus: #855739;
+}
+
+:root[data-theme="dark"] .ce-package--mothers_day {
+  --ce-md-focus: #d8a878;
+}
+
+.ce-package--mothers_day :focus-visible {
+  outline-color: var(--ce-md-focus);
+}
+
+/* ===== 6. Reduced motion =====
+   The line is drawn and still, the leaves are present, nothing breathes. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-cradle-motif__thread,
+  .ce-cradle-motif__leaf {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--mothers_day .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
+    transform: none !important;
+  }
+}
+
+/* ===== 7. Small screens =====
+   Art above copy, softened corners, 16 px gutter at 320 px, and the artwork at the
+   full band width — still inside its 832 px master. */
+@media (max-width: 720px) {
+  .ce-cradle-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .ce-cradle-hero__art {
+    order: 1;
+    display: block;
+  }
+
+  .ce-cradle-hero__body {
+    order: 2;
+  }
+
+  .ce-cradle-hero__image {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+
+  .ce-cradle-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
+  }
+}
+</style></head><body class="ce-active ce-package-mothers_day ce-placement-homepage-hero"><div class="ce-placement ce-placement--homepage_hero ce-package ce-package--mothers_day" data-ce-package="mothers_day" data-ce-placement="homepage_hero" style="--ce-primary:#1f3d43;--ce-secondary:#9c6a4e;--ce-accent:#c98b3f;--ce-surface:#fbf6ee;" data-ce-motif="cradle_thread">
+		<noscript>
+		<style>
+			.ce-placement--homepage_hero [data-ce-reveal] { display: grid !important; }
+			.ce-placement--homepage_hero [data-ce-dismiss] { display: none !important; }
+		</style>
+	</noscript>
+	<div class="ce-hero-shell">
+		<div class="ce-cradle-hero ce-hero" data-ce-occasion="mothering_sunday">
+	<figure class="ce-cradle-hero__art">
+		<img
+			class="ce-cradle-hero__image"
+			src="http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-832.webp"
+			srcset="http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp 640w, http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-832.webp 832w"
+			sizes="(max-width: 720px) calc(100vw - 64px), 420px"
+			width="832"
+			height="467"
+			alt="Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do Rio de Janeiro do outro lado da baía ao pôr do sol."
+			loading="lazy"
+			decoding="async"
+			draggable="false"
+		>
+	</figure>
+	<div class="ce-cradle-hero__body">
+		<p class="ce-cradle-hero__kicker">
+			<svg
+	class="ce-cradle-motif ce-cradle-hero__mark"
+	viewBox="0 0 240 260"
+	aria-hidden="true"
+	focusable="false"
+	preserveAspectRatio="xMidYMid meet"
+>
+		<path
+		class="ce-cradle-motif__thread"
+		d="M48 144C48 200 192 200 192 144"
+		fill="none"
+		stroke="var(--ce-md-thread, #9c6a4e)"
+		stroke-width="3.4"
+		stroke-linecap="round"
+		pathLength="1"
+	/>
+
+		<path
+		d="M76 150C76 186 164 186 164 150"
+		fill="none"
+		stroke="var(--ce-md-thread-soft, #b98a6b)"
+		stroke-width="2.4"
+		stroke-linecap="round"
+		opacity="0.7"
+	/>
+
+		<path
+		d="M120 156C120 132 120 110 120 84"
+		fill="none"
+		stroke="var(--ce-md-stem, #2f5a56)"
+		stroke-width="3.4"
+		stroke-linecap="round"
+	/>
+
+	<path
+		class="ce-cradle-motif__leaf"
+		d="M120 100c-15-2-26-12-29-27 15-1 26 9 29 24Z"
+		fill="var(--ce-md-leaf, #2f5a56)"
+	/>
+	<path
+		class="ce-cradle-motif__leaf"
+		d="M120 80c15-3 26-14 28-29-15 1-26 11-28 26Z"
+		fill="var(--ce-md-leaf-2, #4b7d74)"
+	/>
+
+		<circle cx="104" cy="166" r="4.4" fill="var(--ce-md-seed, #c98b3f)" />
+	<circle cx="136" cy="166" r="4.4" fill="var(--ce-md-seed, #c98b3f)" opacity="0.75" />
+</svg>
+			<span class="ce-cradle-hero__kicker-text">Mothering Sunday · quarto domingo da Quaresma</span>
+		</p>
+		<h2 class="ce-cradle-hero__title" id="ce-cradle-hero-title">Mothering Sunday na Irlanda</h2>
+		<p class="ce-cradle-hero__copy">Na Irlanda, o Mothering Sunday cai no quarto domingo da Quaresma, por isso a data muda todo ano. Nasceu como o dia de voltar à igreja onde você foi batizado; hoje é o dia de agradecer às mães e às figuras maternas da nossa vida.</p>
+		<div class="ce-cradle-hero__actions">
+			<a class="btn btn-primary ce-cradle-hero__cta" href="http://localhost:8080/eventos/">
+				Ver ideias para o Mothering Sunday			</a>
+		</div>
+	</div>
+</div>
+	</div>
+</div>
+</body></html>

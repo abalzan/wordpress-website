@@ -193,17 +193,37 @@ if ( $event_date ) {
 // runtime class (no logic duplicated in template). Routing one-time events
 // through the same evaluator also means a multi-day event is recognised on
 // every day it is running, not only on day 1.
-$is_today = false;
+// Today / tomorrow detection in the site's configured timezone
+// (Europe/Dublin for this Irish site, including DST). Never rely on the
+// visitor's browser timezone or the server's default timezone.
+$dublin_now    = current_datetime(); // DateTimeImmutable in wp_timezone() (= Europe/Dublin).
+$today_date    = $dublin_now->format( 'Y-m-d' );
+$tomorrow_date = $dublin_now->modify( '+1 day' )->format( 'Y-m-d' );
+
+$is_today    = false;
+$is_tomorrow = false;
+
 if ( $event_date && class_exists( 'Conexao_Event_Recurrence' ) ) {
-	$now = current_datetime();
-	if ( Conexao_Event_Recurrence::occurs_on_date( (int) $event_id, $now ) ) {
+	if ( Conexao_Event_Recurrence::occurs_on_date( (int) $event_id, $dublin_now ) ) {
 		$is_today = true;
+	}
+	if ( ! $is_today ) {
+		$tomorrow_dt = new DateTimeImmutable( $tomorrow_date, wp_timezone() );
+		if ( Conexao_Event_Recurrence::occurs_on_date( (int) $event_id, $tomorrow_dt ) ) {
+			$is_tomorrow = true;
+		}
 	}
 } elseif ( $event_date ) {
 	// Runtime inactive: preserve the legacy raw date comparison.
-	$today = current_time( 'Y-m-d' );
-	if ( $event_date === $today ) {
-		$is_today = true;
+	$event_date_str = (string) $event_date;
+	$event_end_date_str = (string) $event_end_date;
+
+	$is_today = ( $event_date_str === $today_date )
+		|| ( '' !== $event_end_date_str && $event_date_str <= $today_date && $today_date <= $event_end_date_str );
+
+	if ( ! $is_today ) {
+		$is_tomorrow = ( $event_date_str === $tomorrow_date )
+			|| ( '' !== $event_end_date_str && $event_date_str <= $tomorrow_date && $tomorrow_date <= $event_end_date_str );
 	}
 }
 ?>
@@ -274,8 +294,21 @@ $conexao_card_heading_tag = 'h' . $conexao_card_heading_level;
 			<img class="event-card-banner-img" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/events/event-placeholder.svg' ); ?>" alt="" loading="lazy">
 		<?php endif; ?>
 
-		<div class="event-card-date-badge<?php echo $is_today ? ' is-today' : ''; ?>" aria-hidden="true">
+		<?php
+		$date_label = '';
+		if ( $is_today ) {
+			/* translators: date badge label for events happening today. */
+			$date_label = __( 'HOJE', 'conexao-br-irlanda' );
+		} elseif ( $is_tomorrow ) {
+			/* translators: date badge label for events happening tomorrow. */
+			$date_label = __( 'AMANHÃ', 'conexao-br-irlanda' );
+		}
+		?>
+		<div class="event-card-date-badge<?php echo $is_today ? ' is-today' : ''; ?><?php echo $is_tomorrow ? ' is-tomorrow' : ''; ?>" aria-hidden="true">
 			<span class="event-card-date-day"><?php echo esc_html( $day ); ?></span>
+			<?php if ( $date_label ) : ?>
+				<span class="event-card-date-label"><?php echo esc_html( $date_label ); ?></span>
+			<?php endif; ?>
 			<span class="event-card-date-month"><?php echo esc_html( $month ); ?></span>
 		</div>
 	</a>

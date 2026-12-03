@@ -1,0 +1,14 @@
+# HTTP acceptance layer, 5 suites, on the synthetic site at the documented CI base URL.
+# Command: ./scripts/run-tests.sh --acceptance
+
+[PASS] tests/acceptance/verify-commemorative-http.py — 109 passed, 0 failed
+[PASS] tests/acceptance/verify-event-occurrence-http.py — 49 passed, 0 failed
+[PASS] tests/acceptance/verify-guides-en-http.py — 18 passed, 0 failed
+[PASS] tests/acceptance/verify-release-http.py — 44 passed, 0 failed
+[PASS] tests/acceptance/verify-routing-http.py — 120 passed, 0 failed
+
+----------------------------------------
+In-process PHP suites: 0 total, 0 passed, 0 failed
+HTTP acceptance suites: 5 total, 5 passed, 0 failed
+----------------------------------------
+ALL TESTS PASSED

@@ -1,0 +1,135 @@
+{
+  "baseUrl": "http://localhost:8080",
+  "checks": [
+    {
+      "check": "/empregos/: base render",
+      "pass": true,
+      "observed": {
+        "url": "/empregos/",
+        "cards": 24,
+        "firstCardId": "opp-agency-202",
+        "countText": "43 oportunidades encontradas",
+        "columns": 3,
+        "chips": 0,
+        "pageLinks": [
+          "http://localhost:8080/empregos/?pagina=2#empregos-opportunities-title",
+          "http://localhost:8080/empregos/?pagina=2#empregos-opportunities-title"
+        ]
+      }
+    },
+    {
+      "check": "/empregos/: tipo filter navigates to a working filtered grid",
+      "pass": true,
+      "observed": {
+        "url": "/empregos/?tipo=agency",
+        "cards": 24,
+        "firstCardId": "opp-agency-202",
+        "countText": "27 oportunidades encontradas",
+        "columns": 3,
+        "chips": 1,
+        "pageLinks": [
+          "http://localhost:8080/empregos/?tipo=agency&pagina=2#empregos-opportunities-title",
+          "http://localhost:8080/empregos/?tipo=agency&pagina=2#empregos-opportunities-title"
+        ]
+      }
+    },
+    {
+      "check": "/empregos/: active-filter chip removes the filter",
+      "pass": true,
+      "observed": {
+        "url": "/empregos/",
+        "cards": 24,
+        "firstCardId": "opp-agency-202",
+        "countText": "43 oportunidades encontradas",
+        "columns": 3,
+        "chips": 0,
+        "pageLinks": [
+          "http://localhost:8080/empregos/?pagina=2#empregos-opportunities-title",
+          "http://localhost:8080/empregos/?pagina=2#empregos-opportunities-title"
+        ]
+      }
+    },
+    {
+      "check": "/empregos/: page 2 returns different cards",
+      "pass": true,
+      "observed": {
+        "page1First": "opp-agency-202",
+        "page2First": "opp-agency-226",
+        "page2Cards": 19
+      }
+    },
+    {
+      "check": "/empregos/: filtered pagination keeps ?tipo= in the page-2 URL",
+      "pass": true,
+      "observed": {
+        "url": "/empregos/?tipo=agency&pagina=2",
+        "cards": 3
+      }
+    },
+    {
+      "check": "/en/empregos/: base render",
+      "pass": true,
+      "observed": {
+        "url": "/en/empregos/",
+        "cards": 24,
+        "firstCardId": "opp-agency-202",
+        "countText": "43 opportunities found",
+        "columns": 3,
+        "chips": 0,
+        "pageLinks": [
+          "http://localhost:8080/en/empregos/?pagina=2#empregos-opportunities-title",
+          "http://localhost:8080/en/empregos/?pagina=2#empregos-opportunities-title"
+        ]
+      }
+    },
+    {
+      "check": "/en/empregos/: tipo filter navigates to a working filtered grid",
+      "pass": true,
+      "observed": {
+        "url": "/en/empregos/?tipo=agency",
+        "cards": 24,
+        "firstCardId": "opp-agency-202",
+        "countText": "27 opportunities found",
+        "columns": 3,
+        "chips": 1,
+        "pageLinks": [
+          "http://localhost:8080/en/empregos/?tipo=agency&pagina=2#empregos-opportunities-title",
+          "http://localhost:8080/en/empregos/?tipo=agency&pagina=2#empregos-opportunities-title"
+        ]
+      }
+    },
+    {
+      "check": "/en/empregos/: active-filter chip removes the filter",
+      "pass": true,
+      "observed": {
+        "url": "/en/empregos/",
+        "cards": 24,
+        "firstCardId": "opp-agency-202",
+        "countText": "43 opportunities found",
+        "columns": 3,
+        "chips": 0,
+        "pageLinks": [
+          "http://localhost:8080/en/empregos/?pagina=2#empregos-opportunities-title",
+          "http://localhost:8080/en/empregos/?pagina=2#empregos-opportunities-title"
+        ]
+      }
+    },
+    {
+      "check": "/en/empregos/: page 2 returns different cards",
+      "pass": true,
+      "observed": {
+        "page1First": "opp-agency-202",
+        "page2First": "opp-agency-226",
+        "page2Cards": 19
+      }
+    },
+    {
+      "check": "/en/empregos/: filtered pagination keeps ?tipo= in the page-2 URL",
+      "pass": true,
+      "observed": {
+        "url": "/en/empregos/?tipo=agency&pagina=2",
+        "cards": 3
+      }
+    }
+  ]
+}

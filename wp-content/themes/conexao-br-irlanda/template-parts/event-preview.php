@@ -107,14 +107,14 @@ if ( $event_towns && ! is_wp_error( $event_towns ) && ! empty( $event_towns ) ) 
 						<line x1="8" y1="2" x2="8" y2="6"></line>
 						<line x1="3" y1="10" x2="21" y2="10"></line>
 					</svg>
-					<?php echo esc_html( date_i18n( 'd M Y', strtotime( $event_date ) ) ); ?>
+					<time datetime="<?php echo esc_attr( $event_date ); ?>"><?php echo esc_html( date_i18n( 'd M Y', strtotime( $event_date ) ) ); ?></time>
 					<?php if ( $event_time ) : ?>
-						<span class="event-preview-meta-sep">&middot;</span>
+						<span class="event-preview-meta-sep" aria-hidden="true">&middot;</span>
 						<span class="event-preview-time"><?php echo esc_html( $event_time ); ?></span>
 					<?php endif; ?>
 					<?php $preview_recurrence = conexao_event_recurrence_label( $event_id ); ?>
 					<?php if ( $preview_recurrence ) : ?>
-						<span class="event-preview-meta-sep">&middot;</span>
+						<span class="event-preview-meta-sep" aria-hidden="true">&middot;</span>
 						<span class="event-preview-recurrence"><?php echo esc_html( $preview_recurrence ); ?></span>
 					<?php endif; ?>
 				</p>

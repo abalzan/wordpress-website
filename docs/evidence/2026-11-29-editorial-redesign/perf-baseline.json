@@ -1,0 +1,3113 @@
+{
+  "kind": "frontend-performance-baseline",
+  "generated_at_utc": "2026-11-29T13:53:43Z",
+  "base_url": "http://localhost:8080",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "repeats": 3,
+  "viewport_set": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "routes": [
+    {
+      "id": "pt-home",
+      "language": "pt",
+      "kind": "home",
+      "path": "/"
+    },
+    {
+      "id": "en-home",
+      "language": "en",
+      "kind": "home",
+      "path": "/en/"
+    },
+    {
+      "id": "pt-guides",
+      "language": "pt",
+      "kind": "archive",
+      "path": "/guias/"
+    },
+    {
+      "id": "en-guides",
+      "language": "en",
+      "kind": "archive",
+      "path": "/en/guias/"
+    },
+    {
+      "id": "pt-jobs",
+      "language": "pt",
+      "kind": "archive",
+      "path": "/empregos/"
+    },
+    {
+      "id": "en-jobs",
+      "language": "en",
+      "kind": "archive",
+      "path": "/en/empregos/"
+    },
+    {
+      "id": "pt-events",
+      "language": "pt",
+      "kind": "archive",
+      "path": "/eventos/"
+    },
+    {
+      "id": "en-events",
+      "language": "en",
+      "kind": "archive",
+      "path": "/en/eventos/"
+    },
+    {
+      "id": "pt-leisure",
+      "language": "pt",
+      "kind": "archive",
+      "path": "/lazer/"
+    },
+    {
+      "id": "en-leisure",
+      "language": "en",
+      "kind": "archive",
+      "path": "/en/lazer/"
+    }
+  ],
+  "medians": [
+    {
+      "route": "pt-home",
+      "path": "/",
+      "language": "pt",
+      "kind": "home",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 3655.1,
+        "lcp_ms_median": 3820,
+        "lcp_ms_min": 3556,
+        "lcp_ms_max": 4020,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 152,
+        "requests_median": 13,
+        "transfer_bytes_median": 309531
+      }
+    },
+    {
+      "route": "pt-home",
+      "path": "/",
+      "language": "pt",
+      "kind": "home",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 3399.5,
+        "lcp_ms_median": 3528,
+        "lcp_ms_min": 3440,
+        "lcp_ms_max": 3932,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 40,
+        "requests_median": 12,
+        "transfer_bytes_median": 250071
+      }
+    },
+    {
+      "route": "en-home",
+      "path": "/en/",
+      "language": "en",
+      "kind": "home",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 1796,
+        "lcp_ms_median": 1964,
+        "lcp_ms_min": 1928,
+        "lcp_ms_max": 2300,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 160,
+        "requests_median": 13,
+        "transfer_bytes_median": 309480
+      }
+    },
+    {
+      "route": "en-home",
+      "path": "/en/",
+      "language": "en",
+      "kind": "home",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 1852.5,
+        "lcp_ms_median": 1996,
+        "lcp_ms_min": 1852,
+        "lcp_ms_max": 2040,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 112,
+        "requests_median": 12,
+        "transfer_bytes_median": 250020
+      }
+    },
+    {
+      "route": "pt-guides",
+      "path": "/guias/",
+      "language": "pt",
+      "kind": "archive",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 295.3,
+        "lcp_ms_median": 656,
+        "lcp_ms_min": 448,
+        "lcp_ms_max": 700,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 120,
+        "requests_median": 12,
+        "transfer_bytes_median": 163904
+      }
+    },
+    {
+      "route": "pt-guides",
+      "path": "/guias/",
+      "language": "pt",
+      "kind": "archive",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 351.8,
+        "lcp_ms_median": 632,
+        "lcp_ms_min": 336,
+        "lcp_ms_max": 676,
+        "cls_median": 0.1,
+        "inp_proxy_ms_median": 72,
+        "requests_median": 11,
+        "transfer_bytes_median": 144246
+      }
+    },
+    {
+      "route": "en-guides",
+      "path": "/en/guias/",
+      "language": "en",
+      "kind": "archive",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 380.5,
+        "lcp_ms_median": 752,
+        "lcp_ms_min": 684,
+        "lcp_ms_max": 800,
+        "cls_median": 0.1,
+        "inp_proxy_ms_median": 96,
+        "requests_median": 12,
+        "transfer_bytes_median": 164149
+      }
+    },
+    {
+      "route": "en-guides",
+      "path": "/en/guias/",
+      "language": "en",
+      "kind": "archive",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 199.6,
+        "lcp_ms_median": 544,
+        "lcp_ms_min": 260,
+        "lcp_ms_max": 768,
+        "cls_median": 0.1,
+        "inp_proxy_ms_median": 64,
+        "requests_median": 11,
+        "transfer_bytes_median": 144491
+      }
+    },
+    {
+      "route": "pt-jobs",
+      "path": "/empregos/",
+      "language": "pt",
+      "kind": "archive",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 299.8,
+        "lcp_ms_median": 684,
+        "lcp_ms_min": 436,
+        "lcp_ms_max": 776,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 152,
+        "requests_median": 11,
+        "transfer_bytes_median": 150170
+      }
+    },
+    {
+      "route": "pt-jobs",
+      "path": "/empregos/",
+      "language": "pt",
+      "kind": "archive",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 210.9,
+        "lcp_ms_median": 328,
+        "lcp_ms_min": 320,
+        "lcp_ms_max": 640,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 112,
+        "requests_median": 11,
+        "transfer_bytes_median": 150170
+      }
+    },
+    {
+      "route": "en-jobs",
+      "path": "/en/empregos/",
+      "language": "en",
+      "kind": "archive",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 305.1,
+        "lcp_ms_median": 664,
+        "lcp_ms_min": 376,
+        "lcp_ms_max": 720,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 160,
+        "requests_median": 11,
+        "transfer_bytes_median": 149845
+      }
+    },
+    {
+      "route": "en-jobs",
+      "path": "/en/empregos/",
+      "language": "en",
+      "kind": "archive",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 436.5,
+        "lcp_ms_median": 632,
+        "lcp_ms_min": 260,
+        "lcp_ms_max": 728,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 96,
+        "requests_median": 11,
+        "transfer_bytes_median": 149845
+      }
+    },
+    {
+      "route": "pt-events",
+      "path": "/eventos/",
+      "language": "pt",
+      "kind": "archive",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 2368,
+        "lcp_ms_median": 2904,
+        "lcp_ms_min": 2692,
+        "lcp_ms_max": 6724,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 152,
+        "requests_median": 20,
+        "transfer_bytes_median": 441730
+      }
+    },
+    {
+      "route": "pt-events",
+      "path": "/eventos/",
+      "language": "pt",
+      "kind": "archive",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 2343.2,
+        "lcp_ms_median": 2708,
+        "lcp_ms_min": 2568,
+        "lcp_ms_max": 2736,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 88,
+        "requests_median": 17,
+        "transfer_bytes_median": 349004
+      }
+    },
+    {
+      "route": "en-events",
+      "path": "/en/eventos/",
+      "language": "en",
+      "kind": "archive",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 6186.9,
+        "lcp_ms_median": 6452,
+        "lcp_ms_min": 6304,
+        "lcp_ms_max": 10732,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 136,
+        "requests_median": 20,
+        "transfer_bytes_median": 441080
+      }
+    },
+    {
+      "route": "en-events",
+      "path": "/en/eventos/",
+      "language": "en",
+      "kind": "archive",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 6577.5,
+        "lcp_ms_median": 7016,
+        "lcp_ms_min": 6692,
+        "lcp_ms_max": 7328,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 72,
+        "requests_median": 17,
+        "transfer_bytes_median": 348354
+      }
+    },
+    {
+      "route": "pt-leisure",
+      "path": "/lazer/",
+      "language": "pt",
+      "kind": "archive",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 421.6,
+        "lcp_ms_median": 660,
+        "lcp_ms_min": 320,
+        "lcp_ms_max": 724,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 104,
+        "requests_median": 14,
+        "transfer_bytes_median": 179945
+      }
+    },
+    {
+      "route": "pt-leisure",
+      "path": "/lazer/",
+      "language": "pt",
+      "kind": "archive",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 434,
+        "lcp_ms_median": 696,
+        "lcp_ms_min": 240,
+        "lcp_ms_max": 744,
+        "cls_median": 0.1,
+        "inp_proxy_ms_median": 72,
+        "requests_median": 13,
+        "transfer_bytes_median": 160287
+      }
+    },
+    {
+      "route": "en-leisure",
+      "path": "/en/lazer/",
+      "language": "en",
+      "kind": "archive",
+      "viewport": "desktop",
+      "viewport_px": "1440x1000",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 493.7,
+        "lcp_ms_median": 924,
+        "lcp_ms_min": 308,
+        "lcp_ms_max": 1040,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 168,
+        "requests_median": 14,
+        "transfer_bytes_median": 179085
+      }
+    },
+    {
+      "route": "en-leisure",
+      "path": "/en/lazer/",
+      "language": "en",
+      "kind": "archive",
+      "viewport": "mobile",
+      "viewport_px": "390x844",
+      "median": {
+        "samples": 3,
+        "ttfb_ms_median": 501,
+        "lcp_ms_median": 668,
+        "lcp_ms_min": 364,
+        "lcp_ms_max": 792,
+        "cls_median": 0.0,
+        "inp_proxy_ms_median": 72,
+        "requests_median": 13,
+        "transfer_bytes_median": 159427
+      }
+    }
+  ],
+  "samples": [
+    {
+      "route": "pt-home",
+      "path": "/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 3325.2,
+      "dom_content_loaded_ms": 3488.8,
+      "load_ms": 3499.5,
+      "lcp_ms": 3556,
+      "cls": 0.0046,
+      "inp_proxy_ms": 224,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 309531,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image-1600.webp",
+          "type": "link",
+          "bytes": 140182
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        }
+      ]
+    },
+    {
+      "route": "pt-home",
+      "path": "/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 3868.8,
+      "dom_content_loaded_ms": 3972,
+      "load_ms": 3977.8,
+      "lcp_ms": 4020,
+      "cls": 0.0046,
+      "inp_proxy_ms": 128,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 309531,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image-1600.webp",
+          "type": "link",
+          "bytes": 140182
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        }
+      ]
+    },
+    {
+      "route": "pt-home",
+      "path": "/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 3655.1,
+      "dom_content_loaded_ms": 3753.9,
+      "load_ms": 3772.2,
+      "lcp_ms": 3820,
+      "cls": 0.0046,
+      "inp_proxy_ms": 152,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 309531,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image-1600.webp",
+          "type": "link",
+          "bytes": 140182
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        }
+      ]
+    },
+    {
+      "route": "pt-home",
+      "path": "/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 3796.9,
+      "dom_content_loaded_ms": 3932,
+      "load_ms": 4031.4,
+      "lcp_ms": 3932,
+      "cls": 0.0025,
+      "inp_proxy_ms": 40,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 250071,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image_mobile.webp",
+          "type": "link",
+          "bytes": 100380
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-home",
+      "path": "/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 3399.5,
+      "dom_content_loaded_ms": 3493.7,
+      "load_ms": 3501.3,
+      "lcp_ms": 3528,
+      "cls": 0.0025,
+      "inp_proxy_ms": 120,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 250071,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image_mobile.webp",
+          "type": "link",
+          "bytes": 100380
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-home",
+      "path": "/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 3296.9,
+      "dom_content_loaded_ms": 3413.8,
+      "load_ms": 3433.9,
+      "lcp_ms": 3440,
+      "cls": 0.0025,
+      "inp_proxy_ms": 40,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 250071,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image_mobile.webp",
+          "type": "link",
+          "bytes": 100380
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-home",
+      "path": "/en/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 1796,
+      "dom_content_loaded_ms": 2316,
+      "load_ms": 2436.1,
+      "lcp_ms": 2300,
+      "cls": 0.0106,
+      "inp_proxy_ms": 192,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 309480,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image-1600.webp",
+          "type": "link",
+          "bytes": 140182
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        }
+      ]
+    },
+    {
+      "route": "en-home",
+      "path": "/en/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 1773,
+      "dom_content_loaded_ms": 1873.2,
+      "load_ms": 1885.1,
+      "lcp_ms": 1928,
+      "cls": 0.0106,
+      "inp_proxy_ms": 88,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 309480,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image-1600.webp",
+          "type": "link",
+          "bytes": 140182
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        }
+      ]
+    },
+    {
+      "route": "en-home",
+      "path": "/en/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 1802.1,
+      "dom_content_loaded_ms": 1899.7,
+      "load_ms": 1909.5,
+      "lcp_ms": 1964,
+      "cls": 0.0106,
+      "inp_proxy_ms": 160,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 309480,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image-1600.webp",
+          "type": "link",
+          "bytes": 140182
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        }
+      ]
+    },
+    {
+      "route": "en-home",
+      "path": "/en/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 1909,
+      "dom_content_loaded_ms": 2010.8,
+      "load_ms": 2027.3,
+      "lcp_ms": 2040,
+      "cls": 0.0014,
+      "inp_proxy_ms": 112,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 250020,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image_mobile.webp",
+          "type": "link",
+          "bytes": 100380
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-home",
+      "path": "/en/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 1725.5,
+      "dom_content_loaded_ms": 1825.1,
+      "load_ms": 1839.8,
+      "lcp_ms": 1852,
+      "cls": 0.0014,
+      "inp_proxy_ms": 32,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 250020,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image_mobile.webp",
+          "type": "link",
+          "bytes": 100380
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-home",
+      "path": "/en/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "home",
+      "status": 200,
+      "ttfb_ms": 1852.5,
+      "dom_content_loaded_ms": 1959.2,
+      "load_ms": 1978,
+      "lcp_ms": 1996,
+      "cls": 0.0014,
+      "inp_proxy_ms": 136,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 250020,
+      "largest_assets": [
+        {
+          "name": "conexaobr_Hero_image_mobile.webp",
+          "type": "link",
+          "bytes": 100380
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-guides",
+      "path": "/guias/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 295.3,
+      "dom_content_loaded_ms": 583.8,
+      "load_ms": 617.5,
+      "lcp_ms": 656,
+      "cls": 0.0029,
+      "inp_proxy_ms": 120,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 163904,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-guides",
+      "path": "/guias/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 152.8,
+      "dom_content_loaded_ms": 364.9,
+      "load_ms": 404.1,
+      "lcp_ms": 448,
+      "cls": 0.0037,
+      "inp_proxy_ms": 144,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 163904,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-guides",
+      "path": "/guias/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 369.8,
+      "dom_content_loaded_ms": 629.2,
+      "load_ms": 646.5,
+      "lcp_ms": 700,
+      "cls": 0.0029,
+      "inp_proxy_ms": 88,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 163904,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-guides",
+      "path": "/guias/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 170.5,
+      "dom_content_loaded_ms": 319.5,
+      "load_ms": 321.2,
+      "lcp_ms": 336,
+      "cls": 0.1262,
+      "inp_proxy_ms": 72,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 144246,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-guides",
+      "path": "/guias/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 362.1,
+      "dom_content_loaded_ms": 649.2,
+      "load_ms": 653.7,
+      "lcp_ms": 676,
+      "cls": 0.1262,
+      "inp_proxy_ms": 72,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 144246,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-guides",
+      "path": "/guias/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 351.8,
+      "dom_content_loaded_ms": 609.6,
+      "load_ms": 622.8,
+      "lcp_ms": 632,
+      "cls": 0.1403,
+      "inp_proxy_ms": 136,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 144246,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-guides",
+      "path": "/en/guias/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 426.3,
+      "dom_content_loaded_ms": 702.4,
+      "load_ms": 707.5,
+      "lcp_ms": 800,
+      "cls": 0.0922,
+      "inp_proxy_ms": 184,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 164149,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-guides",
+      "path": "/en/guias/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 380.5,
+      "dom_content_loaded_ms": 663.6,
+      "load_ms": 669.7,
+      "lcp_ms": 752,
+      "cls": 0.0706,
+      "inp_proxy_ms": 96,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 164149,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-guides",
+      "path": "/en/guias/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 345.1,
+      "dom_content_loaded_ms": 599.7,
+      "load_ms": 736.2,
+      "lcp_ms": 684,
+      "cls": 0.0922,
+      "inp_proxy_ms": 88,
+      "interaction_observed": true,
+      "requests": 12,
+      "transfer_bytes": 164149,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-guides",
+      "path": "/en/guias/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 199.6,
+      "dom_content_loaded_ms": 514.3,
+      "load_ms": 519.9,
+      "lcp_ms": 544,
+      "cls": 0.0723,
+      "inp_proxy_ms": 64,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 144491,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-guides",
+      "path": "/en/guias/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 441.4,
+      "dom_content_loaded_ms": 743,
+      "load_ms": 746.6,
+      "lcp_ms": 768,
+      "cls": 0.0723,
+      "inp_proxy_ms": 72,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 144491,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-guides",
+      "path": "/en/guias/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 143.1,
+      "dom_content_loaded_ms": 188.9,
+      "load_ms": 242.1,
+      "lcp_ms": 260,
+      "cls": 0.0332,
+      "inp_proxy_ms": 64,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 144491,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-jobs",
+      "path": "/empregos/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 402.4,
+      "dom_content_loaded_ms": 867.2,
+      "load_ms": 988.1,
+      "lcp_ms": 776,
+      "cls": 0.0015,
+      "inp_proxy_ms": 192,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 150170,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-jobs",
+      "path": "/empregos/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 299.8,
+      "dom_content_loaded_ms": 618.6,
+      "load_ms": 640.8,
+      "lcp_ms": 684,
+      "cls": 0.0015,
+      "inp_proxy_ms": 152,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 150170,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-jobs",
+      "path": "/empregos/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 152.9,
+      "dom_content_loaded_ms": 377.4,
+      "load_ms": 399.9,
+      "lcp_ms": 436,
+      "cls": 0.0029,
+      "inp_proxy_ms": 88,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 150170,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-jobs",
+      "path": "/empregos/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 365.4,
+      "dom_content_loaded_ms": 786.3,
+      "load_ms": 860,
+      "lcp_ms": 640,
+      "cls": 0.0004,
+      "inp_proxy_ms": 120,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 150170,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-jobs",
+      "path": "/empregos/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 153,
+      "dom_content_loaded_ms": 307.1,
+      "load_ms": 311.7,
+      "lcp_ms": 320,
+      "cls": 0.0004,
+      "inp_proxy_ms": 88,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 150170,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-jobs",
+      "path": "/empregos/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 210.9,
+      "dom_content_loaded_ms": 319.2,
+      "load_ms": 445,
+      "lcp_ms": 328,
+      "cls": 0.0004,
+      "inp_proxy_ms": 112,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 150170,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-jobs",
+      "path": "/en/empregos/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 305.1,
+      "dom_content_loaded_ms": 728.1,
+      "load_ms": 856.5,
+      "lcp_ms": 664,
+      "cls": 0.0012,
+      "inp_proxy_ms": 168,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 149845,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-jobs",
+      "path": "/en/empregos/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 335.8,
+      "dom_content_loaded_ms": 650,
+      "load_ms": 670.3,
+      "lcp_ms": 720,
+      "cls": 0.0012,
+      "inp_proxy_ms": 88,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 149845,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-jobs",
+      "path": "/en/empregos/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 184.1,
+      "dom_content_loaded_ms": 346.2,
+      "load_ms": 355.1,
+      "lcp_ms": 376,
+      "cls": 0.0024,
+      "inp_proxy_ms": 160,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 149845,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-jobs",
+      "path": "/en/empregos/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 131.4,
+      "dom_content_loaded_ms": 180.6,
+      "load_ms": 246.5,
+      "lcp_ms": 260,
+      "cls": 0.0004,
+      "inp_proxy_ms": 104,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 149845,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-jobs",
+      "path": "/en/empregos/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 436.5,
+      "dom_content_loaded_ms": 624.7,
+      "load_ms": 626,
+      "lcp_ms": 632,
+      "cls": 0.0004,
+      "inp_proxy_ms": 88,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 149845,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-jobs",
+      "path": "/en/empregos/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 449.7,
+      "dom_content_loaded_ms": 853.3,
+      "load_ms": 925.8,
+      "lcp_ms": 728,
+      "cls": 0.0004,
+      "inp_proxy_ms": 96,
+      "interaction_observed": true,
+      "requests": 11,
+      "transfer_bytes": 149845,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-events",
+      "path": "/eventos/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 6165.7,
+      "dom_content_loaded_ms": 6571.5,
+      "load_ms": 6739,
+      "lcp_ms": 6724,
+      "cls": 0.0024,
+      "inp_proxy_ms": 240,
+      "interaction_observed": true,
+      "requests": 20,
+      "transfer_bytes": 441730,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "mega-kilkenny-christmas-speed-dating-ages-30-45-7708a5d2a7-640x360.jpg",
+          "type": "img",
+          "bytes": 47980
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        }
+      ]
+    },
+    {
+      "route": "pt-events",
+      "path": "/eventos/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 2368,
+      "dom_content_loaded_ms": 2703.8,
+      "load_ms": 2968.9,
+      "lcp_ms": 2904,
+      "cls": 0.0017,
+      "inp_proxy_ms": 152,
+      "interaction_observed": true,
+      "requests": 20,
+      "transfer_bytes": 441730,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "mega-kilkenny-christmas-speed-dating-ages-30-45-7708a5d2a7-640x360.jpg",
+          "type": "img",
+          "bytes": 47980
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        }
+      ]
+    },
+    {
+      "route": "pt-events",
+      "path": "/eventos/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 2236.8,
+      "dom_content_loaded_ms": 2549.2,
+      "load_ms": 2617.6,
+      "lcp_ms": 2692,
+      "cls": 0.0017,
+      "inp_proxy_ms": 104,
+      "interaction_observed": true,
+      "requests": 20,
+      "transfer_bytes": 441730,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "mega-kilkenny-christmas-speed-dating-ages-30-45-7708a5d2a7-640x360.jpg",
+          "type": "img",
+          "bytes": 47980
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        }
+      ]
+    },
+    {
+      "route": "pt-events",
+      "path": "/eventos/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 2216.3,
+      "dom_content_loaded_ms": 2550.5,
+      "load_ms": 2826.1,
+      "lcp_ms": 2708,
+      "cls": 0.0003,
+      "inp_proxy_ms": 64,
+      "interaction_observed": true,
+      "requests": 17,
+      "transfer_bytes": 349004,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        },
+        {
+          "name": "style-and-skincare-b915079244-512x256.jpg",
+          "type": "img",
+          "bytes": 36079
+        }
+      ]
+    },
+    {
+      "route": "pt-events",
+      "path": "/eventos/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 2401.1,
+      "dom_content_loaded_ms": 2514.2,
+      "load_ms": 2531.2,
+      "lcp_ms": 2568,
+      "cls": 0.0003,
+      "inp_proxy_ms": 88,
+      "interaction_observed": true,
+      "requests": 17,
+      "transfer_bytes": 349004,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        },
+        {
+          "name": "style-and-skincare-b915079244-512x256.jpg",
+          "type": "img",
+          "bytes": 36079
+        }
+      ]
+    },
+    {
+      "route": "pt-events",
+      "path": "/eventos/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 2343.2,
+      "dom_content_loaded_ms": 2716.5,
+      "load_ms": 2826.3,
+      "lcp_ms": 2736,
+      "cls": 0.0003,
+      "inp_proxy_ms": 144,
+      "interaction_observed": true,
+      "requests": 17,
+      "transfer_bytes": 349004,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        },
+        {
+          "name": "style-and-skincare-b915079244-512x256.jpg",
+          "type": "img",
+          "bytes": 36079
+        }
+      ]
+    },
+    {
+      "route": "en-events",
+      "path": "/en/eventos/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 10198,
+      "dom_content_loaded_ms": 10564.6,
+      "load_ms": 10750.1,
+      "lcp_ms": 10732,
+      "cls": 0.0013,
+      "inp_proxy_ms": 200,
+      "interaction_observed": true,
+      "requests": 20,
+      "transfer_bytes": 441519,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "mega-kilkenny-christmas-speed-dating-ages-30-45-7708a5d2a7-640x360.jpg",
+          "type": "img",
+          "bytes": 47980
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        }
+      ]
+    },
+    {
+      "route": "en-events",
+      "path": "/en/eventos/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 6107.1,
+      "dom_content_loaded_ms": 6151.3,
+      "load_ms": 6227.2,
+      "lcp_ms": 6304,
+      "cls": 0.002,
+      "inp_proxy_ms": 48,
+      "interaction_observed": true,
+      "requests": 20,
+      "transfer_bytes": 441080,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "mega-kilkenny-christmas-speed-dating-ages-30-45-7708a5d2a7-640x360.jpg",
+          "type": "img",
+          "bytes": 47980
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        }
+      ]
+    },
+    {
+      "route": "en-events",
+      "path": "/en/eventos/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 6186.9,
+      "dom_content_loaded_ms": 6377.1,
+      "load_ms": 6414.1,
+      "lcp_ms": 6452,
+      "cls": 0.0013,
+      "inp_proxy_ms": 136,
+      "interaction_observed": true,
+      "requests": 20,
+      "transfer_bytes": 441080,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "mega-kilkenny-christmas-speed-dating-ages-30-45-7708a5d2a7-640x360.jpg",
+          "type": "img",
+          "bytes": 47980
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        }
+      ]
+    },
+    {
+      "route": "en-events",
+      "path": "/en/eventos/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 6577.5,
+      "dom_content_loaded_ms": 6928.1,
+      "load_ms": 6986.7,
+      "lcp_ms": 7016,
+      "cls": 0.0206,
+      "inp_proxy_ms": 72,
+      "interaction_observed": true,
+      "requests": 17,
+      "transfer_bytes": 348354,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        },
+        {
+          "name": "style-and-skincare-b915079244-512x256.jpg",
+          "type": "img",
+          "bytes": 36079
+        }
+      ]
+    },
+    {
+      "route": "en-events",
+      "path": "/en/eventos/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 6968.4,
+      "dom_content_loaded_ms": 7260.2,
+      "load_ms": 7303.4,
+      "lcp_ms": 7328,
+      "cls": 0.0206,
+      "inp_proxy_ms": 40,
+      "interaction_observed": true,
+      "requests": 17,
+      "transfer_bytes": 348354,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        },
+        {
+          "name": "style-and-skincare-b915079244-512x256.jpg",
+          "type": "img",
+          "bytes": 36079
+        }
+      ]
+    },
+    {
+      "route": "en-events",
+      "path": "/en/eventos/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 6537.9,
+      "dom_content_loaded_ms": 6634.9,
+      "load_ms": 6777.5,
+      "lcp_ms": 6692,
+      "cls": 0.0206,
+      "inp_proxy_ms": 80,
+      "interaction_observed": true,
+      "requests": 17,
+      "transfer_bytes": 348354,
+      "largest_assets": [
+        {
+          "name": "the-seeger-sessions-revival-hotel-kilmore-cavan-696014d6af-640x360.jpg",
+          "type": "img",
+          "bytes": 59655
+        },
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "ash-23379e49bd-512x288.jpg",
+          "type": "img",
+          "bytes": 37388
+        },
+        {
+          "name": "rdj-cork-santa-cycle-10th-anniversary-724996b629-512x256.jpg",
+          "type": "img",
+          "bytes": 36640
+        },
+        {
+          "name": "style-and-skincare-b915079244-512x256.jpg",
+          "type": "img",
+          "bytes": 36079
+        }
+      ]
+    },
+    {
+      "route": "pt-leisure",
+      "path": "/lazer/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 560.6,
+      "dom_content_loaded_ms": 611.6,
+      "load_ms": 683.4,
+      "lcp_ms": 724,
+      "cls": 0.0126,
+      "inp_proxy_ms": 104,
+      "interaction_observed": true,
+      "requests": 14,
+      "transfer_bytes": 179945,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-leisure",
+      "path": "/lazer/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 421.6,
+      "dom_content_loaded_ms": 477.8,
+      "load_ms": 576.6,
+      "lcp_ms": 660,
+      "cls": 0.0126,
+      "inp_proxy_ms": 96,
+      "interaction_observed": true,
+      "requests": 14,
+      "transfer_bytes": 179945,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-leisure",
+      "path": "/lazer/",
+      "viewport": "desktop",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 180.8,
+      "dom_content_loaded_ms": 292.7,
+      "load_ms": 306.2,
+      "lcp_ms": 320,
+      "cls": 0.0126,
+      "inp_proxy_ms": 112,
+      "interaction_observed": true,
+      "requests": 14,
+      "transfer_bytes": 179945,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "pt-leisure",
+      "path": "/lazer/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 444.6,
+      "dom_content_loaded_ms": 629.6,
+      "load_ms": 681.7,
+      "lcp_ms": 696,
+      "cls": 0.0518,
+      "inp_proxy_ms": 72,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 160287,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-leisure",
+      "path": "/lazer/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 434,
+      "dom_content_loaded_ms": 738.7,
+      "load_ms": 834,
+      "lcp_ms": 744,
+      "cls": 0.0518,
+      "inp_proxy_ms": 64,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 160287,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "pt-leisure",
+      "path": "/lazer/",
+      "viewport": "mobile",
+      "language": "pt",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 132.5,
+      "dom_content_loaded_ms": 180.2,
+      "load_ms": 250.3,
+      "lcp_ms": 240,
+      "cls": 0.0518,
+      "inp_proxy_ms": 112,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 160287,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-leisure",
+      "path": "/en/lazer/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 606.4,
+      "dom_content_loaded_ms": 980.2,
+      "load_ms": 993.9,
+      "lcp_ms": 1040,
+      "cls": 0.0171,
+      "inp_proxy_ms": 168,
+      "interaction_observed": true,
+      "requests": 14,
+      "transfer_bytes": 179629,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-leisure",
+      "path": "/en/lazer/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 155.6,
+      "dom_content_loaded_ms": 202.2,
+      "load_ms": 407.5,
+      "lcp_ms": 308,
+      "cls": 0.0171,
+      "inp_proxy_ms": 120,
+      "interaction_observed": true,
+      "requests": 14,
+      "transfer_bytes": 179085,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-leisure",
+      "path": "/en/lazer/",
+      "viewport": "desktop",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 493.7,
+      "dom_content_loaded_ms": 874.2,
+      "load_ms": 983.4,
+      "lcp_ms": 924,
+      "cls": 0.0183,
+      "inp_proxy_ms": 168,
+      "interaction_observed": true,
+      "requests": 14,
+      "transfer_bytes": 179085,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "logo_dark_mode.webp",
+          "type": "img",
+          "bytes": 19658
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        }
+      ]
+    },
+    {
+      "route": "en-leisure",
+      "path": "/en/lazer/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 548.6,
+      "dom_content_loaded_ms": 658.1,
+      "load_ms": 661,
+      "lcp_ms": 668,
+      "cls": 0.0313,
+      "inp_proxy_ms": 112,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 159427,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-leisure",
+      "path": "/en/lazer/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 217.3,
+      "dom_content_loaded_ms": 343.3,
+      "load_ms": 443.4,
+      "lcp_ms": 364,
+      "cls": 0.0313,
+      "inp_proxy_ms": 56,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 159427,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    },
+    {
+      "route": "en-leisure",
+      "path": "/en/lazer/",
+      "viewport": "mobile",
+      "language": "en",
+      "kind": "archive",
+      "status": 200,
+      "ttfb_ms": 501,
+      "dom_content_loaded_ms": 779,
+      "load_ms": 786.7,
+      "lcp_ms": 792,
+      "cls": 0.0313,
+      "inp_proxy_ms": 72,
+      "interaction_observed": true,
+      "requests": 13,
+      "transfer_bytes": 159427,
+      "largest_assets": [
+        {
+          "name": "main.css",
+          "type": "link",
+          "bytes": 44433
+        },
+        {
+          "name": "main.js",
+          "type": "script",
+          "bytes": 27383
+        },
+        {
+          "name": "editorial.css",
+          "type": "link",
+          "bytes": 15099
+        },
+        {
+          "name": "dark-mode.css",
+          "type": "link",
+          "bytes": 13167
+        },
+        {
+          "name": "header-nav.css",
+          "type": "link",
+          "bytes": 8432
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Local Docker WordPress with no network throttling: absolute values are not",
+    "production numbers and are comparable only between runs on this machine.",
+    "INP is an interaction-latency proxy from one scripted activation, not field INP.",
+    "CLS is the sum of non-input layout shifts (no session-window segmentation).",
+    "No Lighthouse score and no performance budget were measured or derived."
+  ],
+  "failures": 0
+}

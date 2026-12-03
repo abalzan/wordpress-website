@@ -1,0 +1,122 @@
+{
+  "light": {
+    "theme": "light",
+    "computed": {
+      "theme": "light",
+      "cardBg": [
+        255,
+        255,
+        255
+      ],
+      "bodyBg": [
+        255,
+        255,
+        255
+      ],
+      "catFg": [
+        14,
+        107,
+        58
+      ],
+      "catBg": [
+        243,
+        248,
+        244
+      ],
+      "titleFg": [
+        24,
+        37,
+        31
+      ],
+      "excFg": [
+        101,
+        115,
+        107
+      ],
+      "detFg": [
+        101,
+        115,
+        107
+      ],
+      "ctaFg": [
+        14,
+        107,
+        58
+      ],
+      "ctaBg": "rgba(0, 0, 0, 0)",
+      "logoBg": [
+        237,
+        244,
+        238
+      ],
+      "divider": "rgb(229, 234, 229)"
+    },
+    "contrast": {
+      "description vs card": 4.98,
+      "title vs card": 15.87,
+      "category vs badge": 6.14,
+      "location vs card": 4.98,
+      "cta vs card": 6.6
+    }
+  },
+  "dark": {
+    "theme": "dark",
+    "computed": {
+      "theme": "dark",
+      "cardBg": [
+        18,
+        36,
+        29
+      ],
+      "bodyBg": [
+        18,
+        36,
+        29
+      ],
+      "catFg": [
+        58,
+        184,
+        117
+      ],
+      "catBg": [
+        20,
+        41,
+        31
+      ],
+      "titleFg": [
+        234,
+        241,
+        236
+      ],
+      "excFg": [
+        183,
+        199,
+        190
+      ],
+      "detFg": [
+        183,
+        199,
+        190
+      ],
+      "ctaFg": [
+        58,
+        184,
+        117
+      ],
+      "ctaBg": "rgba(0, 0, 0, 0)",
+      "logoBg": [
+        255,
+        255,
+        255
+      ],
+      "divider": "rgb(40, 66, 54)"
+    },
+    "contrast": {
+      "description vs card": 9.2,
+      "title vs card": 14.12,
+      "category vs badge": 6.07,
+      "location vs card": 9.2,
+      "cta vs card": 6.4
+    }
+  }
+}

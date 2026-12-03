@@ -143,6 +143,17 @@ A permanent gate **fails closed**: a real violation exits non-zero, and a
 missing prerequisite prints `insufficient data:` and also fails. A gate is never
 downgraded to a warning, never skipped, and never satisfied by an allowlist.
 
+The **aggregate** (`scripts/verify-permanent-gates.py`) has the same rule at its
+own level, and three outcomes only: `pass`, `fail`, `blocked`. When its *setup*
+cannot run at all — no isolated credential file, **no generated
+`CONEXAO_TEST_DB_NAME` identity**, no Docker, no bootstrapped WordPress — it
+records **every** gate as `blocked` in `gate.json`, prints the
+prerequisite that failed and the step to fix, and exits non-zero. A blocked gate
+was never evaluated, so it is never counted as passed; the artifact is still
+written so the job summary can say `0 passed, 0 failed, N blocked` instead of the
+step dying with an unexplained setup error. Skipping the gates to obtain a green
+run is not an option this script offers.
+
 Each gate separates **pre-existing debt** from a **new regression**:
 
 - `tests/baseline/permanent-gates.json` records the violations that already
@@ -712,40 +723,70 @@ suite is not vacuous. Its browserless halves are blocking: the in-process suite
 `wp-content/themes/conexao-br-irlanda/tests/test-sponsor-archive-single-page.php`
 and the `/apoiadores/` rows of `tests/acceptance/matrices/routing.json`.
 
-### The Featured Apoiadores carousel mobile-compactness browser regression
+### The Featured Apoiadores hero-overlay and carousel browser regression
 
-`tests/browser/verify-sponsor-carousel-mobile-browser.py` is the fourth opt-in
-layer. It covers the homepage Hero carousel invariants that only exist in a
-rendered document: on a phone the carousel column is only ~135px wide while ten
-24px dot targets need 240px plus padding, so the pre-fix single flex row
-overhung the carousel, crossed the hero copy column and pushed the last dots
-past the viewport where `.hero-section { overflow: hidden }` clipped them.
+`tests/browser/verify-sponsor-carousel-mobile-browser.py` is an opt-in browser
+layer for the homepage carousel overlay. It verifies that the single carousel
+is inside hero content, outside but overlapping the hero background image, that
+Quick Access follows the hero directly, and that the lower sponsors strip
+remains after the newsletter. It also checks the carousel controls in a real
+layout engine.
 
 ```bash
 python3 tests/browser/verify-sponsor-carousel-mobile-browser.py                  # happy path
 python3 tests/browser/verify-sponsor-carousel-mobile-browser.py --negative-control
 ```
 
-At **360×800, 375×812, 390×844, 412×915, 430×932 and 768×1024**, for the
-server-rendered carousel AND a production-like ten-dot carousel, it asserts one
-dot per slide, real `<button>` dots, ≥24×24px targets with same-row centres
-≥24px apart, the dot block inside the carousel stage and ≤56px tall, no layout
-height added, every dot in the viewport and hit-testing to itself, no page-level
-horizontal overflow, and no reach into the hero copy column. At **390×844** and
-**1440×1000** it asserts the full accessibility model (group role + name, unique
-per-Apoiador labels, exactly one synced `aria-current`, painted Tab focus ring,
-Arrow/Home/End navigation, the polite "Apoiador N de M" live region, last-dot
-direct navigation, exactly two named arrows). At **1440×1000** it asserts the
-documented desktop presentation is byte-identical (38px block, `6px 10px`
+At **320×740, 360×800, 375×812, 390×844, 412×915, 430×932 and 768×1024**, for
+the server-rendered carousel AND a production-like ten-dot carousel, it asserts
+one dot per slide, real `<button>` dots, ≥24×24px targets with same-row centres
+≥24px apart, the dot block inside the carousel stage and ≤56px tall, every dot
+hit-tests to itself when scrolled into view, and no page-level horizontal
+overflow. At **1280×900** and **1440×1000** it checks section order and overflow.
+At **390×844** and **1440×1000** it asserts the full accessibility model (group
+role + name, unique per-Apoiador labels, exactly one synced `aria-current`,
+painted Tab focus ring, Arrow/Home/End navigation, the polite "Apoiador N de M"
+live region, last-dot direct navigation, exactly two named arrows). At
+**1440×1000** it asserts the desktop dot presentation (38px block, `6px 10px`
 padding, 8px dot, 20×8px active pill, 10px inset, 24px centres).
 
-`--negative-control` re-injects the pre-fix mobile rules (single flex row,
-`padding: 4px 8px`, `left: 50%`, `translateX(-50%)`, 6px/16px visual dots)
-scoped to the same `@media (max-width: 768px)` block and requires the same
-mobile checks to go **red** while desktop stays green — the evidence that the
-suite is not vacuous and the change is scoped to mobile. The carousel's
-browserless half is the blocking in-process suite
+`--negative-control` moves the sponsor panel below the hero image at mobile
+widths. The same overlay checks must go **red** while desktop stays green —
+evidence the test is not vacuous. The carousel's browserless half is the
+blocking in-process suite
 `wp-content/themes/conexao-br-irlanda/tests/test-stage7-hero-sponsors.php`.
+
+### The three-state theme preference browser acceptance
+
+`tests/browser/verify-theme-preference-browser.py` is an opt-in browser layer for
+the theme control (`system` / `light` / `dark`), which lives in the footer. It
+emulates the operating-system preference with Chromium's `color_scheme`, so no OS
+setting is touched and nothing is written:
+
+```bash
+python3 tests/browser/verify-theme-preference-browser.py --base-url http://localhost:8080
+```
+
+At **1440×900, 768×1000 and 375×800** and on `/`, `/blog/` and `/eventos/`, it
+asserts that a new visitor follows the OS (light **and** dark) with
+`preference=system` and nothing stored; that a manual choice stores
+`light`/`dark`, survives a reload and navigation, and beats a later OS change;
+that `Usar tema do sistema` clears the key and resumes following the OS; that a
+live OS change is applied only while no manual choice exists; that `data-theme`
+is already correct at the first `readystatechange` (no theme flash); that the
+footer toggle is a ≥40×40px target with a painted focus ring at every viewport;
+that exactly one `.theme-toggle` exists and none is in the header; and that both
+themes actually paint (computed body background, not just the attribute).
+
+The migration scenarios load the page with a pre-seeded key: a legacy explicit
+`conexao-theme=system` must become "no preference" (key removed, OS followed, in
+both OS schemes) and a valid manual `conexao-theme=dark` must win over OS light
+and never be overwritten. The negative control loads the page with
+`conexao-theme=purple` and requires the site to fall back to `system` — never to
+write an unknown theme into `data-theme` — and to migrate that value away. Its
+browserless halves are the blocking in-process suite
+`wp-content/themes/conexao-br-irlanda/tests/test-theme-preference.php` and the
+header-actions rows of `scripts/nav-regression-http-verify.py`.
 
 ### The Node unit layer (`tests/js/`)
 
@@ -952,6 +993,28 @@ component's `tests/fixtures/`), and are excluded from release ZIPs. The
 measured inventory, the size budget and the rules are in
 [tests/fixtures/README.md](../tests/fixtures/README.md).
 
+### Fixture dates are derived, never literal
+
+A fixture carrying a hard-coded calendar date is a self-expiring test. On
+2026-12-02 the importer's healthy control (`test-source-fetch-failure.php`, whose
+synthetic Eventbrite events were dated `2026-12-01`) crossed into the past:
+`Conexao_Event_Date_Filter` correctly classified both events as PAST, the engine
+recorded them as `skipped`, the run's status moved from `success` to `warning`,
+and the only symptom was a bare status assertion — with no transport, parser or
+classification defect anywhere. The suite passed on every run before that date
+and failed on every run after it.
+
+Two rules follow:
+
+- Derive any date a test's outcome depends on from "now" (for example
+  `gmdate( 'Y-m-d', strtotime( '+45 days' ) )`), never from a literal. Assert the
+  **consequence** as well as the status: an expired fixture still parses, still
+  counts as `found` and still reports no fatal error, so the assertion that
+  names the real cause is "no event was skipped".
+- A suite whose only write path is a real (non-dry) run must delete the records
+  it creates, so a later run in the same database cannot see them as
+  `duplicate`/`unchanged` and silently change its own outcome.
+
 ---
 
 ## CI
@@ -983,6 +1046,44 @@ measured inventory, the size budget and the rules are in
   configures `pt`/`en`, activates the required test plugins, builds the
   deterministic synthetic site from the committed fixtures, and runs
   `./scripts/run-tests.sh`.
+- The activation step **verifies** what it activated instead of trusting either
+  report it can get from WP-CLI. The shared `conexao-translation-rollout` engine
+  and the `conexao-en-translation` stage plugin — without which no English stage
+  can run — are activated in one ordered call, and then ONE `wp eval` proves, in
+  a **normal** WordPress bootstrap, that both plugin files are in
+  `active_plugins`, that the engine class and the stage registrar are loaded, and
+  that every stage `conexao_en_translation_stage_ids()` declares is registered
+  with the engine. The stage list is read from the plugin, never copied into the
+  workflow. `scripts/bootstrap-ci-fixtures.php` repeats the assertion as its
+  **step 0** and fails before writing anything. A failed English stage is fatal
+  **at that stage**.
+- **`wp plugin activate` and `wp plugin is-active` are NOT evidence.** Both were
+  observed lying here, and both lies had the same cause. WP-CLI **3** executes
+  every `wp plugin …` command inside a **faked wp-admin request**: it reads
+  `wp-admin/admin.php` as text, strips `wp-load.php`, `auth_redirect()` and
+  `nocache_headers()`, and `eval()`s the rest at `wp_loaded`, which fires
+  `admin_init`. Polylang's activation hook arms a **30-second**
+  `pll_activation_redirect` transient, and its wizard then calls
+  `wp_safe_redirect()`; WP-CLI aborts the process on a redirect — silently, with
+  exit status **0** — before the command runs. For 30 seconds after
+  `wp plugin activate polylang`, therefore, every `wp plugin …` command is a
+  no-op that reports success: `activate` writes nothing, `is-active` exits 0 for
+  an *inactive* plugin, and `list` prints nothing. `wp eval` and `wp eval-file`
+  use context `auto`, so they are unaffected and told the truth.
+  `scripts/run-polylang-setup.php` now clears that transient and asserts its
+  absence — the wizard's own work is what that script performs — and the
+  verification above no longer depends on any `wp plugin …` exit status.
+  Runs `46925980798` (silent activation: 82 `translation_completeness`
+  violations downstream) and `46936383602` (fake-green `is-active`) are the
+  recorded incidents.
+- **The WP-CLI image is pinned by digest** (`WP_CLI_IMAGE` in the workflow), and
+  `tests/scripts/verify-ci-workflow-contract.py` fails if it is not. The floating
+  `wordpress:cli` tag was rebuilt 2026-12-01 23:06 UTC moving WP-CLI 2.12.0 →
+  3.0.1, which changed CI behaviour with **no repository change**. Current pin:
+  `wordpress:cli@sha256:28fe4007…f16a` = WP-CLI 3.0.1. To bump it, pull the tag,
+  read `docker run --rm --entrypoint wp <ref> --version`, replace the digest in
+  `WP_CLI_IMAGE`, and re-run the gate — never replace it with a floating tag.
+
 - The job was `workflow_dispatch`-only until the content-dependent suites had a
   deterministic synthetic site — previously they either 404'd on page 2 or, worse,
   passed **vacuously** over an empty population. That requirement is now
@@ -1040,18 +1141,23 @@ convention-based, and CI calls the same command you do.
 | `wp-content/themes/conexao-br-irlanda/tests/test-redirect-precedence.php` | `PERMANENT_INVARIANT` (Stage L) | yes — blocking; §6.3 redirect precedence |
 
 ## PHP Suite Classifications (Phase 2)
-The 137 in-process PHP test suites are classified into three categories:
-### PARALLEL (81 suites)
+The 167 in-process PHP test suites are classified into three categories:
+### PARALLEL (70 suites)
 Proven read-only: no wp_insert_post, no update_option, no taxonomy changes, no shared cache writes.
 These suites may execute concurrently via the CONEXAO_TEST_WORKERS worker pool.
 
-### SERIAL (55 suites)
+### SERIAL (96 suites)
 Shared-state writes or not yet reviewed.
 Isolated-write suites may be promoted to PARALLEL after verification.
 Shared-state mutations must remain SERIAL.
+
+Translation-automation suites that acquire or release the shared, site-wide
+`Lock::OPTION` are classified SERIAL in `scripts/run-tests.sh`. Parallel
+execution can make a lock-owning suite observe another suite's valid live lock;
+tests must not clear an unknown owner to compensate.
 ### MANUAL (1 suite)
 Documented special handling, never run by default.
 test-plugin-separation.php requires deliberate plugin-activation change.
 *Counting method: suites classified as MANUAL in `scripts/run-tests.sh --list`, excluding the section header line.*
 
-_Last verified: 2026-11-28 by the roadmap completion (the bilingual journey browser suite, the performance baseline collector and the extended write-endpoint gate — computed meta keys and scheduled write paths — documented; the test-layer, isolation and permanent-gate claims re-checked)_
+_Last verified: 2026-12-03 by the PR #16 translation lock-test isolation fix (the runner classifications and shared-lock rationale checked against `scripts/run-tests.sh`)_

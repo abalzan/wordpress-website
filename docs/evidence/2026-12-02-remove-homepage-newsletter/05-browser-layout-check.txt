@@ -1,0 +1,75 @@
+
+== / desktop 1440x900 ==
+  PASS: / desktop 1440x900: status 200
+  PASS: / desktop 1440x900: no newsletter node in the rendered DOM (0)
+  PASS: / desktop 1440x900: every remaining band and the footer render ({'hero': True, 'quick': True, 'featured': True, 'help': True, 'latest': True, 'events': True, 'jobs': True, 'quote': True, 'footer': True})
+  PASS: / desktop 1440x900: jobs and quote bands touch (gap=0px)
+  PASS: / desktop 1440x900: nothing sits between them ([])
+  PASS: / desktop 1440x900: surfaces still differ (rgb(245, 247, 248) -> rgb(240, 250, 244))
+  PASS: / desktop 1440x900: each band keeps its own padding (jobs 80px, quote 48px)
+  PASS: / desktop 1440x900: no horizontal overflow (0px)
+  PASS: / desktop 1440x900 dark: still no newsletter node (0)
+  PASS: / desktop 1440x900 dark: every band and the footer still render
+  PASS: / desktop 1440x900 dark: jobs band repaints for dark (rgb(245, 247, 248) -> rgb(28, 40, 54))
+  PASS: / desktop 1440x900 dark: quote band repaints for dark (rgb(240, 250, 244) -> rgb(20, 43, 32))
+  PASS: / desktop 1440x900 dark: the two surfaces still differ in dark (rgb(28, 40, 54) -> rgb(20, 43, 32))
+  PASS: / desktop 1440x900 dark: bands still touch (gap=0px)
+
+== / tablet 768x1024 ==
+  PASS: / tablet 768x1024: status 200
+  PASS: / tablet 768x1024: no newsletter node in the rendered DOM (0)
+  PASS: / tablet 768x1024: every remaining band and the footer render ({'hero': True, 'quick': True, 'featured': True, 'help': True, 'latest': True, 'events': True, 'jobs': True, 'quote': True, 'footer': True})
+  PASS: / tablet 768x1024: jobs and quote bands touch (gap=0px)
+  PASS: / tablet 768x1024: nothing sits between them ([])
+  PASS: / tablet 768x1024: surfaces still differ (rgb(245, 247, 248) -> rgb(240, 250, 244))
+  PASS: / tablet 768x1024: each band keeps its own padding (jobs 40px, quote 48px)
+  PASS: / tablet 768x1024: no horizontal overflow (0px)
+
+== / mobile 375x812 ==
+  PASS: / mobile 375x812: status 200
+  PASS: / mobile 375x812: no newsletter node in the rendered DOM (0)
+  PASS: / mobile 375x812: every remaining band and the footer render ({'hero': True, 'quick': True, 'featured': True, 'help': True, 'latest': True, 'events': True, 'jobs': True, 'quote': True, 'footer': True})
+  PASS: / mobile 375x812: jobs and quote bands touch (gap=0px)
+  PASS: / mobile 375x812: nothing sits between them ([])
+  PASS: / mobile 375x812: surfaces still differ (rgb(245, 247, 248) -> rgb(240, 250, 244))
+  PASS: / mobile 375x812: each band keeps its own padding (jobs 40px, quote 48px)
+  PASS: / mobile 375x812: no horizontal overflow (0px)
+
+== /en/ desktop 1440x900 ==
+  PASS: /en/ desktop 1440x900: status 200
+  PASS: /en/ desktop 1440x900: no newsletter node in the rendered DOM (0)
+  PASS: /en/ desktop 1440x900: every remaining band and the footer render ({'hero': True, 'quick': True, 'featured': True, 'help': True, 'latest': True, 'events': True, 'jobs': True, 'quote': True, 'footer': True})
+  PASS: /en/ desktop 1440x900: jobs and quote bands touch (gap=0px)
+  PASS: /en/ desktop 1440x900: nothing sits between them ([])
+  PASS: /en/ desktop 1440x900: surfaces still differ (rgb(245, 247, 248) -> rgb(240, 250, 244))
+  PASS: /en/ desktop 1440x900: each band keeps its own padding (jobs 80px, quote 48px)
+  PASS: /en/ desktop 1440x900: no horizontal overflow (0px)
+  PASS: /en/ desktop 1440x900 dark: still no newsletter node (0)
+  PASS: /en/ desktop 1440x900 dark: every band and the footer still render
+  PASS: /en/ desktop 1440x900 dark: jobs band repaints for dark (rgb(245, 247, 248) -> rgb(28, 40, 54))
+  PASS: /en/ desktop 1440x900 dark: quote band repaints for dark (rgb(240, 250, 244) -> rgb(20, 43, 32))
+  PASS: /en/ desktop 1440x900 dark: the two surfaces still differ in dark (rgb(28, 40, 54) -> rgb(20, 43, 32))
+  PASS: /en/ desktop 1440x900 dark: bands still touch (gap=0px)
+
+== /en/ tablet 768x1024 ==
+  PASS: /en/ tablet 768x1024: status 200
+  PASS: /en/ tablet 768x1024: no newsletter node in the rendered DOM (0)
+  PASS: /en/ tablet 768x1024: every remaining band and the footer render ({'hero': True, 'quick': True, 'featured': True, 'help': True, 'latest': True, 'events': True, 'jobs': True, 'quote': True, 'footer': True})
+  PASS: /en/ tablet 768x1024: jobs and quote bands touch (gap=0px)
+  PASS: /en/ tablet 768x1024: nothing sits between them ([])
+  PASS: /en/ tablet 768x1024: surfaces still differ (rgb(245, 247, 248) -> rgb(240, 250, 244))
+  PASS: /en/ tablet 768x1024: each band keeps its own padding (jobs 40px, quote 48px)
+  PASS: /en/ tablet 768x1024: no horizontal overflow (0px)
+
+== /en/ mobile 375x812 ==
+  PASS: /en/ mobile 375x812: status 200
+  PASS: /en/ mobile 375x812: no newsletter node in the rendered DOM (0)
+  PASS: /en/ mobile 375x812: every remaining band and the footer render ({'hero': True, 'quick': True, 'featured': True, 'help': True, 'latest': True, 'events': True, 'jobs': True, 'quote': True, 'footer': True})
+  PASS: /en/ mobile 375x812: jobs and quote bands touch (gap=0px)
+  PASS: /en/ mobile 375x812: nothing sits between them ([])
+  PASS: /en/ mobile 375x812: surfaces still differ (rgb(245, 247, 248) -> rgb(240, 250, 244))
+  PASS: /en/ mobile 375x812: each band keeps its own padding (jobs 40px, quote 48px)
+  PASS: /en/ mobile 375x812: no horizontal overflow (0px)
+
+60 assertions, 0 failed
+EXIT=0

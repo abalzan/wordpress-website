@@ -1,0 +1,45 @@
+
+##### 0. deactivate both plugins, then RE-ARM the wizard redirect #####
+Success: Transient added.
+armed: 1
+
+##### 1. BEFORE the fix: wp plugin commands are silent no-ops (the CI bug) #####
+plugin list   -> [] exit=0
+plugin activate -> [] exit=0
+is-active(akismet, inactive) exit=0
+
+##### 2. the fixed provisioner clears the redirect #####
+-- 3. Setup-wizard state --
+  pending setup-wizard redirect: SET — WOULD be cleared
+-- 3. Setup-wizard state --
+  setup-wizard redirect: was pending, cleared
+transient now: [Warning: Transient with key "pll_activation_redirect" is not set.]
+
+##### 3. AFTER the fix: the same commands are real again #####
+16Plugin 'conexao-translation-rollout' activated.
+Plugin 'conexao-en-translation' activated.
+Success: Activated 2 of 2 plugins.
+
+##### 4. POSITIVE: the workflow's verification passes #####
+verified: engine 1.2.0 loaded, registrar loaded, both plugins active, 7 EN stages registered (en-guide, en-page, en-post, en-blog-page, en-jobs-page, en-leisure-description, en-course-provider-description)
+VERIFY exit=0
+
+##### 5. NEGATIVE: en-translation inactive (registrar unavailable) #####
+::error::the EN translation stage registrar is not loaded; conexao-en-translation/conexao-en-translation.php is not in active_plugins; the EN translation plugin declares no stages. The deterministic synthetic site cannot be built: scripts/run-en-translation.php refuses to run without the shared engine, so every English stage would fail downstream.
+VERIFY exit=1 (expected non-zero)
+
+##### 6. NEGATIVE: rollout engine unavailable #####
+::error::the shared translation-rollout engine class is not loaded; conexao-translation-rollout/conexao-translation-rollout.php is not in active_plugins. The deterministic synthetic site cannot be built: scripts/run-en-translation.php refuses to run without the shared engine, so every English stage would fail downstream.
+VERIFY exit=1 (expected non-zero)
+
+##### 7. NEGATIVE: plugin file unavailable #####
+Warning: The 'conexao-translation-rollout-does-not-exist' plugin could not be found.
+Error: No plugins activated.
+activate(missing) exit=1
+
+##### 8. RESTORE + final positive proof #####
+Warning: Plugin 'conexao-en-translation' is already active.
+verified: engine 1.2.0 loaded, registrar loaded, both plugins active, 7 EN stages registered (en-guide, en-page, en-post, en-blog-page, en-jobs-page, en-leisure-description, en-course-provider-description)
+VERIFY exit=0
+
+##### DONE #####

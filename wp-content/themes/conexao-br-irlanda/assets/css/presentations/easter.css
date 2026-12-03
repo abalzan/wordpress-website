@@ -1,0 +1,325 @@
+/**
+ * Easter experience package — package-scoped presentation CSS.
+ *
+ * PÁSCOA, TEMPO DE RECOMEÇAR
+ *
+ * The identity is a painted egg with a single sprig growing out of it: renewal, not
+ * confectionery. The hero's art column is the supplied 16:9 artwork of the same idea
+ * — one decorated egg opening into a sprout, with an Irish round tower and a Rio de
+ * Janeiro mountain across the bay — placed as a sibling of the copy, never behind it.
+ * The drawn egg survives as the kicker mark, so the identity is still drawn by the
+ * package and still costs no request of its own.
+ * The surface is warm linen, the pastels are mint, blush and butter,
+ * and the ink is a deep sage so every sentence stays readable. Easter is spring in
+ * Ireland and autumn in Brazil, and the palette is a light-over-warm wash rather than
+ * a "spring green" statement, because it has to sit on the same site during a
+ * Brazilian autumn without lying about the season.
+ *
+ * The registry's four public tokens (`--ce-primary`, `--ce-secondary`,
+ * `--ce-accent`, `--ce-surface`) are emitted inline by the dispatcher. The mirrors
+ * below are the ambient-layer fallback; everything else is a PRIVATE art token with
+ * a `--ce-ea-` prefix, so a future registry change cannot silently collide with it.
+ * `test-commemorative-packages.php` asserts the four mirrors stay in sync.
+ *
+ * Enqueued ONLY when an Easter placement renders.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Tokens ===== */
+.ce-package--easter,
+.ce-placement--site_wide_ambient.ce-package--easter {
+  --ce-primary: #3f5a3f;
+  --ce-secondary: #a3677d;
+  --ce-accent: #c9a24d;
+  --ce-surface: #f7f4ec;
+
+  /* Private art direction. */
+  --ce-ea-shell: #fdfbf5;
+  --ce-ea-mint: #cfe3d4;
+  --ce-ea-blush: #f0d3da;
+  --ce-ea-butter: #f5e7c2;
+  --ce-ea-ink: #3f5a3f;
+  --ce-ea-body: #43543f;
+  /* `--ce-secondary` (#a3677d) measures only ~4.3:1 on the linen surface, so it is
+     reserved for artwork and hairlines. The kicker text uses this darker tone (~6:1). */
+  --ce-ea-kicker: #8c4f66;
+  --ce-ea-hairline: rgba(63, 90, 63, 0.18);
+  --ce-ea-motion: 1000ms cubic-bezier(0.25, 0.8, 0.3, 1);
+  --ce-ea-radius: 20px;
+}
+
+:root[data-theme="dark"] .ce-package--easter,
+:root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--easter {
+  --ce-surface: #161d17;
+  --ce-ea-ink: #e7ecdf;
+  --ce-ea-body: #d3dbc9;
+  --ce-ea-kicker: #e6a8bd;
+  --ce-ea-hairline: rgba(201, 162, 77, 0.32);
+}
+
+/* ===== 2. Homepage hero band =====
+   The shared framework pins `.ce-placement--homepage_hero` over the site hero. An
+   inline band must instead take its own room in the flow, so it is made RELATIVE for
+   this package only — never `static`: a static box ignores the framework's
+   `z-index: 20` and is painted under the homepage hero's absolutely-positioned
+   background, which hid the band entirely (homepage and signed preview alike).
+   `relative` keeps the flow geometry identical and paints the band above the hero
+   background. Nothing moves after load: the band is server-rendered at its final size. */
+body.ce-active.ce-package-easter.ce-placement-homepage-hero .ce-placement--homepage_hero {
+  position: relative;
+  display: block;
+}
+
+.ce-easter-hero {
+  display: grid;
+  /* The supplied 16:9 artwork is the art column. It is proportional rather than a
+     fixed thumbnail so the scene stays legible at desktop, and it is capped at
+     420 px so the image is never rendered wider than its 832 px master. */
+  grid-template-columns: minmax(0, clamp(220px, 34%, 420px)) minmax(0, 1fr);
+  gap: clamp(14px, 2.2vw, 26px);
+  align-items: center;
+  width: min(1120px, calc(100% - 32px));
+  margin: clamp(10px, 1.4vw, 16px) auto clamp(14px, 2vw, 22px);
+  padding: clamp(14px, 2vw, 22px) clamp(16px, 2.4vw, 26px);
+  border: 1px solid var(--ce-ea-hairline);
+  border-radius: var(--ce-ea-radius);
+  background:
+    radial-gradient(120% 150% at 6% 0%, rgba(207, 227, 212, 0.55), transparent 58%),
+    radial-gradient(110% 140% at 100% 100%, rgba(240, 211, 218, 0.5), transparent 62%),
+    linear-gradient(180deg, #fffdf8 0%, var(--ce-surface) 100%);
+  color: var(--ce-ea-ink);
+  box-shadow: 0 16px 38px rgba(63, 90, 63, 0.1);
+}
+
+.ce-easter-hero__art {
+  margin: 0;
+  line-height: 0;
+  min-width: 0;
+}
+
+/* The artwork: one frame, no cropping — the egg and the sprig are the signature
+   motif and are never cut by `object-fit`. Intrinsic width/height on the element
+   reserves the 16:9 box, so the band does not shift while the file arrives. */
+.ce-easter-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 14px;
+  background: var(--ce-ea-shell);
+}
+
+/* The drawn egg is no longer the artwork: it is the package's small decorative
+   mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-easter-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
+}
+
+.ce-easter-hero__kicker {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ce-ea-kicker);
+}
+
+.ce-easter-hero__title {
+  margin: 0 0 6px;
+  font-size: clamp(1.2rem, 2.1vw, 1.62rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--ce-primary);
+}
+
+.ce-easter-hero__copy {
+  margin: 0 0 12px;
+  max-width: 62ch;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ce-ea-body);
+}
+
+.ce-easter-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label would push past a 320 px
+   column. Here the label wraps instead of overflowing. */
+.ce-easter-hero__actions .ce-easter-hero__cta {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* A single, one-shot unfurl of the sprig on first view. The leaves settle last, so
+   the growth reads bottom-up. It never loops and never repeats on scroll. */
+@keyframes ce-easter-sprig-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ce-easter-leaf-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+    transform-origin: 50% 100%;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: 50% 100%;
+  }
+}
+
+.ce-easter-motif__sprig {
+  animation: ce-easter-sprig-in var(--ce-ea-motion) both;
+}
+
+.ce-easter-motif__leaf {
+  animation: ce-easter-leaf-in 700ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+
+.ce-easter-motif__leaf--right {
+  animation-delay: 180ms;
+}
+
+/* ===== 3. Dark mode =====
+   The gradient stops are literal colours: the dispatcher emits the registry's light
+   `--ce-surface` inline on the placement wrapper, so a stylesheet declaration cannot
+   win there and the card would fade from dark to cream under light dark-mode copy. */
+:root[data-theme="dark"] .ce-easter-hero {
+  background:
+    radial-gradient(120% 150% at 6% 0%, rgba(207, 227, 212, 0.14), transparent 58%),
+    radial-gradient(110% 140% at 100% 100%, rgba(163, 103, 125, 0.16), transparent 62%),
+    linear-gradient(180deg, #1b241c 0%, #161d17 100%);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .ce-easter-hero__title {
+  color: var(--ce-ea-ink);
+}
+
+:root[data-theme="dark"] .ce-easter-hero__kicker {
+  color: var(--ce-accent);
+}
+
+/* ===== 3b. Focus ring =====
+   The shared framework draws `outline: 3px solid var(--ce-primary)`, but
+   `--ce-primary` is emitted INLINE by the dispatcher, so no stylesheet can darken or
+   lighten it per theme mode — and sage-on-near-black is not a focus ring. This package
+   therefore supplies its own ring colour per mode: ~6:1 in light, ~8.8:1 in dark. */
+.ce-package--easter {
+  --ce-ea-focus: #8c4f66;
+}
+
+:root[data-theme="dark"] .ce-package--easter {
+  --ce-ea-focus: #e6a8bd;
+}
+
+.ce-package--easter :focus-visible {
+  outline-color: var(--ce-ea-focus);
+}
+
+/* ===== 4. Ambient decoration =====
+   The shared scheduler owns the timing; this is only presentation. One small egg near
+   an edge, rising gently and fading out before the scheduler removes it. */
+.ce-placement--site_wide_ambient.ce-package--easter .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-easter-rise 2s ease-out forwards;
+}
+
+.ce-placement--site_wide_ambient.ce-package--easter .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-easter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1);
+  }
+}
+
+/* ===== 5. Reduced motion =====
+   No unfurl and no rise: the artwork is simply present. The shared framework already
+   refuses to schedule a decoration at all under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-easter-motif__sprig,
+  .ce-easter-motif__leaf {
+    animation: none !important;
+    opacity: 1;
+    transform: none !important;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--easter .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
+  }
+}
+
+/* ===== 6. Small screens =====
+   One column: the artwork keeps the full band width (still far inside its 832 px
+   master) and the copy follows it. Nothing shifts, because the image carries its
+   intrinsic width/height. */
+@media (max-width: 640px) {
+  .ce-easter-hero {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .ce-easter-hero__art {
+    display: block;
+  }
+
+  .ce-easter-hero__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .ce-easter-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
+  }
+}
+
+/* ===== 8. The welcome card (shared `.ce-welcome` component) =====
+   The modal chrome, the closed/open states, the backdrop, the close control and the
+   no-JS fallback card belong to `assets/css/commemorative.css`. This package owns only
+   what makes the popup feel like THIS celebration: the hero keeps its linen surface,
+   the mint and blush washes, the sage ink, the painted-egg mark and the 20 px corner
+   radius, so the popup is the band's own material rather than a generic card. */
+.ce-package--easter {
+  --ce-welcome-radius: var(--ce-ea-radius, 20px);
+  --ce-welcome-backdrop: rgba(18, 26, 18, 0.6);
+  --ce-welcome-surface: #f7f4ec;
+  --ce-welcome-ink: #3f5a3f;
+}
+
+:root[data-theme="dark"] .ce-package--easter {
+  --ce-welcome-backdrop: rgba(6, 10, 7, 0.74);
+  --ce-welcome-surface: #161d17;
+  --ce-welcome-ink: #e7ecdf;
+}

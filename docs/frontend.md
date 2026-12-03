@@ -26,8 +26,8 @@ Defined in `assets/css/design-system.css`. Uses CSS custom properties mapped fro
 > `--color-text-muted` was aliased to `--conexao-gray-500` (`#adb5bd`), which
 > measures **2.07:1 on white** and **1.93:1** on `--color-surface-muted` — a
 > WCAG AA failure for normal text across *every* element resolving through the
-> token (card meta, newsletter privacy, filter result counts, pagination
-> ellipsis, breadcrumb separators). It now aliases `--conexao-gray-600`
+> token (card meta, filter result counts, pagination ellipsis, breadcrumb
+> separators). It now aliases `--conexao-gray-600`
 > (`#6c757d`, **4.69:1**), matching its sibling `--color-text-secondary`.
 >
 > **Do not reintroduce gray-500 as a text colour.** Direct
@@ -73,7 +73,6 @@ Two scales are authoritative, both token-based, both defined **once** in
 | **Section title** | `clamp(1.5rem, 3vw, 2rem)` / 700 | `.section-title` + `.landing-section-title`, `.related-posts-title`, `.comments-title` |
 | **Card title** | `var(--text-lg)` (18px) / 600 / 1.3 | `.card-title`, `.event-card-title`, `.course-card-title`, `.provider-card-title`, `.archive-card-title`, `.post-card-title`, `.news-card-title`, `.leisure-card-title`, `.business-name`, `.landing-card-title`, `.related-post-title`, `.featured-article-title`, `.directory-card-title` |
 | Component heading | scoped component rule | the component, with a comment explaining the exception |
-| Deliberate hero-band exception | `clamp(1.75rem, 3vw, 2.5rem)` / 700 white-on-green | `.newsletter-title` (newsletter band only — never section-scale) |
 | Deliberate feature-slot exception | 24px / 700 | `.featured-article-title` (homepage feature slot only) |
 
 > **Component-heading remainder (UI polish P3, 2026-10-10).** Four component
@@ -147,6 +146,9 @@ Non-layout media queries (reduced-motion, color-scheme, hover/pointer capability
 | Small mobile | 480px | Quick-access grid, sponsor contacts | 4→column reduction, overlay padding |
 | Admin bar | 782px | Header navigation | Offset with WP admin bar |
 | Narrow mobile | 600/374/360/359px | Various | Targeted viewport adjustments |
+| Hero overlay tuning | 600px | `.hero-content--with-sponsors` (home.css on the front page, editorial.css elsewhere) | Tightens the two-column copy/sponsor overlay while the full-bleed image remains underneath |
+| Editorial 4x2 band | 380px | `.quick-access-grid` (editorial.css) | Tightens gaps/type so the eight tiles never scroll horizontally at 320–380px (other routes; the front page uses the restored band) |
+
 
 ## CSS Files (load order)
 
@@ -156,8 +158,97 @@ Non-layout media queries (reduced-motion, color-scheme, hover/pointer capability
 4. **main.css** — Hero, sections, archive grids, cards, footer, responsive
 5. **leisure.css** — Leisure archive filters (discovery heading, dropdowns, active-filter chips, result count, mobile sheet), single leisure layout, practical-notes block (`.leisure-practical-notes`, `.leisure-practical-verified`, `.leisure-practical-stale`)
 6. **dark-mode.css** — `[data-theme="dark"]` overrides for all components
+7. **home.css** OR **editorial.css** — exactly one per route (see below). Both load LAST and depend on `conexao-dark-mode`: `home.css` on the front page (the restored previous/live homepage presentation), `editorial.css` on every other route (the current visual generation).
 
 Asset versioning uses `filemtime()` for cache busting. `.htaccess` sets `Cache-Control: public, max-age=31536000, immutable` on CSS/JS.
+
+## The editorial layer (`assets/css/editorial.css`)
+
+The site's current visual identity — Premium Minimalist + Editorial Magazine — is
+implemented as an **additive layer**, not a rewrite. `editorial.css` is the only
+file that declares it, and it does so in two moves:
+
+> **Route scope (2026-12-01).** The **front page does not load this file**. It
+> loads `assets/css/home.css` instead, which restores the previous (live)
+> homepage presentation; `inc/assets.php` enqueues exactly one of the two.
+> Everything below describes the editorial layer as it applies to every other
+> route.
+
+1. **Tokens.** It introduces the editorial palette and re-points the shared
+   semantic tokens every component already reads (`--color-*`, plus the
+   `--conexao-*` aliases). Because `main.css`, `header-nav.css`, `dark-mode.css`,
+   `leisure.css` and `sponsor.css` are all token-based, the whole site adopts the
+   new palette without those files being edited.
+2. **Components.** It restyles the shared class names (hero, quick access,
+   editorial block, cards, newsletter, sponsor strip, footer, article, archives,
+   search, pagination) — **content, not chrome.** The shared header
+   (`.site-header`, `.main-header`, logo, primary navigation, language switcher,
+   search, "Anuncie Aqui" CTAs, mobile drawer) is owned by `header-nav.css` alone
+   and must render identically on every route; neither route layer may declare a
+   header selector (`tests/test-header-shared-consistency.php`). The header still
+   takes its colours from the semantic tokens, so it follows the route palette in
+   light and dark like every other component — geometry, spacing, type and
+   behaviour stay route-independent. The container width the header row reads is
+   therefore `--conexao-container-base` (declared once in `main.css`), not
+   `--conexao-container`, which this layer re-points to its 1240px content
+   measure.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--ed-green-900` | `#073B2F` | (same) | Dark sections, primary CTA, footer |
+| `--ed-green-700` | `#0E6B3A` | (same) | Brand green, buttons, links, icons |
+| `--ed-green-50` | `#EDF4EE` | `#172C23` | Soft green surfaces, category pills, date blocks |
+| `--ed-orange` | `#F68B1F` | (same) | Accent surfaces, rules, focus ring, selected CTAs |
+| `--ed-orange-ink` | `#A0490B` | `#f59e42` | Orange **text** only (AA on its surface) |
+| `--ed-bg` | `#F7F8F5` | `#0B1A15` | Page background |
+| `--ed-surface` | `#FFFFFF` | `#12241D` | Cards, content surfaces |
+| `--ed-ink` | `#18251F` | `#EAF1EC` | Headings, primary text |
+| `--ed-muted` | `#65736B` | `#A3B5AB` | Secondary text |
+| `--ed-line` | `#E5EAE5` | `#284236` | Borders and dividers |
+
+### Cascade contract (do not "simplify" the selectors)
+
+`[data-theme="dark"]` in `dark-mode.css` and `:root` tie on specificity (0,1,0).
+Because `editorial.css` loads **after** `dark-mode.css`, a plain `:root` block
+there would overwrite the dark theme with light values. Light tokens are
+therefore scoped to **`:root:not([data-theme="dark"])`** and dark tokens to
+**`:root[data-theme="dark"]`** — both (0,2,0), so each theme is decided by
+exactly one block. `conexao_customizer_css()` emits a `:root` block in `wp_head`
+and re-declares only the brand colours; `editorial.css` never re-declares those,
+so a Customizer change still wins for the brand pair.
+
+### Accent semantics after the redesign
+
+- `.btn-primary` is **brand green** (`--ed-green-700`), not orange. The single
+  orange CTA in the header (`.header-cta`), the newsletter button and the
+  Empregos landing CTA remain the deliberate accent actions. `--color-accent`
+  keeps its documented "surfaces, borders, focus rings, CTA **backgrounds**" role
+  and still never carries normal text.
+
+### Homepage structure (editorial)
+
+`front-page.php` renders, in order: hero → quick access (8 canonical tiles) →
+three-column editorial block (*Em destaque* / *Mais recentes* / *Próximos
+eventos*) → latest blog news → jobs band → sponsor strip → footer. The
+newsletter band that used to sit between the jobs band and the quote section
+was removed on 2026-12-02: the markup, its template part and its CSS are gone,
+so the jobs band now hands over to the closing quote section directly.
+
+- **Quick access**: the array `$quick_access_cards` in `front-page.php` is the
+  single source of truth for eight destinations (Moradia, Saúde, Empregos,
+  Documentos, Finanças, Benefícios, Eventos, "Ver todos os guias"). The old
+  "Precisa de ajuda?" panel is retired — it rendered five of the same
+  destinations a second time. The four destinations that left the band (Lazer,
+  Cursos, Apoiadores, Artigos) are reachable from the footer's Explore column.
+  `tests/test-homepage-shortcut-consolidation.php` pins the contract.
+- **Editorial block**: one `WP_Query` (`guide` + `post`, 4 items) supplies the
+  feature (item 1) and the three compact rows (items 2–4); the events column
+  reuses `conexao_event_upcoming_ids()` and `template-parts/event-preview.php`
+  (redesigned into a date-block agenda row). No new query, no new cache key.
+- **Sponsor strip**: reuses `conexao_get_featured_sponsors()` (already
+  transient-cached under the language-scoped `conexao_home_sponsors` key) and
+  renders at most six supporters with `wp_get_attachment_image()` at `medium`.
+
 
 ## Server-side cache keys are language-scoped
 
@@ -227,6 +318,15 @@ python3 tests/browser/verify-frontend-performance-baseline.py --repeats 5 \
 | INP proxy | **16–64 ms** — no interaction work is justified |
 | Transfer per page | **126–415 KB**, 10–19 requests |
 
+The 2026-11-29 editorial redesign re-measurement (3 repeats, local Chromium,
+10 PT/EN routes, desktop and mobile) is recorded in
+[`docs/evidence/2026-11-29-editorial-redesign/perf-baseline.json`](evidence/2026-11-29-editorial-redesign/perf-baseline.json)
+and summarised in
+[`docs/reports/2026-11-29-modern-editorial-redesign.md`](reports/2026-11-29-modern-editorial-redesign.md).
+It is a post-change baseline only; it does not claim a before/after gain.
+Homepage desktop/mobile medians were 3655/3399 ms TTFB and 3820/3528 ms LCP for
+PT, and 1796/1853 ms TTFB and 1964/1996 ms LCP for EN. CLS remained 0.0–0.1.
+
 Two rules follow from that baseline and MUST be respected by any later change:
 
 1. **Do not "optimise" what the numbers show is already fast.** A change to the
@@ -244,7 +344,7 @@ Two rules follow from that baseline and MUST be respected by any later change:
 Single file: `assets/js/main.js` (deferred, no dependencies).
 
 Features:
-- **Theme toggle** — dark/light mode, persisted to `localStorage`, syncs `aria-pressed`
+- **Theme preference** — three states: `system` (default; follows the OS), `light`, `dark`. Persisted in `localStorage['conexao-theme']` (`light`/`dark`; the key is removed for system), resolved before first paint, syncs `aria-pressed` on the footer toggle and reset. See "Dark Mode" below.
 - **Mobile menu** — full-screen overlay, focus trap, submenu toggles, Escape to close
 - **Mobile search** — full-screen overlay, auto-focus on open
 - **Copy buttons** — share link copy to clipboard with visual feedback
@@ -270,7 +370,6 @@ All in `template-parts/`:
 | `provider-card.php` | Course providers archive/grid |
 | `quick-access-card.php` | Homepage quick access grid |
 | `help-shortcut-card.php` | Homepage "Precisa de ajuda?" compact utility shortcut chip (reuses Quick Access card data) |
-| `newsletter-section.php` | Newsletter CTA section (homepage + archives) |
 | `quote-section.php` | Testimonial/quote section (homepage + archives) |
 | `pagination.php` | Archive pagination (renders nothing when the query has one page — e.g. the single-page Apoiadores directory) |
 | `content-none.php` | Empty state |
@@ -286,14 +385,129 @@ Implemented in `template-parts/event-card.php`, `assets/css/main.css`, `assets/c
 
 No query, recurrence-calculation, timezone, caching, filtering or pagination behaviour changes — presentation only.
 
+### Course-provider card (Cursos archive, 2026-12-01)
+
+Implemented in `template-parts/provider-card.php`, `assets/css/main.css` and
+`assets/css/dark-mode.css`. The contract:
+
+1. **Anatomy.** `.provider-card` is a flex column, `.provider-card-link` fills
+   it, and `.provider-card-body` is a flex column (`gap: var(--space-3)`) that
+   holds `.provider-card-category` → `.provider-card-title` →
+   `.provider-card-excerpt` → `.provider-card-footer` (which wraps
+   `.provider-card-meta` and `.provider-card-cta`). The footer is
+   `margin-top: auto` behind a hairline, so location and CTA share one baseline
+   in every card of a row — no fixed heights, no absolute positioning.
+2. **Logo plate.** `.provider-card-logo` has ONE fixed height (150px) and
+   centres its image; `.provider-card-logo-img` is `object-fit: contain` with
+   `max-width/max-height: 100%`, so a 12:1 wordmark, a square icon and the
+   placeholder all fit without cropping, stretching or changing the card
+   geometry. Light mode uses `--color-surface-muted`; **dark mode deliberately
+   keeps a light (`--conexao-white`) plate**, because brand logos are authored
+   against white and would otherwise disappear on a dark plate. The placeholder
+   SVG paints no background of its own, so it reads exactly like a real logo in
+   both themes.
+3. **Title.** Shared `.card-title` type from `design-system.css`; `min-height:
+   2.6em` reserves a two-line area (2 × the shared 1.3 line-height) so a
+   one-line and a two-line provider name put the description at the same
+   position. The title is never clamped — a provider name is identity.
+4. **Description.** Exactly one `<p class="provider-card-excerpt">`,
+   `var(--text-sm)`, `line-clamp: 3`, rendered **only when non-empty** (never an
+   empty paragraph). The untruncated text stays in the DOM.
+5. **Grid.** Scoped `.courses-page .events-grid`: 3 columns at ≥1200px,
+   2 columns at ≤1199px, 1 column at ≤768px, every column `minmax(0, 1fr)` so no
+   card can be widened by a long word. The global `.events-grid` is untouched,
+   so `/eventos/`, `/guias/`, `/blog/` and `/lazer/` keep their own grids.
+6. **Regression note (do not "tidy" this line).** The heading's closing tag must
+   be emitted **with** its `>`. A `</h2` without `>` makes the browser absorb
+   the following `<p class="provider-card-excerpt">` as attributes of the end
+   tag: the description paragraph never enters the DOM (its text becomes a bare
+   node after the heading) and the orphaned `</p>` adds an empty paragraph to
+   every card. Gated by `tests/test-course-provider-card-structure.php`.
+
+### Jobs landing grids (`/empregos/`)
+
+The same "scope it, never edit the shared rule" discipline applies to the Jobs
+landing, which is a **static page** (`page-empregos.php`) and therefore carries
+none of the archive scope classes `archive.php` adds. Both of its card grids
+reuse the shared `.events-grid` wrapper, and `editorial.css` — which loads after
+`main.css` — declares that wrapper as two columns (one below 1024px). Without a
+scoped rule of their own they rendered 2-up (or 1-up) on desktop:
+
+| Grid | Markup | Own scope |
+|---|---|---|
+| Unified "Oportunidades de emprego" directory | `.events-grid empregos-opportunities-grid` — `template-parts/employment-opportunities.php` | `.empregos-opportunities` |
+| "Onde procurar emprego" resource band | `.events-grid empregos-job-resources-grid` — `template-parts/job-resources.php` | `.empregos-job-resources` |
+
+Each contract lives in `main.css` under its section scope
+(`.empregos-opportunities .events-grid`, `.empregos-job-resources .events-grid`)
+and they are identical on purpose: 3 columns at ≥1200px, 2 at ≤1199px, 1 at
+≤768px (the documented thresholds above), `gap: clamp(20px, 2vw, 28px)` (20px on
+mobile), every track `minmax(0, 1fr)`, `align-items: stretch` for common row
+heights. At 1440px both grids compute the same 395px track and 28px gap, so the
+two sections read as one system. Each selector is (0,2,0), so it wins over
+`editorial.css` without `!important`.
+
+Scope boundaries that must hold: the global `.events-grid` (both files), the
+homepage's compact preview (`.jobs-home-grid`, a different container scope) and
+the two `/empregos/` scopes themselves are independent — neither /empregos/ rule
+can reach the other section or the homepage. Gated by
+`tests/test-empregos-opportunities-grid.php`.
+
 ## Dark Mode
 
-- Toggled via `.theme-toggle` button
-- State persisted in `localStorage` key `conexao-theme`
-- Applied via `data-theme="dark"` on `<html>`
-- Inline `<script>` in `<head>` prevents FOUC by reading localStorage before paint
-- All CSS variables get dark overrides in `dark-mode.css`
-- The `main.js` syncs `aria-pressed` on the toggle button
+Three states, one engine:
+
+| State | Stored in `localStorage['conexao-theme']` | Renders |
+|---|---|---|
+| **System** (default) | key absent | follows `prefers-color-scheme` |
+| Light | `"light"` | always light |
+| Dark | `"dark"` | always dark |
+
+- **Placement** — the site's only `.theme-toggle` (moon/sun SVGs, unchanged) and
+  an `Usar tema do sistema` reset live in the footer, inside `.footer-brand`
+  (`footer.php`). The header renders no theme control. There is exactly one
+  `.theme-toggle` in the DOM at every breakpoint; nothing relocates it.
+- **Resolution before paint** — the inline snippet in `header.php`'s `<head>`
+  (the documented exception of `docs/engineering-standard.md` §2.2) runs before
+  `wp_head()` prints any stylesheet, so the correct theme is the first painted
+  frame on every route. Priority is exactly: an allowlisted stored `light`/`dark`
+  preference first, the OS preference otherwise. It writes `data-theme="light|dark"`
+  (the resolved theme — the only switch the CSS reads),
+  `data-theme-preference="system|light|dark"` (the visitor's choice) and
+  `color-scheme`. **Only `light` and `dark` are ever stored**: `system` is the
+  absence of the key, so an explicit stored `system` (an older build) or any
+  invalid value is migrated by removing that one key — a valid manual choice is
+  never overwritten, no preference is written during initialisation, and no
+  other `localStorage` entry is touched. Existing visitors' `light`/`dark`
+  values from the previous two-state version keep working.
+- **OS preference** — `matchMedia('(prefers-color-scheme: dark)')`: in the
+  snippet for the first paint, and in `main.js`, which subscribes to the query's
+  `change` event and re-applies the theme live **while no manual preference
+  exists** — a manual choice always wins, and selecting `Usar tema do sistema`
+  re-arms the listener. A `storage` listener adopts a choice made in another tab.
+  Both listeners are registered exactly once: the media query is cached for the
+  page, both handlers are kept by reference, and `initThemeToggle()` is guarded
+  against re-entry, so navigation or a repeated initialisation cannot stack a
+  duplicate listener. `readThemePreference()` applies the same migration rule at
+  runtime.
+- **Manual override / reset** — the toggle writes `light`/`dark`;
+  `Usar tema do sistema` removes the key and re-resolves from the OS
+  immediately. The reset is always rendered (never JS-hidden) so the escape
+  hatch stays in one place, and its `aria-pressed` plus accent colour show when
+  system mode is active.
+- **State indicator** — `Sistema` / `Claro` / `Escuro` are three spans in the
+  footer, switched purely by CSS from `data-theme-preference`
+  (`editorial.css` §14a), so the word is correct on the first painted frame and
+  never one frame behind.
+- **CSS** — `dark-mode.css` and `editorial.css` keep `[data-theme="dark"]` as the
+  styling switch and every existing token; no colour changed. `editorial.css`
+  §3a adds `color-scheme` (browser-native UI follows the resolved theme) and one
+  `@media (prefers-color-scheme: dark)` block scoped to
+  `:root:not([data-theme])` — the no-JS baseline, which stops matching the moment
+  the snippet sets the attribute.
+- **Tests** — `tests/test-theme-preference.php` pins the one-toggle/one-engine
+  contract; the footer control is verified at 1440/768/375 px in
+  `docs/evidence/2026-12-01-theme-preference/`.
 - **Green text/icons on dark surfaces** (`.section-eyebrow`, `.section-link`,
   `.featured-article-category`, `.events-section-link`,
   `.quote-author`, `.leisure-card-cta`, `.leisure-card-attr`,
@@ -321,17 +535,23 @@ No query, recurrence-calculation, timezone, caching, filtering or pagination beh
 
 ## Homepage Hero
 
-The front-page hero is a full‑bleed cinematic image with overlaid text (the old green panel + separate right‑hand image card / `.hero-layout` grid has been removed):
+The front-page hero is a **full-bleed editorial cover**: the committed Ireland
+photograph fills the hero background, with the copy and optional Featured
+Apoiadores panel overlaid above it. The panel sits beside the copy and has its
+own restrained translucent surface; Quick Access follows the hero directly.
+The picture markup and three sources remain pinned by
+`tests/test-hero-preload-fallback.php`.
 
-- **Assets**: committed project files output in `front-page.php` via `get_template_directory_uri()` inside a responsive `<picture>` in `.hero-background`. Desktop fallback `<img>`: `conexaobr_Hero_image.png` (2057×764). Desktop WebP source (≥769px): a two-candidate `srcset` ladder — `conexaobr_Hero_image-1600.webp` (1600×594, q88, ≈140 KB) plus the `conexaobr_Hero_image.webp` master (2057×764, q88, ≈225 KB) with `sizes="100vw"`, so DPR-1 desktops rendering the full-bleed hero at ≤1600 CSS px download the 1600w derivative (~85 KiB saved — the hero measured ~1516×563 rendered while the 2057w master was delivered; q88 matches the master encoding so there is no visual difference). Mobile sources (≤768px): `conexaobr_Hero_image_mobile.webp` (900×500, q85, ≈100 KB — sized for DPR-2 phones) with PNG fallback (1683×935) — both 1.8:1. Resolves identically in local and production.
-- **Sizing model** (one source of truth — the section controls dimensions):
-  - Desktop (≥769px): `.hero-section { aspect-ratio: 3.71 / 1 }`; the image fills it via `object-fit: cover` / `object-position: center`; content vertically centered by a flex `.site-container`. Without featured sponsors the copy is single-column (`max-width: 640px`); with them, `.hero-content--with-sponsors` becomes a two-column grid — hero copy left in `.hero-copy` (~55–60%, slightly reduced `clamp()` type scale), Featured Apoiadores carousel right in `.hero-sponsors` on a subtle translucent green glass surface kept deliberately ~10–15% smaller than the copy column (sponsor column `minmax(0, 0.75fr)` desktop / `0.88fr` tablet; `sizes` hint `(min-width: 769px) 30vw`) so it reads as a supporting element (tablet tightens the ratio/gap).
-  - Mobile (≤768px): `aspect-ratio: auto; min-height: calc(100vw / 1.8)` — the hero is never shorter than the mobile image's own 1.8:1 proportion and grows naturally with its content (no fixed pixel heights, nothing clipped). Copy is bottom-anchored over the photo (`align-items: flex-end`), image crop biased via `object-position: 38% center`.
+- **Assets**: committed project files output in `front-page.php` via `get_template_directory_uri()` inside a responsive `<picture>` in `.hero-background`. Desktop fallback `<img>`: `conexaobr_Hero_image.png` (2057x764). Desktop WebP source (>=769px): a two-candidate `srcset` ladder — `conexaobr_Hero_image-1600.webp` (1600x594, q88, ~140 KB) plus the `conexaobr_Hero_image.webp` master (2057x764, q88, ~225 KB) with `sizes="100vw"`. Mobile sources (<=768px): `conexaobr_Hero_image_mobile.webp` (900x500, q85, ~100 KB — sized for DPR-2 phones) with the PNG fallback (1683x935) — both 1.8:1. Resolves identically in local and production. **The redesign introduced no new image.**
+- **Composition** (one source of truth — the hero is a grid):
+  - Desktop (>768px): `.hero-background` and `.site-container` share the first grid row; the background spans the viewport underneath the content. With featured sponsors, `.hero-content--with-sponsors` uses a copy/sponsor split (`1.6fr / .75fr`); without them, the copy remains a single column.
+  - Tablet and mobile (<=768px): the copy and sponsor panel remain side by side over the image, with a tighter `1.22fr / 1fr` split (`1.15fr / 1fr` below 600px). Sponsor artwork keeps its portrait 3:4 frame and controls wrap within the panel, including at 320px.
+  - A subtle dark-green image gradient preserves white-copy contrast; the sponsor panel uses a translucent green surface so the background remains visible. Commemorative placements keep a separate row below the cover.
   - The `width`/`height` attributes on each `<source>`/`<img>` carry truthful intrinsic metadata only; CSS fully determines the rendered box, so they never stretch or size the image.
-- **Text safety**: a subtle left‑side green gradient (`.hero-content::before`, transparent after ~60–70%) darkens only the text‑safe zone; the castle/family/flags on the right stay unobscured. The right-hand sponsor carousel sits on its own light-touch glass surface (`.hero-sponsors`) so label/tiles stay legible over the photo without hiding it.
-- **Accessibility**: decorative `<img>` (`alt=""`, `aria-hidden`); `<section aria-label>`.
-- **Performance**: `loading="eager"` + `fetchpriority="high"` (LCP). The homepage `<head>` emits two media-matched `rel="preload" as="image" fetchpriority="high"` hints, hardcoded at the very top of `header.php` (BEFORE the inline theme-detection `<script>` — the LCP fetch is intentionally the FIRST resource hint in the head, on the front page only; `conexao_hero_preload()` in `inc/assets.php` is kept unhooked for reference and mirrors the same markup): the mobile WebP ≤768px, and the desktop WebP ≥769px as an `imagesrcset`/`imagesizes` ladder (1600w + 2057w, `imagesizes="100vw"`) that resolves to the SAME candidate the `<picture>` srcset selects per device — DPR-1 desktops preload the 1600w derivative, DPR-2/wide screens the 2057w master (the plain `href` fallback deliberately points at the **1600w derivative**, not the master (see "Firefox speculative-loader fallback" below)). The browser therefore starts the LCP fetch in parallel with render-blocking CSS with nothing competing for the first network slot. The Google Fonts stylesheet (`conexao-fonts` handle) is loaded **non-render-blocking** via the async-CSS pattern (`media="print" onload` → `media="all"`, plus `<noscript>` fallback in `conexao_fonts_non_blocking()` (`inc/assets.php`)): previously this third-party stylesheet blocked every first paint (DNS+TLS to fonts.googleapis.com), which was the dominant cause of the mobile hero's ~1.06 s LCP element render delay. The fonts `preconnect` hints in `conexao_fonts_preconnect()` (`inc/assets.php`) are kept (they warm DNS/TLS), but the previously-emitted **cross-origin `rel="preload" as="style"` hint for Google Fonts was removed**: it is redundant (the non-blocking `media="print"` stylesheet is still downloaded by the browser, and `font-display:swap` is already in the URL) and it was the only subresource sitting ahead of the LCP hero image preload in the head, competing for the first network slot and adding a third-party DNS+TLS round-trip on the critical path. `font-display:swap` keeps text rendering identical.
-- **Not in Customizer**: the `conexao_hero_image` Media control was removed; only `conexao_hero_title`/`conexao_hero_subtitle` are customisable.
+- **Featured supporters**: one data-gated `.hero-sponsors` panel inside `.hero-content--with-sponsors` overlays the hero background. It retains the dynamic carousel (scroll-snap, arrows, dots, autoplay, polite live region, `conexao_get_featured_sponsors()` data), its visible “Apoiadores em destaque” heading and portrait artwork. With no featured supporters, the panel is omitted. The separate standard sponsors strip remains after the newsletter.
+- **Accessibility**: decorative `<img>` (`alt=""`, `aria-hidden`); `<section aria-label>`; the eyebrow is real text (`.hero-badge`), not an image.
+- **Performance**: `loading="eager"` + `fetchpriority="high"` (LCP). The homepage `<head>` emits two media-matched `rel="preload" as="image" fetchpriority="high"` hints at the very top of `header.php`, BEFORE the inline theme-detection `<script>`; `conexao_hero_preload()` in `inc/assets.php` is kept unhooked for reference and mirrors the same markup. The hero box has an explicit `min-height` at every breakpoint, so the composition does not shift when the image decodes. The Google Fonts stylesheet (`conexao-fonts`) loads non-render-blocking (`media="print"` + `onload`, with a `<noscript>` fallback, `conexao_fonts_non_blocking()`), the `preconnect` hints stay, and the cross-origin `rel="preload" as="style"` hint is deliberately not emitted (it would compete with the LCP image preload for the first network slot).
+- **Not in Customizer**: the `conexao_hero_image` Media control was removed; only `conexao_hero_title`/`conexao_hero_subtitle` are customisable. The editorial defaults are "Tudo que o brasileiro precisa para viver melhor na Irlanda" and "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda."
 
 #### Firefox speculative-loader fallback (deliberate trade-off)
 
@@ -444,4 +664,4 @@ surprises and disables any in-flight CSS animation. The system adds no
 persistent preference, sound, asset request, or animation loop. The cadence and
 bounds above are the contract, asserted by the seasonal theme tests.
 
-_Last verified: 2026-11-28 by the frontend performance baseline (the measured baseline, its procedure and the remaining bottlenecks added; design-token, cache-key and CSS-load-order claims unchanged)_
+_Last verified: 2026-12-02 by the homepage newsletter-band removal (the template-part table, the heading-scale table, the muted-token usage list and the homepage-structure line no longer describe the removed band; the three-state theme preference change of 2026-12-01 was not re-reviewed by this change)_

@@ -1,0 +1,31 @@
+Jobs directory grid — measured before vs after the scoped column contract
+Source: real Chromium (Playwright) against http://localhost:8080, light theme.
+metric: card columns in the FIRST row of .empregos-opportunities-grid (computed grid tracks), card width px, column gap px.
+
+ viewport |              PT before |               PT after |               EN after | horizontal scroll
+----------------------------------------------------------------------------------------------------
+    320px | 1 col, 280px, gap 18px | 1 col, 280px, gap 20px | 1 col, 280px, gap 20px | none
+    360px | 1 col, 320px, gap 18px | 1 col, 320px, gap 20px | 1 col, 320px, gap 20px | none
+    390px | 1 col, 350px, gap 18px | 1 col, 350px, gap 20px | 1 col, 350px, gap 20px | none
+    430px | 1 col, 390px, gap 18px | 1 col, 390px, gap 20px | 1 col, 390px, gap 20px | none
+    768px | 1 col, 728px, gap 18px | 1 col, 728px, gap 20px | 1 col, 728px, gap 20px | none
+   1024px | 1 col, 976px, gap 20.48px | 2 col, 478px, gap 20.48px | 2 col, 478px, gap 20.48px | none
+   1200px | 2 col, 564px, gap 24px | 3 col, 368px, gap 24px | 3 col, 368px, gap 24px | none
+   1280px | 2 col, 603px, gap 25.6px | 3 col, 394px, gap 25.6px | 3 col, 394px, gap 25.6px | none
+   1440px | 2 col, 606px, gap 28px | 3 col, 395px, gap 28px | 3 col, 395px, gap 28px | none
+
+Card overflow (content wider than its own box) at any width: before=False after=False
+Sibling band .empregos-job-resources-grid identical before/after: True
+Archive grids (/cursos/ /eventos/ /guias/ /blog/ /lazer/ /apoiadores/) identical before/after: True
+Light and dark computed card paint identical before/after: True
+
+Per-row card heights after (first three rows), PT:
+  320px: 1 col, row heights [342, 341, 320], rows total 24
+  360px: 1 col, row heights [342, 320, 320], rows total 24
+  390px: 1 col, row heights [342, 320, 320], rows total 24
+  430px: 1 col, row heights [342, 320, 320], rows total 24
+  768px: 1 col, row heights [321, 299, 299], rows total 24
+  1024px: 2 col, row heights [317, 316, 316], rows total 12
+  1200px: 3 col, row heights [338, 337, 338], rows total 8
+  1280px: 3 col, row heights [338, 316, 338], rows total 8
+  1440px: 3 col, row heights [338, 316, 338], rows total 8

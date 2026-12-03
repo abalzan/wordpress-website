@@ -1,0 +1,96 @@
+# Pre-existing failure proof — the two failing theme suites with this change STASHED (baseline tree)
+# Date: 2026-12-02; baseline tree: git stash of the newsletter-removal working tree on top of 5575797
+# Command: docker compose exec ... bash scripts/conexao-test-exec.sh php <suite>
+
+=== BASELINE (change stashed) test-stage41-rest-language.php ===
+37
+185 passed, 37 failed
+EXIT=1
+
+=== BASELINE (change stashed) test-stage32-bilingual.php ===
+41 passed, 9 failed
+EXIT=1
+
+=== AFTER (change applied) test-stage41-rest-language.php ===
+37
+185 passed, 37 failed
+EXIT=1
+
+=== AFTER (change applied) test-stage32-bilingual.php ===
+41 passed, 9 failed
+EXIT=1
+
+=== 03-theme-component-suites-after.txt summary ===
+In-process PHP suites: 77 total, 75 passed, 2 failed
+Assertions: 4755 passed, 46 failed
+  - theme/conexao-br-irlanda/test-stage41-rest-language.php
+  - theme/conexao-br-irlanda/test-stage32-bilingual.php
+
+=== failing assertion list (identical before and after) ===
+FAIL: default collection contains the PT master
+FAIL: lang=pt contains the PT master
+FAIL: lang=en contains the untranslated PT event as B2 fallback
+FAIL: detail ?lang=xx -> 400
+FAIL: PT master carries conexao_language
+FAIL: PT master lang=pt
+FAIL: PT master is_fallback=false under lang=pt
+FAIL: PT master translations.en points at the EN translation
+FAIL: PT master translations.en carries the EN permalink
+FAIL: B2 fallback record keeps lang=pt (the record language)
+FAIL: B2 fallback is_fallback=true under lang=en
+FAIL: B2 fallback link stays the PT canonical (no /en/ shell URL)
+FAIL: PT event detail with lang=pt -> 200 pt record
+FAIL: PT detail link is the PT permalink
+FAIL: B2 event detail with lang=en -> 200
+FAIL: B2 event detail: lang=pt, is_fallback=true
+FAIL: B2 detail link is the PT canonical
+FAIL: PT master with EN translation, lang=en -> 404 conexao_rest_language_unavailable
+FAIL: 404 carries the EN translation pointer (id)
+FAIL: /wp/v2/event lang=pt contains #154
+FAIL: /wp/v2/event lang=pt contains #159
+FAIL: /wp/v2/event lang=en contains #159
+FAIL: include + lang=en drops the replaced PT master, keeps the B2 record
+FAIL: both EN pages together return the three requested EN-side records exactly once — paged=155,158
+FAIL: _event_source identical on PT master and EN translation
+FAIL: _event_source_id identical on PT master and EN translation
+FAIL: _event_export_uuid shared by PT master and EN translation
+FAIL: source-inherited EN event has a distinct export uuid (separate identity)
+FAIL: PT events filtered by shared county dublin contain the PT Dublin event
+FAIL: PT search returns the PT masters
+FAIL: event collection search lang=pt: PT record in, EN record out
+FAIL: PT warm-up keeps the PT master; EN read still replaces it
+FAIL: after creating the EN translation, the EN event collection contains it
+FAIL: new EN translation reports lang=en, no fallback, PT link
+FAIL: after trashing the EN translation, the PT master returns exactly once (B2)
+FAIL: no-lang detail of a PT record -> 200
+FAIL: legacy event payload keeps every pre-existing field (id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,content,excerpt,author,featured_media,meta,conexao_category,conexao_county,conexao_tag,conexao_town,_links)
+
+===========================================================================
+# Second proof (same day): the two failing PLUGIN suites, stashed vs applied
+# These are conexao-event-importer suites; this change touches no plugin file.
+
+=== test-import-continuation.php — change APPLIED ===
+  thrown in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php on line 1147
+EXIT=255
+failing assertions: 30
+[02-Dec-2026 13:48:16 UTC] PHP Fatal error:  Uncaught TypeError: array_filter(): Argument #1 ($array) must be of type array, null given in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php:1147
+
+=== test-import-continuation.php — change STASHED (baseline tree) ===
+  thrown in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php on line 1147
+EXIT=255
+failing assertions: 30
+[02-Dec-2026 13:48:56 UTC] PHP Fatal error:  Uncaught TypeError: array_filter(): Argument #1 ($array) must be of type array, null given in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php:1147
+
+=== test-source-fetch-failure.php — change APPLIED ===
+135 passed, 1 failed
+EXIT=1
+  FAIL: Control: HTTP 200 first page records status=success
+
+=== test-source-fetch-failure.php — change STASHED (baseline tree) ===
+135 passed, 1 failed
+EXIT=1
+  FAIL: Control: HTTP 200 first page records status=success
+
+=== identical failing assertion lists? ===
+continuation: IDENTICAL
+source-fetch-failure: IDENTICAL

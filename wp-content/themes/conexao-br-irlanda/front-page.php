@@ -40,19 +40,19 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 <section class="hero-section" aria-label="<?php esc_attr_e( 'Destaque da Comunidade', 'conexao-br-irlanda' ); ?>">
 
 	<!-- Full-bleed cinematic hero image (project asset). The img is decorative:
-	     the overlaid copy carries the page message, so alt="" + aria-hidden. -->
+		the overlaid copy carries the page message, so alt="" + aria-hidden. -->
 	<div class="hero-background" aria-hidden="true">
 		<picture>
 			<!-- Mobile (≤768px): dedicated 1.8:1 full-bleed compositions.
-			     WebP first (900×500, ≈100 KB — re-encoded from the PNG master
-			     at q85; 900 device px covers the mobile hero at DPR 2 up to
-			     450 CSS px, which spans every phone width this layout ships),
-			     PNG fallback (1683×935 — same 1.8:1 framing at higher
-			     resolution). The browser selects the matching asset
-			     automatically — no JavaScript. The width/height attributes
-			     give each source a truthful pre-load intrinsic-ratio hint
-			     (1.8:1); they never stretch the image because CSS fully
-			     determines the rendered box. -->
+				WebP first (900×500, ≈100 KB — re-encoded from the PNG master
+				at q85; 900 device px covers the mobile hero at DPR 2 up to
+				450 CSS px, which spans every phone width this layout ships),
+				PNG fallback (1683×935 — same 1.8:1 framing at higher
+				resolution). The browser selects the matching asset
+				automatically — no JavaScript. The width/height attributes
+				give each source a truthful pre-load intrinsic-ratio hint
+				(1.8:1); they never stretch the image because CSS fully
+				determines the rendered box. -->
 			<source
 				media="(max-width: 768px)"
 				type="image/webp"
@@ -65,17 +65,17 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 				height="935"
 				srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/images/conexaobr_Hero_image_mobile.png' ); ?>">
 			<!-- Desktop (≥769px): WebP first with a two-candidate responsive
-			     ladder (q88, visually lossless, same encoding as the master):
-			       - conexaobr_Hero_image-1600.webp (1600×594, ≈140 KB) — covers
-			         DPR-1 desktops rendering the hero at ≤1600 CSS px (the
-			         hero is full-bleed, so sizes="100vw" is exact). PageSpeed
-			         measured the hero rendering at ~1516×563 while the
-			         2057px master was being downloaded (~84.5 KiB waste).
-			       - conexaobr_Hero_image.webp (2057×764, ≈225 KB) — kept for
-			         DPR-2 / very wide screens where it is genuinely needed.
-			     PNG fallback for browsers without WebP support. Placed AFTER
-			     the mobile sources so mobile WebP-capable browsers keep
-			     matching the dedicated mobile asset first. -->
+				ladder (q88, visually lossless, same encoding as the master):
+					- conexaobr_Hero_image-1600.webp (1600×594, ≈140 KB) — covers
+					DPR-1 desktops rendering the hero at ≤1600 CSS px (the
+					hero is full-bleed, so sizes="100vw" is exact). PageSpeed
+					measured the hero rendering at ~1516×563 while the
+					2057px master was being downloaded (~84.5 KiB waste).
+					- conexaobr_Hero_image.webp (2057×764, ≈225 KB) — kept for
+					DPR-2 / very wide screens where it is genuinely needed.
+				PNG fallback for browsers without WebP support. Placed AFTER
+				the mobile sources so mobile WebP-capable browsers keep
+				matching the dedicated mobile asset first. -->
 			<source
 				media="(min-width: 769px)"
 				type="image/webp"
@@ -84,10 +84,10 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 				sizes="100vw"
 				srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/images/conexaobr_Hero_image-1600.webp' ); ?> 1600w, <?php echo esc_url( get_template_directory_uri() . '/assets/images/conexaobr_Hero_image.webp' ); ?> 2057w">
 			<!-- Desktop: cinematic composition (conexaobr_Hero_image.png,
-			     2057×764 intrinsic). The 3.71:1 hero slot is reserved by the
-			     .hero-section aspect-ratio rule in CSS — not by these
-			     attributes — so width/height only carry honest pre-load
-			     intrinsic metadata; object-fit:cover handles the crop. -->
+				2057×764 intrinsic). The 3.71:1 hero slot is reserved by the
+				.hero-section aspect-ratio rule in CSS — not by these
+				attributes — so width/height only carry honest pre-load
+				intrinsic metadata; object-fit:cover handles the crop. -->
 			<img class="hero-background-img"
 				src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/conexaobr_Hero_image.png' ); ?>"
 				width="2057"
@@ -101,14 +101,14 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 
 	<div class="site-container">
 		<!-- Two-column Hero composition (CSS in assets/css/main.css): hero copy
-		     left, Featured Apoiadores right at every breakpoint — including
-		     mobile (≤768px), where both zones share the full-bleed photo with
-		     mobile-tuned proportions (~55/45, ~58/42 on small phones). Without
-		     featured sponsors the modifier class is omitted and the hero stays
-		     single-column. -->
+			left, Featured Apoiadores right at every breakpoint — including
+			mobile (≤768px), where both zones share the full-bleed photo with
+			mobile-tuned proportions (~55/45, ~58/42 on small phones). Without
+			featured sponsors the modifier class is omitted and the hero stays
+			single-column. -->
 		<div class="hero-content<?php echo $hero_has_sponsors ? ' hero-content--with-sponsors' : ''; ?>">
 			<!-- Left column: Badge → Heading → Description → CTAs. Content and
-			     links unchanged; only wrapped for the two-column layout. -->
+				links unchanged; only wrapped for the two-column layout. -->
 			<div class="hero-copy">
 				<div class="hero-badge">
 					<span class="hero-badge-dot"></span>
@@ -131,10 +131,10 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 			</div>
 			<?php if ( $hero_has_sponsors ) : ?>
 			<!-- Right column: Featured Apoiadores carousel — the SAME working
-			     component moved into its own layout wrapper (query, ordering,
-			     links, JS and accessibility untouched). Rendered only when a
-			     supporter is marked "Apoiador em destaque", so no empty column
-			     is reserved otherwise. See template-parts/featured-sponsors.php. -->
+				component moved into its own layout wrapper (query, ordering,
+				links, JS and accessibility untouched). Rendered only when a
+				supporter is marked "Apoiador em destaque", so no empty column
+				is reserved otherwise. See template-parts/featured-sponsors.php. -->
 			<div class="hero-sponsors">
 				<?php get_template_part( 'template-parts/featured-sponsors' ); ?>
 			</div>
@@ -619,7 +619,6 @@ if ( ! empty( $latest_news_ids ) ) :
 	</div>
 </section>
 
-<?php get_template_part( 'template-parts/newsletter-section' ); ?>
 <?php get_template_part( 'template-parts/quote-section' ); ?>
 
 </main>

@@ -1,0 +1,20 @@
+========== LOCAL
+1440px scrollWidth=1440 client=1440 overflow=no | sections=9 | hero=44px
+1280px scrollWidth=1280 client=1280 overflow=no | sections=9 | hero=43.52px
+1024px scrollWidth=1024 client=1024 overflow=no | sections=9 | hero=34.816px
+ 768px scrollWidth= 768 client= 768 overflow=no | sections=9 | hero=24px
+ 430px scrollWidth= 430 client= 430 overflow=no | sections=9 | hero=19.78px
+ 390px scrollWidth= 390 client= 390 overflow=no | sections=9 | hero=17.94px
+ 375px scrollWidth= 375 client= 375 overflow=no | sections=9 | hero=17.25px
+ 360px scrollWidth= 360 client= 360 overflow=no | sections=9 | hero=17px
+ 320px scrollWidth= 320 client= 320 overflow=no | sections=9 | hero=17px
+========== LIVE
+1440px scrollWidth=1440 client=1440 overflow=no | sections=9 | hero=44px
+1280px scrollWidth=1280 client=1280 overflow=no | sections=9 | hero=43.52px
+1024px scrollWidth=1024 client=1024 overflow=no | sections=9 | hero=34.816px
+ 768px scrollWidth= 768 client= 768 overflow=no | sections=9 | hero=24px
+ 430px scrollWidth= 430 client= 430 overflow=no | sections=9 | hero=19.78px
+ 390px scrollWidth= 390 client= 390 overflow=no | sections=9 | hero=17.94px
+ 375px scrollWidth= 375 client= 375 overflow=no | sections=9 | hero=17.25px
+ 360px scrollWidth= 360 client= 360 overflow=no | sections=9 | hero=17px
+ 320px scrollWidth= 320 client= 320 overflow=no | sections=9 | hero=17px

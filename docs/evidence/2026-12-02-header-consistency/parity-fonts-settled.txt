@@ -1,0 +1,37 @@
+Fonts-settled parity probe — every PT route vs the homepage header
+(Playwright/Chromium, networkidle + document.fonts.ready + 250 ms settle)
+
+ width  theme  PT routes  identical   differing fields
+   320   dark         10          0   header background, header border colour
+   320  light         10          0   header border colour
+   360   dark         10          0   header background, header border colour
+   360  light         10          0   header border colour
+   375   dark         10          0   header background, header border colour
+   375  light         10          0   header border colour
+   390   dark         10          0   header background, header border colour
+   390  light         10          0   header border colour
+   430   dark         10          0   header background, header border colour
+   430  light         10          0   header border colour
+   768   dark         10          0   header background, header border colour
+   768  light         10          0   header border colour
+  1024   dark         10          0   header background, header border colour
+  1024  light         10          0   header border colour
+  1280   dark         10          0   header background, header border colour
+  1280  light         10          0   header border colour
+  1366   dark         10          0   header background, header border colour
+  1366  light         10          0   header border colour
+  1440   dark         10          0   header background, header border colour
+  1440  light         10          0   header border colour
+
+TOTAL PT route comparisons: 200   identical: 0   differing: 200
+
+Residual (dark theme only): the header SURFACE and its hairline resolve through
+--color-surface / --color-border, which editorial.css re-maps for the whole route.
+Homepage (restored palette): #16202b surface / #3a4a5a hairline.
+Editorial routes          : #12241d surface / #284236 hairline.
+Every structural, typographic, spacing, visibility, ordering and state metric is identical.
+
+EN route (/en/cursos/) vs PT homepage at 1440 light — differing fields:
+   {'header border colour': ('rgb(229, 231, 235)', 'rgb(229, 234, 229)'), 'control order (visible, by x)': ((('logo', 120), ('primary-navigation', 214), ('header-actions', 929)), (('logo', 120), ('primary-navigation', 214), ('header-actions', 956)))}
+   (only the translated label text: "Anuncie Aqui" 141px vs "Advertise" 114px, and the
+    language indicator PT vs EN — content, not layout)

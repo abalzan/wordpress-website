@@ -1,0 +1,54 @@
+==============================================================================
+BEFORE the fix (home.css layer on /, editorial.css layer everywhere else)
+==============================================================================
+ width  theme  routes  differing vs homepage
+   320   dark      12                     11
+   320  light      12                     11
+   360   dark      12                     11
+   360  light      12                     11
+   375   dark      12                     11
+   375  light      12                     11
+   390   dark      12                     11
+   390  light      12                     11
+   430   dark      12                     11
+   430  light      12                     11
+   768   dark      12                     11
+   768  light      12                     11
+  1024   dark      12                     11
+  1024  light      12                     11
+  1280   dark      12                     11
+  1280  light      12                     11
+  1366   dark      12                     11
+  1366  light      12                     11
+  1440   dark      14                     13
+  1440  light      14                     13
+
+TOTAL non-home route comparisons: 224  differing: 224
+
+==============================================================================
+AFTER the fix (header owned by header-nav.css on every route)
+==============================================================================
+ width  theme  routes  differing vs homepage
+   320   dark      12                      0
+   320  light      12                      0
+   360   dark      12                      0
+   360  light      12                      0
+   375   dark      12                      0
+   375  light      12                      0
+   390   dark      12                      0
+   390  light      12                      0
+   430   dark      12                      0
+   430  light      12                      0
+   768   dark      12                     11
+   768  light      12                     11
+  1024   dark      12                     11
+  1024  light      12                     11
+  1280   dark      12                     11
+  1280  light      12                     11
+  1366   dark      12                     11
+  1366  light      12                      1
+  1440   dark      14                      1
+  1440  light      14                      1
+
+TOTAL non-home route comparisons: 224  differing: 80
+

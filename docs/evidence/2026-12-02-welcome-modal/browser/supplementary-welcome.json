@@ -1,0 +1,126 @@
+{
+  "findings": [
+    {
+      "ok": true,
+      "label": "a signed preview link is available for valentines_day",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile 390px: the Valentines popup opens as a real modal",
+      "detail": "{'open': True, 'rect': {'x': 12, 'y': 138, 'w': 366, 'h': 512}, 'inside': True, 'closeW': 100, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "mobile 390px: the popup fits inside the viewport",
+      "detail": "{'x': 12, 'y': 138, 'w': 366, 'h': 512}"
+    },
+    {
+      "ok": true,
+      "label": "mobile 390px: the close control is visible and >= 44px",
+      "detail": "{'open': True, 'rect': {'x': 12, 'y': 138, 'w': 366, 'h': 512}, 'inside': True, 'closeW': 100, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "mobile 390px: no horizontal overflow",
+      "detail": "{'open': True, 'rect': {'x': 12, 'y': 138, 'w': 366, 'h': 512}, 'inside': True, 'closeW': 100, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "mobile 390px: no inline card behind the popup",
+      "detail": "{'open': True, 'rect': {'x': 12, 'y': 138, 'w': 366, 'h': 512}, 'inside': True, 'closeW': 100, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "mobile 390px: the page behind the popup cannot scroll",
+      "detail": "{'open': True, 'rect': {'x': 12, 'y': 138, 'w': 366, 'h': 512}, 'inside': True, 'closeW': 100, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "mobile 390px: the celebration copy is inside the popup",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "a signed preview link is available for st_patricks_day",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "dark theme: the St Patricks popup is still a real modal",
+      "detail": "{'open': True, 'rect': {'x': 240, 'y': 113, 'w': 960, 'h': 266}, 'inside': True, 'closeW': 100, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "dark theme: the popup fits inside the viewport",
+      "detail": "{'x': 240, 'y': 113, 'w': 960, 'h': 266}"
+    },
+    {
+      "ok": true,
+      "label": "dark theme: the celebration copy is present",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "a signed preview link is available for easter",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "EN: the Easter popup opens as a real modal",
+      "detail": "{'open': True, 'rect': {'x': 240, 'y': 113, 'w': 960, 'h': 281}, 'inside': True, 'closeW': 91, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "EN: the English heading is inside the popup",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "EN: the English CTA is inside the popup",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "EN: the close control is labelled in English",
+      "detail": "ose</span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<div class=\"ce-welcome__body\">\n\t\t\t\t\t\t<div class=\""
+    },
+    {
+      "ok": true,
+      "label": "a signed preview link is available for easter",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "closing a signed preview leaves the preview state",
+      "detail": "{'open': False, 'rect': {'x': 0, 'y': 0, 'w': 0, 'h': 0}, 'inside': True, 'closeW': 0, 'closeH': 0, 'closeVisible': False, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': False, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "closing the popup leaves NO inline card in the hero flow",
+      "detail": "{'open': False, 'rect': {'x': 0, 'y': 0, 'w': 0, 'h': 0}, 'inside': True, 'closeW': 0, 'closeH': 0, 'closeVisible': False, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': False, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "closing a signed preview never writes a dismissal key",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "a signed preview link is available for easter",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "a signed preview opens the popup even when the tab already dismissed it",
+      "detail": "{'open': True, 'rect': {'x': 240, 'y': 113, 'w': 960, 'h': 281}, 'inside': True, 'closeW': 100, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    },
+    {
+      "ok": true,
+      "label": "reloading the signed preview shows the popup again",
+      "detail": "{'open': True, 'rect': {'x': 240, 'y': 113, 'w': 960, 'h': 281}, 'inside': True, 'closeW': 100, 'closeH': 44, 'closeVisible': True, 'fallbackVisible': False, 'overflowX': False, 'bodyLocked': True, 'state': 'preview'}"
+    }
+  ],
+  "passed": 24,
+  "failed": 0
+}

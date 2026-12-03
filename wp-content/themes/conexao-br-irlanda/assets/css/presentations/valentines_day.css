@@ -1,0 +1,348 @@
+/**
+ * Valentine's Day experience package — package-scoped presentation CSS.
+ *
+ * ONE VISUAL IDENTITY, TWO OCCASIONS
+ *
+ * The same sheet dresses international Valentine's Day (7–14 February) and Dia dos
+ * Namorados (12 June). It is composed like a magazine page rather than a card: no
+ * rounded candy panel, no gloss, no pink wash over the whole band. Instead the band
+ * is transparent, held together by a hairline rule above and below, with the copy on
+ * one side and the supplied 16:9 artwork — one red ribbon heart on a stone ledge,
+ * with Ha'penny Bridge and a Rio mountain across the water — on the other, as
+ * siblings and never layered. The drawn heart and thread survive as the small kicker
+ * mark. That restraint is what lets one
+ * identity carry two very different registers — an Irish February and a Brazilian
+ * June — without pretending they are the same event.
+ *
+ * Accessibility note: `--ce-secondary` (#b76b81) does not reach 4.5:1 on this warm
+ * cream surface, so it is used for hairlines and artwork only. The kicker text uses
+ * the darker private `--ce-vd-kicker`, which measures about 6:1.
+ *
+ * The four public tokens are emitted inline by the dispatcher; the mirrors below are
+ * the ambient-layer fallback. Everything else is a PRIVATE `--ce-vd-` art token.
+ *
+ * Enqueued ONLY when a Valentine's Day / Dia dos Namorados placement renders.
+ *
+ * @package Conexao_BR_Irlanda
+ */
+
+/* ===== 1. Tokens ===== */
+.ce-package--valentines_day,
+.ce-placement--site_wide_ambient.ce-package--valentines_day {
+  --ce-primary: #6b1f2e;
+  --ce-secondary: #b76b81;
+  --ce-accent: #d9a08d;
+  --ce-surface: #fdf5f2;
+
+  /* Private art direction. */
+  --ce-vd-line: #6b1f2e;
+  --ce-vd-thread: #b76b81;
+  --ce-vd-wash: #f7e6e2;
+  --ce-vd-ink: #6b1f2e;
+  --ce-vd-body: #5c3b43;
+  --ce-vd-kicker: #8f4a5c;
+  --ce-vd-rule: rgba(107, 31, 46, 0.22);
+  --ce-vd-motion: 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="dark"] .ce-package--valentines_day,
+:root[data-theme="dark"] .ce-placement--site_wide_ambient.ce-package--valentines_day {
+  --ce-surface: #1a1113;
+  /* The band's surface flips to `--ce-surface` in dark mode, and `--ce-primary` is a
+     deep wine that measures ~1.5:1 on it. The title therefore uses this ink token,
+     which flips to a light rose instead of leaving dark-on-dark copy. */
+  --ce-vd-ink: #f3e3e7;
+  --ce-vd-body: #e2cdd2;
+  --ce-vd-kicker: #e8a9b8;
+  --ce-vd-rule: rgba(217, 160, 141, 0.3);
+  --ce-vd-wash: #3a2228;
+}
+
+/* ===== 2. Homepage hero band =====
+   In the flow. The wrapper carries the warm surface and the two hairlines; the inner
+   grid carries the composition.
+
+   `relative`, not `static`: a static box ignores `z-index` and is painted under the
+   homepage hero's absolutely-positioned background image, which hid the whole band on
+   the homepage and in the signed administrator preview. `relative` keeps the same flow
+   geometry and honours the framework's `z-index: 20`. */
+body.ce-active.ce-package-valentines_day.ce-placement-homepage-hero .ce-placement--homepage_hero {
+  position: relative;
+  display: block;
+}
+
+.ce-heart-hero {
+  display: grid;
+  /* Copy first, then the supplied 16:9 artwork. Proportional and capped at 420 px so
+     the scene is legible and the image is never rendered wider than its 832 px
+     master. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(220px, 34%, 420px));
+  gap: clamp(16px, 2.6vw, 32px);
+  align-items: center;
+  width: min(1000px, calc(100% - 32px));
+  margin: clamp(12px, 1.8vw, 20px) auto clamp(14px, 2vw, 22px);
+  padding: clamp(18px, 2.6vw, 30px) clamp(8px, 1.4vw, 16px);
+  border-top: 1px solid var(--ce-vd-rule);
+  border-bottom: 1px solid var(--ce-vd-rule);
+  background: var(--ce-surface);
+  color: var(--ce-primary);
+}
+
+.ce-heart-hero__art {
+  order: 2;
+  margin: 0;
+  line-height: 0;
+  min-width: 0;
+}
+
+/* One frame, no cropping: the ribbon heart is the signature motif and is never cut
+   by `object-fit`. Intrinsic width/height reserves the 16:9 box, so no layout shift. */
+.ce-heart-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 10px;
+  background: var(--ce-vd-wash);
+}
+
+/* The drawn heart and thread are no longer the artwork: they are the package's small
+   decorative mark beside the kicker (aria-hidden and unreachable by keyboard). */
+.ce-heart-hero__mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -7px;
+}
+
+.ce-heart-hero__body {
+  order: 1;
+}
+
+.ce-heart-hero__kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ce-vd-kicker);
+}
+
+.ce-heart-hero__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--ce-vd-ink);
+}
+
+.ce-heart-hero__copy {
+  margin: 0 0 16px;
+  max-width: 66ch;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ce-vd-body);
+}
+
+.ce-heart-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The site's `.btn` is `white-space: nowrap`, and this band is narrower than a
+   full-width section, so a long or translated CTA label would push past a 320 px
+   column. Here the label wraps instead of overflowing. */
+.ce-heart-hero__actions .ce-heart-hero__cta {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ===== 3. Motion: the line draws itself once =====
+   `pathLength="1"` in the motif normalises the outline, so a single dash offset can
+   draw it without measuring anything in JavaScript and without a layout read. */
+@keyframes ce-heart-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ce-heart-motif__line {
+  stroke-dasharray: 1;
+  animation: ce-heart-draw var(--ce-vd-motion) both;
+}
+
+@keyframes ce-heart-thread-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ce-heart-motif__thread {
+  animation: ce-heart-thread-in 500ms ease-out 620ms both;
+}
+
+/* ===== 4. Theme consistency at the occasion level =====
+   Both occasions share this sheet. The only thing the host template marks is which
+   occasion is being shown, and this package uses it for a single, tiny difference —
+   the kicker rule — so a Brazilian June still feels like June and an Irish February
+   still feels like February without either one borrowing the other's imagery. */
+.ce-heart-hero[data-ce-occasion="dia_dos_namorados"] .ce-heart-hero__kicker::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: var(--ce-secondary);
+}
+
+.ce-heart-hero[data-ce-occasion="valentines_day"] .ce-heart-hero__kicker::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: var(--ce-secondary);
+}
+
+/* ===== 5. Ambient decoration =====
+   A single small heart near an edge. The shared scheduler owns the interval, the
+   per-session cap and the removal; this sheet only fades it in and out. */
+.ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-heart-float 2.2s ease-in-out forwards;
+}
+
+.ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-heart-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1);
+  }
+}
+
+/* ===== 5a. Dark-mode band surface =====
+   The band takes `--ce-surface`, but the dispatcher emits the registry's light value
+   inline on the placement wrapper, so the stylesheet's dark token can never win there
+   and the band stayed cream while the copy flipped to its dark-mode colours. The dark
+   surface is therefore a literal colour, exactly as the Easter band does. */
+:root[data-theme="dark"] .ce-heart-hero {
+  background: #1a1113;
+}
+
+/* ===== 5b. Focus ring =====
+   `--ce-primary` is emitted inline by the dispatcher, so no stylesheet can adjust it per
+   theme mode. This package supplies its own ring colour: ~6:1 in light, high in dark. */
+.ce-package--valentines_day {
+  --ce-vd-focus: #8f4a5c;
+}
+
+:root[data-theme="dark"] .ce-package--valentines_day {
+  --ce-vd-focus: #e8a9b8;
+}
+
+.ce-package--valentines_day :focus-visible {
+  outline-color: var(--ce-vd-focus);
+}
+
+/* ===== 6. Reduced motion =====
+   The heart is drawn and finished, the thread is present, nothing floats. */
+@media (prefers-reduced-motion: reduce) {
+  .ce-heart-motif__line,
+  .ce-heart-motif__thread {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--valentines_day .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
+    transform: none !important;
+  }
+}
+
+/* ===== 7. Small screens =====
+   Art above copy, one column, and the hairline rules keep the composition intact at
+   320 px. The artwork keeps the full band width — still inside its 832 px master. */
+@media (max-width: 720px) {
+  .ce-heart-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+
+  .ce-heart-hero__art {
+    order: 1;
+    display: block;
+  }
+
+  .ce-heart-hero__body {
+    order: 2;
+  }
+
+  .ce-heart-hero__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .ce-heart-hero__mark {
+    width: 22px;
+    height: 22px;
+    vertical-align: -6px;
+  }
+
+  .ce-heart-hero__copy {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ce-heart-hero__actions {
+    justify-content: center;
+  }
+}
+
+/* ===== 8. The welcome card (shared `.ce-welcome` component) =====
+   The modal chrome, the closed/open states, the backdrop, the close control and the
+   no-JS fallback card belong to `assets/css/commemorative.css`. This package owns only
+   what makes the popup feel like THIS celebration: the hero keeps its own cream
+   surface, wine ink, hairline rules and composition, so the card is the same material
+   as the band it replaced. `--ce-welcome-radius` matches the artwork corner and
+   `--ce-welcome-backdrop` is a wine-black veil rather than a neutral grey.
+
+   The dispatcher emits `--ce-surface` INLINE on the placement wrapper, so the fallback
+   card's surface is a separate token the dark block below can win. */
+.ce-package--valentines_day {
+  --ce-welcome-radius: 18px;
+  --ce-welcome-backdrop: rgba(43, 12, 20, 0.62);
+  --ce-welcome-surface: #fdf5f2;
+  --ce-welcome-ink: #6b1f2e;
+}
+
+:root[data-theme="dark"] .ce-package--valentines_day {
+  --ce-welcome-backdrop: rgba(6, 3, 4, 0.74);
+  --ce-welcome-surface: #1a1113;
+  --ce-welcome-ink: #f3e3e7;
+}

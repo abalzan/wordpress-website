@@ -1,0 +1,962 @@
+/* ============================================================
+   Conexão BR Irlanda — Homepage layer (restored presentation)
+   ============================================================
+
+   WHAT THIS FILE IS
+   -----------------
+   The homepage presentation of the design the live site runs today,
+   restored after the editorial redesign moved that route onto
+   `editorial.css`. It is loaded ONLY on the front page
+   (`is_front_page()`), INSTEAD of `editorial.css` — see
+   `inc/assets.php`, which documents the switch.
+
+   WHY A SEPARATE FILE (and not a revert of the shared layers)
+   -----------------------------------------------------------
+   `main.css`, `dark-mode.css`, `header-nav.css` and `design-system.css`
+   are shared by every route and now also carry the branch's work on
+   Cursos, Eventos, Empregos, Blog, Guias and Apoiadores. Reverting them
+   would undo those pages. The homepage rules that the redesign removed
+   from `main.css` are therefore re-declared here, scoped to this route
+   by load order: this file is the LAST stylesheet the homepage loads, so
+   it wins over `main.css` where both define a selector, and it never
+   loads on a route where `editorial.css` is present.
+
+   CASCADE ORDER ON THE FRONT PAGE
+   -------------------------------
+   design-system.css → header-nav.css → main.css → dark-mode.css → home.css
+
+   CONTENTS (each block is the previous implementation, preserved verbatim)
+   -----------------------------------------------------------------------
+   1. Featured Apoiadores carousel — hero variant + responsive composition
+      (verbatim from master `assets/css/main.css` lines 330-1003).
+   2. Homepage mobile section hierarchy (verbatim from master `main.css`
+      lines 6661-6730): Hero → Quick Access → Events → Featured →
+      "Precisa de ajuda?" → Latest News → Jobs → Quote on ≤768px.
+   3. Footer parity — the homepage renders the SHARED branch footer
+      (three link columns + the theme control, `footer.php`), whose
+      presentation lives in `editorial.css` §14. Because that layer is
+      not loaded here, the minimum needed to render that footer correctly
+      is re-declared against the classic tokens this route does load. The
+      theme-toggle icon geometry and sun/moon switching still come from
+      the location-independent `.theme-toggle` block in `dark-mode.css`.
+
+   NOT HERE, ON PURPOSE
+   --------------------
+   Header, cards, section headers, buttons, quick-access grid, featured
+   article, "Mais Lidos", help shortcuts, events, jobs and the quote
+   section keep their existing `main.css` rules untouched — those are the
+   previous implementation and needed no restoration.
+   ============================================================ */
+
+/* ===== 1. Featured Apoiadores — hero carousel + composition ===== */
+/* ===== Featured Apoiadores carousel — Hero variant =====
+   Featured single-sponsor showcase rendered by template-parts/
+   featured-sponsors.php into the RIGHT column of a two-column Hero
+   composition (.hero-copy beside .hero-sponsors) at every breakpoint —
+   side-by-side on mobile too, with mobile-tuned proportions. Reuses the
+   shared .sponsors-carousel
+   scroll-snap engine; this variant restyles it for the hero context:
+   EXACTLY ONE supporter visible at a time as a single large featured IMAGE
+   card — the artwork fills the whole tile, the name is overlaid at the top
+   over a soft scrim, small translucent prev/next arrows sit vertically
+   centered INSIDE the image, and pagination dots sit at the tile's bottom
+   center. Which supporters appear and their order remain decided solely by
+   the existing sponsor fields ("Apoiador em destaque" / "Ordem de
+   exibição"). */
+
+/* Left column: hero copy. min-width:0 lets long words wrap inside the grid
+   column instead of forcing it wider, so heading and carousel never collide. */
+.hero-copy {
+  min-width: 0;
+}
+
+/* When the carousel is present, tighten the hero copy's internal gaps so the
+   two-column composition fits within the existing hero height. */
+.hero-content--with-sponsors .hero-badge {
+  margin-bottom: 16px;
+}
+
+.hero-content--with-sponsors .hero-title {
+  margin-bottom: 12px;
+}
+
+.hero-content--with-sponsors .hero-subtitle {
+  margin-bottom: 20px;
+}
+
+/* The CTAs end the left column — no bottom margin needed beside the
+   carousel. Mobile re-adds separation via its own .hero-ctas rule below. */
+.hero-content--with-sponsors .hero-ctas {
+  margin-bottom: 0;
+}
+
+/* Right column: Featured Apoiadores showcase. A subtle translucent green
+   glass surface groups the carousel and keeps it legible over the
+   photographic right side of the hero (castle/family/flags) without hiding
+   the image — a light touch, not an opaque block. Modest, evenly distributed
+   padding frames the glass surface; the carousel starts a comfortable inset
+   below the shared-grid top line instead of stacking against the border,
+   while its bottom edge stays pinned to the CTA baseline (see the ≥769px
+   stretch rules below). */
+.hero-sponsors {
+  min-width: 0;
+  background: linear-gradient(165deg, rgba(6, 44, 35, 0.52) 0%, rgba(6, 44, 35, 0.34) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--conexao-radius);
+  box-shadow: var(--conexao-shadow-md);
+  /* Desktop: modestly trimmed framing so the whole surface reads as a
+     supporting element beside the copy rather than a second feature panel
+     (the mobile block below re-declares its own compact padding, so this
+     never touches phones). */
+  padding: 10px 15px var(--hero-panel-inset, 14px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Desktop/tablet (≥769px): two-column composition — hero copy left, Featured
+   Apoiadores right as a PORTRAIT feature card — the SAME portrait presentation
+   used on mobile, only scaled up. The sponsor column keeps a moderate fr
+   share (~35% of the row) so the 3:4 tile sits as a supporting feature of
+   the composition rather than a second Hero — slightly smaller and better
+   balanced with the copy column. The double-class selector
+   outranks the single-class .hero-content width/padding rules in the
+   responsive blocks further down, so ONLY the with-sponsors variant goes
+   full-width two-column; without sponsors the hero keeps its original
+   single-column layout untouched.
+
+   Shared vertical rhythm: the columns behave as ONE two-column layout on a
+   single invisible grid instead of two independently positioned blocks.
+   align-items:stretch gives both columns the same height, and each column
+   is a flex stack anchored to the same two horizontal lines — the top of
+   .hero-badge ↔ the top of the sponsor panel ("Apoiadores em destaque"
+   via the viewport's aria-label; visually inset by the panel padding), and
+   the bottom of the CTA row (.btn-outline) ↔ the bottom of
+   the sponsor panel and its integrated controls. No fixed pixel offsets:
+   the relationship emerges from stretch + the flex chains below, so it
+   holds at every desktop/tablet width (1024/1280/1440/1600+). */
+@media (min-width: 768px) {
+  .hero-content.hero-content--with-sponsors {
+    max-width: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.75fr);
+    align-items: stretch;
+    gap: clamp(28px, 4vw, 64px);
+    padding: 44px 0 36px;
+    /* Shared token for the sponsor panel's bottom framing inset. The right
+       column's glass surface reserves this much space below the carousel
+       viewport; the left column consumes the SAME token (see the .hero-copy
+       rule below) so the CTA box ends exactly where the viewport box does —
+       one source of truth, no pixel drift between the two columns. */
+    --hero-panel-inset: 14px;
+  }
+
+  /* Left column as a flex stack spanning the shared row height: badge,
+     heading and description keep their natural flow from the TOP line,
+     while margin-top:auto pins the CTA row to the BOTTOM line — absorbing
+     whatever slack the stretched column leaves between subtitle and CTAs.
+     Both columns therefore start and finish together. */
+  .hero-content--with-sponsors .hero-copy {
+    display: flex;
+    flex-direction: column;
+    /* Mirror the sponsor panel's bottom framing inset onto the left column:
+       with the grid stretching both columns to one shared row height, this
+       padding lifts .hero-ctas (pinned here by margin-top: auto) so its
+       bottom edge lands exactly on the bottom edge of
+       .sponsors-carousel-viewport — which sits var(--hero-panel-inset) above
+       the row line inside .hero-sponsors. Keeps aligning when the heading
+       wraps, the sponsor image changes, or fonts render differently. */
+    padding-bottom: var(--hero-panel-inset);
+  }
+
+  /* Inside the flex column the inline-flex badge would otherwise be
+     stretched to the full column width; keep its intrinsic pill width. */
+  .hero-content--with-sponsors .hero-badge {
+    align-self: flex-start;
+  }
+
+  .hero-content--with-sponsors .hero-ctas {
+    margin-top: auto;
+  }
+
+  /* Right column as a flex stack spanning the same row height: the glass
+     surface spans the full shared row while the portrait carousel is pinned
+     to the BOTTOM line via margin-top:auto (below), so the tile keeps its
+     width-derived 3:4 height instead of stretching to the column height. */
+  .hero-content--with-sponsors .hero-sponsors {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Portrait tile: the carousel keeps its NATURAL height — the tile derives
+     its height from the column width via the 3:4 ratio on .sponsor-tile
+     below instead of stretching to the row height — and margin-top:auto
+     pins the whole block (tile + integrated controls) to the BOTTOM line,
+     so its lower edge stays visually aligned with the CTA row (.btn-outline)
+     however much taller the copy column is. No fixed pixel offsets: the
+     relationship emerges from the shared-grid stretch plus this auto margin,
+     so it holds at every desktop/tablet width (1024/1280/1440/1600+). */
+  .hero-content--with-sponsors .sponsors-carousel {
+    margin-top: auto;
+  }
+
+  /* Slightly reduced desktop type scale for the narrower left column: strong
+     hierarchy (Badge → Heading → Description → CTAs), but the heading wraps
+     naturally inside the column instead of spanning the whole hero. */
+  .hero-content--with-sponsors .hero-title {
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  }
+
+  .hero-content--with-sponsors .hero-subtitle {
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    max-width: 46ch;
+  }
+}
+
+.sponsors-carousel--hero .sponsors-carousel-list {
+  gap: 12px;
+}
+
+/* EXACTLY ONE sponsor per view: each slide fills the viewport edge-to-edge,
+   so no neighbouring tile is ever partially visible and every snap position
+   shows a single complete sponsor. */
+.sponsors-carousel--hero .sponsors-slide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+/* Semantic surface + control tokens for the featured sponsor card. Declared
+   once on the component root and consumed by every card/control rule below,
+   so no color literal is repeated per rule; dark-mode.css redefines ONLY
+   these tokens under [data-theme="dark"] (deep translucent surface, deeper
+   control glass). The sponsor artwork itself is never recolored or cropped —
+   the surface only backs it. */
+.sponsors-carousel--hero {
+  /* Very light warm neutral — backs the artwork (letterbox bands for
+     non-3:4 assets, no-image fallback) like a designed mat/frame. */
+  --sponsor-surface: #fcfbf7;
+  /* Subtle translucent green-gray edge instead of a hard gray border. */
+  --sponsor-border: rgba(14, 107, 58, 0.16);
+  --sponsor-border-hover: rgba(14, 107, 58, 0.34);
+  /* Existing Conexão green as the small accent, never the background. */
+  --sponsor-accent: var(--conexao-primary);
+  /* Soft, restrained shadow tinted with the hero's deep green. */
+  --sponsor-shadow: 0 10px 28px rgba(6, 44, 35, 0.16), 0 2px 6px rgba(6, 44, 35, 0.08);
+  --sponsor-shadow-hover: 0 16px 36px rgba(6, 44, 35, 0.2), 0 4px 10px rgba(6, 44, 35, 0.1);
+  /* Integrated controls: translucent deep-green glass with white icons —
+     legible over ANY artwork in BOTH themes without hiding the image. */
+  --sponsor-control-bg: rgba(6, 44, 35, 0.44);
+  --sponsor-control-bg-hover: rgba(6, 44, 35, 0.66);
+  --sponsor-control-border: rgba(255, 255, 255, 0.28);
+  --sponsor-control-border-hover: rgba(255, 255, 255, 0.55);
+  --sponsor-control-icon: #ffffff;
+  /* Name scrim: soft dark-green gradient fading downward so the overlaid
+     name stays readable over light or dark artwork alike. */
+  --sponsor-name-scrim: linear-gradient(180deg, rgba(6, 44, 35, 0.78) 0%, rgba(6, 44, 35, 0.4) 58%, rgba(6, 44, 35, 0) 100%);
+}
+
+/* Stage: positioning context that lets the arrows and dots float OVER the
+   visible tile (the viewport it wraps is exactly the tile's size plus a
+   slim breathing gap). */
+.sponsors-carousel-stage {
+  position: relative;
+}
+
+/* Slim viewport padding: just enough room for the hover lift and the focus
+   ring — the tile itself is now the whole visual surface. */
+.sponsors-carousel--hero .sponsors-carousel-viewport {
+  padding: 6px 4px;
+}
+
+/* Featured tile: ONE large visual surface per view. The artwork fills the
+   entire card (no separate content area beneath); the card frame is PORTRAIT
+   3:4 at EVERY breakpoint — desktop and mobile share the same orientation and
+   visual treatment, only scaled responsively (the shared-grid stretch chain
+   may extend the tile taller on phones, never wider or squarer).
+   object-fit:contain letterboxes every source ratio onto the warm mat
+   without cropping or distortion. */
+.sponsor-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  background: var(--sponsor-surface);
+  border: 1px solid var(--sponsor-border);
+  border-radius: var(--conexao-radius-lg);
+  box-shadow: var(--sponsor-shadow);
+  overflow: hidden;
+  transition: transform var(--conexao-transition), box-shadow var(--conexao-transition), border-color var(--conexao-transition);
+}
+
+.sponsor-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--sponsor-border-hover);
+  box-shadow: var(--sponsor-shadow-hover);
+}
+
+.sponsor-tile:focus-visible {
+  outline: 2px solid var(--sponsor-accent);
+  outline-offset: 2px;
+}
+
+/* The logo area IS the tile: absolutely stretched over the full card
+   surface. object-fit: contain (not cover) — the current sponsor banners
+   carry text and decoration right up to their edges, and cover would crop
+   meaningful artwork; contain shows every asset whole, with the warm
+   surface reading as slim letterbox bands for non-3:4 ratios. */
+.sponsor-tile-logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive <img> (single canonical "Imagem do Apoiador"): stretched over
+   the whole tile so the responsive srcset candidates can swap without ever
+   shifting the carousel layout, tile frame, or controls at any breakpoint.
+   The same asset serves desktop and mobile — no source switching. */
+.sponsor-tile-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* No-thumbnail fallback icon scales with the larger tile. */
+.sponsor-tile-logo svg {
+  width: clamp(56px, 6vw, 84px);
+  height: auto;
+}
+
+/* Sponsor name: overlaid at the TOP of the image over a soft scrim — it no
+   longer occupies its own block below the artwork. Compact, bold, white
+   with a faint text-shadow for extra edge contrast; the image stays the
+   dominant element. */
+.sponsor-tile-name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  max-width: 100%;
+  padding: clamp(10px, 1.4vw, 14px) clamp(14px, 1.8vw, 18px) clamp(22px, 3vw, 32px);
+  font-family: var(--conexao-font-heading);
+  font-size: clamp(0.875rem, 1.05vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+  text-align: left;
+  text-shadow: 0 1px 2px rgba(6, 44, 35, 0.45);
+  background: var(--sponsor-name-scrim);
+  overflow-wrap: break-word;
+  /* Long names wrap to at most two tidy lines instead of ellipsis truncation. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Integrated navigation: small translucent circular arrows vertically
+   centered INSIDE the image (replacing the old external control row), plus
+   pagination dots at the tile's bottom center. Both reuse the semantic
+   control tokens so they stay legible over any artwork in both themes
+   while keeping the sponsor image dominant. */
+.sponsors-carousel--hero .sponsors-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: clamp(34px, 3.4vw, 40px);
+  height: clamp(34px, 3.4vw, 40px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--conexao-radius-full);
+  background: var(--sponsor-control-bg);
+  border: 1px solid var(--sponsor-control-border);
+  color: var(--sponsor-control-icon);
+  box-shadow: 0 2px 10px rgba(6, 44, 35, 0.28);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: background var(--conexao-transition), border-color var(--conexao-transition), box-shadow var(--conexao-transition);
+}
+
+.sponsors-carousel--hero .sponsors-carousel-arrow--prev {
+  left: clamp(10px, 1.4vw, 16px);
+}
+
+.sponsors-carousel--hero .sponsors-carousel-arrow--next {
+  right: clamp(10px, 1.4vw, 16px);
+}
+
+.sponsors-carousel--hero .sponsors-carousel-arrow:hover {
+  background: var(--sponsor-control-bg-hover);
+  border-color: var(--sponsor-control-border-hover);
+  color: var(--sponsor-control-icon);
+  box-shadow: 0 4px 14px rgba(6, 44, 35, 0.36);
+}
+
+.sponsors-carousel--hero .sponsors-carousel-arrow:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Pagination dots: slim frosted pill at the bottom center so the dots stay
+   readable over bright artwork AND over the light letterbox surface. One
+   dot per slide (rendered in PHP); the carousel JS wires clicks and keeps
+   the active state in sync. Each dot is a 24×24px hit target (WCAG 2.5.8);
+   the visible dot stays small via ::before and the buttons sit 24px apart
+   (gap: 0) so the targets are never partially obscured. */
+.sponsors-carousel-dots {
+  position: absolute;
+  bottom: clamp(12px, 1.8vw, 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 6px 10px;
+  border-radius: var(--conexao-radius-full);
+  background: rgba(6, 44, 35, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.sponsors-carousel-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  /* 24px hit targets (WCAG 2.5.8) must not overlap, or they count as
+     partially obscured; centers sit 24px apart (gap: 0 on the container).
+     The visible dot stays small via ::before. */
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sponsors-carousel-dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--conexao-radius-full);
+  background: rgba(255, 255, 255, 0.55);
+  transition: background var(--conexao-transition), width var(--conexao-transition);
+}
+
+.sponsors-carousel-dot:hover::before {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Active dot: filled and elongated into a small pill — clearly visible
+   without competing with the artwork. */
+.sponsors-carousel-dot.is-active::before {
+  width: 20px;
+  background: #ffffff;
+}
+
+.sponsors-carousel-dot:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Adaptive static mode (single sponsor / everything fits): the shared
+   engine hides the arrows; the dots hide with them — one dot is not
+   navigation. */
+.sponsors-carousel.is-static .sponsors-carousel-dots {
+  display: none;
+}
+
+/* Mobile keeps the same one-sponsor-per-view behaviour; unlike the shared
+   carousel (arrows hidden ≤768px, swipe only), the hero variant keeps its
+   integrated overlay arrows visible as explicit touch-friendly controls
+   alongside native swipe. Higher specificity than the shared hide rule
+   wins regardless of source order. */
+@media (max-width: 768px) {
+  .sponsors-carousel--hero .sponsors-carousel-arrow {
+    display: inline-flex;
+  }
+}
+
+/* Tablet: still exactly one sponsor per view; only the column ratio/gap
+   tighten so heading and carousel never collide at intermediate widths
+   (~769–1199px). The sponsor column keeps its portrait 3:4 frame. */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .hero-content.hero-content--with-sponsors {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.88fr);
+    gap: clamp(24px, 3.5vw, 44px);
+  }
+}
+
+/* Mobile (≤768px): the two columns STAY SIDE-BY-SIDE — one cohesive Hero
+   composition over the shared full-bleed photograph, sharing the SAME
+   invisible grid as desktop (stretch-aligned tops and bottoms). Hero copy
+   remains the primary element: wider column (~55/45, rebalancing toward
+   the panel at ≤374px where absolute width is scarcest), scoped compact
+   type scale, CTAs wrapping naturally (stacked when narrow, side-by-side
+   once both fit). The carousel keeps EXACTLY ONE sponsor per view — the
+   same integrated image card (overlay name, inner arrows, bottom dots) in
+    its own PORTRAIT 3:4 frame; object-fit:contain keeps the
+   artwork's rendered size stable (extra frame height reads as mat, not
+   smaller art), controls shrink toward their touch minimums, and the
+   overlay arrows remain available alongside native swipe. */
+@media (max-width: 768px) {
+  /* Double-class selector outranks the single-class .hero-content
+     padding/max-width rules in the mobile blocks further down (same
+     pattern as the ≥769px composition above). Same shared-grid treatment
+     as desktop: align-items:stretch gives both columns one height, so the
+     portrait panel runs from the badge top line down to the CTA bottom
+     line. */
+  .hero-content.hero-content--with-sponsors {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(10px, 2.5vw, 16px);
+    padding: 56px 0 24px;
+  }
+
+  /* Mobile mirror of the ≥769px flex stacks: the copy column anchors the
+     badge to the TOP line and pins the CTAs to the BOTTOM line; the
+     sponsor column anchors the label to the top and lets the carousel
+     fill everything below it. */
+  .hero-content--with-sponsors .hero-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-content--with-sponsors .hero-badge {
+    align-self: flex-start;
+  }
+
+  .hero-content--with-sponsors .hero-ctas {
+    margin-top: auto;
+  }
+
+  .hero-content--with-sponsors .hero-sponsors {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Stretch chain: carousel root → stage → viewport → list (mobile-only —
+     the ≥769px composition pins the portrait tile to the CTA baseline
+     instead). The slides are display:flex with align-items:stretch, so
+     the height reaches .sponsor-tile; its 3:4 ratio only sets the natural
+     floor — the stretched copy-column height usually extends it further,
+     keeping the panel clearly taller than wide on phones too. */
+  .hero-content--with-sponsors .sponsors-carousel,
+  .hero-content--with-sponsors .sponsors-carousel-stage,
+  .hero-content--with-sponsors .sponsors-carousel-viewport {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-content--with-sponsors .sponsors-carousel-list {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Scoped compact type scale — applied ONLY when the carousel renders,
+     so the no-sponsor single-column hero keeps its original sizes. */
+  .hero-content--with-sponsors .hero-badge {
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    font-size: 0.625rem;
+    line-height: 1.35;
+  }
+
+  .hero-content--with-sponsors .hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+  }
+
+  .hero-content--with-sponsors .hero-title {
+    font-size: clamp(1.0625rem, 4.6vw, 1.5rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .hero-content--with-sponsors .hero-subtitle {
+    font-size: clamp(0.8125rem, 2.6vw, 1rem);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  /* CTAs end the left column; the container's bottom padding provides the
+     closing space (the old stacked-layout margin is gone). Buttons keep
+     the shared compact sizing and wrap as whole units (white-space:nowrap)
+     — stacked on narrow phones, side-by-side once both fit. */
+  .hero-content--with-sponsors .hero-ctas {
+    margin-bottom: 0;
+    gap: 8px;
+  }
+
+  .hero-content--with-sponsors .hero-ctas .btn {
+    padding: 9px 12px;
+    font-size: 0.75rem;
+    min-height: 42px;
+  }
+
+  /* Right column: compact glass surface — the subtle separation between
+     the two zones over the shared photo (no hard divider, no opaque
+     block). A small even top inset keeps the portrait image comfortably
+     framed inside the surface without pushing it below the badge line. */
+  .hero-sponsors {
+    padding: 6px 11px 10px;
+  }
+
+  /* Integrated card, retuned for the narrow column: the mobile-only
+     PORTRAIT 3:4 frame (usually stretched taller by the shared-grid chain),
+     keeping the presentation clearly taller than wide at phone widths;
+     overlays and controls tighten with it. Scoped to the hero's right
+     column so no other carousel is affected. */
+  .hero-sponsors .sponsors-carousel-viewport {
+    padding: 4px 2px;
+  }
+
+  .hero-sponsors .sponsor-tile {
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero-sponsors .sponsor-tile-name {
+    font-size: 0.75rem;
+    padding: 8px 10px 18px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow--prev {
+    left: 6px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow--next {
+    right: 6px;
+  }
+
+  /* Compact pagination for the narrow portrait panel. The panel is only
+     ~150px wide on a phone, so ONE row of 24px targets cannot hold every
+     featured Apoiador: with 10 dots the row is 240px + padding wide, which
+     overhangs the stage on both sides, crosses the hero copy column and
+     pushes the trailing dots past the viewport edge — where
+     .hero-section's overflow:hidden clips them (measured: dot 10 centred
+     off-screen, hit-test resolving to another element, i.e. unreachable).
+     The dots therefore wrap into a centred grid whose column count follows
+     the available width — one row while the dots fit, two/three rows when
+     they cannot. Every target stays a full 24×24px (WCAG 2.5.8, never
+     overlapping) and every slide keeps its own directly tappable control,
+     so neither the number of dots nor their reachability changes; only the
+     wrapping does. gap: 0 keeps the wrapped block exactly
+     rows × 24px tall, and the block is capped to the stage width so it can
+     never overhang the carousel, the copy column or the viewport. */
+  .hero-sponsors .sponsors-carousel-dots {
+    left: 0;
+    right: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 24px);
+    justify-content: center;
+    gap: 0;
+    padding: 0 4px;
+    bottom: 6px;
+  }
+
+  /* Unchanged 24×24 hit targets (gap: 0 → centres 24px apart, so the
+     targets never overlap or partially obscure one another). */
+  .hero-sponsors .sponsors-carousel-dot {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+  }
+
+  /* Slightly finer visual dot inside the unchanged touch target. */
+  .hero-sponsors .sponsors-carousel-dot::before {
+    width: 5px;
+    height: 5px;
+  }
+
+  .hero-sponsors .sponsors-carousel-dot.is-active::before {
+    width: 14px;
+  }
+}
+
+/* Small phones (≤374px): rebalance the split (~53/47) and slim the overlay
+   arrows so the portrait panel keeps usable artwork width and comfortably
+   tappable controls where absolute space is scarcest. */
+@media (max-width: 374px) {
+  .hero-content.hero-content--with-sponsors {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow--prev {
+    left: 4px;
+  }
+
+  .hero-sponsors .sponsors-carousel-arrow--next {
+    right: 4px;
+  }
+}
+
+/* ===== 2. Homepage mobile section hierarchy ===== */
+/* ============================================================
+   Homepage Mobile Hierarchy
+   -------------------------
+   DOM order of the front page:
+     Hero (incl. Featured Apoiadores carousel) → Quick Access → Featured →
+     "Precisa de ajuda?" → Latest News → Events → Jobs
+   On desktop this reads naturally and is preserved.
+
+   On mobile we reorder so the visitor is first told WHO we are, then WHAT we
+   offer, then WHERE to go — before any event feed:
+     Hero → Quick Access → Events → Featured → "Precisa de ajuda?" →
+     Latest News → Jobs
+
+   Pure presentation/mobile reflow via flex `order`; no content is duplicated
+   or removed. Sections are direct children of `main.site-main`. Featured
+   Apoiadores live INSIDE the hero (template part), not as a standalone
+   section, so no order slot exists for them here.
+   ============================================================ */
+@media (max-width: 768px) {
+  .home .site-main,
+  .front-page .site-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home .site-main .hero-section,
+  .front-page .site-main .hero-section {
+    order: 1;
+  }
+
+  .home .site-main .quick-access-section,
+  .front-page .site-main .quick-access-section {
+    order: 2;
+  }
+
+  .home .site-main .section--events,
+  .front-page .site-main .section--events {
+    order: 3;
+  }
+
+  .home .site-main .section--featured,
+  .front-page .site-main .section--featured {
+    order: 4;
+  }
+
+  .home .site-main .help-section,
+  .front-page .site-main .help-section {
+    order: 5;
+  }
+
+  .home .site-main .section--latest-news,
+  .front-page .site-main .section--latest-news {
+    order: 6;
+  }
+
+  .home .site-main .section--jobs,
+  .front-page .site-main .section--jobs {
+    order: 7;
+  }
+
+  .home .site-main .quote-section,
+  .front-page .site-main .quote-section {
+    order: 8;
+  }
+}
+
+/* ===== 3. Footer parity — shared branch footer on the restored homepage =====
+   `footer.php` is shared chrome that the branch extended with three link
+   columns and the theme preference control (Sistema / Claro / Escuro + "Usar
+   tema do sistema"). Its presentation lives in `editorial.css` §14, which this
+   route does not load, so the minimum that markup needs is re-declared here
+   against the classic tokens this route does load (`--conexao-*`, `--font-body`,
+   `--color-*`). The toggle's 44px hit area and the sun/moon visibility still
+   come from the location-independent `.theme-toggle` block in `dark-mode.css`.
+   Everything else about the footer (surface, brand, about, social, bottom bar)
+   is the existing `main.css` treatment and is untouched. */
+
+/* Four columns: brand + the three link columns. `main.css` defines the
+   two-column grid of the previous (live) footer, so the wider layout for the
+   extra columns is declared here, together with its own stacking ladder. */
+.footer-grid {
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+}
+
+.footer-links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color var(--conexao-transition);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--conexao-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Theme control ---
+   The site's ONLY theme toggle lives in the footer. The footer is the same dark
+   surface in BOTH themes, so the control is painted with footer-local
+   rgba(255,255,255,…) values instead of page tokens: a token-based pill would
+   become a light green surface on the dark footer in light mode. */
+.footer-theme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+}
+
+.footer-theme-label,
+.footer-theme-state {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-theme-label {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-theme-state {
+  color: var(--conexao-white);
+  /* Reserve the widest word ("Sistema") so switching state never reflows. */
+  min-width: 7ch;
+}
+
+/* The state word is chosen by CSS from the preference attribute the pre-paint
+   snippet already wrote, so it is correct on the first painted frame and needs
+   no JavaScript. Default (attribute absent) = Sistema. */
+.footer-theme-state-value {
+  display: none;
+}
+
+.footer-theme-state-value[data-theme-state="system"] {
+  display: inline;
+}
+
+[data-theme-preference="light"] .footer-theme-state-value[data-theme-state="light"],
+[data-theme-preference="dark"] .footer-theme-state-value[data-theme-state="dark"] {
+  display: inline;
+}
+
+[data-theme-preference="light"] .footer-theme-state-value[data-theme-state="system"],
+[data-theme-preference="dark"] .footer-theme-state-value[data-theme-state="system"] {
+  display: none;
+}
+
+.footer-theme .theme-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--conexao-radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-theme .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--conexao-white);
+}
+
+.footer-theme .theme-toggle:focus-visible,
+.footer-theme-reset:focus-visible {
+  outline: 3px solid var(--conexao-accent);
+  outline-offset: 2px;
+}
+
+/* Text button: the visible way back to the OS preference. Rendered at every
+   state (never JS-hidden) so the escape hatch is always in the same place. */
+.footer-theme-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--conexao-transition);
+}
+
+.footer-theme-reset:hover {
+  color: var(--conexao-white);
+}
+
+/* Current state, so the pressed button is visible as well as announced. */
+[data-theme-preference="system"] .footer-theme-reset {
+  color: var(--conexao-accent);
+}
+
+/* Stacking ladder for the four-column footer. */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

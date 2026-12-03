@@ -1,0 +1,29 @@
+# Step 9 fixture audit (all floors met, zero shortfalls, exit 0).
+
+=== step 9: fixture audit ===
+  guide             102 (floor   11) OK
+  post               70 (floor   11) OK
+  page               76 (floor   34) OK
+  sponsor             5 (floor    3) OK
+  leisure           247 (floor    1) OK
+  course_provider     8 (floor    1) OK
+  event              31 (floor    3) OK
+  county_terms       26 (floor   11) OK
+  town_terms         23 (floor   18) OK
+  job                 3 (floor    1) OK
+  guide_en           51 (floor   11) OK
+  post_en            35 (floor   11) OK
+  shared_taxonomy     0 (floor    0) OK
+  duplicate_slugs     0 (floor    0) OK
+  ics_series       OK        occurrences=4 [2026-11-27, 2026-12-04, 2026-12-11, 2026-12-18] next=2026-12-04
+  ics_multiday     OK        2026-12-03..2026-12-05 one-time
+  ics_allday       OK        2026-12-05..2026-12-08 one-time
+  ics_contract     OK
+  nav_menu         pt=69 en=340 items=10 dupes=0 OK
+  pt_drift            0 (floor    0) OK
+  orphan_en           0 (floor    0) OK
+
+  created this run:  155
+
+# Final summary line of the orchestrator.
+summary: created=155, updated=0, errors=0, skipped=0, conflicts=0, pt_changed=0

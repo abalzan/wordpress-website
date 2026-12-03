@@ -40,7 +40,9 @@ defined( 'ABSPATH' ) || defined( 'CONEXAO_SCRIPTS_BOOTSTRAP' ) || exit;
 function conexao_ci_fixture_posts(): array {
 	$rows = array();
 
-	// Ordered PT slugs, read from the AUTHORED manifest itself
+	// READING THE MANIFEST IS A PRECONDITION, NOT AN OPPORTUNITY.
+	//
+	// The list is read from the AUTHORED manifest itself
 	// (`conexao_en_translation_manifest_data_blog_v1()`) rather than
 	// hand-copied into this file, and each record's publication date is DERIVED
 	// from its position rather than hand-written.
@@ -57,14 +59,46 @@ function conexao_ci_fixture_posts(): array {
 	// directly makes that entire class of mistake impossible, and keeps exactly
 	// ONE list of PT slugs in the repository.
 	//
+	// AN UNREADABLE MANIFEST IS A HARD FAILURE, NEVER AN EMPTY DATASET.
+	//
+	// The manifest lives in the `conexao-en-translation` plugin, so it is absent
+	// whenever that plugin is not loaded. The previous form fell back to an empty
+	// list in that case, which silently turned "the stage plugin is not active"
+	// into `dataset: 0 posts`: a fixture set that looked built, produced two
+	// posts, and only surfaced as `post: have 2, floor 11` at the very end of
+	// the audit — and as `post_type:post:empty_population` in the
+	// translation-completeness gate — three steps and forty seconds away from the
+	// cause (CI run 46925980798). An empty answer can never be the right one
+	// here: every record this function describes IS a row of that manifest, so
+	// when it cannot be read the only honest behaviour is to stop and say why.
+	//
 	// Deriving the date from the index is the same kind of fix: a hand-written
 	// list of 40 dates is a list that can contain an impossible day, and
 	// `2026-01-35` was exactly that bug when the dataset was first written —
 	// WordPress rejected the insert with the opaque "Data inválida." Real date
 	// arithmetic makes that class of bug impossible too.
 	$list = array();
+
 	if ( function_exists( 'conexao_en_translation_manifest_data_blog_v1' ) ) {
 		$list = array_keys( conexao_en_translation_manifest_data_blog_v1() );
+	} else {
+		conexao_script_fail(
+			'the authored English blog manifest is unavailable '
+			. '(conexao_en_translation_manifest_data_blog_v1() is not defined), so the '
+			. 'synthetic PT `post` fixtures cannot be derived. It ships with the '
+			. 'conexao-en-translation plugin: activate that plugin and re-run. The '
+			. 'fixture dataset is READ FROM the manifest so that a fixture post can '
+			. 'never exist without an authored English row to pair with.'
+		);
+	}
+
+	if ( array() === $list ) {
+		conexao_script_fail(
+			'the authored English blog manifest returned no records, so there is no PT '
+			. '`post` fixture to create. An empty manifest is a defect in the plugin '
+			. 'data, not a site that is already built: /blog/ pagination and the '
+			. '`post_type:post:empty_population` invariant both need the full dataset.'
+		);
 	}
 
 	// The epoch is a fixed, historical, valid date, and each record is one

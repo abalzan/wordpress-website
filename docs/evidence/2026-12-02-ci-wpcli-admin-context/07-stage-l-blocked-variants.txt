@@ -1,0 +1,13 @@
+== Stage L blocked, variant A: credential file present, identity unset ==
+PREREQUISITE FAILED: CONEXAO_TEST_DB_NAME is unset: the isolated test database step did not complete, so the PHP gates have no generated schema to connect to
+BLOCKED: no permanent invariant gate was evaluated, so none of them
+passed. This is NOT a gate failure and NOT a pass.
+In CI the usual cause is an earlier step that did not complete: the
+isolated test database step writes .conexao-test.env (mode 0600) and the
+in-process PHP gates need it plus a bootstrapped WordPress. Fix that step
+and re-run; do not skip these gates to obtain a green run.
+Gates: 15 total, 0 passed, 0 failed, 15 blocked
+AGGREGATE: BLOCKED
+----------------------------------------
+gate.json written: /tmp/gb2.json
+exit=0

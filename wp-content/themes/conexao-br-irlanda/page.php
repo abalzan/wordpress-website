@@ -64,7 +64,6 @@ $page_eyebrow = isset( $eyebrows[ $eyebrow_slug ] ) ? $eyebrows[ $eyebrow_slug ]
 	</main>
 </div>
 
-<?php get_template_part( 'template-parts/newsletter-section' ); ?>
 <?php get_template_part( 'template-parts/quote-section' ); ?>
 
 <?php get_footer();

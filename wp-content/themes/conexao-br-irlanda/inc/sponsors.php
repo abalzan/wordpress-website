@@ -216,6 +216,12 @@ function conexao_get_featured_sponsors() {
 				// its breakpoint-specific tile frame.
 				// The Hero renders slide 0 as soon as the page paints, so
 				// the first image loads eagerly; the rest stay lazy.
+				// The supporter's artwork relationship (see
+				// conexao_sponsor_image_id()). Exposed as the resolved
+				// attachment id so a compact surface (the homepage sponsor
+				// strip) can request a right-sized derivative instead of
+				// re-using the carousel's 30vw-sized markup.
+				'image_id'      => conexao_sponsor_image_id( $sponsor_id ),
 				'image'         => conexao_sponsor_carousel_image( $sponsor_id, $sponsor_post->post_title, 0 === $sponsor_index ),
 				'display_order' => get_post_meta( $sponsor_id, '_sponsor_display_order', true ),
 			);
