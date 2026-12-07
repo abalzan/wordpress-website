@@ -14,7 +14,7 @@
    -----------------------------------------------------------
    `main.css`, `dark-mode.css`, `header-nav.css` and `design-system.css`
    are shared by every route and now also carry the branch's work on
-   Cursos, Eventos, Empregos, Blog, Guias and Apoiadores. Reverting them
+   Cursos, Eventos, Empregos, Blog, Guias and Parceiros. Reverting them
    would undo those pages. The homepage rules that the redesign removed
    from `main.css` are therefore re-declared here, scoped to this route
    by load order: this file is the LAST stylesheet the homepage loads, so
@@ -27,7 +27,7 @@
 
    CONTENTS (each block is the previous implementation, preserved verbatim)
    -----------------------------------------------------------------------
-   1. Featured Apoiadores carousel — hero variant + responsive composition
+   1. Featured Parceiros carousel — hero variant + responsive composition
       (verbatim from master `assets/css/main.css` lines 330-1003).
    2. Homepage mobile section hierarchy (verbatim from master `main.css`
       lines 6661-6730): Hero → Quick Access → Events → Featured →
@@ -48,8 +48,8 @@
    previous implementation and needed no restoration.
    ============================================================ */
 
-/* ===== 1. Featured Apoiadores — hero carousel + composition ===== */
-/* ===== Featured Apoiadores carousel — Hero variant =====
+/* ===== 1. Featured Parceiros — hero carousel + composition ===== */
+/* ===== Featured Parceiros carousel — Hero variant =====
    Featured single-sponsor showcase rendered by template-parts/
    featured-sponsors.php into the RIGHT column of a two-column Hero
    composition (.hero-copy beside .hero-sponsors) at every breakpoint —
@@ -61,7 +61,7 @@
    over a soft scrim, small translucent prev/next arrows sit vertically
    centered INSIDE the image, and pagination dots sit at the tile's bottom
    center. Which supporters appear and their order remain decided solely by
-   the existing sponsor fields ("Apoiador em destaque" / "Ordem de
+   the existing sponsor fields ("Parceiro em destaque" / "Ordem de
    exibição"). */
 
 /* Left column: hero copy. min-width:0 lets long words wrap inside the grid
@@ -90,7 +90,7 @@
   margin-bottom: 0;
 }
 
-/* Right column: Featured Apoiadores showcase. A subtle translucent green
+/* Right column: Featured Parceiros showcase. A subtle translucent green
    glass surface groups the carousel and keeps it legible over the
    photographic right side of the hero (castle/family/flags) without hiding
    the image — a light touch, not an opaque block. Modest, evenly distributed
@@ -114,7 +114,7 @@
 }
 
 /* Desktop/tablet (≥769px): two-column composition — hero copy left, Featured
-   Apoiadores right as a PORTRAIT feature card — the SAME portrait presentation
+   Parceiros right as a PORTRAIT feature card — the SAME portrait presentation
    used on mobile, only scaled up. The sponsor column keeps a moderate fr
    share (~35% of the row) so the 3:4 tile sits as a supporting feature of
    the composition rather than a second Hero — slightly smaller and better
@@ -128,7 +128,7 @@
    single invisible grid instead of two independently positioned blocks.
    align-items:stretch gives both columns the same height, and each column
    is a flex stack anchored to the same two horizontal lines — the top of
-   .hero-badge ↔ the top of the sponsor panel ("Apoiadores em destaque"
+   .hero-badge ↔ the top of the sponsor panel ("Parceiros em destaque"
    via the viewport's aria-label; visually inset by the panel padding), and
    the bottom of the CTA row (.btn-outline) ↔ the bottom of
    the sponsor panel and its integrated controls. No fixed pixel offsets:
@@ -315,7 +315,7 @@
   height: 100%;
 }
 
-/* Responsive <img> (single canonical "Imagem do Apoiador"): stretched over
+/* Responsive <img> (single canonical "Imagem do Parceiro"): stretched over
    the whole tile so the responsive srcset candidates can swap without ever
    shifting the carousel layout, tile frame, or controls at any breakpoint.
    The same asset serves desktop and mobile — no source switching. */
@@ -652,7 +652,7 @@
 
   /* Compact pagination for the narrow portrait panel. The panel is only
      ~150px wide on a phone, so ONE row of 24px targets cannot hold every
-     featured Apoiador: with 10 dots the row is 240px + padding wide, which
+     featured Parceiro: with 10 dots the row is 240px + padding wide, which
      overhangs the stage on both sides, crosses the hero copy column and
      pushes the trailing dots past the viewport edge — where
      .hero-section's overflow:hidden clips them (measured: dot 10 centred
@@ -727,7 +727,7 @@
    Homepage Mobile Hierarchy
    -------------------------
    DOM order of the front page:
-     Hero (incl. Featured Apoiadores carousel) → Quick Access → Featured →
+     Hero (incl. Featured Parceiros carousel) → Quick Access → Featured →
      "Precisa de ajuda?" → Latest News → Events → Jobs
    On desktop this reads naturally and is preserved.
 
@@ -738,7 +738,7 @@
 
    Pure presentation/mobile reflow via flex `order`; no content is duplicated
    or removed. Sections are direct children of `main.site-main`. Featured
-   Apoiadores live INSIDE the hero (template part), not as a standalone
+   Parceiros live INSIDE the hero (template part), not as a standalone
    section, so no order slot exists for them here.
    ============================================================ */
 @media (max-width: 768px) {

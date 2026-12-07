@@ -1,5 +1,5 @@
 /* ============================================
-   Conexão BR Irlanda — Apoiador (Sponsor) Single
+   Conexão BR Irlanda — Parceiro (Sponsor) Single
    Detail page: identity, description, contacts
    ============================================
 
@@ -7,7 +7,7 @@
    shared design-system tokens (--color-*, --radius-*, --shadow-*,
    --space-*) so dark mode inherits automatically via the aliases that
    dark-mode.css redefines; the few theme-specific tweaks live in
-   dark-mode.css ("Apoiador single" section). No page-specific color
+   dark-mode.css ("Parceiro single" section). No page-specific color
    literals outside the per-platform brand icon accents below.
 
    Layout model:
@@ -78,7 +78,7 @@
 
 /* ===== Main image ===== */
 /* PORTRAIT standard — same contract as the homepage Hero carousel and the
-   /apoiadores/ archive: one canonical "Imagem do Apoiador" artwork framed in
+   /apoiadores/ archive: one canonical "Imagem do Parceiro" artwork framed in
    a predictable 3:4 portrait box. object-fit: contain letterboxes every
    source ratio onto a soft mat without cropping or distorting the artwork.
    The frame itself owns the dimensions (aspect-ratio), so the rendered shape
@@ -120,7 +120,7 @@
 }
 
 /* The detail page renders a single responsive <img> (canonical
-   "Imagem do Apoiador" — same asset as the homepage carousel). It fills the
+   "Imagem do Parceiro" — same asset as the homepage carousel). It fills the
    portrait frame while contain-fit letterboxing any source ratio, so the
    artwork is never stretched, cropped, or recolored. */
 
@@ -152,7 +152,7 @@
 }
 
 /* Description — the existing WordPress content, rendered prominently.
-   :empty hides the wrapper entirely when an Apoiador has no content,
+   :empty hides the wrapper entirely when a Parceiro has no content,
    letting the contact card take the full row width. */
 
 .sponsor-single-content:empty {

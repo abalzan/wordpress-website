@@ -1,12 +1,12 @@
 <?php
 /**
- * Tests for the Apoiadores directory as a SINGLE-PAGE archive.
+ * Tests for the Parceiros directory as a SINGLE-PAGE archive.
  *
  * `/apoiadores/` is the `sponsor` post-type archive. Its listing is the MAIN
  * WP_Query, shaped by `conexao_content_archive_query()` (`pre_get_posts`).
  * These assertions prove the directory renders the WHOLE editor-curated set on
  * one page: no page size, no pagination controls, and no second page carrying
- * additional Apoiadores.
+ * additional Parceiros.
  *
  * The suite carries its own NEGATIVE CONTROL. The same fixtures are queried
  * again with the pre-change configuration (the site page size) reintroduced and
@@ -56,7 +56,7 @@ function sponsor_single_page_create( $index, $order_value = '' ) {
 	$post_id = wp_insert_post(
 		array(
 			'post_type'    => 'sponsor',
-			'post_title'   => '[SINGLE PAGE TEST] Apoiador ' . $index,
+			'post_title'   => '[SINGLE PAGE TEST] Parceiro ' . $index,
 			'post_status'  => 'publish',
 			'post_content' => 'fixture',
 		),
@@ -142,13 +142,13 @@ function sponsor_single_page_render_pagination( $query ) {
 
 echo 'Site: ' . home_url() . "\n";
 
-test_title( 'Apoiadores archive — single-page directory' );
+test_title( 'Parceiros archive — single-page directory' );
 test_prerequisite_hint( 'bootstrap-ci-fixtures' );
 
 test_require(
 	post_type_exists( 'sponsor' ),
 	'bootstrap-ci-fixtures',
-	'the sponsor (Apoiadores) post type is registered'
+	'the sponsor (Parceiros) post type is registered'
 );
 
 test_require(
@@ -192,7 +192,7 @@ $available     = count( $available_ids );
 
 echo '  site posts_per_page: ' . $site_page_size
 	. ' | temporary sponsors created: ' . $to_create
-	. ' | available Apoiadores: ' . $available . "\n";
+	. ' | available Parceiros: ' . $available . "\n";
 
 assert_true(
 	$available > $control_size,
@@ -211,7 +211,7 @@ assert_true(
 );
 
 // ---------------------------------------------------------------------------
-// 1. The archive query renders EVERY Apoiador on one page
+// 1. The archive query renders EVERY Parceiro on one page
 // ---------------------------------------------------------------------------
 test_section( 'Single page: rendered == available' );
 
@@ -221,19 +221,19 @@ $rendered_ids = array_map( 'intval', wp_list_pluck( $archive->posts, 'ID' ) );
 assert_equals(
 	$available,
 	count( $rendered_ids ),
-	'rendered Apoiadores equals the number available (no supporter is left off the page)'
+	'rendered Parceiros equals the number available (no supporter is left off the page)'
 );
 assert_true(
 	array() === array_diff( $available_ids, $rendered_ids ),
-	'no available Apoiador is missing from the archive page'
+	'no available Parceiro is missing from the archive page'
 );
 assert_true(
 	array() === array_diff( $rendered_ids, $available_ids ),
-	'the archive page renders nothing outside the available Apoiador set'
+	'the archive page renders nothing outside the available Parceiro set'
 );
 assert_true(
 	count( $rendered_ids ) === count( array_unique( $rendered_ids ) ),
-	'no Apoiador is rendered twice'
+	'no Parceiro is rendered twice'
 );
 assert_true(
 	-1 === (int) $archive->get( 'posts_per_page' ) && true === (bool) $archive->get( 'nopaging' ),
@@ -258,11 +258,11 @@ assert_true(
 );
 assert_true(
 	array_slice( $available_ids, 0, 3 ) === array_slice( $rendered_ids, 0, 3 ),
-	'the first three Apoiadores are unchanged'
+	'the first three Parceiros are unchanged'
 );
 assert_true(
 	array_slice( $available_ids, -3 ) === array_slice( $rendered_ids, -3 ),
-	'the last three Apoiadores are unchanged'
+	'the last three Parceiros are unchanged'
 );
 
 // ---------------------------------------------------------------------------
@@ -289,7 +289,7 @@ assert_not_contains(
 );
 
 // ---------------------------------------------------------------------------
-// 4. Page 2 carries no additional Apoiadores (no hidden second page)
+// 4. Page 2 carries no additional Parceiros (no hidden second page)
 // ---------------------------------------------------------------------------
 test_section( 'No second paginated page' );
 
@@ -298,7 +298,7 @@ $page_two_ids = array_map( 'intval', wp_list_pluck( $page_two->posts, 'ID' ) );
 
 assert_true(
 	array() === array_diff( $page_two_ids, $available_ids ),
-	'a paged request surfaces no Apoiador outside the single-page set (nothing is hidden on page 2)'
+	'a paged request surfaces no Parceiro outside the single-page set (nothing is hidden on page 2)'
 );
 
 // ---------------------------------------------------------------------------
@@ -325,7 +325,7 @@ $limited_ids   = array_map( 'intval', wp_list_pluck( $limited_query->posts, 'ID'
 
 assert_true(
 	count( $limited_ids ) < $available,
-	'control: a limited page size renders fewer Apoiadores than are available',
+	'control: a limited page size renders fewer Parceiros than are available',
 	'rendered=' . count( $limited_ids ) . ' available=' . $available
 );
 assert_true(
@@ -360,7 +360,7 @@ $small_control = new WP_Query(
 );
 assert_true(
 	count( wp_list_pluck( $small_control->posts, 'ID' ) ) === $control_size,
-	'control: page size ' . $control_size . ' returns exactly ' . $control_size . ' Apoiadores (page 1 of a paginated directory)'
+	'control: page size ' . $control_size . ' returns exactly ' . $control_size . ' Parceiros (page 1 of a paginated directory)'
 );
 
 // ---------------------------------------------------------------------------
@@ -373,7 +373,7 @@ foreach ( array( 'guide', 'leisure' ) as $other_type ) {
 
 	assert_true(
 		(int) $other->get( 'posts_per_page' ) === $site_page_size,
-		'the ' . $other_type . ' archive keeps the site page size (the change is scoped to Apoiadores)',
+		'the ' . $other_type . ' archive keeps the site page size (the change is scoped to Parceiros)',
 		'posts_per_page=' . (int) $other->get( 'posts_per_page' )
 	);
 	assert_true(

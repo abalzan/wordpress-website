@@ -2,7 +2,7 @@
 /**
  * SEO related-content queries
  *
- * The related Guides / Events / Apoiadores queries used by the SEO and
+ * The related Guides / Events / Parceiros queries used by the SEO and
  * single-page related sections. Data queries only - no head output.
  *
  * @package Conexao_BR_Irlanda

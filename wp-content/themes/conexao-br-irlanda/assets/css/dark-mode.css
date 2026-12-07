@@ -992,7 +992,7 @@
   background: var(--conexao-white);
 }
 
-/* Homepage Apoiadores carousel — navigation arrows. Dark surfaces keep the
+/* Homepage Parceiros carousel — navigation arrows. Dark surfaces keep the
    buttons readable over cards; brand green only on hover/focus, matching
    the light theme's secondary visual weight. */
 [data-theme="dark"] .sponsors-carousel-arrow {
@@ -1013,7 +1013,7 @@
   outline-color: var(--conexao-accent);
 }
 
-/* Hero Apoiadores carousel (template-parts/featured-sponsors.php) gets a
+/* Hero Parceiros carousel (template-parts/featured-sponsors.php) gets a
    DEDICATED dark treatment rather than an inversion of the light card:
    a deep, slightly translucent neutral-green surface backs the artwork
    (letterbox bands / no-image fallback) and keeps the card clearly distinct
@@ -1050,7 +1050,7 @@
 /* The hero's integrated arrows sit OVER the artwork, not on a card surface,
    so they keep their translucent on-image style in dark mode. These
    higher-specificity rules stop the generic dark arrow treatment for the
-   homepage Apoiadores carousel above from leaking into the hero overlay. */
+   homepage Parceiros carousel above from leaking into the hero overlay. */
 [data-theme="dark"] .sponsors-carousel--hero .sponsors-carousel-arrow {
   background: var(--sponsor-control-bg);
   border-color: var(--sponsor-control-border);

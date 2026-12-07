@@ -10,7 +10,7 @@
  *   1. Route scoping: `inc/assets.php` loads `home.css` for `is_front_page()`
  *      and `editorial.css` for every other route — exactly one each, and never
  *      both.
- *   2. `home.css` carries the restored blocks (hero · Featured Apoiadores
+ *   2. `home.css` carries the restored blocks (hero · Featured Parceiros
  *      composition, the mobile section hierarchy, and the footer/theme-control
  *      parity the shared footer needs).
  *   3. Section order matches the live reference: Hero → Acesso Rápido →
@@ -20,7 +20,7 @@
  *      gone, and so is the retired newsletter band: no call site, no part file
  *      and no homepage CSS (removed 2026-12-02).
  *   5. The dynamic data paths the restoration had to preserve are untouched:
- *      featured Apoiadores, featured publications, most-read, latest blog,
+ *      featured Parceiros, featured publications, most-read, latest blog,
  *      upcoming events and the job resources.
  *
  * Read-only: it reads theme files and creates, updates and deletes nothing.
@@ -61,7 +61,7 @@ assert_true(
 
 foreach ( array(
 	'.hero-content--with-sponsors {' => 'the two-column hero composition',
-	'.hero-sponsors {'            => 'the Featured Apoiadores panel',
+	'.hero-sponsors {'            => 'the Featured Parceiros panel',
 	'.footer-theme {'             => 'the footer theme control',
 ) as $selector => $label ) {
 	assert_true(
@@ -139,7 +139,7 @@ foreach ( array(
 	'conexao_latest_blog_posts( 3 )'                  => 'latest blog posts',
 	'conexao_event_upcoming_ids()'                    => 'upcoming events',
 	"get_template_part( 'template-parts/job-resources', 'preview' )" => 'job resources',
-	"get_template_part( 'template-parts/featured-sponsors' )"        => 'featured Apoiadores',
+	"get_template_part( 'template-parts/featured-sponsors' )"        => 'featured Parceiros',
 ) as $needle => $label ) {
 	assert_true(
 		false !== strpos( $front_page, $needle ),

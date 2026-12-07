@@ -158,7 +158,7 @@ function conexao_leisure_filter_url( array $filters, $base = '' ) {
 /**
  * Content-type archive query filtering.
  *
- * Each archive (Eventos, Cursos, Guias, Blog, Apoiadores) applies its own filtering and ordering
+ * Each archive (Eventos, Cursos, Guias, Blog, Parceiros) applies its own filtering and ordering
  * to the main query:
  *
  *  - Eventos: only upcoming events (date >= today), ordered by date ascending,
@@ -168,7 +168,7 @@ function conexao_leisure_filter_url( array $filters, $base = '' ) {
  *    by display order, with optional ?categoria= (provider category meta) filter.
  *  - Guias: optional ?categoria= (conexao_category taxonomy) filter.
  *  - Blog (/blog/): optional ?categoria= (native `category` taxonomy) filter.
- *  - Apoiadores (/apoiadores/): same editor-curated ordering as the homepage
+ *  - Parceiros (/apoiadores/): same editor-curated ordering as the homepage
  *    carousel — "Ordem de exibição" (_sponsor_display_order) ascending first,
  *    then supporters without an order value newest published first (see
  *    conexao_sponsor_archive_ordered_ids()).

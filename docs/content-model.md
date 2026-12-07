@@ -9,7 +9,7 @@ Registered by `conexao-data-model` plugin (class `Conexao_Data_Model`, method `r
 | `guide` | Guias Práticos | `guias` | title, editor, excerpt, thumbnail, author, revisions, page-attributes, custom-fields | Practical guides |
 | `event` | Eventos | `eventos` | Same as above | Imported + manual; visibility gated by `_event_status` |
 | `job` | Empregos | *disabled* | Same as above | Job listings; **archive disabled** — `/empregos/` is a static page (Jobs Landing), singles stay at `/empregos/{slug}/` |
-| `sponsor` | Apoiadores | `apoiadores` | Same as above | Business directory |
+| `sponsor` | Parceiros | `apoiadores` | Same as above | Business directory |
 | `course_provider` | Cursos | `cursos` | title, editor, excerpt, thumbnail, revisions, custom-fields | Directory; links externally; no single-post pages |
 | `leisure` | Lazer e Turismo | `lazer` | Same as guide (incl. author, page-attributes) | Tourism directory; local Media Library images |
 | `recruitment_agency` | Agências de Recrutamento | *none* | title, editor, excerpt, revisions, custom-fields | Admin-only directory; no archive, no single URL (rendered inside /empregos/ landing via template-part). Managed under Empregos menu. |

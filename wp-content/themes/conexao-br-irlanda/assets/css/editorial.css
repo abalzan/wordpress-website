@@ -322,7 +322,7 @@ summary:focus-visible,
 
 /* ===== 7. HERO — full-bleed editorial cover =====
    The full-bleed photograph stays beneath the copy and optional Featured
-   Apoiadores panel. The hero content and background share the first grid row;
+   Parceiros panel. The hero content and background share the first grid row;
    commemorative placements retain their separate row below the cover. */
 .hero-section {
   display: grid;
@@ -1217,7 +1217,7 @@ summary:focus-visible,
 }
 
 /* ===== 13. SPONSOR STRIP =====
-   The supporters band above the footer: existing Apoiador records, existing
+   The supporters band above the footer: existing Parceiro records, existing
    artwork, consistent sizing, no cards. */
 .section--sponsors {
   padding-block: 0 var(--ed-section-space);

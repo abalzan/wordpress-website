@@ -1542,10 +1542,10 @@
 		initDirectoryFilters(document.querySelector('[data-event-filters]'), 'event-filters');
 	}
 
-	// ===== Sponsors Carousel (homepage Apoiadores) =====
+	// ===== Sponsors Carousel (homepage Parceiros) =====
 	// Lightweight, dependency-free enhancement over a native scroll-snap
 	// track. Which supporters appear — and in what order — is decided entirely
-	// in PHP from the existing sponsor fields ("Apoiador em destaque" and
+	// in PHP from the existing sponsor fields ("Parceiro em destaque" and
 	// "Ordem de exibição"); this script only adds navigation and autoplay:
 	//   - prev/next buttons that step one card at a time,
 	//   - pagination dots (Hero variant) that jump straight to a slide,
@@ -1653,7 +1653,7 @@
 					status.textContent = '';
 					return;
 				}
-				status.textContent = t('sponsorPositionTemplate', 'Apoiador %1$d de %2$d').replace('%1$d', String(active + 1)).replace('%2$d', String(slides.length));
+				status.textContent = t('sponsorPositionTemplate', 'Parceiro %1$d de %2$d').replace('%1$d', String(active + 1)).replace('%2$d', String(slides.length));
 			}
 
 			function scrollToIndex(index) {

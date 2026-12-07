@@ -6,7 +6,7 @@
  *
  * Uses the unified .page-header component from the design system
  * (design-system.css §7) so that every archive page — Eventos,
- * Cursos, Lazer, Guias, Empregos, Apoiadores — renders the same
+ * Cursos, Lazer, Guias, Empregos, Parceiros — renders the same
  * header structure: an optional section-eyebrow, the h1 page title,
  * an optional description, and optional filter controls.
  *

@@ -156,7 +156,7 @@ function conexao_js_i18n_strings(): array {
 		/* translators: %d is the number of active filters (two or more). */
 		'filterCountMany'              => __( '%d filtros ativos', 'conexao-br-irlanda' ),
 		/* translators: 1: current sponsor position, 2: total sponsors. */
-		'sponsorPositionTemplate'      => __( 'Apoiador %1$d de %2$d', 'conexao-br-irlanda' ),
+		'sponsorPositionTemplate'      => __( 'Parceiro %1$d de %2$d', 'conexao-br-irlanda' ),
 		/* Infinite scroll / load-more status strings. */
 		'loading'                      => __( 'Carregando...', 'conexao-br-irlanda' ),
 		'loadMore'                     => __( 'Carregar mais', 'conexao-br-irlanda' ),

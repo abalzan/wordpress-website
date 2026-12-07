@@ -136,7 +136,7 @@ if ( 'pt' === $language ) {
 	assert_true( (bool) preg_match( '#href="[^"]*/en/empregos/"#', (string) $rendered ), 'E5b EN Jobs item points at the linked EN translation /en/empregos/ (shared-slug shape)');
 	assert_true( false === strpos( (string) $rendered, 'href="' . home_url( '/empregos/' ) . '"' ) && false === strpos( (string) $rendered, 'href="/empregos/"' ), 'E5c EN Jobs item is NOT the Portuguese /empregos/');
 	assert_true( (bool) preg_match( '/<li[^>]*current-menu-item[^>]*>\s*<a[^>]*>Home<\/a>/i', (string) $rendered ), 'E6 EN homepage marks Home current on /en/ (class level; aria-current is HTTP-verified)');
-	assert_true( false === strpos( (string) $rendered, 'Apoiadores</a>' ) && false === strpos( (string) $rendered, 'Lazer e turismo</a>' ) && false === strpos( (string) $rendered, 'Início</a>' ), 'E7 EN nav does not leak Portuguese labels');
+	assert_true( false === strpos( (string) $rendered, 'Parceiros</a>' ) && false === strpos( (string) $rendered, 'Lazer e turismo</a>' ) && false === strpos( (string) $rendered, 'Início</a>' ), 'E7 EN nav does not leak Portuguese labels');
 
 	// Page-object items (Contact) must resolve to the linked EN translation.
 	assert_true( (bool) preg_match( '#href="[^"]*/en/contact/"#', (string) $rendered ), 'E8 EN Contact item points at the EN contact page');

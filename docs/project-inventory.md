@@ -41,7 +41,7 @@ source. Do not hand-edit this table.
 | Guides | `guide` | `/guias/` | Guias Práticos |
 | Events | `event` | `/eventos/` | Eventos |
 | Jobs | `job` | `/empregos/` | Empregos |
-| Sponsors | `sponsor` | `/apoiadores/` | Apoiadores |
+| Sponsors | `sponsor` | `/apoiadores/` | Parceiros |
 | Course Providers | `course_provider` | `/cursos/` | Cursos |
 | Leisure | `leisure` | `/lazer/` | Lazer e Turismo |
 

@@ -102,7 +102,7 @@ function conexao_clear_event_filter_caches() {
 /**
  * Invalidate all transient caches that depend on portal content.
  *
- * Runs whenever a Guide, Event, Job, Apoiador or standard post is
+ * Runs whenever a Guide, Event, Job, Parceiro or standard post is
  * published, updated, or deleted. This keeps:
  *  - the homepage card/featured/popular transients fresh,
  *  - the 404 page's guides/events transients fresh,

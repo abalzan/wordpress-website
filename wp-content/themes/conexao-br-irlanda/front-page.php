@@ -26,8 +26,8 @@ $hero_subtitle = get_theme_mod( 'conexao_hero_subtitle', __( 'Conectando a comun
 // production (no Media Library / localhost URL). See the <picture> inside
 // the hero below and the mobile hero rules in assets/css/main.css.
 
-// Featured Apoiadores for the Hero carousel. Data-driven from the EXISTING
-// sponsor fields ("Apoiador em destaque" / "Ordem de exibição") via
+// Featured Parceiros for the Hero carousel. Data-driven from the EXISTING
+// sponsor fields ("Parceiro em destaque" / "Ordem de exibição") via
 // conexao_get_featured_sponsors() — see template-parts/featured-sponsors.php.
 // Checked here so .hero-content can tighten its spacing only when the
 // carousel will actually render (the transient-cached query makes this cheap).
@@ -101,7 +101,7 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 
 	<div class="site-container">
 		<!-- Two-column Hero composition (CSS in assets/css/main.css): hero copy
-			left, Featured Apoiadores right at every breakpoint — including
+			left, Featured Parceiros right at every breakpoint — including
 			mobile (≤768px), where both zones share the full-bleed photo with
 			mobile-tuned proportions (~55/45, ~58/42 on small phones). Without
 			featured sponsors the modifier class is omitted and the hero stays
@@ -130,10 +130,10 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 				</div>
 			</div>
 			<?php if ( $hero_has_sponsors ) : ?>
-			<!-- Right column: Featured Apoiadores carousel — the SAME working
+			<!-- Right column: Featured Parceiros carousel — the SAME working
 				component moved into its own layout wrapper (query, ordering,
 				links, JS and accessibility untouched). Rendered only when a
-				supporter is marked "Apoiador em destaque", so no empty column
+				supporter is marked "Parceiro em destaque", so no empty column
 				is reserved otherwise. See template-parts/featured-sponsors.php. -->
 			<div class="hero-sponsors">
 				<?php get_template_part( 'template-parts/featured-sponsors' ); ?>
@@ -176,12 +176,12 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 				array( 'key' => 'eventos', 'icon' => 'calendar', 'title' => __( 'Eventos', 'conexao-br-irlanda' ), 'description' => __( 'Agenda da comunidade', 'conexao-br-irlanda' ), 'url' => '/eventos/' ),
 				array( 'key' => 'educacao', 'icon' => 'graduation-cap', 'title' => __( 'Educação', 'conexao-br-irlanda' ), 'description' => __( 'Cursos e escolas', 'conexao-br-irlanda' ), 'url' => '/cursos/' ),
 				array( 'key' => 'documentos', 'icon' => 'file-text', 'title' => __( 'Documentos', 'conexao-br-irlanda' ), 'description' => __( 'Vistos e PPS Number', 'conexao-br-irlanda' ), 'term' => 'documentos' ),
-				// Apoiadores stays a mobile-only priority card: it is kept out of the
+				// Parceiros stays a mobile-only priority card: it is kept out of the
 				// desktop grid (mobile_only) and promoted into the compact mobile 4x1
 				// navigation via the mobile_priority flag, together with the Empregos
 				// and Lazer cards above. The mobile priority set is exactly:
-				// Apoiadores | Empregos | Blog | Lazer e turismo.
-				array( 'key' => 'apoiadores', 'icon' => 'users', 'title' => __( 'Apoiadores', 'conexao-br-irlanda' ), 'description' => __( 'Negócios parceiros', 'conexao-br-irlanda' ), 'url' => '/apoiadores/', 'mobile_priority' => 'apoiadores', 'mobile_only' => true ),
+				// Parceiros | Empregos | Blog | Lazer e turismo.
+				array( 'key' => 'parceiros', 'icon' => 'users', 'title' => __( 'Parceiros', 'conexao-br-irlanda' ), 'description' => __( 'Negócios parceiros', 'conexao-br-irlanda' ), 'url' => '/apoiadores/', 'mobile_priority' => 'parceiros', 'mobile_only' => true ),
 				// Blog carries a mobile_priority flag (it sits third in the compact
 				// mobile 4x1 row) but no mobile_only flag, so the same single card
 				// renders in both the desktop grid and the mobile priority row.
@@ -252,11 +252,11 @@ $hero_has_sponsors = ! empty( conexao_get_featured_sponsors() );
 				// editorial and informational content types only:
 				// Guias, Cursos (course_provider) and Blog (post).
 				//
-				// Eventos (event), Lazer (leisure), Apoiadores (sponsor) and
+				// Eventos (event), Lazer (leisure), Parceiros (sponsor) and
 				// Empregos (job) are intentionally excluded here so they never
 				// appear in this section. Each has its own dedicated homepage
 				// section or archive (see "Proximos Eventos" and "Latest Jobs"
-				// below, plus the Hero carousel for featured Apoiadores).
+				// below, plus the Hero carousel for featured Parceiros).
 				// Featured supporters have their own carousel inside the Hero
 				// (template-parts/featured-sponsors.php) and must not be
 				// duplicated here.
@@ -449,7 +449,7 @@ foreach ( $quick_access_cards as $qa_card ) {
 <?php
 // "Ultimas Novidades" — the newest Blog posts, answering "what's new?"
 // (Mais Lidos answers "what's popular?"). Blog posts (post) ONLY: Guias,
-// Eventos, Cursos, Lazer, Empregos and Apoiadores are intentionally
+// Eventos, Cursos, Lazer, Empregos and Parceiros are intentionally
 // excluded. One bounded query, ID list transient-cached under
 // conexao_home_latest and invalidated on save/delete (functions.php),
 // then re-fetched by post__in so the cards reuse the existing post-card

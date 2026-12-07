@@ -84,7 +84,7 @@ PAGE_LIST_LI = re.compile(r'<li class="page_item[^"]*"\s')
 
 CANONICAL = [
     "Início",
-    "Apoiadores",
+    "Parceiros",
     "Guias",
     "Eventos",
     "Cursos",

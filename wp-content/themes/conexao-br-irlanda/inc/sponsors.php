@@ -2,7 +2,7 @@
 /**
  * Sponsor imagery, ordering and contact-channel helpers
  *
- * Apoiadores (sponsor) data helpers: featured image/carousel resolution,
+ * Parceiros (sponsor) data helpers: featured image/carousel resolution,
  * the featured and archive-ordered ID lists, sponsor contact rows and the
  * shared contact label/dedupe/icon presentation helpers.
  *
@@ -37,12 +37,12 @@ function conexao_sponsor_image_id( $sponsor_id ) {
 }
 
 /**
- * Build the responsive image markup for an Apoiador carousel slide.
+ * Build the responsive image markup for a Parceiro carousel slide.
  *
- * ONE canonical portrait asset ("Imagem do Apoiador") serves every
+ * ONE canonical portrait asset ("Imagem do Parceiro") serves every
  * breakpoint — desktop and mobile share the same artwork and the same visual
  * portrait treatment; there is no responsive source switching between
- * different Apoiador images. WordPress still serves appropriately sized
+ * different Parceiro images. WordPress still serves appropriately sized
  * derivatives via srcset/sizes so artwork stays crisp at the enlarged display
  * scale without downloading oversized files.
  *
@@ -112,12 +112,12 @@ function conexao_sponsor_carousel_image( $sponsor_id, $sponsor_title = '', $eage
 }
 
 /**
- * Featured Apoiadores for the homepage carousel.
+ * Featured Parceiros for the homepage carousel.
  *
  * Fully data-driven from the EXISTING sponsor post type and its editorial
  * fields — no new content model and no duplicated supporter data:
  *
- *   - "Apoiador em destaque" (_sponsor_featured = 1) decides WHAT appears.
+ *   - "Parceiro em destaque" (_sponsor_featured = 1) decides WHAT appears.
  *   - "Ordem de exibição"   (_sponsor_display_order) decides WHERE it appears.
  *
  * Editing a supporter in wp-admin therefore updates the homepage carousel
@@ -248,14 +248,14 @@ function conexao_get_featured_sponsors() {
 }
 
 /**
- * Ordered list of published Apoiador post IDs for the /apoiadores/ archive.
+ * Ordered list of published Parceiro post IDs for the /apoiadores/ archive.
  *
  * Follows the SAME editor-curated ordering source as the homepage carousel —
  * the existing "Ordem de exibição" field (`_sponsor_display_order`) — so the
  * archive and the homepage can never disagree about the position of an
  * explicitly ordered supporter:
  *
- *   1. Apoiadores WITH a custom order come first, sorted by that order
+ *   1. Parceiros WITH a custom order come first, sorted by that order
  *      ascending (1 → 2 → 3 → …). The value is cast to an integer exactly
  *      like the homepage carousel (`conexao_get_featured_sponsors()`), so
  *      numeric 0 is a VALID order — never treated as "no order" — and a
@@ -264,7 +264,7 @@ function conexao_get_featured_sponsors() {
  *      same deterministic secondary sort the homepage carousel already uses
  *      for equal order values — then by post ID ascending for full
  *      determinism (identical titles).
- *   2. Apoiadores WITHOUT a custom order (missing, empty, null) sort after
+ *   2. Parceiros WITHOUT a custom order (missing, empty, null) sort after
  *      every ordered supporter, newest published first (post_date DESC), with
  *      post ID DESC as the final stable tiebreak for equal publication dates.
  *
@@ -361,7 +361,7 @@ function conexao_sponsor_archive_ordered_ids() {
 }
 
 /**
- * Normalize the contact rows displayed on an Apoiador detail page.
+ * Normalize the contact rows displayed on a Parceiro detail page.
  *
  * Merges the TWO existing contact sources into one ordered display list
  * without duplicating data or changing how anything is stored:
@@ -397,8 +397,8 @@ function conexao_sponsor_contact_rows( $post_id ) {
 	$seen = array();
 
 	// The official website leads the list (backwards compatibility:
-	// an Apoiador with only `_sponsor_link` still gets a valid,
-	// complete-looking contact section).
+	// um Parceiro com apenas `_sponsor_link` ainda obtém uma
+	// seção de contato completa e válida).
 	if ( $website ) {
 		$rows[] = array(
 			'type'     => 'website',

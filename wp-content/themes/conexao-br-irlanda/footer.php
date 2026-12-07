@@ -12,7 +12,7 @@
  *   - copyright via the existing `conexao_footer_text` theme mod.
  *
  * The "Explore" column is what carries the four destinations that left the
- * homepage quick-access band (Lazer, Cursos, Apoiadores, Artigos) so no
+ * homepage quick-access band (Lazer, Cursos, Parceiros, Artigos) so no
  * destination became unreachable from the homepage.
  *
  * @package Conexao_BR_Irlanda
@@ -113,7 +113,7 @@
 							<li><a href="<?php echo esc_url( conexao_lang_url( '/cursos/' ) ); ?>"><?php esc_html_e( 'Cursos', 'conexao-br-irlanda' ); ?></a></li>
 							<li><a href="<?php echo esc_url( conexao_lang_url( '/lazer/' ) ); ?>"><?php esc_html_e( 'Lazer e turismo', 'conexao-br-irlanda' ); ?></a></li>
 							<li><a href="<?php echo esc_url( conexao_lang_url( '/empregos/' ) ); ?>"><?php esc_html_e( 'Empregos', 'conexao-br-irlanda' ); ?></a></li>
-							<li><a href="<?php echo esc_url( conexao_lang_url( '/apoiadores/' ) ); ?>"><?php esc_html_e( 'Apoiadores', 'conexao-br-irlanda' ); ?></a></li>
+							<li><a href="<?php echo esc_url( conexao_lang_url( '/apoiadores/' ) ); ?>"><?php esc_html_e( 'Parceiros', 'conexao-br-irlanda' ); ?></a></li>
 						</ul>
 					</nav>
 

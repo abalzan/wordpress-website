@@ -168,8 +168,8 @@ msgid "Parceiros da Comunidade"
 msgstr "Parceiros da Comunidade"
 
 #: archive.php:193
-msgid "Conhecer o Apoiador"
-msgstr "Conhecer o Apoiador"
+msgid "Conhecer o Parceiro"
+msgstr "Conhecer o Parceiro"
 
 #: comments.php:8
 #, php-format
@@ -341,8 +341,8 @@ msgstr "Vistos e PPS Number"
 #: inc/seo.php:686
 #: inc/seo.php:843
 #: page-landing.php:128
-msgid "Apoiadores"
-msgstr "Apoiadores"
+msgid "Parceiros"
+msgstr "Parceiros"
 
 #: front-page.php:174
 msgid "Negócios parceiros"
@@ -619,8 +619,8 @@ msgid "Prévia de Evento (16:9)"
 msgstr "Prévia de Evento (16:9)"
 
 #: functions.php:3175
-msgid "Tile do Apoiador (512px)"
-msgstr "Tile do Apoiador (512px)"
+msgid "Tile do Parceiro (512px)"
+msgstr "Tile do Parceiro (512px)"
 
 #: functions.php:3176
 msgid "Banner de Evento"
@@ -846,8 +846,8 @@ msgstr "%d filtros ativos"
 #: inc/i18n.php:150
 #: template-parts/featured-sponsors.php:84
 #, php-format
-msgid "Apoiador %1$d de %2$d"
-msgstr "Apoiador %1$d de %2$d"
+msgid "Parceiro %1$d de %2$d"
+msgstr "Parceiro %1$d de %2$d"
 
 #: inc/i18n.php:152
 msgid "Carregando..."
@@ -1007,8 +1007,8 @@ msgid "Empregos para Brasileiros na Irlanda"
 msgstr "Empregos para Brasileiros na Irlanda"
 
 #: inc/seo.php:79
-msgid "Apoiadores na Irlanda"
-msgstr "Apoiadores na Irlanda"
+msgid "Parceiros na Irlanda"
+msgstr "Parceiros na Irlanda"
 
 #: inc/seo.php:83
 msgid "Lazer & Turismo na Irlanda"
@@ -1045,8 +1045,8 @@ msgstr "Vaga de emprego: %s. Oportunidade para brasileiros na Irlanda."
 #. translators: %s is the sponsor name.
 #: inc/seo.php:142
 #, php-format
-msgid "Apoiador: %s. Conheça quem apoia e fortalece a comunidade brasileira na Irlanda."
-msgstr "Apoiador: %s. Conheça quem apoia e fortalece a comunidade brasileira na Irlanda."
+msgid "Parceiro: %s. Conheça quem apoia e fortalece a comunidade brasileira na Irlanda."
+msgstr "Parceiro: %s. Conheça quem apoia e fortalece a comunidade brasileira na Irlanda."
 
 #. translators: %s is the destination name.
 #: inc/seo.php:145
@@ -1281,8 +1281,8 @@ msgid "Entre em contato"
 msgstr "Entre em contato"
 
 #: single-sponsor.php:142
-msgid "Escolha um canal para falar diretamente com o Apoiador:"
-msgstr "Escolha um canal para falar diretamente com o Apoiador:"
+msgid "Escolha um canal para falar diretamente com o Parceiro:"
+msgstr "Escolha um canal para falar diretamente com o Parceiro:"
 
 #: single-sponsor.php:155
 #: template-parts/employment-opportunities.php:201
@@ -1675,12 +1675,12 @@ msgid "Nenhuma cidade encontrada"
 msgstr "Nenhuma cidade encontrada"
 
 #: template-parts/featured-sponsors.php:70
-msgid "Apoiadores em destaque"
-msgstr "Apoiadores em destaque"
+msgid "Parceiros em destaque"
+msgstr "Parceiros em destaque"
 
 #: template-parts/featured-sponsors.php:118
-msgid "Apoiador anterior"
-msgstr "Apoiador anterior"
+msgid "Parceiro anterior"
+msgstr "Parceiro anterior"
 
 #: template-parts/featured-sponsors.php:123
 msgid "Próximo apoiador"
@@ -1692,8 +1692,8 @@ msgstr "Navegar entre apoiadores"
 
 #: template-parts/featured-sponsors.php:139
 #, php-format
-msgid "Ir para Apoiador %1$d"
-msgstr "Ir para Apoiador %1$d"
+msgid "Ir para Parceiro %1$d"
+msgstr "Ir para Parceiro %1$d"
 
 #: template-parts/guide-filters.php:35
 msgid "Filtrar guias por categoria"
@@ -2043,8 +2043,8 @@ msgid "Enviar uma mensagem"
 msgstr "Enviar uma mensagem"
 
 #: wp-content/themes/conexao-br-irlanda
-msgid "Apoiadores que fortalecem a nossa comunidade"
-msgstr "Apoiadores que fortalecem a nossa comunidade"
+msgid "Parceiros que fortalecem a nossa comunidade"
+msgstr "Parceiros que fortalecem a nossa comunidade"
 
 #: wp-content/themes/conexao-br-irlanda
 msgid "Informação, apoio e comunidade para brasileiros que vivem na Irlanda. Guias práticos, eventos, cursos e serviços em um só lugar."

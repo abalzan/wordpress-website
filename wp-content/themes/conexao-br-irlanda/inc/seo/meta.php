@@ -48,7 +48,7 @@ function conexao_seo_meta_description() {
 			$description = sprintf( __( 'Vaga de emprego: %s. Oportunidade para brasileiros na Irlanda.', 'conexao-br-irlanda' ), get_the_title() );
 		} elseif ( is_singular( 'sponsor' ) ) {
 			/* translators: %s is the sponsor name. */
-			$description = sprintf( __( 'Apoiador: %s. Conheça quem apoia e fortalece a comunidade brasileira na Irlanda.', 'conexao-br-irlanda' ), get_the_title() );
+			$description = sprintf( __( 'Parceiro: %s. Conheça quem apoia e fortalece a comunidade brasileira na Irlanda.', 'conexao-br-irlanda' ), get_the_title() );
 		} elseif ( is_singular( 'leisure' ) ) {
 			/* translators: %s is the destination name. */
 			$description = sprintf( __( 'Lazer e turismo: %s. Descubra este local incrível para visitar na Irlanda.', 'conexao-br-irlanda' ), get_the_title() );
@@ -59,7 +59,7 @@ function conexao_seo_meta_description() {
 		} elseif ( is_post_type_archive( 'job' ) ) {
 			$description = __( 'Vagas de emprego para brasileiros na Irlanda. Oportunidades em saúde, TI, construção e mais.', 'conexao-br-irlanda' );
 		} elseif ( is_post_type_archive( 'sponsor' ) ) {
-			$description = __( 'Conheça as organizações e empresas que apoiam a comunidade brasileira na Irlanda.', 'conexao-br-irlanda' );
+			$description = __( 'Conheça os parceiros que apoiam a comunidade brasileira na Irlanda.', 'conexao-br-irlanda' );
 		} elseif ( is_post_type_archive( 'leisure' ) ) {
 			$description = __( 'Descubra lugares para visitar, natureza, cultura, turismo e coisas para fazer na Irlanda. Guia de lazer por condado.', 'conexao-br-irlanda' );
 		} elseif ( is_tax( 'conexao_category' ) ) {

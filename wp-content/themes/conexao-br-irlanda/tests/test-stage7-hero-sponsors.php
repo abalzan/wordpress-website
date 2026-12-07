@@ -67,11 +67,11 @@ if ( is_string( $front_page_source ) ) {
 	);
 	// Restored homepage: the supporter carousel lives ONLY in the hero. The
 	// editorial redesign's separate sponsor band was removed with the
-	// restoration, and the title the panel carries ("Apoiadores em destaque")
+	// restoration, and the title the panel carries ("Parceiros em destaque")
 	// is owned by template-parts/featured-sponsors.php, not by the page.
 	assert_true(
 		false === strpos( $front_page_source, 'section--sponsors' ),
-		'the homepage keeps Apoiadores in the hero only (no second sponsor band)'
+		'the homepage keeps Parceiros in the hero only (no second sponsor band)'
 	);
 }
 

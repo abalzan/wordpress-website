@@ -108,7 +108,7 @@ if ( $is_category_page ) {
 				<?php endif; ?>
 
 				<?php
-				// --- Relevant Apoiadores ---
+				// --- Relevant Parceiros ---
 				$sponsors = new WP_Query( array(
 					'post_type'      => 'sponsor',
 					'posts_per_page' => 4,
@@ -125,7 +125,7 @@ if ( $is_category_page ) {
 				) );
 				if ( $sponsors->have_posts() ) : ?>
 					<section class="landing-section">
-						<h2 class="landing-section-title"><?php esc_html_e( 'Apoiadores', 'conexao-br-irlanda' ); ?></h2>
+						<h2 class="landing-section-title"><?php esc_html_e( 'Parceiros', 'conexao-br-irlanda' ); ?></h2>
 						<div class="landing-grid">
 							<?php while ( $sponsors->have_posts() ) : $sponsors->the_post(); ?>
 								<article class="landing-card">

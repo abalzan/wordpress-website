@@ -71,7 +71,7 @@ function conexao_enqueue_scripts() {
 	 *
 	 * The homepage keeps the PREVIOUS (live) presentation: the pre-editorial
 	 * stack plus `home.css`, which restores the homepage rules the redesign
-	 * moved out of main.css (hero + Featured Apoiadores composition, the mobile
+	 * moved out of main.css (hero + Featured Parceiros composition, the mobile
 	 * section hierarchy) and the presentation the shared footer needs on that
 	 * route. See the file header
 	 * in assets/css/home.css.

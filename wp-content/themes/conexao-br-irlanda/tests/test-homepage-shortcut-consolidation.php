@@ -7,7 +7,7 @@
  *
  *   - the "Acesso Rápido" band, which renders every card except the help
  *     subset (seven destinations in the markup: Lazer, Empregos, Eventos,
- *     Educação, Apoiadores, Blog, Guias — Apoiadores and Guias are mobile-only
+ *     Educação, Parceiros, Blog, Guias — Parceiros and Guias are mobile-only
  *     by design, so they are present but hidden above the mobile breakpoint);
  *   - the "Precisa de ajuda?" panel, which renders the five help destinations
  *     (Moradia, Documentos, Saúde, Benefícios, Finanças) as shortcut chips.
@@ -167,7 +167,7 @@ foreach ( array( 'pt', 'en' ) as $lang ) {
 	hsc_set_language( $lang );
 	// Restored Acesso Rápido band: every card definition except the five help
 	// shortcuts, in the order declared in front-page.php (Lazer, Empregos,
-	// Eventos, Educação, Apoiadores, Blog, Guias).
+	// Eventos, Educação, Parceiros, Blog, Guias).
 	$expected_qa = array(
 		conexao_lang_url( '/lazer/' ),
 		conexao_lang_url( '/empregos/' ),

@@ -94,7 +94,7 @@ add_filter( 'wp_nav_menu_args', 'conexao_nav_menu_args' );
  *
  * Single source of truth for BOTH the stored-menu render path and the
  * no-menu fallback, so the two can never drift apart. This is the documented
- * nine-item order: Início, Apoiadores, Guias, Eventos, Cursos, Lazer e turismo,
+ * nine-item order: Início, Parceiros, Guias, Eventos, Cursos, Lazer e turismo,
  * Empregos, Blog, Contato. "Sobre Nós" and "Irlanda" are deliberately absent
  * (Sobre Nós is removed from the navigation by
  * conexao_modify_primary_nav_items(); neither belongs in the header).
@@ -106,7 +106,7 @@ function conexao_canonical_primary_nav_order() {
 
 	return array(
 		array( 'key' => 'inicio', 'title' => $is_en ? 'Home' : __( 'Início', 'conexao-br-irlanda' ) ),
-		array( 'key' => 'apoiadores', 'title' => $is_en ? 'Sponsors' : __( 'Apoiadores', 'conexao-br-irlanda' ) ),
+		array( 'key' => 'apoiadores', 'title' => $is_en ? 'Sponsors' : __( 'Parceiros', 'conexao-br-irlanda' ) ),
 		array( 'key' => 'guias', 'title' => $is_en ? 'Guides' : __( 'Guias', 'conexao-br-irlanda' ) ),
 		array( 'key' => 'eventos', 'title' => $is_en ? 'Events' : __( 'Eventos', 'conexao-br-irlanda' ) ),
 		array( 'key' => 'cursos', 'title' => $is_en ? 'Courses' : __( 'Cursos', 'conexao-br-irlanda' ) ),
@@ -326,7 +326,7 @@ add_filter( 'wp_nav_menu_objects', 'conexao_override_guides_menu_links', 10, 2 )
  * fallback "Blog" item (linked to the existing /blog/ page) immediately before
  * "Contato", so the final order matches the canonical sequence:
  *
- *   Início, Apoiadores, Guias, Eventos, Cursos, Lazer e turismo, Empregos, Blog, Contato
+ *   Início, Parceiros, Guias, Eventos, Cursos, Lazer e turismo, Empregos, Blog, Contato
  *
  * Both the desktop nav and the mobile/hamburger menu render the 'primary'
  * theme location, so this single filter applies the change everywhere the
@@ -410,6 +410,21 @@ function conexao_modify_primary_nav_items( $items, $args ) {
 		$title = strtolower( trim( wp_strip_all_tags( $item->title ) ) );
 		if ( 'lazer' === $title || 'leisure' === $title ) {
 			$item->title = $lazer_label;
+		}
+	}
+
+	// 3b. Rename the "Apoiadores" navigation label to the canonical one for the
+	// current language: "Parceiros" (Portuguese) or "Sponsors" (English).
+	// Label-only change: the /apoiadores/ URL, the sponsor post type and every
+	// other attribute stay untouched, so object binding, deduplication and
+	// active-state logic keep resolving this item to the "apoiadores" section.
+	$apoiadores_label = 'en' === conexao_current_language_slug()
+		? 'Sponsors'
+		: __( 'Parceiros', 'conexao-br-irlanda' );
+	foreach ( $items as $item ) {
+		$title = strtolower( trim( wp_strip_all_tags( $item->title ) ) );
+		if ( 'apoiadores' === $title ) {
+			$item->title = $apoiadores_label;
 		}
 	}
 
@@ -511,7 +526,7 @@ function conexao_primary_nav_archive_url( $post_type, $fallback_slug ) {
  * item uses (_wp_menu_item_classes_by_context) — decide when a section is
  * "current". This makes the active state work reliably for:
  *   - section landing pages,
- *   - custom post type archives (Guias, Eventos, Empregos, Apoiadores),
+ *   - custom post type archives (Guias, Eventos, Empregos, Parceiros),
  *   - individual post detail pages (e.g. /events/event-name/ keeps Eventos active),
  *   - taxonomy/archive pages where the bound post type is queried,
  *   - child/descendant pages of a section page.
@@ -580,7 +595,7 @@ function conexao_bind_section_object( $item, $section ) {
 		$item->url       = home_url( '/' );
 	}
 
-	// Post type archive sections (Guias, Eventos, Empregos, Apoiadores).
+	// Post type archive sections (Guias, Eventos, Empregos, Parceiros).
 	if ( 'post_type_archive' === $section['type'] ) {
 		$item->type      = 'post_type_archive';
 		$item->object    = $section['object'];
@@ -651,7 +666,7 @@ function conexao_bind_section_object( $item, $section ) {
  *
  * This reuses the exact mechanism the reference "Cursos" item uses
  * (_wp_menu_item_classes_by_context) and applies it uniformly to every
- * section, so Início, Guias, Eventos, Cursos, Empregos, Apoiadores, Irlanda,
+ * section, so Início, Guias, Eventos, Cursos, Empregos, Parceiros, Irlanda,
  * Sobre Nós and Contato all receive the same reliable active state.
  *
  * @param array    $items An array of menu item objects.
@@ -840,7 +855,7 @@ function conexao_normalize_primary_nav_sections( $items, $args ) {
 	$items = array_values( $items );
 
 	// Ensure all section-backed navigation items (Guias, Eventos, Empregos,
-	// Apoiadores) are always present in the navigation, even if the stored menu
+	// Parceiros) are always present in the navigation, even if the stored menu
 	// is missing them. Jobs is page-backed (see conexao_primary_nav_sections()).
 	$is_en = 'en' === conexao_current_language_slug();
 
@@ -852,7 +867,7 @@ function conexao_normalize_primary_nav_sections( $items, $args ) {
 		// EN translation (/en/jobs/) with the same helper Stage 3.3 uses; binding is
 		// then canonicalised by conexao_bind_section_object() below.
 		'empregos'   => array( 'post_type' => 'page',    'title' => $is_en ? 'Jobs' : __( 'Empregos', 'conexao-br-irlanda' ),               'url' => conexao_lang_url( '/empregos/' ) ),
-		'apoiadores' => array( 'post_type' => 'sponsor', 'title' => $is_en ? 'Sponsors' : __( 'Apoiadores', 'conexao-br-irlanda' ),         'url' => conexao_primary_nav_archive_url( 'sponsor', 'apoiadores' ) ),
+		'apoiadores' => array( 'post_type' => 'sponsor', 'title' => $is_en ? 'Sponsors' : __( 'Parceiros', 'conexao-br-irlanda' ),         'url' => conexao_primary_nav_archive_url( 'sponsor', 'apoiadores' ) ),
 	);
 
 	foreach ( $cpt_sections as $section_key => $cpt_info ) {

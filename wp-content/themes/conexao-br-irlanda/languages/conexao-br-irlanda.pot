@@ -120,7 +120,7 @@ msgctxt "archive eyebrow"
 msgid "Parceiros da Comunidade"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/archive.php:191
-msgid "Conhecer o Apoiador"
+msgid "Conhecer o Parceiro"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/comments.php:8
 #, php-format
@@ -210,7 +210,7 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:53
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:128
 #: wp-content/themes/conexao-br-irlanda/page-landing.php:128
-msgid "Apoiadores"
+msgid "Parceiros"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:122
 msgid "Comunidade"
@@ -705,7 +705,7 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/i18n.php:159
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:85
 #, php-format
-msgid "Apoiador %1$d de %2$d"
+msgid "Parceiro %1$d de %2$d"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/i18n.php:161
 msgid "Carregando..."
@@ -1035,7 +1035,7 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/meta.php:51
 #, php-format
 msgid ""
-"Apoiador: %s. Conheça quem apoia e fortalece a comunidade brasileira na "
+"Parceiro: %s. Conheça quem apoia e fortalece a comunidade brasileira na "
 "Irlanda."
 msgstr ""
 #. translators: %s is the destination name.
@@ -1106,7 +1106,7 @@ msgstr ""
 msgid "Empregos para Brasileiros na Irlanda"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:80
-msgid "Apoiadores na Irlanda"
+msgid "Parceiros na Irlanda"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:84
 msgid "Lazer & Turismo na Irlanda"
@@ -1167,7 +1167,7 @@ msgstr ""
 msgid "Prévia de Evento (16:9)"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/setup.php:162
-msgid "Tile do Apoiador (512px)"
+msgid "Tile do Parceiro (512px)"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/setup.php:163
 msgid "Banner de Evento"
@@ -1304,7 +1304,7 @@ msgstr ""
 msgid "Entre em contato"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/single-sponsor.php:149
-msgid "Escolha um canal para falar diretamente com o Apoiador:"
+msgid "Escolha um canal para falar diretamente com o Parceiro:"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/single-sponsor.php:162
 #: wp-content/themes/conexao-br-irlanda/template-parts/employment-opportunities.php:201
@@ -2383,10 +2383,10 @@ msgstr[1] ""
 msgid "Nenhum county encontrado"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:71
-msgid "Apoiadores em destaque"
+msgid "Parceiros em destaque"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:119
-msgid "Apoiador anterior"
+msgid "Parceiro anterior"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:124
 msgid "Próximo apoiador"
@@ -2396,7 +2396,7 @@ msgid "Navegar entre apoiadores"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:140
 #, php-format
-msgid "Ir para Apoiador %1$d"
+msgid "Ir para Parceiro %1$d"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/guide-filters.php:35
 msgid "Filtrar guias por categoria"

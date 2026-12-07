@@ -434,7 +434,7 @@ ul, ol {
   height: 100%;
 }
 
-/* Responsive <img> (single canonical "Imagem do Apoiador"): stretched over
+/* Responsive <img> (single canonical "Imagem do Parceiro"): stretched over
    the whole tile so the responsive srcset candidates can swap without ever
    shifting the carousel layout, tile frame, or controls at any breakpoint.
    The same asset serves desktop and mobile — no source switching. */
@@ -2493,10 +2493,10 @@ ul, ol {
   background: #1da851;
 }
 
-/* ===== Sponsors Carousel (homepage Apoiadores) =====
+/* ===== Sponsors Carousel (homepage Parceiros) =====
    Responsive, dependency-free carousel built on native scroll-snap.
    Presentation layer only — which supporters appear and in what order is
-   decided entirely by the existing sponsor fields ("Apoiador em destaque"
+   decided entirely by the existing sponsor fields ("Parceiro em destaque"
    and "Ordem de exibição"). Desktop shows 4 cards per view, tablet 2, and
    mobile one full card plus a peek of the next so horizontal scrolling is
    obvious. When every card fits the viewport the JS adds .is-static and
@@ -4315,7 +4315,7 @@ input[type="button"] {
   }
 
   /* Compact single-row mobile portal navigation: show only the four priority
-     cards (Apoiadores, Empregos, Blog, Lazer e turismo) in one 4x1 row while
+     cards (Parceiros, Empregos, Blog, Lazer e turismo) in one 4x1 row while
      hiding the remaining desktop-only cards, and bring the mobile-only
      priority cards back in. */
   .quick-access-card--mobile-only {
@@ -4327,8 +4327,8 @@ input[type="button"] {
   }
 
   /* Force the single-row priority grid into the fixed order
-     (Apoiadores, Empregos, Blog, Lazer e turismo) regardless of DOM position. */
-  .quick-access-card--priority-apoiadores { order: 1; }
+     (Parceiros, Empregos, Blog, Lazer e turismo) regardless of DOM position. */
+  .quick-access-card--priority-parceiros { order: 1; }
   .quick-access-card--priority-empregos   { order: 2; }
   .quick-access-card--priority-blog       { order: 3; }
   .quick-access-card--priority-lazer      { order: 4; }
@@ -4630,8 +4630,8 @@ input[type="button"] {
 }
 
 /* ===== Sponsor archive (/apoiadores/) portrait images =====
-   The Apoiadores directory follows the SAME portrait standard as the Hero
-   carousel: one canonical image ("Imagem do Apoiador") in a 3:4 portrait
+   The Parceiros directory follows the SAME portrait standard as the Hero
+   carousel: one canonical image ("Imagem do Parceiro") in a 3:4 portrait
    frame. object-fit: contain letterboxes every source ratio onto a muted
    surface without cropping or distorting artwork — the same model the hero
    .sponsor-tile uses. Scoped to the sponsor post-type archive only, so
@@ -4718,7 +4718,7 @@ input[type="button"] {
 }
 
 /* Clickable archive card affordances (sponsors navigate INTERNALLY to the
-   Apoiador detail page, so the affordances point "into" the site — a right
+   Parceiro detail page, so the affordances point "into" the site — a right
    arrow, not the external-link jump icon). */
 .archive-card--clickable {
   cursor: pointer;
@@ -4774,7 +4774,7 @@ input[type="button"] {
 }
 
 /* ===== Sponsor archive (/apoiadores/) card CTA =====
-   Decorative "Conhecer o Apoiador" hint pinned to the bottom of the card
+   Decorative "Conhecer o Parceiro" hint pinned to the bottom of the card
    body — it makes the internal navigation obvious without adding a second
    interactive element (the title link already carries the accessible name;
    the span is aria-hidden in the markup). Color uses --conexao-primary-text
@@ -6303,7 +6303,7 @@ input[type="button"] {
 /* ============================================
    Homepage Mobile UX Polish
    Dense, readable above-the-fold composition:
-   Header → Hero → Featured Apoiadores → Quick Access.
+   Header → Hero → Featured Parceiros → Quick Access.
    Pure CSS/responsive refinement — no template,
    route or functional changes.
 

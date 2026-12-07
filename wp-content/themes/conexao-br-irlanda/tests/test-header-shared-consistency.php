@@ -108,7 +108,7 @@ $route_layers = array(
 	'assets/css/editorial.css' => 'the editorial layer (every route except the front page)',
 	'assets/css/home.css'      => 'the restored homepage layer (front page)',
 	'assets/css/leisure.css'   => 'the Lazer layer',
-	'assets/css/sponsor.css'   => 'the Apoiador layer',
+	'assets/css/sponsor.css'   => 'the Parceiro layer',
 );
 
 foreach ( $route_layers as $rel => $label ) {
