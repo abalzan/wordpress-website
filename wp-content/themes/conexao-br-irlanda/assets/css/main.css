@@ -4632,18 +4632,28 @@ input[type="button"] {
 /* ===== Sponsor archive (/apoiadores/) portrait images =====
    The Parceiros directory follows the SAME portrait standard as the Hero
    carousel: one canonical image ("Imagem do Parceiro") in a 3:4 portrait
-   frame. object-fit: contain letterboxes every source ratio onto a muted
-   surface without cropping or distorting artwork — the same model the hero
-   .sponsor-tile uses. Scoped to the sponsor post-type archive only, so
-   every other archive card keeps its 16/10 cover treatment. The muted
-   surface var adapts to dark mode through the existing theme tokens. */
+   frame. The image scales to ~92% of the container and is centred, using
+   object-fit: contain so every flyer remains fully visible without cropping
+   or distortion. Scoped to the sponsor post-type archive only, so every
+   other archive card keeps its 16/10 cover treatment. The muted surface
+   var adapts to dark mode through the existing theme tokens. */
 .post-type-archive-sponsor .archive-card-image {
   aspect-ratio: 3 / 4;
   background: var(--color-surface-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .post-type-archive-sponsor .archive-card-image img {
+  display: block;
+  width: 92%;
+  height: 92%;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
+  object-position: center;
 }
 
 /* Contained artwork must not be zoom-cropped on hover; keep the card-level
