@@ -335,7 +335,7 @@ function conexao_test_pt_menu_items(): array {
 	$items = array();
 	foreach ( array(
 		array( 'Home', 'http://example.test/' ),
-		array( 'Apoiadores', 'http://example.test/apoiadores/' ),
+		array( 'Parceiros', 'http://example.test/apoiadores/' ),
 		array( 'Guias', 'http://example.test/guias/' ),
 		array( 'Eventos', 'http://example.test/eventos/' ),
 		array( 'Cursos', 'http://example.test/cursos/' ),
@@ -514,7 +514,7 @@ foreach ( array( 'Home', 'Sponsors', 'Guides', 'Events', 'Courses', 'Leisure & T
 $pt = conexao_test_render_nav( 'pt', '/' );
 $expected_pt = array(
 	'Início'            => $PT,
-	'Apoiadores'        => $PT . 'apoiadores/',
+	'Parceiros'         => $PT . 'apoiadores/',
 	'Guias'             => $PT . 'guias/',
 	'Eventos'           => $PT . 'eventos/',
 	'Cursos'            => $PT . 'cursos/',

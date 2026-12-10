@@ -50,7 +50,7 @@ function conexao_seo_title( $title ) {
 
 	if ( is_singular( 'sponsor' ) ) {
 		$terms = get_the_terms( get_the_ID(), 'conexao_category' );
-		$cat   = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : __( 'Apoiadores', 'conexao-br-irlanda' );
+		$cat   = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : __( 'Parceiros', 'conexao-br-irlanda' );
 		return single_post_title( '', false ) . ' | ' . $cat . ' | ' . $site_name;
 	}
 
@@ -77,7 +77,7 @@ function conexao_seo_title( $title ) {
 	}
 
 	if ( is_post_type_archive( 'sponsor' ) ) {
-		return __( 'Apoiadores na Irlanda', 'conexao-br-irlanda' ) . ' | ' . $site_name;
+		return __( 'Parceiros na Irlanda', 'conexao-br-irlanda' ) . ' | ' . $site_name;
 	}
 
 	if ( is_post_type_archive( 'leisure' ) ) {
@@ -125,7 +125,7 @@ function conexao_archive_title() {
 		return __( 'Empregos', 'conexao-br-irlanda' );
 	}
 	if ( is_post_type_archive( 'sponsor' ) ) {
-		return __( 'Apoiadores', 'conexao-br-irlanda' );
+		return __( 'Parceiros', 'conexao-br-irlanda' );
 	}
 	if ( is_post_type_archive( 'leisure' ) ) {
 		return __( 'Lazer', 'conexao-br-irlanda' );
@@ -155,7 +155,7 @@ function conexao_archive_description() {
 		return __( 'Oportunidades de emprego para brasileiros na Irlanda.', 'conexao-br-irlanda' );
 	}
 	if ( is_post_type_archive( 'sponsor' ) ) {
-		return __( 'Conheça os negócios que apoiam a comunidade brasileira na Irlanda.', 'conexao-br-irlanda' );
+		return __( 'Conheça os parceiros que apoiam a comunidade brasileira na Irlanda.', 'conexao-br-irlanda' );
 	}
 	if ( is_post_type_archive( 'leisure' ) ) {
 		return __( 'Descubra lugares para visitar, natureza, cultura, turismo e coisas para fazer na Irlanda.', 'conexao-br-irlanda' );

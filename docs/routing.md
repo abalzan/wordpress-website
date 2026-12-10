@@ -590,7 +590,7 @@ The theme dynamically modifies the primary navigation at render time via `wp_nav
 1. **Priority 20** (`conexao_modify_primary_nav_items`): Removes "Notícias" and "Sobre Nós" items, changes "Home" to "Início", inserts a fallback "Blog" item immediately before "Contato".
 2. **Priority 25** (`conexao_normalize_primary_nav_sections`): Binds each nav item to its canonical WordPress object for reliable active-state detection.
 
-Canonical nav order: Início, Apoiadores, Guias, Eventos, Cursos, Lazer e turismo, Empregos, Blog, Contato.
+Canonical nav order: Início, Parceiros, Guias, Eventos, Cursos, Lazer e turismo, Empregos, Blog, Contato.
 
 The stored menu order lives in the WordPress `nav_menu_item` post `menu_order` values (managed via wp-admin drag-and-drop or `scripts/reorder-primary-menu-blog-apoiadores.php`); the render-time filters never reorder existing items, they only insert missing ones and normalize binding.
 

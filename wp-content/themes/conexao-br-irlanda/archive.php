@@ -68,7 +68,7 @@ if ( $is_event_archive ) {
 	);
 } elseif ( $is_sponsor_archive ) {
 	$archive_header = array(
-		// The eyebrow complements the h1 ("Apoiadores") instead of
+		// The eyebrow complements the h1 ("Parceiros") instead of
 		// repeating it — it frames the page as a partner showcase and
 		// carries the "why they matter" message above the cards.
 		'eyebrow'     => _x( 'Parceiros da Comunidade', 'archive eyebrow', 'conexao-br-irlanda' ),
@@ -129,7 +129,7 @@ if ( $is_event_archive ) {
 						<?php get_template_part( 'template-parts/leisure', 'card' ); ?>
 					<?php else : ?>
 						<?php
-						// Sponsors navigate INTERNALLY: the card opens the Apoiador
+						// Sponsors navigate INTERNALLY: the card opens the Parceiro
 						// detail page, where the full description and every
 						// configured contact channel live. The official website
 						// remains available there as a "Website" contact button —
@@ -142,7 +142,7 @@ if ( $is_event_archive ) {
 						?>
 						<article id="post-<?php the_ID(); ?>" <?php post_class( $card_classes ); ?>>
 							<?php if ( $is_sponsor && conexao_sponsor_carousel_image( get_the_ID(), get_the_title() ) ) :
-								// Canonical "Imagem do Apoiador" (single portrait asset,
+								// Canonical "Imagem do Parceiro" (single portrait asset,
 								// same as the Hero carousel) rendered uncropped and responsive;
 								// falls back to the featured thumbnail below when absent.
 								?>
@@ -185,10 +185,10 @@ if ( $is_event_archive ) {
 								<?php endif; ?>
 								<?php if ( $is_sponsor ) : ?>
 									<?php // Decorative affordance: the whole card (and the title link)
-									// navigates to the Apoiador detail page; the title link
+									// navigates to the Parceiro detail page; the title link
 									// already carries the accessible name, so this hint is
 									// intentionally aria-hidden (not meaningful content). ?>
-									<a href="<?php echo esc_url( $card_link ); ?>" class="archive-card-cta"><?php esc_html_e( 'Conhecer o Apoiador', 'conexao-br-irlanda' ); ?></a>
+									<a href="<?php echo esc_url( $card_link ); ?>" class="archive-card-cta"><?php esc_html_e( 'Conhecer o Parceiro', 'conexao-br-irlanda' ); ?></a>
 								<?php endif; ?>
 							</div>
 						</article>
@@ -208,7 +208,6 @@ if ( $is_event_archive ) {
 	</main>
 </div>
 
-<?php get_template_part( 'template-parts/newsletter-section' ); ?>
 <?php get_template_part( 'template-parts/quote-section' ); ?>
 
 <?php get_footer();

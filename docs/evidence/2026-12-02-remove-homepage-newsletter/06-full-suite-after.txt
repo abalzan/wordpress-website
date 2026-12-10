@@ -1,0 +1,692 @@
+conexao test harness
+  repository:    /home/andrei/IdeaProjects/wordpress-website
+  php:           8.5.4
+  environment:   host (docker compose exec)
+  base url:      http://localhost:8080
+
+In-process PHP suites (serial, one process per suite)
+[PASS] plugin/conexao-admin-ux/test-leisure-coordinates.php (2.20s) — 29 passed, 0 failed
+[PASS] plugin/conexao-admin-ux/test-recurrence-admin.php (4.34s) — 60 passed, 0 failed
+[PASS] plugin/conexao-admin-ux/test-translation-state.php (2.27s) — 23 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-admin.php (2.57s) — 41 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-cache-boundary.php (3.34s) — 40 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-migration.php (0.63s) — 39 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-preview.php (4.61s) — 20 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-resolution.php (14.36s) — 27 passed, 0 failed
+[PASS] plugin/conexao-commemorative/test-commemorative-theme-independence.php (4.18s) — 37 passed, 0 failed
+[PASS] plugin/conexao-content/test-shortcodes.php (4.00s) — 20 passed, 0 failed
+[PASS] plugin/conexao-data-model/test-content-type-registration.php (0.77s) — 263 passed, 0 failed
+[PASS] plugin/conexao-data-model/test-leisure-coordinate-rest-permissions.php (2.78s) — 74 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-bulk-actions.php (4.48s) — 149 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-county-registry.php (0.65s) — 482 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-error-handling.php (0.87s) — 55 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-cleanup-batch-runner.php (215.56s) — 226 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-cleanup-purge.php (108.75s) — 749 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-date-contract.php (0.54s) — 37 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-source-dom-hardening.php (0.58s) — 41 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-api-contract.php (0.57s) — 124 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-checkpoint.php (14.44s) — 91 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-importer.php (2.48s) — 68 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-rate-limit.php (2.86s) — 87 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-source-expansion.php (6.58s) — 65 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-token-retirement.php (0.89s) — 57 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-waf-diagnostics.php (0.79s) — 32 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-export-language.php (5.21s) — 58 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-ics-occurrence-dates.php (6.51s) — 172 passed, 0 failed
+[FAIL] plugin/conexao-event-importer/test-import-continuation.php (1.23s) (exit 255)
+         [02-Dec-2026 13:39:30 UTC] PHP Warning:  Undefined array key "g18_probe_cork" in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php on line 949
+         [02-Dec-2026 13:39:30 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php on line 964
+         [02-Dec-2026 13:39:30 UTC] PHP Warning:  Undefined array key "g18_probe_cork" in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php on line 965
+         [02-Dec-2026 13:39:30 UTC] PHP Warning:  Trying to access array offset on null in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php on line 1127
+         [02-Dec-2026 13:39:30 UTC] PHP Warning:  Trying to access array offset on null in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php on line 1128
+         [02-Dec-2026 13:39:30 UTC] PHP Fatal error:  Uncaught TypeError: array_filter(): Argument #1 ($array) must be of type array, null given in /var/www/html/wp-content/plugins/conexao-event-importer/tests/test-import-continuation.php:1147
+           FAIL: G18.1: the time budget stopped the walk mid-listing at page 3 (got 0)
+           FAIL: G18.1: the stop is genuinely MID-listing, not at the end
+           FAIL: G18.1: the checkpoint records the declared page count
+           FAIL: G18.1: the checkpoint records the time_budget failure class
+[PASS] plugin/conexao-event-importer/test-import-history-dashboard.php (21.98s) — 157 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-history-logs.php (0.91s) — 98 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-log-run-correlation.php (0.83s) — 25 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-log.php (4.68s) — 65 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-import-settings-retirement.php (11.83s) — 33 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-ivvcc-importer.php (1.19s) — 46 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-language-identity.php (2.06s) — 29 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-mondello-park-importer.php (1.09s) — 142 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-multi-file-import.php (32.42s) — 149 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-needs-review-retirement.php (0.56s) — 10 passed, 0 failed
+[BLOCKED] plugin/conexao-event-importer/test-operator-log-isolation.php — WordPress bootstrap failed
+         ISOLATED_DB_PREFLIGHT=PASS database=conexao_stage05_test_5bd9ece5c032 host=db
+         ISOLATED_DB_PREFLIGHT=PASS database=conexao_stage05_test_5bd9ece5c032 host=db
+         WPDB_IDENTITY=PASS login_user=conexao_test@172.18.0.3 matched_account=conexao_test@% selected_database=conexao_stage05_test_5bd9ece5c032
+           PASS: test prerequisite is available: the importer store classes are loaded
+           PASS: test prerequisite is available: child PHP processes can be started
+           PASS: the shared test harness is loaded (CONEXAO_TESTS_ROOT is defined)
+           PASS: the per-process isolation suffix is defined and valid
+           PASS: the operator store class Conexao_Import_Log is loaded
+           PASS: the "import_log" store resolves to this process's own test option
+           PASS: the "import_log" store is test-prefixed, carries the current suffix and is not the production option
+           PASS: the operator store class Conexao_Import_History is loaded
+           PASS: the "import_history" store resolves to this process's own test option
+           PASS: the "import_history" store is test-prefixed, carries the current suffix and is not the production option
+           PASS: the operator store class Conexao_Event_Cleanup is loaded
+           PASS: the "cleanup_status" store resolves to this process's own test option
+           PASS: the "cleanup_status" store is test-prefixed, carries the current suffix and is not the production option
+           PASS: the operator store class Conexao_Event_Cleanup is loaded
+           PASS: the "cleanup_history" store resolves to this process's own test option
+           PASS: the "cleanup_history" store is test-prefixed, carries the current suffix and is not the production option
+         
+         === A — bootstrap contract ===
+           PASS: A1: the harness marker CONEXAO_TESTS_ROOT is defined
+           PASS: A1: the per-process suffix CONEXAO_TEST_OPTION_SUFFIX is defined
+           PASS: A1: the suffix matches p<pid>_<16 hex> (got p32766_8afbe19250e19645)
+           PASS: A1: the suffix embeds THIS process id (32766)
+           PASS: A2: import_log resolves to its own test prefix + suffix
+           PASS: A2: import_log ends with the current suffix
+           PASS: A2: import_log never resolves to the production option
+           PASS: A2: import_history resolves to its own test prefix + suffix
+           PASS: A2: import_history ends with the current suffix
+           PASS: A2: import_history never resolves to the production option
+           PASS: A2: cleanup_status resolves to its own test prefix + suffix
+           PASS: A2: cleanup_status ends with the current suffix
+           PASS: A2: cleanup_status never resolves to the production option
+           PASS: A2: cleanup_history resolves to its own test prefix + suffix
+           PASS: A2: cleanup_history ends with the current suffix
+           PASS: A2: cleanup_history never resolves to the production option
+           PASS: A3(valid): the bootstrap exits non-zero for a pre-defined suffix
+           PASS: A3(valid): the failure names the bootstrap (got: ISOLATED_DB_PREFLIGHT=PASS database=conexao_stage05_test_5bd9ece5c032 host=db
+         conexao-test-bootstrap: refusing a pre-defined CONEXAO_TEST_OPTION_SUFFIX. Each test process must establish its own per-process operator store; a child process must load this bootstrap instead of inheriting the parent suffix.)
+           PASS: A3(valid): the suite body never runs
+           PASS: A3(empty): the bootstrap exits non-zero for a pre-defined suffix
+           PASS: A3(empty): the failure names the bootstrap (got: ISOLATED_DB_PREFLIGHT=PASS database=conexao_stage05_test_5bd9ece5c032 host=db
+         conexao-test-bootstrap: refusing a pre-defined CONEXAO_TEST_OPTION_SUFFIX. Each test process must establish its own per-process operator store; a child process must load this bootstrap instead of inheriting the parent suffix.)
+           PASS: A3(empty): the suite body never runs
+           PASS: A3(malformed): the bootstrap exits non-zero for a pre-defined suffix
+           PASS: A3(malformed): the failure names the bootstrap (got: ISOLATED_DB_PREFLIGHT=PASS database=conexao_stage05_test_5bd9ece5c032 host=db
+         conexao-test-bootstrap: refusing a pre-defined CONEXAO_TEST_OPTION_SUFFIX. Each test process must establish its own per-process operator store; a child process must load this bootstrap instead of inheriting the parent suffix.)
+           PASS: A3(malformed): the suite body never runs
+           PASS: A3: the refused children wrote nothing to the live options
+           PASS: A4: the no-suffix probe process exits cleanly
+           PASS: A4: a harness marker WITHOUT a suffix throws RuntimeException
+           PASS: A4: and never silently falls back to the production option
+           PASS: A4: a MALFORMED suffix throws RuntimeException
+           PASS: A4: a VALID suffix resolves the test-prefixed key
+           PASS: A4: a VALID suffix does not throw
+         
+         === B — real logging writes land in test storage only ===
+           PASS: B0: this process's four test rows can be reset
+           PASS: B1: add() persists exactly one entry in the test log
+           PASS: B1: the entry message is stored
+           PASS: B1: the entry source is stored
+           PASS: B1: the entry http_status is stored
+           PASS: B1: add() did not touch any live operator option
+           PASS: B2: a managed run flushes into the test log
+           PASS: B2: the run index resolves the test entries
+           PASS: B2: the managed run did not touch any live operator option
+           PASS: B3: record() returns the stored entry
+           PASS: B3: the history row holds exactly one record
+           PASS: B3: record() did not touch any live operator option
+           PASS: B4: save_status()/get_status() round-trip in the test store
+           PASS: B4: save_history()/get_history() round-trip in the test store
+           PASS: B4: the cleanup writers did not touch any live operator option
+           PASS: the current process has its own isolated test store for "import_log"
+           PASS: B5: import_log resolves consistently
+           PASS: B5: import_log has a row in this process's test store
+           PASS: the current process has its own isolated test store for "import_history"
+           PASS: B5: import_history resolves consistently
+           PASS: B5: import_history has a row in this process's test store
+           PASS: the current process has its own isolated test store for "cleanup_status"
+           PASS: B5: cleanup_status resolves consistently
+           PASS: B5: cleanup_status has a row in this process's test store
+           PASS: the current process has its own isolated test store for "cleanup_history"
+           PASS: B5: cleanup_history resolves consistently
+           PASS: B5: cleanup_history has a row in this process's test store
+           PASS: B5: the parent's resolved log key is test-prefixed and is not the production option
+         
+         === C — reset helper deletes exactly the permitted current-process keys ===
+           PASS: C1: import_log exists before the reset
+           PASS: C1: import_history exists before the reset
+           PASS: C1: cleanup_status exists before the reset
+           PASS: C1: cleanup_history exists before the reset
+           PASS: C2: the reset reports ok
+           PASS: C2: the reset rejected nothing
+           PASS: C2: the reset deleted exactly four rows
+           PASS: C3: the deleted list is exactly the four resolved test keys
+           PASS: C4: import_log test row is gone
+           PASS: C4: import_log reads as absent
+           PASS: C4: import_history test row is gone
+           PASS: C4: import_history reads as absent
+           PASS: C4: cleanup_status test row is gone
+           PASS: C4: cleanup_status reads as absent
+           PASS: C4: cleanup_history test row is gone
+           PASS: C4: cleanup_history reads as absent
+           PASS: C5: the positive reset left every live operator option byte-identical
+         
+         === D — reset helper refuses production keys, foreign keys and arbitrary options ===
+           PASS: the current process has its own isolated test store for "import_log"
+           PASS: the current process has its own isolated test store for "import_history"
+           PASS: the current process has its own isolated test store for "cleanup_status"
+           PASS: the current process has its own isolated test store for "cleanup_history"
+           PASS: D0: import_log has a sentinel row
+           PASS: D0: import_history has a sentinel row
+           PASS: D0: cleanup_status has a sentinel row
+           PASS: D0: cleanup_history has a sentinel row
+           PASS: D1(production key): the reset refuses the request
+           PASS: D1(production key): nothing is deleted
+           PASS: D1(production key): exactly one rejection is reported
+           PASS: D1(production key): the reason is correct
+           PASS: D1(production key): import_log is byte-identical
+           PASS: D1(production key): import_history is byte-identical
+           PASS: D1(production key): cleanup_status is byte-identical
+           PASS: D1(production key): cleanup_history is byte-identical
+           PASS: D1(cleanup production key): the reset refuses the request
+           PASS: D1(cleanup production key): nothing is deleted
+           PASS: D1(cleanup production key): exactly one rejection is reported
+           PASS: D1(cleanup production key): the reason is correct
+           PASS: D1(cleanup production key): import_log is byte-identical
+           PASS: D1(cleanup production key): import_history is byte-identical
+           PASS: D1(cleanup production key): cleanup_status is byte-identical
+           PASS: D1(cleanup production key): cleanup_history is byte-identical
+           PASS: D1(arbitrary option): the reset refuses the request
+           PASS: D1(arbitrary option): nothing is deleted
+           PASS: D1(arbitrary option): exactly one rejection is reported
+           PASS: D1(arbitrary option): the reason is correct
+           PASS: D1(arbitrary option): import_log is byte-identical
+           PASS: D1(arbitrary option): import_history is byte-identical
+           PASS: D1(arbitrary option): cleanup_status is byte-identical
+           PASS: D1(arbitrary option): cleanup_history is byte-identical
+           PASS: D1(unknown store key): the reset refuses the request
+           PASS: D1(unknown store key): nothing is deleted
+           PASS: D1(unknown store key): exactly one rejection is reported
+           PASS: D1(unknown store key): the reason is correct
+           PASS: D1(unknown store key): import_log is byte-identical
+           PASS: D1(unknown store key): import_history is byte-identical
+           PASS: D1(unknown store key): cleanup_status is byte-identical
+           PASS: D1(unknown store key): cleanup_history is byte-identical
+           PASS: D1(foreign process test key): the reset refuses the request
+           PASS: D1(foreign process test key): nothing is deleted
+           PASS: D1(foreign process test key): exactly one rejection is reported
+           PASS: D1(foreign process test key): the reason is correct
+           PASS: D1(foreign process test key): import_log is byte-identical
+           PASS: D1(foreign process test key): import_history is byte-identical
+           PASS: D1(foreign process test key): cleanup_status is byte-identical
+           PASS: D1(foreign process test key): cleanup_history is byte-identical
+           PASS: D1(malformed test key): the reset refuses the request
+           PASS: D1(malformed test key): nothing is deleted
+           PASS: D1(malformed test key): exactly one rejection is reported
+           PASS: D1(malformed test key): the reason is correct
+           PASS: D1(malformed test key): import_log is byte-identical
+           PASS: D1(malformed test key): import_history is byte-identical
+           PASS: D1(malformed test key): cleanup_status is byte-identical
+           PASS: D1(malformed test key): cleanup_history is byte-identical
+           PASS: D1(non-string request): the reset refuses the request
+           PASS: D1(non-string request): nothing is deleted
+           PASS: D1(non-string request): exactly one rejection is reported
+           PASS: D1(non-string request): the reason is correct
+           PASS: D1(non-string request): import_log is byte-identical
+           PASS: D1(non-string request): import_history is byte-identical
+           PASS: D1(non-string request): cleanup_status is byte-identical
+           PASS: D1(non-string request): cleanup_history is byte-identical
+           PASS: D1(empty request): the reset refuses the request
+           PASS: D1(empty request): nothing is deleted
+           PASS: D1(empty request): exactly one rejection is reported
+           PASS: D1(empty request): the reason is correct
+           PASS: D1(empty request): import_log is byte-identical
+           PASS: D1(empty request): import_history is byte-identical
+           PASS: D1(empty request): cleanup_status is byte-identical
+           PASS: D1(empty request): cleanup_history is byte-identical
+           PASS: D2: an empty request list is refused
+           PASS: D2: an empty request list reports reason "empty"
+           PASS: D3: a duplicate request is refused
+           PASS: D3: the duplicate reason is reported
+           PASS: D3: nothing is deleted for a duplicate request
+           PASS: D4: a mixed valid/invalid request fails
+           PASS: D4: a mixed request deletes NOTHING
+           PASS: D4: the invalid entry is reported
+           PASS: D4: import_log survives the mixed request unchanged
+           PASS: D4: import_history survives the mixed request unchanged
+           PASS: D4: cleanup_status survives the mixed request unchanged
+           PASS: D4: cleanup_history survives the mixed request unchanged
+           PASS: D5: the unrelated blogname option still exists
+           PASS: D5: the foreign-process key was never created or deleted
+           PASS: D5: no negative case touched a live operator option
+         
+         === E — test_options_isolate() refuses the protected operator stores ===
+           PASS: E1(production constant): the refusing child exits non-zero
+           PASS: E1(production constant): the refusal is named on stderr
+           PASS: E1(production constant): seeding never runs
+           PASS: E1(production literal): the refusing child exits non-zero
+           PASS: E1(production literal): the refusal is named on stderr
+           PASS: E1(production literal): seeding never runs
+           PASS: E1(test-prefixed key): the refusing child exits non-zero
+           PASS: E1(test-prefixed key): the refusal is named on stderr
+           PASS: E1(test-prefixed key): seeding never runs
+           PASS: E2: a non-protected option is still isolatable (the refusal is not over-broad)
+           PASS: E3: the refusing children wrote nothing to the live options
+         
+         === F — fatal termination: live store intact, child test row cleaned ===
+           PASS: F1: the fatal child exits non-zero
+           PASS: F1: the child reported a test-prefixed key (got conexao_event_import_log__test__p32797_8d0aeb57e63ff42a)
+           PASS: F1: the child key is neither the production option nor the parent key
+           PASS: F2: the child's test row was removed by its shutdown cleaner
+           PASS: F3: the fatal child left every live operator option byte-identical
+           PASS: F4: the parent's test store survives the child's shutdown cleaner
+         
+         === G — concurrent children never share a test store ===
+           PASS: G1: a concurrent child exits 0
+           PASS: G1: the child reports a test-prefixed key
+           PASS: G1: the child saw exactly its own three entries
+           PASS: G1: the child reported a valid suffix
+           PASS: G1: a concurrent child exits 0
+           PASS: G1: the child reports a test-prefixed key
+           PASS: G1: the child saw exactly its own three entries
+           PASS: G1: the child reported a valid suffix
+           PASS: G1: a concurrent child exits 0
+           PASS: G1: the child reports a test-prefixed key
+           PASS: G1: the child saw exactly its own three entries
+           PASS: G1: the child reported a valid suffix
+           PASS: G2: the three children used three DISTINCT keys
+           PASS: G2: three child keys were observed
+           PASS: G2: every concurrent key is test-prefixed
+           PASS: G2: every concurrent key is test-prefixed
+           PASS: G2: every concurrent key is test-prefixed
+           PASS: G2: no child shared the parent key
+           PASS: G3: the child key was cleaned at its own shutdown
+           PASS: G3: the child key was cleaned at its own shutdown
+           PASS: G3: the child key was cleaned at its own shutdown
+           PASS: G4: concurrent children left every live operator option byte-identical
+         
+         === H — a child never inherits the parent suffix ===
+           PASS: H1: the identity child exits 0
+           PASS: H1: the child reported its key
+           PASS: H1: the child key differs from the parent key
+           PASS: H1: the child suffix differs from the parent suffix
+           PASS: H1: the child key differs from every concurrent key
+         
+         === I — orphaned test rows are classified, never mistaken for operator data ===
+           INFO: 25 option(s) match a test prefix — 0 belong to this process, 20 are orphans, 5 are unclassifiable
+           FAIL: I1: every test-prefixed row matches a known prefix and a valid suffix — expected [], got ["conexao_event_cleanup_attachment_review__test__p1102_f7d6a73500122f0f","conexao_event_cleanup_attachment_review__test__p1118_2150df9a1725dd6f","conexao_event_cleanup_attachment_review__test__p1134_34a3118eb623317e","conexao_event_cleanup_attachment_review__test__p1200_f77331a84e25e741","conexao_event_cleanup_retry_queue__test__p1200_f77331a84e25e741"]
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I2: no test-prefixed row is a production operator option
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_cleanup_history__test__p32766_8afbe19250e19645)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_cleanup_status__test__p32766_8afbe19250e19645)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p12862_08b533cc7122a3c1)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p2205_9ba906ec840b623f)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p32766_8afbe19250e19645)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p3301_7d22506570037f68)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p4822_ec155e89fd791a9d)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p54635_2fa7a182e4ccb982)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p6517_5192daa33b6337bd)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p878_19754ad624543e5c)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_history__test__p9697_dbb29df822229749)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p12862_08b533cc7122a3c1)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p2205_9ba906ec840b623f)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p32766_8afbe19250e19645)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p3301_7d22506570037f68)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p4822_ec155e89fd791a9d)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p54635_2fa7a182e4ccb982)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p6517_5192daa33b6337bd)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p878_19754ad624543e5c)
+           PASS: I3: every orphan is a conexao_event_* test row (conexao_event_import_log__test__p9697_dbb29df822229749)
+         
+         === J — production-path smoke test (class level, no WordPress) ===
+           PASS: J1: the smoke child exits 0 (got: UPDATES=1
+         KEY=conexao_event_import_log
+         EXPECTED=conexao_event_import_log
+         AUTOLOAD=false
+         MESSAGE=J: smoke entry
+         HARNESS=absent
+         SUFFIX=absent)
+           PASS: J1: exactly one update_option() call is made
+           PASS: J1: the PRODUCTION option key is selected
+           PASS: J1: the class still exposes the production constant
+           PASS: J1: no test-prefixed key is selected
+           PASS: J1: the write keeps the documented autoload=false
+           PASS: J1: the real logging path stored the synthetic entry
+           PASS: J1: the child started without the harness marker
+           PASS: J1: the child started without a test suffix
+           PASS: J2: the harness child still issues one write
+           PASS: J2: with the harness markers the SAME code resolves a test-prefixed key
+           PASS: J2: and it is NOT the production key (so the J1 assertion is meaningful)
+           PASS: J3: the marker-only smoke child exits non-zero
+           PASS: J3: no key is reported when the suffix is missing
+           PASS: J3: no option write is attempted
+           PASS: J4: the smoke children never touched the live WordPress database
+         
+         === K — the live operator options stayed byte-identical ===
+           PASS: K1: conexao_event_import_log is byte-identical after every test operation
+           PASS: K2: conexao_event_import_log is not resolvable by any store accessor in this process
+           PASS: K1: conexao_event_import_history is byte-identical after every test operation
+           PASS: K2: conexao_event_import_history is not resolvable by any store accessor in this process
+           PASS: K1: conexao_event_cleanup_status is byte-identical after every test operation
+           PASS: K2: conexao_event_cleanup_status is not resolvable by any store accessor in this process
+           PASS: K1: conexao_event_cleanup_history is byte-identical after every test operation
+           PASS: K2: conexao_event_cleanup_history is not resolvable by any store accessor in this process
+           PASS: K3: the final reset of this process's test stores succeeds
+           PASS: K3: the final reset rejected nothing
+           PASS: K3: import_log test row is gone after the final reset
+           PASS: K3: import_history test row is gone after the final reset
+           PASS: K3: cleanup_status test row is gone after the final reset
+           PASS: K3: cleanup_history test row is gone after the final reset
+           PASS: K4: the final reset left every live operator option byte-identical
+         
+         Operator Log Isolation: 375 passed, 1 failed
+[PASS] plugin/conexao-event-importer/test-partial-enrichment-preservation.php (12.99s) — 42 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-reappearing-event-lifecycle.php (3.14s) — 5 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-reconciliation-pagination.php (38.63s) — 57 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-request-budget.php (1.77s) — 33 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-request-retry-policy.php (1.02s) — 59 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-request-reuse.php (0.73s) — 53 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-source-county-hint.php (1.65s) — 18 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-source-fetch-contract.php (1.51s) — 55 passed, 0 failed
+[FAIL] plugin/conexao-event-importer/test-source-fetch-failure.php (39.41s) — 135 passed, 1 failed (exit 1)
+           FAIL: Control: HTTP 200 first page records status=success
+[PASS] plugin/conexao-event-importer/test-source-not-found-reconciliation.php (13.04s) — 57 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-source-pagination-completeness.php (10.88s) — 24 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-stage1-run-coordination.php (5.12s) — 47 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-stage3-diagnostics-and-retention.php (4.51s) — 152 passed, 0 failed
+[PASS] plugin/conexao-event-runtime/test-event-language-gate.php (5.14s) — 18 passed, 0 failed
+[PASS] plugin/conexao-event-runtime/test-event-query.php (8.65s) — 41 passed, 0 failed
+[PASS] plugin/conexao-event-runtime/test-event-recurrence.php (12.55s) — 90 passed, 0 failed
+[PASS] plugin/conexao-leisure-migration/test-excerpt-en-roundtrip.php (0.90s) — 9 passed, 0 failed
+[PASS] plugin/conexao-leisure-migration/test-language-uuid.php (1.44s) — 16 passed, 0 failed
+[PASS] plugin/conexao-leisure-migration/test-leisure-coordinate-resolver.php (2.93s) — 29 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-batch.php (3.47s) — 243 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-lock.php (0.81s) — 51 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-model-a.php (2.79s) — 145 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-christmas-egg.php (0.59s) — 31 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-seasonal-packages.php (0.53s) — 251 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-course-provider-card-excerpt-language.php (0.85s) — 45 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-course-provider-card-structure.php (1.05s) — 33 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-empregos-opportunities-grid.php (0.52s) — 57 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-en-course-provider-category-filter.php (3.71s) — 60 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-en-jobs-shared-slug.php (2.93s) — 39 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-event-filter-cache.php (23.02s) — 23 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-event-location-filters.php (6.14s) — 64 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-filter-link-aria-semantics.php (4.60s) — 103 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-guide-breadcrumb-filter.php (4.63s) — 36 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-header-shared-consistency.php (0.52s) — 38 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-events-cta-heading-row.php (0.54s) — 12 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-mobile-events-heading-row.php (0.54s) — 16 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-mobile-section-headers.php (0.51s) — 9 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-restored-layout.php (0.53s) — 33 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-attribute-normalization.php (6.76s) — 22 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-card-excerpt-language.php (3.44s) — 45 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-card-map-action.php (3.33s) — 47 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-location-services.php (4.31s) — 102 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-multiselect-filters.php (2.17s) — 64 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-leisure-related-events.php (7.39s) — 19 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-public-rest-write-rejection.php (0.64s) — 43 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-redirect-precedence.php (0.90s) — 15 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-sponsor-archive-ordering.php (3.58s) — 15 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-sponsor-archive-single-page.php (2.65s) — 28 passed, 0 failed
+[FAIL] theme/conexao-br-irlanda/test-stage41-rest-language.php (10.03s) — 185 passed, 37 failed (exit 1)
+         [02-Dec-2026 13:45:12 UTC] PHP Warning:  Attempt to read property "locale" on null in /var/www/html/wp-content/plugins/polylang/src/frontend/frontend-filters.php on line 60
+         [02-Dec-2026 13:45:12 UTC] PHP Warning:  Undefined array key "link" in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage41-rest-language.php on line 410
+         [02-Dec-2026 13:45:12 UTC] PHP Warning:  Undefined array key "link" in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage41-rest-language.php on line 421
+         [02-Dec-2026 13:45:13 UTC] PHP Warning:  Undefined array key "meta" in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage41-rest-language.php on line 611
+         Warning: Attempt to read property "locale" on null in /var/www/html/wp-content/plugins/polylang/src/frontend/frontend-filters.php on line 60
+           FAIL: default collection contains the PT master
+           FAIL: lang=pt contains the PT master
+           FAIL: lang=en contains the untranslated PT event as B2 fallback
+           FAIL: detail ?lang=xx -> 400
+           FAIL: PT master carries conexao_language
+[PASS] theme/conexao-br-irlanda/test-stage7-hero-sponsors.php (1.76s) — 15 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-theme-preference.php (0.63s) — 51 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-ui-convergence-t1.php (8.72s) — 35 passed, 0 failed
+
+In-process PHP suites (parallel, workers=1)
+[PASS] plugin/conexao-commemorative/test-commemorative-schedule.php (0.54s) — 56 passed, 0 failed
+[PASS] plugin/conexao-en-translation/test-shared-slug-newsletter.php (1.05s) — 39 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-address.php (0.54s) — 76 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-event-image-sync.php (3.64s) — 30 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-eventbrite-volatility.php (0.54s) — 77 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-motorsport-ireland-importer.php (1.64s) — 90 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-multi-file-import-ui.php (0.56s) — 41 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-past-event-filter.php (0.52s) — 29 passed, 0 failed
+[PASS] plugin/conexao-event-importer/test-town-sanitization.php (0.53s) — 83 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-admin-trigger.php (0.58s) — 109 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-apply-safety.php (0.87s) — 107 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-audit.php (1.08s) — 80 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-boundary.php (0.75s) — 147 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-change-detection.php (0.68s) — 108 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-promotion.php (0.95s) — 17 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider-implementation.php (11.61s) — 144 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider-secrets.php (0.64s) — 17 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider.php (0.53s) — 222 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-secret-scan.php (0.55s) — 113 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-translation-plan.php (1.32s) — 157 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-transport-shape.php (14.55s) — 64 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-trigger.php (1.50s) — 99 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-manual-translation-workflow.php (0.56s) — 66 passed, 0 failed
+[PASS] plugin/conexao-translation-rollout/test-future-stage-smoke.php (0.53s) — 13 passed, 0 failed
+[PASS] plugin/conexao-translation-rollout/test-legacy-apply-endpoint-closure.php (0.56s) — 36 passed, 0 failed
+[PASS] plugin/conexao-translation-rollout/test-rollout-failure-proofs.php (3.00s) — 12 passed, 0 failed
+[PASS] plugin/conexao-translation-rollout/test-translation-rollout-engine.php (0.55s) — 36 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-blog-en-translation.php (0.64s) — 28 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-cache-language-scoping.php (0.75s) — 9 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-ambient.php (0.60s) — 53 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-christmas-journey.php (0.63s) — 88 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-christmas-welcome.php (1.42s) — 145 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-ambient-decoration.php (0.59s) — 7 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-assets.php (0.58s) — 5 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-cpt-privacy.php (5.26s) — 11 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-placement-assets.php (0.58s) — 4 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-public-activation.php (0.56s) — 5 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-single-package.php (0.56s) — 6 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-gate-translation-ownership.php (0.55s) — 30 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-landing-page.php (1.42s) — 87 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-packages.php (0.56s) — 281 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-commemorative-presentation-dispatch.php (0.61s) — 129 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-cursos-infinite-scroll.php (4.80s) — 13 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-empregos-job-resources.php (0.57s) — 89 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-empregos-landing-cta.php (0.53s) — 11 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-en-archive-rewrite-guard.php (0.53s) — 17 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-event-date-badge.php (2.50s) — 60 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-eventos-infinite-scroll.php (2.56s) — 9 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-guide-en-translation.php (0.69s) — 638 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-header-cta-dark-mode.php (0.54s) — 31 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-header-menu-selection.php (pt) (0.53s) — 12 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-header-menu-selection.php (en) (0.53s) — 16 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-hero-preload-fallback.php (0.53s) — 33 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-content-type-label.php (0.53s) — 29 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-homepage-shortcut-consolidation.php (1.43s) — 37 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-i18n-foundation.php (0.52s) — 29 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-job-en-translation.php (1.31s) — 34 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-jobs-en-language.php (0.67s) — 104 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-language-switcher-flag.php (0.92s) — 55 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-nav-language-context-logic.php (0.28s) — 49 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-nav-language-context.php (0.55s) — 16 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-nav-menu-regression.php (0.63s) — 41 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-polylang-foundation.php (2.85s) — 62 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-recurrence-i18n.php (0.55s) — 12 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-seasonal-halloween-nav-effects.php (0.57s) — 114 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-seasonal-halloween-presentation.php (0.55s) — 33 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-seasonal-occasion.php (0.61s) — 14 passed, 0 failed
+[FAIL] theme/conexao-br-irlanda/test-stage32-bilingual.php (0.62s) — 41 passed, 9 failed (exit 1)
+         [02-Dec-2026 13:47:06 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 106
+         [02-Dec-2026 13:47:06 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 133
+         [02-Dec-2026 13:47:06 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 145
+         [02-Dec-2026 13:47:06 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 147
+         [02-Dec-2026 13:47:06 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 182
+         [02-Dec-2026 13:47:06 UTC] PHP Warning:  Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 196
+         Warning: Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 106
+           FAIL: the PT event master is replaced by its EN translation
+         Warning: Undefined array key 0 in /var/www/html/wp-content/themes/conexao-br-irlanda/tests/test-stage32-bilingual.php on line 133
+           FAIL: the EN event and its PT master share the SAME town term
+[PASS] theme/conexao-br-irlanda/test-stage33-bilingual.php (0.87s) — 268 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-stage45-pages.php (0.67s) — 369 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-taxonomy-policy.php (0.70s) — 18 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-translation-completeness.php (3.40s) — 23 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-ui-convergence-t2.php (0.54s) — 39 passed, 0 failed
+[PASS] theme/conexao-br-irlanda/test-ui-polish-p3.php (0.56s) — 12 passed, 0 failed
+
+PHP suite timing
+  SERIAL group:   92 suite(s), 780.35s total
+  PARALLEL group: 74 suite(s), 99.32s total (worker-measured)
+  PHP layer total: 92 serial + 74 parallel = 166 suite(s)
+  Ten slowest suites (by measured duration):
+    215.56s  plugin/conexao-event-importer/test-event-cleanup-batch-runner.php
+    108.75s  plugin/conexao-event-importer/test-event-cleanup-purge.php
+    39.41s  plugin/conexao-event-importer/test-source-fetch-failure.php
+    38.63s  plugin/conexao-event-importer/test-reconciliation-pagination.php
+    32.42s  plugin/conexao-event-importer/test-multi-file-import.php
+    23.02s  theme/conexao-br-irlanda/test-event-filter-cache.php
+    21.98s  plugin/conexao-event-importer/test-import-history-dashboard.php
+    14.55s  plugin/conexao-translation-automation/test-automation-transport-shape.php
+    14.44s  plugin/conexao-event-importer/test-eventbrite-checkpoint.php
+    14.36s  plugin/conexao-commemorative/test-commemorative-resolution.php
+
+Script-contract suites (environment: static)
+[PASS] tests/scripts/verify-agent-governance.py
+[PASS] tests/scripts/verify-ci-summary-output.py
+         56 passed, 0 failed
+[PASS] tests/scripts/verify-commemorative-runtime.py
+         104 passed, 0 failed
+[PASS] tests/scripts/verify-event-importer-bulk-selection.py
+         20 passed, 0 failed
+[PASS] tests/scripts/verify-eventbrite-token-retirement.py
+[FAIL] tests/scripts/verify-i18n-freshness.py (exit 1)
+         FAIL: conexao-br-irlanda: wp-content/themes/conexao-br-irlanda/languages/conexao-br-irlanda.pot is older than wp-content/themes/conexao-br-irlanda/front-page.php by 58561s — regenerate the catalogue with `wp i18n make-pot` (never hand-edit)
+[PASS] tests/scripts/verify-leisure-location-migration.py
+         58 passed, 0 failed
+[PASS] tests/scripts/verify-operator-log-isolation.py
+[PASS] tests/scripts/verify-script-conventions.py
+         812 passed, 0 failed
+[PASS] tests/scripts/verify-stage10-batch-boundary.py
+[PASS] tests/scripts/verify-stage17-retirement.py
+         110 passed, 0 failed
+[PASS] tests/scripts/verify-stage18-operator-runbook.py
+[PASS] tests/scripts/verify-stage3-automation.py
+         172 passed, 0 failed
+[PASS] tests/scripts/verify-stage4-provider.py
+         148 passed, 0 failed
+[PASS] tests/scripts/verify-stage6-transport-trigger.py
+         49 passed, 0 failed
+[PASS] tests/scripts/verify-stage7-commissioning.py
+         71 passed, 0 failed
+[PASS] tests/scripts/verify-stage8-control-plane.py
+         147 passed, 0 failed
+[PASS] tests/scripts/verify-stage8-release-consistency.py
+         52 passed, 0 failed
+[PASS] tests/scripts/verify-timing-instrumentation.py
+[PASS] tests/scripts/verify-version-bump-validation.py
+[PASS] tests/scripts/verify-write-endpoint-authorization.py
+         29 passed, 0 failed
+
+HTTP acceptance suites (base: http://localhost:8080)
+BLOCKED: HTTP acceptance server database does not match CONEXAO_TEST_DB_NAME; no request was sent
+
+----------------------------------------
+In-process PHP suites: 166 total, 161 passed, 4 failed
+  WordPress bootstrap failures: 1
+Assertions: 12119 passed, 47 failed
+Script-contract suites: 21 total, 20 passed, 1 failed
+HTTP acceptance suites: 0 total, 0 passed, 0 failed
+  acceptance environment: BLOCKED
+----------------------------------------
+TESTS FAILED
+failing suites:
+  - plugin/conexao-event-importer/test-import-continuation.php
+  - plugin/conexao-event-importer/test-source-fetch-failure.php
+  - theme/conexao-br-irlanda/test-stage41-rest-language.php
+  - theme/conexao-br-irlanda/test-stage32-bilingual.php
+full suite output kept in /tmp/tmp.gTAVp8A6kG
+EXIT=1

@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests for the Apoiadores archive custom ordering.
+ * Tests for the Parceiros archive custom ordering.
  *
  * Verifies `conexao_sponsor_archive_ordered_ids()` (functions.php) and the
  * /apoiadores/ sponsor branch of `conexao_content_archive_query()`:

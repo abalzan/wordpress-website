@@ -170,13 +170,25 @@ function conexao_commemorative_ambient_options( array $placement ) {
 /**
  * The theme-owned experience-package definitions.
  *
- * Two packages are IMPLEMENTED (a full placement map, tokens, art and assets):
- * `halloween` (Stage 4) and `christmas` (Stage 5). The other four remain
- * REGISTERED IDENTITIES with no placements: their event records carry a valid
- * `_ce_presentation` value, but they render nothing until a developer ships their
- * placement map. Registering an identity is not a claim that it is implemented
- * (r10 §7.12: the content calendar lists event records, not a promise that every
- * package ships).
+ * Every package here is IMPLEMENTED (a full placement map, four tokens, art and
+ * assets): `halloween`, `christmas`, `new_year`, `st_patricks_day`,
+ * `valentines_day`, `easter` and `mothers_day`. `status` is stated explicitly and
+ * `test-commemorative-packages.php` asserts it, because registering an identity
+ * has never been a claim that it is implemented (r10 §7.12).
+ *
+ * Two packages each serve TWO separate event records and that is deliberate:
+ *
+ *   - `valentines_day` → international Valentine's Day (7–14 February) and
+ *     Dia dos Namorados (12 June);
+ *   - `mothers_day`    → Mothering Sunday (fourth Sunday of Lent) and
+ *     Dia das Mães (second Sunday of May).
+ *
+ * A shared package is a shared VISUAL IDENTITY, never a merged event: each record
+ * keeps its own window, its own occurrence year and its own copy. The
+ * occasion-specific wording arrives through the record's `_ce_heading` /
+ * `_ce_subheading` / `_ce_cta_*` override, and otherwise through the package
+ * template's event-key fallback. The two occasions are never treated as
+ * translations of one another.
  *
  * @return array<string,array>
  */
@@ -347,10 +359,17 @@ function conexao_commemorative_package_definitions() {
 				'motif'  => 'fireworks_over_shared_sky',
 				'energy' => 'playful',
 				'tokens' => array(
-					'primary'   => '#1b2447',
-					'secondary' => '#b34a37',
-					'accent'    => '#d9a441',
-					'surface'   => '#fdf7ee',
+					// Midnight blue, gold, silver and white — NOT the Christmas
+					// palette. These four values were once byte-identical to
+					// `christmas`, which made the two identities indistinguishable at a
+					// glance; `test-commemorative-packages.php` now asserts that every
+					// package has a unique primary colour and a unique motif. Silver is
+					// a private art token (`--ce-ny-silver`) because it cannot carry text
+					// at an accessible contrast on the light surface.
+					'primary'   => '#0e1a3a',
+					'secondary' => '#8a6414',
+					'accent'    => '#d4af37',
+					'surface'   => '#fbf9f4',
 				),
 				'motion' => array(
 					'duration_ms' => 700,
@@ -417,34 +436,358 @@ function conexao_commemorative_package_definitions() {
 		),
 		'st_patricks_day' => array(
 			'label'      => __( 'Experiência do Dia de São Patrício', 'conexao-br-irlanda' ),
-			'status'     => 'planned',
+			'status'     => 'implemented',
 			'design'     => array(
+				// ONE SHAMROCK, drawn geometrically (`motif.php`): three notched
+				// lobes on a single stem. It is sober, printable and recognisable at
+				// 24 px. There is no leprechaun, no pot of gold and no cartoon rainbow
+				// anywhere in this package — the day is Ireland's, and the Brazilian
+				// community is invited into it rather than dressed up for it.
 				'motif'  => 'shamrock',
 				'energy' => 'moderate',
-				'tokens' => array(),
+				'tokens' => array(
+					'primary'   => '#123e2c',
+					'secondary' => '#2f6b4f',
+					'accent'    => '#c8a24a',
+					'surface'   => '#f6f4ea',
+				),
+				'motion' => array(
+					'duration_ms' => 900,
+					'entry'       => 'the stem settles and three lobes follow in a 120 ms stagger, once, on first view',
+					'exit'        => 'holds its final state; only the ambient clover rises and fades',
+					'easing'      => 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+				),
+				'voice'  => array(
+					'tone'       => 'welcoming and civic: it thanks Ireland and includes the community, and never claims the day as ours',
+					'formality'  => 'informal "você" (PT) / direct "you" (EN)',
+					'example_pt' => array(
+						'headline' => 'São Patrício, a Irlanda e nós',
+						'cta'      => 'Ver a programação',
+					),
+					'example_en' => array(
+						'headline' => 'St Patrick\'s Day, Ireland and us',
+						'cta'      => 'See the programme',
+					),
+				),
+				'do_not' => array(
+					'No leprechauns, no pots of gold, no cartoon rainbows.',
+					'Never reduce Irish culture to a green costume.',
+					'Never reuse the Carnival palette or imagery.',
+					'Never state or imply that this community organises the parade.',
+				),
 			),
-			'placements' => array(),
+			'assets'     => array(
+				'base_path'   => 'assets/images/presentations/st_patricks_day/',
+				// The hero artwork lives here: the supplied 16:9 scene as an 832 px
+				// WebP master, a 640 px WebP derivative and the PNG source. The
+				// package's `hero.php` renders it through <img srcset>, so the request
+				// exists only when the homepage-hero placement renders. The drawn
+				// shamrock stays inline SVG in `motif.php`, and no ambient decoration
+				// is a file request.
+				'decorations' => array(),
+			),
+			'placements' => array(
+				'homepage_hero'     => array(
+					'template' => 'template-parts/commemorative/homepage-hero',
+					'content'  => 'template-parts/commemorative/st_patricks_day/hero',
+					'styles'   => array( 'assets/css/presentations/st_patricks_day.css' ),
+					'scripts'  => array( 'assets/js/presentations/st_patricks_day/st_patricks_day.js' ),
+					'energy'   => 'moderate',
+
+					/*
+					 * The homepage presentation is the SHARED welcome dialog: the shell renders
+					 * this placement once inside a CLOSED <dialog> and the shared controller
+					 * promotes it with showModal(). No second modal, no package-specific JS.
+					 */
+					'options'  => array(
+						'welcome' => array(
+							'labelledby'  => 'ce-shamrock-hero-title',
+							'describedby' => 'ce-shamrock-hero-copy',
+						),
+					),
+				),
+				'site_wide_ambient' => array(
+					'template' => 'template-parts/commemorative/ambient-layer',
+					'content'  => 'template-parts/commemorative/st_patricks_day/ambient',
+					'styles'   => array( 'assets/css/presentations/st_patricks_day.css' ),
+					'scripts'  => array( 'assets/js/presentations/st_patricks_day/st_patricks_day.js' ),
+					'energy'   => 'moderate',
+					'options'  => array(
+						// The `moderate` row is used exactly as designed: 45–90 s
+						// apart, 3–6 s each, five decorations per tab session, one at a
+						// time. No cadence override is approved for this package.
+						'max_simultaneous' => 1,
+						'session_cap'      => 5,
+					),
+				),
+			),
 		),
 		'valentines_day'  => array(
 			'label'      => __( 'Experiência do Dia dos Namorados', 'conexao-br-irlanda' ),
-			'status'     => 'planned',
+			'status'     => 'implemented',
 			'design'     => array(
-				'motif'  => 'heart',
+				// ONE HEART, drawn as a single continuous editorial line with a
+				// trailing thread (`motif.php`) — not a glossy 3D heart and not a
+				// cupid. The identity is shared by TWO separate occasions:
+				// international Valentine's Day (7–14 February) and Dia dos
+				// Namorados (12 June). The event record chooses the occasion and
+				// supplies its copy; the visual language stays the same.
+				'motif'  => 'heart_and_thread',
 				'energy' => 'calm',
-				'tokens' => array(),
+				'tokens' => array(
+					'primary'   => '#6b1f2e',
+					'secondary' => '#b76b81',
+					'accent'    => '#d9a08d',
+					'surface'   => '#fdf5f2',
+				),
+				'motion' => array(
+					'duration_ms' => 900,
+					'entry'       => 'the line draws itself once, from the heart tip out along the thread, in 900 ms',
+					'exit'        => 'holds; the drawn line is never erased, replayed or looped',
+					'easing'      => 'cubic-bezier(0.4, 0, 0.2, 1)',
+				),
+				'voice'  => array(
+					'tone'       => 'warm and understated; it names each occasion by its own name instead of translating one country\'s name onto the other\'s date',
+					'formality'  => 'informal "você" (PT) / direct "you" (EN)',
+					'example_pt' => array(
+						'headline' => '12 de junho: o nosso Dia dos Namorados',
+						'cta'      => 'Ver onde comemorar',
+					),
+					'example_en' => array(
+						'headline' => 'Dia dos Namorados, 12 June',
+						'cta'      => 'See where to celebrate',
+					),
+				),
+				'do_not' => array(
+					'Never merge the two event records or treat them as translations of each other.',
+					'Never translate "Dia dos Namorados" as "Valentine\'s Day": in Brazil they are different dates.',
+					'No glossy 3D hearts, no cupids, no pink-on-pink contrast failures.',
+					'Never reuse the Carnival or the Christmas palette.',
+				),
 			),
-			'placements' => array(),
+			'assets'     => array(
+				'base_path'   => 'assets/images/presentations/valentines_day/',
+				// The hero artwork lives here: ONE supplied 16:9 scene (832 px WebP
+				// master, 640 px WebP derivative, PNG source) shared by BOTH
+				// occasions, rendered by `hero.php` through <img srcset>, so the
+				// request exists only when the homepage-hero placement renders. The
+				// drawn heart stays inline SVG in `motif.php`.
+				'decorations' => array(),
+			),
+			'placements' => array(
+				'homepage_hero'     => array(
+					'template' => 'template-parts/commemorative/homepage-hero',
+					'content'  => 'template-parts/commemorative/valentines_day/hero',
+					'styles'   => array( 'assets/css/presentations/valentines_day.css' ),
+					'scripts'  => array( 'assets/js/presentations/valentines_day/valentines_day.js' ),
+					'energy'   => 'calm',
+
+					/*
+					 * The homepage presentation is the SHARED welcome dialog: the shell renders
+					 * this placement once inside a CLOSED <dialog> and the shared controller
+					 * promotes it with showModal(). No second modal, no package-specific JS.
+					 */
+					'options'  => array(
+						'welcome' => array(
+							'labelledby'  => 'ce-heart-hero-title',
+							'describedby' => 'ce-heart-hero-copy',
+						),
+					),
+				),
+				'site_wide_ambient' => array(
+					'template' => 'template-parts/commemorative/ambient-layer',
+					'content'  => 'template-parts/commemorative/valentines_day/ambient',
+					'styles'   => array( 'assets/css/presentations/valentines_day.css' ),
+					'scripts'  => array( 'assets/js/presentations/valentines_day/valentines_day.js' ),
+					'energy'   => 'calm',
+					'options'  => array(
+						// The `calm` row is used as designed: 60–120 s apart, 2–4 s
+						// each, three decorations per tab session. No override approved.
+						'max_simultaneous' => 1,
+						'session_cap'      => 3,
+					),
+				),
+			),
 		),
 		'easter'          => array(
 			'label'      => __( 'Experiência de Páscoa', 'conexao-br-irlanda' ),
-			'status'     => 'planned',
+			'status'     => 'implemented',
 			'design'     => array(
-				'motif'  => 'decorated_egg',
+				// ONE PAINTED EGG, opening into new growth (`motif.php`). The egg is
+				// hand-painted and a single sprig grows out of it, so the motif is
+				// renewal and hope rather than confectionery. Easter is spring in
+				// Ireland and AUTUMN in Brazil; the copy says so instead of
+				// pretending everyone is having the same season.
+				'motif'  => 'painted_egg_sprig',
 				'energy' => 'calm',
-				'tokens' => array(),
+				'tokens' => array(
+					'primary'   => '#3f5a3f',
+					'secondary' => '#a3677d',
+					'accent'    => '#c9a24d',
+					'surface'   => '#f7f4ec',
+				),
+				'motion' => array(
+					'duration_ms' => 1000,
+					'entry'       => 'the sprig unfurls once above the painted egg in 1000 ms, leaves last',
+					'exit'        => 'holds; nothing loops and nothing is replayed',
+					'easing'      => 'cubic-bezier(0.25, 0.8, 0.3, 1)',
+				),
+				'voice'  => array(
+					'tone'       => 'gentle and hopeful; it names both seasons honestly and never assumes the reader is religious',
+					'formality'  => 'informal "você" (PT) / direct "you" (EN)',
+					'example_pt' => array(
+						'headline' => 'Páscoa, tempo de recomeçar',
+						'cta'      => 'Ver a agenda da Páscoa',
+					),
+					'example_en' => array(
+						'headline' => 'Easter, a season of renewal',
+						'cta'      => 'See the Easter calendar',
+					),
+				),
+				'do_not' => array(
+					'Never reduce Easter to chocolate eggs.',
+					'Never call it spring for Brazil: Easter falls in autumn there.',
+					'No bunny mascot as the main motif and no Halloween-style darkness.',
+					'The copy states traditions; it never preaches at the visitor.',
+				),
 			),
-			'placements' => array(),
+			'assets'     => array(
+				'base_path'   => 'assets/images/presentations/easter/',
+				// The hero artwork lives here: the supplied 16:9 scene as an 832 px
+				// WebP master, a 640 px WebP derivative and the PNG source, rendered
+				// by `hero.php` through <img srcset> — so the request exists only when
+				// the homepage-hero placement renders. The drawn egg stays inline SVG
+				// in `motif.php`.
+				'decorations' => array(),
+			),
+			'placements' => array(
+				'homepage_hero'     => array(
+					'template' => 'template-parts/commemorative/homepage-hero',
+					'content'  => 'template-parts/commemorative/easter/hero',
+					'styles'   => array( 'assets/css/presentations/easter.css' ),
+					'scripts'  => array( 'assets/js/presentations/easter/easter.js' ),
+					'energy'   => 'calm',
+
+					/*
+					 * The homepage presentation is the SHARED welcome dialog: the shell renders
+					 * this placement once inside a CLOSED <dialog> and the shared controller
+					 * promotes it with showModal(). No second modal, no package-specific JS.
+					 */
+					'options'  => array(
+						'welcome' => array(
+							'labelledby'  => 'ce-easter-hero-title',
+							'describedby' => 'ce-easter-hero-copy',
+						),
+					),
+				),
+				'site_wide_ambient' => array(
+					'template' => 'template-parts/commemorative/ambient-layer',
+					'content'  => 'template-parts/commemorative/easter/ambient',
+					'styles'   => array( 'assets/css/presentations/easter.css' ),
+					'scripts'  => array( 'assets/js/presentations/easter/easter.js' ),
+					'energy'   => 'calm',
+					'options'  => array(
+						// The `calm` row is used as designed: 60–120 s apart, 2–4 s
+						// each, three decorations per tab session. No override approved.
+						'max_simultaneous' => 1,
+						'session_cap'      => 3,
+					),
+				),
+			),
 		),
+		'mothers_day'     => array(
+			'label'      => __( 'Experiência do Dia das Mães', 'conexao-br-irlanda' ),
+			'status'     => 'implemented',
+			'design'     => array(
+				// ONE CONTINUOUS THREAD that loops into a cradle and rises as a
+				// sprig (`motif.php`). Deliberately NOT a mother-and-child
+				// silhouette and not a pink ribbon: the same single line honours
+				// mothers, grandmothers, aunts, godmothers, chosen family and anyone
+				// who mothers us — and it does not assume the reader has a mother.
+				//
+				// The identity is shared by TWO separate occasions with DIFFERENT
+				// dates: Mothering Sunday in Ireland (fourth Sunday of Lent) and
+				// Dia das Mães in Brazil (second Sunday of May). The records are
+				// separate, both windows are maintained annually by an editor, and
+				// neither date is ever derived from the other or from Easter.
+				'motif'  => 'cradle_thread',
+				'energy' => 'calm',
+				'tokens' => array(
+					'primary'   => '#1f3d43',
+					'secondary' => '#9c6a4e',
+					'accent'    => '#c98b3f',
+					'surface'   => '#fbf6ee',
+				),
+				'motion' => array(
+					'duration_ms' => 1100,
+					'entry'       => 'the single line draws itself once through the cradle and up into the sprig, 1100 ms',
+					'exit'        => 'holds; the line is never redrawn and never loops',
+					'easing'      => 'cubic-bezier(0.3, 0.05, 0.25, 1)',
+				),
+				'voice'  => array(
+					'tone'       => 'quiet and inclusive; it says "the mothers and mother figures in our lives" and never assumes the reader is a mother or has one',
+					'formality'  => 'informal "você" (PT) / direct "you" (EN)',
+					'example_pt' => array(
+						'headline' => 'Dia das Mães',
+						'cta'      => 'Ver ideias para o Dia das Mães',
+					),
+					'example_en' => array(
+						'headline' => 'Mothering Sunday',
+						'cta'      => 'See Mothering Sunday ideas',
+					),
+				),
+				'do_not' => array(
+					'Never assume the Irish and the Brazilian dates coincide: they are different Sundays.',
+					'Never merge the two event records into one occurrence.',
+					'No "perfect mother" idealisation, no pink-ribbon aesthetics, no gift-shop clichés.',
+					'Never assume the reader is a mother, has a mother, or wants to celebrate.',
+				),
+			),
+			'assets'     => array(
+				'base_path'   => 'assets/images/presentations/mothers_day/',
+				// The hero artwork lives here: ONE supplied 16:9 scene (832 px WebP
+				// master, 640 px WebP derivative, PNG source) shared by BOTH Sundays,
+				// rendered by `hero.php` through <img srcset>, so the request exists
+				// only when the homepage-hero placement renders. The drawn cradle
+				// thread stays inline SVG in `motif.php`.
+				'decorations' => array(),
+			),
+			'placements' => array(
+				'homepage_hero'     => array(
+					'template' => 'template-parts/commemorative/homepage-hero',
+					'content'  => 'template-parts/commemorative/mothers_day/hero',
+					'styles'   => array( 'assets/css/presentations/mothers_day.css' ),
+					'scripts'  => array( 'assets/js/presentations/mothers_day/mothers_day.js' ),
+					'energy'   => 'calm',
+
+					/*
+					 * The homepage presentation is the SHARED welcome dialog: the shell renders
+					 * this placement once inside a CLOSED <dialog> and the shared controller
+					 * promotes it with showModal(). No second modal, no package-specific JS.
+					 */
+					'options'  => array(
+						'welcome' => array(
+							'labelledby'  => 'ce-cradle-hero-title',
+							'describedby' => 'ce-cradle-hero-copy',
+						),
+					),
+				),
+				'site_wide_ambient' => array(
+					'template' => 'template-parts/commemorative/ambient-layer',
+					'content'  => 'template-parts/commemorative/mothers_day/ambient',
+					'styles'   => array( 'assets/css/presentations/mothers_day.css' ),
+					'scripts'  => array( 'assets/js/presentations/mothers_day/mothers_day.js' ),
+					'energy'   => 'calm',
+					'options'  => array(
+						// The `calm` row is used as designed: 60–120 s apart, 2–4 s
+						// each, three decorations per tab session. No override approved.
+						'max_simultaneous' => 1,
+						'session_cap'      => 3,
+					),
+				),
+			),
+		),
+
 	);
 }
 

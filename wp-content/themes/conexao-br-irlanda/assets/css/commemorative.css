@@ -31,7 +31,15 @@
    becomes a static flex child pinned to the bottom edge. A package whose band
    needs room adds `padding-bottom` to `.hero-section` through the generic
    `body.ce-placement-homepage_hero.ce-package-<slug>` classes, so the space is
-   reserved server-side and nothing shifts after load. */
+   reserved server-side and nothing shifts after load.
+
+   A package that opts into an IN-FLOW band must override this to `position:
+   relative` — never `position: static`. The host hero draws its photograph with an
+   absolutely positioned `.hero-background` (`z-index: 0`), and a static box ignores
+   `z-index` completely, so a static band is painted UNDER that photograph: present
+   in the DOM, invisible on screen, and invisible in the signed administrator
+   preview. `relative` keeps the identical flow geometry (no offsets are set) and
+   makes this `z-index` apply. */
 .ce-placement--homepage_hero {
   position: absolute;
   inset: 0;
@@ -200,3 +208,309 @@
   line-height: 1.5;
 }
 
+
+/* ===== 5. The homepage welcome dialog (shared component) =====
+   ONE presentation for every package that opts in through `options.welcome` in the
+   package registry (`docs/commemorative-events.md` §2). The server renders the
+   celebration ONCE inside a native <dialog> that ships CLOSED plus a compact fallback
+   card; the shared controller (`assets/js/commemorative.js` → `createWelcomeDialog()`)
+   calls `showModal()`, which moves the same dialog into the browser's top layer
+   (`.is-welcome-open`). That gives the backdrop, the inertness of the page behind and
+   focus containment for free — no hand-written focus trap, no `position: fixed`
+   imitation of a modal, no second copy of the celebration.
+
+   Page states (`data-ce-welcome-state` on <html>, set only by the parse-time guard and
+   the controller):
+     - (absent)    → no JavaScript: the fallback card is visible, the dialog closed;
+     - "pending"   → the guard owns the page before first paint: nothing visible;
+     - "open"      → the modal is in the top layer: nothing visible behind it;
+     - "dismissed" → a visitor closed it this session: nothing visible, no gap;
+     - "fallback"  → the controller could not open (or never arrived): the fallback;
+     - "preview"   → authorised signed preview with the modal CLOSED: nothing inline.
+
+   IDENTITY: this component deliberately paints NO surface of its own. The package
+   hero keeps its own background, palette, artwork and composition inside the card
+   (`.ce-hero` is only re-boxed), so every celebration looks like itself; a package
+   supplies `--ce-welcome-radius`, `--ce-welcome-backdrop` and — for the no-JS
+   fallback card only — `--ce-welcome-surface` / `--ce-welcome-ink`. */
+
+/* The root takes the full width of the shared hero shell so the no-JS fallback card is
+   centred like every other placement card; the open dialog's own sizing is independent
+   of it (it lives in the top layer). */
+.ce-welcome {
+  width: 100%;
+}
+
+/* Neutralise the user-agent <dialog> box so a closed dialog is inert chrome and the
+   open state is styled only by `.is-welcome-open` below. */
+.ce-welcome__dialog {
+  position: static;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  background: none;
+  color: inherit;
+  overflow: visible;
+}
+
+/* A closed dialog is never painted: the fail-closed backstop for engines whose UA
+   default the rules above neutralised. */
+.ce-welcome__dialog:not([open]):not(.is-welcome-open) {
+  display: none;
+}
+
+/* Only "pending" hides the dialog here: every other state is covered by the
+   closed-dialog rule (the controller always removes `open` when it is not modal),
+   and state "open" must of course KEEP the dialog visible. */
+:root[data-ce-welcome-state="pending"] .ce-welcome__dialog {
+  display: none;
+}
+
+/* --- The card, in the browser's top layer --- */
+.ce-welcome__dialog.is-welcome-open {
+  /* TOP-of-screen placement: horizontally centred and pinned below the safe area AND
+     below whatever occupies the top of the viewport — WordPress admin bar,
+     signed-preview notice, sticky header. The controller measures those while the
+     modal is open and writes `--ce-welcome-obstruction-top`; both values share one
+     `max()` so a notched device and a logged-in editor compose. The card is never
+     vertically centred, so the notice and the header stay visible above it. */
+  --ce-welcome-obstruction-top: 0px;
+  --ce-welcome-frame-top: max(16px, env(safe-area-inset-top, 0px), var(--ce-welcome-obstruction-top));
+  --ce-welcome-frame-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+
+  position: fixed;
+  inset: var(--ce-welcome-frame-top) 0 auto 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: min(94vw, 960px);
+  max-width: calc(100vw - 2 * max(12px, env(safe-area-inset-left, 0px)));
+  height: fit-content;
+  margin-inline: auto;
+  padding: 0;
+  max-height: calc(100vh - var(--ce-welcome-frame-top) - var(--ce-welcome-frame-bottom));
+  max-height: min(calc(100dvh - var(--ce-welcome-frame-top) - var(--ce-welcome-frame-bottom)), 820px);
+  border: 0;
+  border-radius: var(--ce-welcome-radius, 20px);
+  background: transparent;
+  color: inherit;
+  box-shadow: 0 30px 80px rgba(8, 12, 24, 0.45);
+  overflow: visible;
+  animation: ce-welcome-in 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.ce-welcome__dialog.is-welcome-open::backdrop {
+  background: var(--ce-welcome-backdrop, rgba(8, 12, 18, 0.62));
+  animation: ce-welcome-fade 220ms linear both;
+}
+
+/* Signed preview only (the server marks the DIALOG itself with
+   `data-ce-welcome-preview`, so this rule can never reach a public page): the
+   non-dismissible notice sits above the card and must stay readable through the tint,
+   so the backdrop is lighter here — and only here. */
+.ce-welcome__dialog[data-ce-welcome-preview].is-welcome-open::backdrop {
+  background: color-mix(in srgb, var(--ce-welcome-backdrop, rgba(8, 12, 18, 0.62)) 66%, transparent);
+}
+
+@keyframes ce-welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ce-welcome-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- Close control: fail-closed, >= 44 x 44 px, over the card's top-right corner ---
+   It floats over the celebration's own surface, so it carries its own dark translucent
+   pill (white on ~#56585c or darker: >= 7:1) instead of borrowing a package palette it
+   would then have to keep in sync. The hero reserves the room it occupies. */
+.ce-welcome__close {
+  position: absolute;
+  top: clamp(10px, 1.4vw, 14px);
+  right: clamp(10px, 1.4vw, 16px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.66);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* The control ships `hidden` and is revealed ONLY while the modal is open, so a page
+   that never opened it never shows a button that cannot work. */
+.ce-welcome__close[hidden] {
+  display: none;
+}
+
+.ce-welcome__close-icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.ce-welcome__close:hover {
+  background: rgba(12, 14, 20, 0.82);
+}
+
+.ce-welcome__dialog:focus-visible,
+.ce-welcome__close:focus-visible {
+  outline: 3px solid var(--ce-accent, currentColor);
+  outline-offset: 2px;
+}
+
+/* --- The celebration inside the card ---
+   The package hero keeps every visual decision it makes (surface, palette, artwork,
+   composition, motion); only its outer box is re-fitted so it fills the card, and its
+   top padding reserves the strip the close control floats over. */
+.ce-welcome__body {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ce-welcome__dialog.is-welcome-open .ce-hero {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding-top: clamp(52px, 6vw, 62px);
+  box-shadow: none;
+}
+
+/* --- The compact fallback card (no JS / no modal API / failed open) ---
+   Visible by default (no state yet = JavaScript never ran), and hidden in every state a
+   wired controller owns, so the card never sits in the hero flow at the same time as
+   the modal. It carries the record's heading and its destination only — never a second
+   copy of the artwork, the paragraph or the hero. */
+.ce-welcome__fallback {
+  position: relative;
+  z-index: 1;
+  /* The shared placement is pointer-events: none; the card itself must answer to the
+     pointer so its own link and button behave like every other control. */
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(720px, calc(100% - 32px));
+  margin: 0 auto clamp(12px, 1.6vw, 20px);
+  padding: clamp(12px, 2vw, 20px);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--ce-accent, currentColor) 42%, transparent);
+  border-radius: 16px;
+  background: var(--ce-welcome-surface, var(--ce-surface, #ffffff));
+  color: var(--ce-welcome-ink, var(--ce-primary, inherit));
+  box-shadow: 0 12px 30px rgba(8, 12, 24, 0.28);
+}
+
+/* The states where the fallback must NOT show: the modal owns the page, the visitor
+   dismissed it this session, or the signed preview left NOTHING inline. Only
+   "fallback" — and a page where JavaScript never ran (no state attribute at all) —
+   keeps the card visible. */
+:root[data-ce-welcome-state="pending"] .ce-welcome__fallback,
+:root[data-ce-welcome-state="open"] .ce-welcome__fallback,
+:root[data-ce-welcome-state="dismissed"] .ce-welcome__fallback,
+:root[data-ce-welcome-state="preview"] .ce-welcome__fallback {
+  display: none;
+}
+
+/* The preview trigger ships `hidden` and is NEVER revealed automatically: the signed
+   preview auto-opens the same modal, so no click is ever required. It stays wired (and
+   styled for the hand-revealed case) so a maintainer can still drive the exact same
+   modal from the fallback card. */
+.ce-welcome__preview-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px dashed color-mix(in srgb, var(--ce-welcome-ink, currentColor) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ce-welcome-ink, currentColor) 6%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.ce-welcome__preview-trigger[hidden] {
+  display: none;
+}
+
+.ce-welcome__preview-trigger:focus-visible {
+  outline: 3px solid var(--ce-accent, currentColor);
+  outline-offset: 2px;
+}
+
+.ce-welcome__fallback-title {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ce-welcome__fallback-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* While the modal is open the page behind it must not scroll (the controller locks the
+   body); this is the CSS backstop for the document itself. */
+html.ce-welcome-locked {
+  overflow: hidden;
+}
+
+/* ===== 6. Welcome dialog: small screens and reduced motion ===== */
+@media (max-width: 720px) {
+  .ce-welcome__dialog.is-welcome-open {
+    width: min(94vw, 520px);
+  }
+
+  .ce-welcome__dialog.is-welcome-open .ce-hero {
+    padding-top: clamp(50px, 11vw, 58px);
+    padding-inline: clamp(14px, 4vw, 22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-welcome__dialog.is-welcome-open,
+  .ce-welcome__dialog.is-welcome-open::backdrop {
+    animation: none !important;
+  }
+}

@@ -1,11 +1,11 @@
 <?php
 /**
- * Template Part: Featured Apoiadores carousel
+ * Template Part: Featured Parceiros carousel
  *
  * Reusable presentation component over the EXISTING sponsor post type and
  * its editorial fields — no new content model, no duplicated data:
  *
- *   - "Apoiador em destaque" (_sponsor_featured = 1) decides WHAT appears.
+ *   - "Parceiro em destaque" (_sponsor_featured = 1) decides WHAT appears.
  *   - "Ordem de exibição"   (_sponsor_display_order) decides WHERE it appears.
  *
  * Data comes exclusively from conexao_get_featured_sponsors() (functions.php),
@@ -15,11 +15,12 @@
  * automatically — no code change required.
  *
  * Renders NOTHING when no supporter is marked as featured, so callers can
- * include it unconditionally (e.g. inside the homepage Hero).
+ * include it unconditionally. The homepage places it in the hero overlay
+ * above the full-bleed background image.
  *
  * Each slide's artwork is a responsive <img> built in
- * conexao_sponsor_carousel_image() (functions.php) from the Apoiador's single
- * canonical image relationship ("Imagem do Apoiador"): the SAME portrait asset
+ * conexao_sponsor_carousel_image() (functions.php) from the Parceiro's single
+ * canonical image relationship ("Imagem do Parceiro"): the SAME portrait asset
  * serves desktop and mobile — no responsive source switching between different
  * images. Missing artwork falls back gracefully (canonical → legacy
  * mobile/desktop/logo metas → featured image), never rendering a broken image.
@@ -27,13 +28,13 @@
  * Markup reuses the shared .sponsors-carousel scroll-snap engine (CSS in
  * assets/css/main.css, behavior in assets/js/main.js — prev/next buttons,
  * pagination dots, keyboard support, swipe, polite live region, adaptive
- * static mode, plus a 2-second autoplay unique to this Hero variant:
+ * static mode, plus a 2-second autoplay unique to this featured variant:
  * one setTimeout chain per carousel, paused on hover/focus/touch/hidden tab,
  * restarted with a full fresh interval after manual navigation or swipe, and
  * disabled entirely under prefers-reduced-motion).
  *
- * The .sponsors-carousel--hero modifier restyles the component for the Hero
- * context: EXACTLY ONE supporter visible at a time as a single large featured
+ * The .sponsors-carousel--hero modifier restyles the component as a featured
+ * hero panel: EXACTLY ONE supporter visible at a time as a single large
  * image card. The sponsor artwork fills the whole .sponsor-tile surface; the
  * sponsor name is overlaid at the top of the image over a soft scrim, small
  * translucent prev/next arrows are vertically centered INSIDE the image, and
@@ -47,7 +48,7 @@
 
 $featured_sponsors = conexao_get_featured_sponsors();
 
-// No supporter flagged "Apoiador em destaque" → render nothing at all.
+// No supporter flagged "Parceiro em destaque" → render nothing at all.
 if ( empty( $featured_sponsors ) ) {
 	return;
 }
@@ -67,11 +68,11 @@ $sponsor_total = count( $featured_sponsors );
 			tabindex="0"
 			role="group"
 			aria-roledescription="carousel"
-			aria-label="<?php esc_attr_e( 'Apoiadores em destaque', 'conexao-br-irlanda' ); ?>">
+			aria-label="<?php esc_attr_e( 'Parceiros em destaque', 'conexao-br-irlanda' ); ?>">
 			<ul class="sponsors-carousel-list">
 				<?php foreach ( $featured_sponsors as $sponsor_index => $featured_sponsor ) :
 					$sponsor_title = $featured_sponsor['title'];
-					// INTERNAL navigation: the tile opens the Apoiador detail page,
+					// INTERNAL navigation: the tile opens the Parceiro detail page,
 					// where the full description and every configured contact
 					// channel live (the carousel itself stays visually clean — no
 					// social icons over the Hero image). The official website and
@@ -81,7 +82,7 @@ $sponsor_total = count( $featured_sponsors );
 					?>
 					<li class="sponsors-slide"
 						aria-roledescription="slide"
-						aria-label="<?php echo esc_attr( sprintf( __( 'Apoiador %1$d de %2$d', 'conexao-br-irlanda' ), $sponsor_index + 1, $sponsor_total ) ); ?>">
+						aria-label="<?php echo esc_attr( sprintf( __( 'Parceiro %1$d de %2$d', 'conexao-br-irlanda' ), $sponsor_index + 1, $sponsor_total ) ); ?>">
 						<a href="<?php echo esc_url( $sponsor_href ); ?>"
 							class="sponsor-tile"
 							aria-label="<?php echo esc_attr( $sponsor_title ); ?>">
@@ -89,7 +90,7 @@ $sponsor_total = count( $featured_sponsors );
 						     full card surface (object-fit: contain keeps every
 						     asset's natural proportions — sponsor artwork is
 						     never cropped or recolored). The responsive <img>
-						     serves the single canonical "Imagem do Apoiador"
+						     serves the single canonical "Imagem do Parceiro"
 						     on desktop AND mobile; with no usable image at
 						     all the fallback icon scales with the tile via
 						     CSS. -->
@@ -115,12 +116,12 @@ $sponsor_total = count( $featured_sponsors );
 		<!-- Prev/next arrows overlay the image, vertically centered. Same
 		     data attributes and accessible labels as the previous external
 		     row — the shared carousel JS binds them exactly as before. -->
-		<button type="button" class="sponsors-carousel-arrow sponsors-carousel-arrow--prev" data-sponsors-prev aria-label="<?php esc_attr_e( 'Apoiador anterior', 'conexao-br-irlanda' ); ?>">
+		<button type="button" class="sponsors-carousel-arrow sponsors-carousel-arrow--prev" data-sponsors-prev aria-label="<?php esc_attr_e( 'Parceiro anterior', 'conexao-br-irlanda' ); ?>">
 			<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 				<polyline points="15 18 9 12 15 6"></polyline>
 			</svg>
 		</button>
-		<button type="button" class="sponsors-carousel-arrow sponsors-carousel-arrow--next" data-sponsors-next aria-label="<?php esc_attr_e( 'Próximo apoiador', 'conexao-br-irlanda' ); ?>">
+		<button type="button" class="sponsors-carousel-arrow sponsors-carousel-arrow--next" data-sponsors-next aria-label="<?php esc_attr_e( 'Próximo parceiro', 'conexao-br-irlanda' ); ?>">
 			<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 				<polyline points="9 18 15 12 9 6"></polyline>
 			</svg>
@@ -131,12 +132,12 @@ $sponsor_total = count( $featured_sponsors );
 			     The shared carousel JS wires the clicks (jump + autoplay
 			     timer reset) and keeps .is-active / aria-current in sync
 			     while scrolling. -->
-			<div class="sponsors-carousel-dots" role="group" aria-label="<?php esc_attr_e( 'Navegar entre apoiadores', 'conexao-br-irlanda' ); ?>">
+			<div class="sponsors-carousel-dots" role="group" aria-label="<?php esc_attr_e( 'Navegar entre parceiros', 'conexao-br-irlanda' ); ?>">
 				<?php foreach ( $featured_sponsors as $dot_index => $featured_sponsor ) : ?>
 					<button type="button"
 						class="sponsors-carousel-dot<?php echo 0 === $dot_index ? ' is-active' : ''; ?>"
 						data-sponsors-dot="<?php echo esc_attr( $dot_index ); ?>"
-						aria-label="<?php echo esc_attr( sprintf( __( 'Ir para Apoiador %1$d', 'conexao-br-irlanda' ), $dot_index + 1 ) ); ?>"<?php echo 0 === $dot_index ? ' aria-current="true"' : ''; ?>></button>
+						aria-label="<?php echo esc_attr( sprintf( __( 'Ir para Parceiro %1$d', 'conexao-br-irlanda' ), $dot_index + 1 ) ); ?>"<?php echo 0 === $dot_index ? ' aria-current="true"' : ''; ?>></button>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>

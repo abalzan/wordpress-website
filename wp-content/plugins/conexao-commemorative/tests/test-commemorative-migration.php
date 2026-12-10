@@ -141,6 +141,67 @@ $ce_mig_window = Conexao_Commemorative_Schedule::resolve( $ce_mig_event, new Dat
 assert_true( is_array( $ce_mig_window ), 'the seeded New Year record resolves inside its window on 31 December' );
 assert_equals( 2027, $ce_mig_window['occurrence_year'], 'the seeded New Year window reports occurrence year 2027 on 31 December 2026' );
 
+test_section( 'Easter 2027 opens on 18 March, after St Patrick\'s Day' );
+
+/*
+ * The business rule: in 2027 Easter Sunday is 28 March and St Patrick's Day is
+ * 17 March. The legacy 15-day lead-in opened Easter on 13 March — inside St
+ * Patrick's Day's own 2–17 March window — so this asserts the corrected 10-day
+ * lead-in, and that the schedule is STILL calculated from Easter Sunday (so it
+ * moves by itself in later years) rather than pinned to a 2027 date.
+ */
+$ce_mig_easter = $ce_mig_definitions['easter'];
+
+assert_equals( 'variable_annual', $ce_mig_easter['rule'], 'Easter keeps the variable annual rule' );
+assert_equals( 'easter', $ce_mig_easter['variable'], 'Easter keeps the Easter computus' );
+assert_equals( 10, (int) $ce_mig_easter['lead'], 'Easter uses a 10-day lead-in, not the legacy 15-day one' );
+
+$ce_mig_easter_event = array(
+	'event_key'    => 'easter',
+	'rule'         => $ce_mig_easter['rule'],
+	'variable'     => $ce_mig_easter['variable'],
+	'lead_in_days' => (int) $ce_mig_easter['lead'],
+);
+
+$ce_mig_easter_2027 = Conexao_Commemorative_Schedule::resolve(
+	$ce_mig_easter_event,
+	new DateTimeImmutable( '2027-03-28 12:00:00', $ce_mig_tz ),
+	$ce_mig_tz
+);
+
+assert_true( is_array( $ce_mig_easter_2027 ), 'Easter Sunday 2027 is inside its own window' );
+assert_equals( '2027-03-18', $ce_mig_easter_2027['start']->format( 'Y-m-d' ), 'the 2027 Easter window opens on 18 March' );
+assert_equals( '2027-03-28', $ce_mig_easter_2027['end']->format( 'Y-m-d' ), 'the 2027 Easter window closes on Easter Sunday' );
+assert_equals( 2027, $ce_mig_easter_2027['occurrence_year'], 'the 2027 Easter window reports occurrence year 2027' );
+
+assert_true(
+	null === Conexao_Commemorative_Schedule::resolve( $ce_mig_easter_event, new DateTimeImmutable( '2027-03-17 23:59:59', $ce_mig_tz ), $ce_mig_tz ),
+	'Easter no longer activates on St Patrick\'s Day (17 March)'
+);
+assert_true(
+	null === Conexao_Commemorative_Schedule::resolve( $ce_mig_easter_event, new DateTimeImmutable( '2027-03-13 12:00:00', $ce_mig_tz ), $ce_mig_tz ),
+	'the old 15-day lead-in date (13 March) no longer activates Easter'
+);
+assert_true(
+	is_array( Conexao_Commemorative_Schedule::resolve( $ce_mig_easter_event, new DateTimeImmutable( '2027-03-18 00:00:00', $ce_mig_tz ), $ce_mig_tz ) ),
+	'the 18 March boundary is inclusive'
+);
+assert_true(
+	null === Conexao_Commemorative_Schedule::resolve( $ce_mig_easter_event, new DateTimeImmutable( '2027-03-29 00:00:00', $ce_mig_tz ), $ce_mig_tz ),
+	'the day after Easter Sunday is excluded'
+);
+
+// Still automatic: the window follows Easter Sunday in a later year.
+$ce_mig_easter_2028 = Conexao_Commemorative_Schedule::resolve(
+	$ce_mig_easter_event,
+	new DateTimeImmutable( '2028-04-16 12:00:00', $ce_mig_tz ),
+	$ce_mig_tz
+);
+
+assert_true( is_array( $ce_mig_easter_2028 ), 'Easter 2028 resolves without any configuration change' );
+assert_equals( '2028-04-06', $ce_mig_easter_2028['start']->format( 'Y-m-d' ), 'the 2028 window moves with Easter Sunday automatically (10 days before 16 April)' );
+assert_equals( 2028, $ce_mig_easter_2028['occurrence_year'], 'the 2028 window reports occurrence year 2028' );
+
 test_section( 'The EN record carries the identity and no other shared configuration' );
 
 if ( Conexao_Commemorative_Migration::polylang_active() && ! empty( $ce_mig_after['halloween'] ) ) {

@@ -1,0 +1,38 @@
+Baseline (BEFORE) — rendered homepage section order and newsletter presence
+Captured: 2026-12-02, local Docker stack (http://localhost:8080)
+Branch: feature/modern-editorial-redesign  SHA: 5575797
+
+== GET http://localhost:8080/ ==
+   HTTP 200, 94030 bytes
+   newsletter-section occurrences: 1
+   <section> order:
+     1	     "hero-section"
+     2	     "quick-access-section"
+     3	     "section section--featured"
+     4	     "help-section"
+     5	     "section section--gray section--latest-news"
+     6	     "section section--events"
+     7	     "section section--gray section--jobs"
+     8	     "newsletter-section"
+     9	     "quote-section"
+   newsletter heading present: 1
+   quote-section present: 1
+   footer present: 1
+
+== GET http://localhost:8080/en/ ==
+   HTTP 200, 93853 bytes
+   newsletter-section occurrences: 1
+   <section> order:
+     1	     "hero-section"
+     2	     "quick-access-section"
+     3	     "section section--featured"
+     4	     "help-section"
+     5	     "section section--gray section--latest-news"
+     6	     "section section--events"
+     7	     "section section--gray section--jobs"
+     8	     "newsletter-section"
+     9	     "quote-section"
+   newsletter heading present: 1
+   quote-section present: 1
+   footer present: 1
+

@@ -92,8 +92,8 @@ msgstr "Jobs"
 #: inc/seo.php:686
 #: inc/seo.php:843
 #: page-landing.php:128
-msgid "Apoiadores"
-msgstr "Supporters"
+msgid "Parceiros"
+msgstr "Sponsors"
 
 #: front-page.php:162
 #: inc/seo.php:58
@@ -129,8 +129,8 @@ msgid "Empregos para Brasileiros na Irlanda"
 msgstr "Jobs for Brazilians in Ireland"
 
 #: inc/seo.php:79
-msgid "Apoiadores na Irlanda"
-msgstr "Supporters in Ireland"
+msgid "Parceiros na Irlanda"
+msgstr "Partners in Ireland"
 
 #: inc/seo.php:83
 msgid "Lazer & Turismo na Irlanda"
@@ -189,8 +189,8 @@ msgstr "Job opening: %s. Opportunity for Brazilians in Ireland."
 #. translators: %s is the sponsor name.
 #: inc/seo.php:142
 #, php-format
-msgid "Apoiador: %s. Conheça quem apoia e fortalece a comunidade brasileira na Irlanda."
-msgstr "Supporter: %s. Meet those who support and strengthen the Brazilian community in Ireland."
+msgid "Parceiro: %s. Conheça quem apoia e fortalece a comunidade brasileira na Irlanda."
+msgstr "Partner: %s. Meet those who support and strengthen the Brazilian community in Ireland."
 
 #. translators: %s is the destination name.
 #: inc/seo.php:145
@@ -287,8 +287,8 @@ msgstr "%d active filters"
 #: inc/i18n.php:150
 #: template-parts/featured-sponsors.php:84
 #, php-format
-msgid "Apoiador %1$d de %2$d"
-msgstr "Sponsor %1$d of %2$d"
+msgid "Parceiro %1$d de %2$d"
+msgstr "Partner %1$d of %2$d"
 
 #: inc/i18n.php:152
 msgid "Carregando..."
@@ -476,8 +476,8 @@ msgid "Parceiros da Comunidade"
 msgstr "Community Partners"
 
 #: archive.php:193
-msgid "Conhecer o Apoiador"
-msgstr "Meet the Supporter"
+msgid "Conhecer o Parceiro"
+msgstr "Meet the Partner"
 
 #: comments.php:8
 #, php-format
@@ -528,6 +528,30 @@ msgstr "Terms"
 #: footer.php:79
 msgid "Cookies"
 msgstr "Cookies"
+
+#: footer.php:88
+msgid "Tema do site"
+msgstr "Site theme"
+
+#: footer.php:89
+msgid "Tema"
+msgstr "Theme"
+
+#: footer.php:91
+msgid "Sistema"
+msgstr "System"
+
+#: footer.php:92
+msgid "Claro"
+msgstr "Light"
+
+#: footer.php:93
+msgid "Escuro"
+msgstr "Dark"
+
+#: footer.php:103
+msgid "Usar tema do sistema"
+msgstr "Use system theme"
 
 #: front-page.php:11
 #: functions.php:1797
@@ -842,8 +866,8 @@ msgid "Prévia de Evento (16:9)"
 msgstr "Event Preview (16:9)"
 
 #: functions.php:3175
-msgid "Tile do Apoiador (512px)"
-msgstr "Supporter Tile (512px)"
+msgid "Tile do Parceiro (512px)"
+msgstr "Partner Tile (512px)"
 
 #: functions.php:3176
 msgid "Banner de Evento"
@@ -878,7 +902,7 @@ msgstr "Skip to content"
 msgid "Abrir menu"
 msgstr "Open menu"
 
-#: header.php:124
+#: footer.php:95
 msgid "Alternar tema claro/escuro"
 msgstr "Toggle light/dark theme"
 
@@ -1274,8 +1298,8 @@ msgid "Entre em contato"
 msgstr "Get in touch"
 
 #: single-sponsor.php:142
-msgid "Escolha um canal para falar diretamente com o Apoiador:"
-msgstr "Choose a channel to talk directly to the Supporter:"
+msgid "Escolha um canal para falar diretamente com o Parceiro:"
+msgstr "Choose a channel to talk directly to the Partner:"
 
 #: single-sponsor.php:155
 #: template-parts/employment-opportunities.php:201
@@ -1668,12 +1692,12 @@ msgid "Nenhuma cidade encontrada"
 msgstr "No town found"
 
 #: template-parts/featured-sponsors.php:70
-msgid "Apoiadores em destaque"
-msgstr "Featured supporters"
+msgid "Parceiros em destaque"
+msgstr "Featured partners"
 
 #: template-parts/featured-sponsors.php:118
-msgid "Apoiador anterior"
-msgstr "Previous supporter"
+msgid "Parceiro anterior"
+msgstr "Previous partner"
 
 #: template-parts/featured-sponsors.php:123
 msgid "Próximo apoiador"
@@ -1685,8 +1709,8 @@ msgstr "Browse supporters"
 
 #: template-parts/featured-sponsors.php:139
 #, php-format
-msgid "Ir para Apoiador %1$d"
-msgstr "Go to Supporter %1$d"
+msgid "Ir para Parceiro %1$d"
+msgstr "Go to Partner %1$d"
 
 #: template-parts/guide-filters.php:35
 msgid "Filtrar guias por categoria"
@@ -2047,3 +2071,80 @@ msgstr "Wishing you joy, connection, and special moments this Christmas."
 #: wp-content/themes/conexao-br-irlanda/inc/assets.php
 msgid "Fechar"
 msgstr "Close"
+
+# Editorial redesign (2026-11-29): homepage hero, editorial block, newsletter, footer.
+# (A second copy of the hero heading used to live here and duplicated the earlier
+# front-page entry, which made the catalogue uncompilable with GNU msgfmt. The
+# duplicate was removed; the earlier entry — the wording the shipped .mo already
+# served — is the one kept.)
+#: wp-content/themes/conexao-br-irlanda
+msgid "Guias práticos, notícias, eventos e conteúdos feitos por e para brasileiros que vivem na Irlanda."
+msgstr "Practical guides, news, events and content made by and for Brazilians living in Ireland."
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Brasileiros na Irlanda"
+msgstr "Brazilians in Ireland"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Em destaque"
+msgstr "Featured"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Mais recentes"
+msgstr "Latest"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Ver todos os guias"
+msgstr "See all guides"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Receba novidades da Conexão BR Irlanda"
+msgstr "Get the latest from Conexão BR Irlanda"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Guias, eventos e conteúdos relevantes diretamente no seu e-mail."
+msgstr "Guides, events and relevant content straight to your inbox."
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Seu e-mail"
+msgstr "Your email"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Inscrever-se"
+msgstr "Subscribe"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Sem spam. Você pode cancelar quando quiser."
+msgstr "No spam. You can unsubscribe at any time."
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Comunidade"
+msgstr "Community"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Anuncie aqui"
+msgstr "Advertise here"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Fale com a gente"
+msgstr "Get in touch"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Enviar uma mensagem"
+msgstr "Send a message"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Parceiros que fortalecem a nossa comunidade"
+msgstr "Partners who strengthen our community"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Informação, apoio e comunidade para brasileiros que vivem na Irlanda. Guias práticos, eventos, cursos e serviços em um só lugar."
+msgstr "Information, support and community for Brazilians living in Ireland. Practical guides, events, courses and services in one place."
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Artigos"
+msgstr "Articles"
+
+#: wp-content/themes/conexao-br-irlanda
+msgid "Explorar"
+msgstr "Explore"

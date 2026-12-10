@@ -1,11 +1,11 @@
 <?php
 /**
- * Single Apoiador (sponsor) template.
+ * Single Parceiro (sponsor) template.
  *
  * Renders the detail page for an /apoiadores/ entry — the rich information
  * destination behind every sponsor card and homepage carousel slide:
  *
- *   Who the Apoiador is  → name, category, county, main image
+ *   Who the Parceiro is  → name, category, county, main image
  *   What they do         → the existing WordPress content (description)
  *   How to contact them  → "Entre em contato" with one button per configured
  *                          channel (Website / Instagram / Facebook / WhatsApp /
@@ -20,7 +20,7 @@
  *     legacy `_sponsor_link` official website first, so records that only
  *     have that single field keep producing a complete detail page.
  *   - The main image reuses conexao_sponsor_image_id() (canonical
- *     "Imagem do Apoiador" → legacy mobile/desktop/logo metas → featured
+ *     "Imagem do Parceiro" → legacy mobile/desktop/logo metas → featured
  *     image fallback chain).
  *
  * The homepage Hero carousel stays visually clean: it links here instead of
@@ -69,14 +69,14 @@ if ( function_exists( 'conexao_b2_fallback_notice' ) ) {
 
 				<a href="<?php echo esc_url( $sponsor_archive_url ); ?>" class="sponsor-single-back">
 					<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-					<span><?php esc_html_e( 'Todos os apoiadores', 'conexao-br-irlanda' ); ?></span>
+					<span><?php esc_html_e( 'Todos os Parceiros', 'conexao-br-irlanda' ); ?></span>
 				</a>
 
 				<div class="sponsor-single-layout">
 
 				<?php
-				// Main image: ONE canonical Apoiador asset ("Imagem do
-				// Apoiador") — responsive WordPress image with srcset/sizes,
+				// Main image: ONE canonical Parceiro asset ("Imagem do
+				// Parceiro") — responsive WordPress image with srcset/sizes,
 				// used identically on desktop and mobile. This image is the
 				// page's LCP element: eager + fetchpriority high.
 				$sponsor_hero_html = '';
@@ -146,7 +146,7 @@ if ( function_exists( 'conexao_b2_fallback_notice' ) ) {
 					<?php if ( ! empty( $sponsor_contact_rows ) ) : ?>
 						<aside class="sponsor-single-contact" aria-labelledby="sponsor-contact-title">
 							<h2 class="sponsor-single-contact-title" id="sponsor-contact-title"><?php esc_html_e( 'Entre em contato', 'conexao-br-irlanda' ); ?></h2>
-							<p class="sponsor-single-contact-intro"><?php esc_html_e( 'Escolha um canal para falar diretamente com o Apoiador:', 'conexao-br-irlanda' ); ?></p>
+							<p class="sponsor-single-contact-intro"><?php esc_html_e( 'Escolha um canal para falar diretamente com o Parceiro:', 'conexao-br-irlanda' ); ?></p>
 
 							<ul class="sponsor-contact-list">
 								<?php foreach ( $sponsor_contact_rows as $contact_row ) :

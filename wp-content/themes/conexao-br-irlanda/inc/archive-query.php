@@ -431,7 +431,7 @@ function conexao_content_archive_query( $query ) {
 	}
 
 	/*
-	 * Apoiadores: /apoiadores/ follows the SAME editor-curated ordering as
+	 * Parceiros: /apoiadores/ follows the SAME editor-curated ordering as
 	 * the homepage carousel — "Ordem de exibição" (_sponsor_display_order)
 	 * ascending for supporters with a value, then supporters without a value
 	 * newest published first (see conexao_sponsor_archive_ordered_ids()).
@@ -442,7 +442,7 @@ function conexao_content_archive_query( $query ) {
 	 *
 	 * The directory is deliberately a SINGLE PAGE (no pagination): the
 	 * archive's own query gets WordPress' unlimited-result configuration, so
-	 * every published Apoiador is rendered at once and no page-local slice —
+	 * every published Parceiro is rendered at once and no page-local slice —
 	 * and therefore no "Próximo"/"Anterior"/numbered control — can ever
 	 * exist. Both keys are required: parse_query() derives `nopaging` BEFORE
 	 * pre_get_posts runs, so setting only posts_per_page = -1 here would
@@ -479,7 +479,7 @@ function conexao_content_archive_query( $query ) {
 add_action( 'pre_get_posts', 'conexao_content_archive_query', 20 );
 
 /**
- * Keep /apoiadores/page/N/ (N > 1) a 404 — the Apoiadores directory is a single
+ * Keep /apoiadores/page/N/ (N > 1) a 404 — the Parceiros directory is a single
  * page.
  *
  * With the unlimited-result configuration set above, WordPress finds posts for

@@ -400,14 +400,26 @@ function conexao_ci_term_ids( string $taxonomy, array $slugs, array &$stats ): a
  * @param string $relative Path relative to scripts/.
  * @param array  $args     CLI arguments.
  * @param array  $stats    Counters, by reference.
+ * @param bool   $required When true, a failure is FATAL for this orchestrator:
+ *                         the run stops at that stage with a named error instead
+ *                         of being collected and reported as a shortfall at the
+ *                         end. Used for the EN translation stages, which are the
+ *                         whole point of steps 4-6: a site built without them is
+ *                         not the deterministic site this script promises, so
+ *                         continuing would report `created=121` over a site whose
+ *                         English half is missing (CI run 46925980798).
  * @return bool
  */
-function conexao_ci_run_script( string $relative, array $args, array &$stats ): bool {
+function conexao_ci_run_script( string $relative, array $args, array &$stats, bool $required = false ): bool {
 	$path = __DIR__ . '/' . $relative;
 
 	if ( ! is_file( $path ) ) {
 		++$stats['errors'];
-		printf( "  ERROR: expected script is missing: scripts/%s\n", $relative );
+		$message = sprintf( 'expected script is missing: scripts/%s', $relative );
+		if ( $required ) {
+			conexao_script_fail( $message . '. Nothing after this point is valid, so the run stops here.' );
+		}
+		printf( "  ERROR: %s\n", $message );
 		return false;
 	}
 
@@ -448,7 +460,11 @@ function conexao_ci_run_script( string $relative, array $args, array &$stats ): 
 	$process = proc_open( $command, $descriptors, $pipes, dirname( $path ) );
 	if ( ! is_resource( $process ) ) {
 		++$stats['errors'];
-		printf( "  ERROR: could not start scripts/%s\n", $relative );
+		$message = sprintf( 'could not start scripts/%s', $relative );
+		if ( $required ) {
+			conexao_script_fail( $message . '. Nothing after this point is valid, so the run stops here.' );
+		}
+		printf( "  ERROR: %s\n", $message );
 		return false;
 	}
 
@@ -468,12 +484,166 @@ function conexao_ci_run_script( string $relative, array $args, array &$stats ): 
 
 	if ( 0 !== $exit_code ) {
 		++$stats['errors'];
-		printf( "  ERROR: scripts/%s exited %d\n", $relative, $exit_code );
+		$message = sprintf( 'scripts/%s exited %d', $relative, $exit_code );
+		if ( $required ) {
+			conexao_script_fail(
+				$message . '. This stage is REQUIRED: the synthetic site is not built '
+				. 'without it, so the run stops here rather than reporting a half-built '
+				. 'site as a success. The stage\'s own output is above; fix the cause and '
+				. 're-run.'
+			);
+		}
+		printf( "  ERROR: %s\n", $message );
 		return false;
 	}
 
 	return true;
 }
+
+// ═════════════════════════════════════════════════════════════════════════════
+// STEP 0 — the prerequisites this orchestrator DRIVES but does not own.
+//
+// Everything below is either an existing seeder or a stage of the SHARED
+// `conexao-translation-rollout` engine, reached through the existing
+// `scripts/run-en-translation.php` CLI. None of that machinery belongs to this
+// script, so none of it may be assumed: when the engine plugin is not loaded,
+// the seven stage calls in step 6 each print
+// "the shared translation-rollout engine is not loaded" and the run ends with
+// translation-completeness violations that describe the SYMPTOM forty seconds
+// later (CI run 46925980798).
+//
+// This step converts that into ONE named failure BEFORE the first write.
+//
+// It is an ASSERTION and never a repair. Activating a plugin, registering a
+// stage or flipping a Polylang option from a fixture script would be a second
+// setup lifecycle — the exact thing engineering standard 4.1 forbids — so every
+// message below names the command an operator runs instead.
+// ═════════════════════════════════════════════════════════════════════════════
+echo "\n=== step 0: prerequisites (shared engine, stages, Polylang) ===\n";
+bootstrap_step_start();
+
+// The EN stages this orchestrator drives, by the selector
+// `scripts/run-en-translation.php` accepts (`--only=<selector>`; the runner
+// itself accepts the bare selector and the `en-` stage id).
+//
+// ONE list, declared here and iterated by step 6, so a stage can never be
+// driven without also being proven available first.
+$ci_translation_stages = array(
+	'page',
+	'guide',
+	'post',
+	'blog-page',
+	'jobs-page',
+	'leisure-description',
+	'course-provider-description',
+);
+
+// 1. The shared engine itself. `run-en-translation.php` refuses to start
+//    without this class, so there is nothing useful to do before it exists.
+if ( ! class_exists( 'Conexao_Translation_Rollout_Engine' ) ) {
+	conexao_script_fail(
+		'the shared translation-rollout engine is not loaded '
+		. '(Conexao_Translation_Rollout_Engine is undefined), so every EN stage in step '
+		. '6 would fail and the site would be built with its English half missing. '
+		. 'Activate the conexao-translation-rollout plugin (plugins.json: platform, '
+		. 'production) and re-run: `wp plugin activate conexao-translation-rollout`. '
+		. 'Nothing has been written by this run.'
+	);
+}
+
+// 2. The stage plugin: it owns the authored English manifests and the stage
+//    registrations. Without it there is no stage to run and no manifest to
+//    derive the PT post fixtures from either.
+if ( ! function_exists( 'conexao_en_translation_stage_ids' ) || ! function_exists( 'conexao_en_translation_register_stages' ) ) {
+	conexao_script_fail(
+		'the EN translation stage plugin is not loaded '
+		. '(conexao_en_translation_stage_ids() is undefined), so no stage can be run and '
+		. 'the authored blog manifest cannot be read. Activate the conexao-en-translation '
+		. 'plugin and re-run: `wp plugin activate conexao-en-translation`. '
+		. 'Nothing has been written by this run.'
+	);
+}
+
+// 3. Every stage this script drives must be BOTH declared and REGISTERED.
+//
+// Registration is deferred to `plugins_loaded`, which has already fired by the
+// time WordPress is loaded here, so a stage that is declared but unregistered is
+// a real defect rather than a load-order accident. `get_stage()` is the same
+// lookup `run-en-translation.php` performs, so this checks the thing the runner
+// will actually use — never a parallel idea of what ought to exist.
+$ci_available_stages = conexao_en_translation_stage_ids();
+foreach ( $ci_translation_stages as $ci_stage_selector ) {
+	$ci_stage_id = 'en-' . $ci_stage_selector;
+
+	if ( ! in_array( $ci_stage_id, $ci_available_stages, true ) ) {
+		conexao_script_fail(
+			sprintf(
+				'the "%s" stage is not declared by the EN translation plugin (available: %s), '
+				. 'so step 6 could not run it. Fix the stage registration before re-running; '
+				. 'nothing has been written by this run.',
+				$ci_stage_id,
+				implode( ', ', $ci_available_stages )
+			)
+		);
+	}
+
+	if ( null === Conexao_Translation_Rollout_Engine::get_stage( $ci_stage_id ) ) {
+		conexao_script_fail(
+			sprintf(
+				'the "%s" stage is declared by the plugin but not registered with the shared '
+				. 'engine, so `scripts/run-en-translation.php` would refuse it. Nothing has '
+				. 'been written by this run.',
+				$ci_stage_id
+			)
+		);
+	}
+}
+
+// 4. The existing runner. Step 6 composes with it as a SUBPROCESS, so it must be
+//    on disk: a missing runner is a repository defect, not a site that is
+//    already built.
+if ( ! is_file( __DIR__ . '/run-en-translation.php' ) ) {
+	conexao_script_fail(
+		'scripts/run-en-translation.php is missing, so no EN translation stage can be '
+		. 'driven. Restore that file (it is the only runner for the shared engine); '
+		. 'nothing has been written by this run.'
+	);
+}
+
+// 5. Polylang, asserted rather than assumed.
+//
+// A linked translation IS a Polylang relationship: the engine writes it through
+// the Polylang API and the audit reads it back with `pll_get_post()`. The audit's
+// orphan check is guarded by `function_exists( 'pll_get_post' )`, so without
+// Polylang it does not fail — it silently verifies nothing at all. That is
+// exactly the vacuous pass this bootstrap exists to prevent, so the precondition
+// is asserted here instead.
+if ( ! function_exists( 'pll_get_post' ) || ! function_exists( 'pll_default_language' ) || ! function_exists( 'pll_languages_list' ) ) {
+	conexao_script_fail(
+		'Polylang is not active (pll_get_post()/pll_default_language() are undefined), so '
+		. 'the synthetic site cannot carry linked translations and the audit would '
+		. 'silently verify no relationship at all. Activate and configure it '
+		. '(`wp plugin activate polylang`, then '
+		. '`wp eval-file scripts/run-polylang-setup.php`) and re-run. '
+		. 'Nothing has been written by this run.'
+	);
+}
+
+printf(
+	"  engine: version %s\n",
+	defined( 'CONEXAO_TRANSLATION_ROLLOUT_VERSION' ) ? (string) CONEXAO_TRANSLATION_ROLLOUT_VERSION : '(constant not defined)'
+);
+printf(
+	"  stages: %d required, all declared and registered (%s)\n",
+	count( $ci_translation_stages ),
+	implode( ', ', $ci_translation_stages )
+);
+printf(
+	"  polylang: languages=%s default=%s\n",
+	implode( '/', (array) pll_languages_list() ),
+	(string) pll_default_language()
+);
+bootstrap_step_end( 'step 0: prerequisites' );
 
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 1 — canonical PT pages and the PT menu.
@@ -1825,8 +1995,16 @@ if ( $apply ) {
 	echo "\n=== step 6: EN translation stages (shared engine, existing runner) ===\n";
 	bootstrap_step_start();
 
-	foreach ( array( 'page', 'guide', 'post', 'blog-page', 'jobs-page', 'leisure-description', 'course-provider-description' ) as $stage ) {
-		conexao_ci_run_script( 'run-en-translation.php', array( '--apply', '--only=' . $stage ), $stats );
+	// `$ci_translation_stages` is the SAME list step 0 proved available: one
+	// list, so a stage can never be driven without having been checked first.
+	//
+	// Every call is REQUIRED. A stage that fails leaves its content type without
+	// the English the repository ships, which is a half-built site — reporting
+	// that as `created=121` and letting the completeness gate discover it later
+	// is exactly how run 46925980798 produced 82 violations instead of one clear
+	// error. The run now stops at the failing stage, naming it.
+	foreach ( $ci_translation_stages as $stage ) {
+		conexao_ci_run_script( 'run-en-translation.php', array( '--apply', '--only=' . $stage ), $stats, true );
 	}
 
 	// NO job stage is run here, and none is needed.

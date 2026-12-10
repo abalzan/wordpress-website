@@ -1,0 +1,25 @@
+conexao test harness
+  repository:    /home/andrei/IdeaProjects/wordpress-website
+  php:           8.5.4
+  environment:   host (static/runtime checks; no Docker)
+  base url:      http://localhost:8080
+
+Script-contract suites (environment: runtime)
+[PASS] tests/scripts/verify-cache-key-scoping.py
+         2 passed, 0 failed
+[PASS] tests/scripts/verify-documentation-drift.py
+         17 passed, 0 failed
+[PASS] tests/scripts/verify-release-integrity.py
+         234 passed, 0 failed
+[PASS] tests/scripts/verify-stage13-commissioning-readiness.py
+         808 passed, 0 failed
+[PASS] tests/scripts/verify-stage14-secret-scan-php.py
+[PASS] tests/scripts/verify-stage14-secret-scan.py
+[PASS] tests/scripts/verify-stage2-promotion.py
+         28 passed, 0 failed
+
+----------------------------------------
+In-process PHP suites: 0 total, 0 passed, 0 failed
+Script-contract suites: 7 total, 7 passed, 0 failed
+----------------------------------------
+ALL TESTS PASSED

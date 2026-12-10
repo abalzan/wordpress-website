@@ -1,0 +1,32 @@
+theme preference browser acceptance
+  base url: http://localhost:8080
+  screenshots: docs/evidence/2026-12-01-theme-system-first
+
+[PASS] 1. new visitor + OS light -> light, system, nothing stored — {"theme": "light", "preference": "system", "stored": null, "colorScheme": "light", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "false", "resetPressed": "true"}
+[PASS] 1b. indicator shows Sistema and the reset is marked pressed — ["Sistema"]
+[PASS] 1c. home: exactly one .theme-toggle, none in the header — toggles=1 header=0
+[PASS] 2. new visitor + OS dark -> dark, system, nothing stored — {"theme": "dark", "preference": "system", "stored": null, "colorScheme": "dark", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "true"}
+[PASS] 2b. the dark theme really paints a dark body — light=rgb(247, 248, 245) dark=rgb(11, 26, 21)
+[PASS] 3. manual light -> dark stores 'dark' and shows Escuro — {"theme": "dark", "preference": "dark", "stored": "dark", "colorScheme": "dark", "visibleState": ["Escuro"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "false"}
+[PASS] 7. manual preference survives a reload — {"theme": "dark", "preference": "dark", "stored": "dark", "colorScheme": "dark", "visibleState": ["Escuro"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "false"}
+[PASS] 8. manual preference survives navigation to another page — {"theme": "dark", "preference": "dark", "stored": "dark", "colorScheme": "dark", "visibleState": ["Escuro"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "false"}
+[PASS] 8b. blog: exactly one .theme-toggle, none in the header — toggles=1 header=0
+[PASS] 6a. an OS change does not override a manual choice — {"theme": "dark", "preference": "dark", "stored": "dark", "colorScheme": "dark", "visibleState": ["Escuro"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "false"}
+[PASS] 5. 'Usar tema do sistema' clears the key and follows the OS again — {"theme": "light", "preference": "system", "stored": null, "colorScheme": "light", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "false", "resetPressed": "true"}
+[PASS] 6b. a live OS change to dark applies immediately (system mode) — {"theme": "dark", "preference": "system", "stored": null, "colorScheme": "dark", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "true"}
+[PASS] 6c. a live OS change back to light applies immediately — {"theme": "light", "preference": "system", "stored": null, "colorScheme": "light", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "false", "resetPressed": "true"}
+[PASS] 4. manual light -> dark stores 'dark' — {"theme": "dark", "preference": "dark", "stored": "dark", "colorScheme": "dark", "visibleState": ["Escuro"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "false"}
+[PASS] 4b. manual dark -> light stores 'light' and shows Claro — {"theme": "light", "preference": "light", "stored": "light", "colorScheme": "light", "visibleState": ["Claro"], "toggles": 1, "headerToggles": 0, "pressed": "false", "resetPressed": "false"}
+[PASS] 10. eventos: exactly one .theme-toggle, none in the header — toggles=1 header=0
+[PASS] 10b. the archive route follows both themes
+[PASS] 9. footer control usable at 1440px (desktop) — group={'x': 100, 'y': 685.1875, 'width': 302.546875, 'height': 94} toggle={'x': 228.546875, 'y': 685.1875, 'width': 40, 'height': 40} focus=solid 3px
+[PASS] 9. footer control usable at 768px (tablet) — group={'x': 20, 'y': 478, 'width': 728, 'height': 44} toggle={'x': 148.546875, 'y': 480, 'width': 40, 'height': 40} focus=solid 3px
+[PASS] 9. footer control usable at 375px (mobile) — group={'x': 20, 'y': 377.6875, 'width': 335, 'height': 44} toggle={'x': 148.546875, 'y': 379.6875, 'width': 40, 'height': 40} focus=solid 3px
+[PASS] 6f. data-theme is already correct at the first readystatechange — dark
+[PASS] negative control: an invalid stored value falls back to system — {"theme": "dark", "preference": "system", "stored": null, "colorScheme": "dark", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "true"}
+[PASS] negative control 2: the invalid value is migrated away (key removed) — {"theme": "dark", "preference": "system", "stored": null, "colorScheme": "dark", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "true"}
+[PASS] 11. legacy stored 'system' + OS dark -> follows the OS (dark), key removed — {"theme": "dark", "preference": "system", "stored": null, "colorScheme": "dark", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "true"}
+[PASS] 11. legacy stored 'system' + OS light -> follows the OS (light), key removed — {"theme": "light", "preference": "system", "stored": null, "colorScheme": "light", "visibleState": ["Sistema"], "toggles": 1, "headerToggles": 0, "pressed": "false", "resetPressed": "true"}
+[PASS] 12. a stored manual 'dark' wins over OS light and is not overwritten — {"theme": "dark", "preference": "dark", "stored": "dark", "colorScheme": "dark", "visibleState": ["Escuro"], "toggles": 1, "headerToggles": 0, "pressed": "true", "resetPressed": "false"}
+
+26 passed, 0 failed

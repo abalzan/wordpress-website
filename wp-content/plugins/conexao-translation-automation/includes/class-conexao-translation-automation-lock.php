@@ -168,6 +168,7 @@ final class Conexao_Translation_Automation_Lock {
 	 *     @type string $reason  Human-readable, secret-free explanation.
 	 *     @type array  $record  The lock record as stored (empty when unheld).
 	 *     @type array  $event   Structured audit event.
+	 *     @type array  $storage Failure-only details for the initial INSERT.
 	 * }
 	 */
 	public static function acquire( array $args ): array {
@@ -195,7 +196,9 @@ final class Conexao_Translation_Automation_Lock {
 		$encoded = (string) wp_json_encode( $record );
 
 		// --- 1. The atomic create. The UNIQUE key decides the winner. ------
-		$inserted = self::insert_lock( $encoded );
+		$insert_result = null;
+		$database_error = false;
+		$inserted       = self::insert_lock( $encoded, $insert_result, $database_error );
 
 		if ( true === $inserted ) {
 			return self::success( self::ACQUIRED, 'site-wide lock acquired', $record );
@@ -205,23 +208,35 @@ final class Conexao_Translation_Automation_Lock {
 			// The insert did not fail for the duplicate-key reason, so the
 			// storage layer itself is unavailable. Fail closed: an unknown
 			// storage state must never be read as "no lock held".
-			return self::refusal( self::UNAVAILABLE, 'lock storage is unavailable; refusing to run unlocked' );
+			return self::with_storage_diagnostics(
+				self::refusal( self::UNAVAILABLE, 'lock storage is unavailable; refusing to run unlocked' ),
+				$insert_result,
+				$database_error
+			);
 		}
 
 		// --- 2. The lock exists. Read it and decide, never assume. ----------
 		$raw = self::read_lock();
 
 		if ( null === $raw ) {
-			return self::refusal( self::UNAVAILABLE, 'lock state could not be read; refusing to run unlocked' );
+			return self::with_storage_diagnostics(
+				self::refusal( self::UNAVAILABLE, 'lock state could not be read; refusing to run unlocked' ),
+				$insert_result,
+				$database_error
+			);
 		}
 
 		$existing = self::decode( $raw );
 
 		if ( null === $existing ) {
 			// Malformed state is NEVER overwritten. A human must look at it.
-			return self::refusal(
-				self::MALFORMED,
-				'the existing lock state is malformed; refusing to overwrite it'
+			return self::with_storage_diagnostics(
+				self::refusal(
+					self::MALFORMED,
+					'the existing lock state is malformed; refusing to overwrite it'
+				),
+				$insert_result,
+				$database_error
 			);
 		}
 
@@ -235,14 +250,18 @@ final class Conexao_Translation_Automation_Lock {
 		$age = $now - (int) $existing['acquired_at'];
 
 		if ( $age <= (int) $existing['ttl'] ) {
-			return self::failure(
-				self::LOCKED,
-				sprintf(
-					'another run holds the site-wide lock (age %ds of %ds)',
-					max( 0, $age ),
-					(int) $existing['ttl']
+			return self::with_storage_diagnostics(
+				self::failure(
+					self::LOCKED,
+					sprintf(
+						'another run holds the site-wide lock (age %ds of %ds)',
+						max( 0, $age ),
+						(int) $existing['ttl']
+					),
+					$existing
 				),
-				$existing
+				$insert_result,
+				$database_error
 			);
 		}
 
@@ -252,10 +271,14 @@ final class Conexao_Translation_Automation_Lock {
 		// released or rewrote the lock in the meantime, zero rows change and
 		// this run is LOCKED rather than stealing a live lock.
 		if ( true !== self::swap_lock( $raw, $encoded ) ) {
-			return self::failure(
-				self::LOCKED,
-				'lost the stale-lock reclaim race; another run won it',
-				$existing
+			return self::with_storage_diagnostics(
+				self::failure(
+					self::LOCKED,
+					'lost the stale-lock reclaim race; another run won it',
+					$existing
+				),
+				$insert_result,
+				$database_error
 			);
 		}
 
@@ -400,10 +423,12 @@ final class Conexao_Translation_Automation_Lock {
 	/**
 	 * Atomically create the lock row.
 	 *
-	 * @param string $encoded JSON-encoded lock record.
+	 * @param string $encoded         JSON-encoded lock record.
+	 * @param mixed  &$sql_result     Exact `$wpdb->query()` result.
+	 * @param bool   &$database_error Whether the query failed with a DB error.
 	 * @return bool|null True on success, false on duplicate key, null on any other failure.
 	 */
-	private static function insert_lock( string $encoded ) {
+	private static function insert_lock( string $encoded, &$sql_result, &$database_error ) {
 		global $wpdb;
 
 		// `autoload = no`: the lock is read on every translation run, never on
@@ -417,6 +442,8 @@ final class Conexao_Translation_Automation_Lock {
 				$encoded
 			)
 		);
+		$sql_result     = $affected;
+		$database_error = false === $affected;
 
 		if ( false === $affected ) {
 			// A hard failure (table missing, connection lost). Distinct from a
@@ -432,6 +459,25 @@ final class Conexao_Translation_Automation_Lock {
 		self::flush_option_cache();
 
 		return true;
+	}
+
+	/**
+	 * Attach failure-only details about the atomic insert.
+	 *
+	 * These values are returned to the caller but are not logged or persisted.
+	 *
+	 * @param array $result         Failed acquisition result.
+	 * @param mixed $sql_result     Exact `$wpdb->query()` result.
+	 * @param bool  $database_error Whether the query failed with a DB error.
+	 * @return array
+	 */
+	private static function with_storage_diagnostics( array $result, $sql_result, bool $database_error ): array {
+		$result['storage'] = array(
+			'sql_result'     => $sql_result,
+			'database_error' => $database_error,
+		);
+
+		return $result;
 	}
 
 	/**

@@ -118,7 +118,7 @@ function conexao_seo_redirects() {
 		'/about'                       => '/sobre-nos/',
 		'/contact'                     => '/contato/',
 
-		// Legacy business paths -> Apoiadores.
+		// Legacy business paths -> Parceiros.
 		'/empresas'                    => '/apoiadores/',
 		'/businesses'                  => '/apoiadores/',
 

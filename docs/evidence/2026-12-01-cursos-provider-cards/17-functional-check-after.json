@@ -1,0 +1,121 @@
+{
+  "initial_cards": 8,
+  "links": [
+    {
+      "href": "https://www.fetchcourses.ie/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "href": "https://www.qualifax.ie/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "href": "https://springboardcourses.ie/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "href": "https://www.skillnetireland.ie/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "href": "https://www.ecollege.ie/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "href": "https://www.localenterprise.ie/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "href": "https://www.courses.ie/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "href": "https://www.etbi.ie/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    }
+  ],
+  "empty_p": 0,
+  "desc_paragraphs": 8,
+  "filter_links": [
+    {
+      "t": "Todos",
+      "href": "http://localhost:8080/cursos/",
+      "cur": "true"
+    },
+    {
+      "t": "Cursos Online",
+      "href": "http://localhost:8080/cursos/?categoria=cursos-online",
+      "cur": null
+    },
+    {
+      "t": "Diretórios de Cursos",
+      "href": "http://localhost:8080/cursos/?categoria=diretorios-de-cursos",
+      "cur": null
+    },
+    {
+      "t": "Educação",
+      "href": "http://localhost:8080/cursos/?categoria=educacao",
+      "cur": null
+    },
+    {
+      "t": "Formação Profissional",
+      "href": "http://localhost:8080/cursos/?categoria=formacao-profissional",
+      "cur": null
+    },
+    {
+      "t": "Negócios",
+      "href": "http://localhost:8080/cursos/?categoria=negocios",
+      "cur": null
+    }
+  ],
+  "infinite_scroll": {
+    "before": 8,
+    "after": 8,
+    "url": "http://localhost:8080/cursos/",
+    "sentinel": 0
+  },
+  "filter": {
+    "url": "http://localhost:8080/cursos/?categoria=cursos-online",
+    "cards": 1,
+    "categories": [
+      "Cursos Online"
+    ],
+    "active": [
+      "Cursos Online"
+    ],
+    "desc_paragraphs": 1
+  },
+  "page2": {
+    "status": 404,
+    "cards": 0,
+    "desc_paragraphs": 0,
+    "empty_p": 0,
+    "pagination": 0
+  },
+  "en": {
+    "status": 200,
+    "url": "http://localhost:8080/en/cursos/",
+    "cards": 8,
+    "categories": [
+      "Education",
+      "Vocational Training",
+      "Online Courses",
+      "Business",
+      "Course Directories"
+    ],
+    "desc_paragraphs": 8,
+    "desc_sample": [
+      "Find training and continuing education courses throughout Ireland, including apprenticeships, traineeships, PLC courses, adult education and other FET opportunities.",
+      "Ireland's national database for courses and student guidance, helping students, jobseekers and adults explore education and training options."
+    ],
+    "empty_p": 0
+  }
+}

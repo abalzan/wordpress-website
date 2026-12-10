@@ -114,7 +114,7 @@ $menu_items_config = array(
     array( 'title' => 'Eventos', 'url' => home_url( '/eventos/' ) ),
     array( 'title' => 'Cursos', 'url' => home_url( '/cursos/' ) ),
     array( 'title' => 'Empregos', 'url' => home_url( '/empregos/' ) ),
-    array( 'title' => 'Apoiadores', 'url' => home_url( '/apoiadores/' ) ),
+    array( 'title' => 'Parceiros', 'url' => home_url( '/apoiadores/' ) ),
     // NOTE: "Irlanda" is intentionally NOT a primary-nav item. The /irlanda/
     // page remains published and directly accessible; it is just not linked
     // from the main navigation (desktop and mobile share this same menu).

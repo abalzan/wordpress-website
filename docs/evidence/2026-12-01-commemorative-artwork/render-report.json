@@ -1,0 +1,1011 @@
+{
+  "base_url": "http://localhost:8080",
+  "checks": [
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        362.44,
+        203.3
+      ],
+      "ratio_error": 0.0012145874920201916,
+      "alt": "Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao fundo, uma torre irlandesa e um morro do Rio de Janeiro diante da baía ao amanhecer.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 1280,
+      "doc_client_width": 1280,
+      "band_scroll_width": 1118,
+      "band_client_width": 1118,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "easter",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "desktop",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        358.69,
+        202.08
+      ],
+      "ratio_error": 0.006590381559647307,
+      "alt": "Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra com musgo junto ao rio Liffey, com a Ha'penny Bridge e o casario de Dublin ao fundo na luz dourada do fim da tarde.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 1280,
+      "doc_client_width": 1280,
+      "band_scroll_width": 1115,
+      "band_client_width": 1115,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "st_patricks_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "desktop",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        329.11,
+        184.61
+      ],
+      "ratio_error": 0.0011492305085269994,
+      "alt": "Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de pedra, com a Ha'penny Bridge de Dublin e um morro do Rio de Janeiro do outro lado da água ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 1280,
+      "doc_client_width": 1280,
+      "band_scroll_width": 1000,
+      "band_client_width": 1000,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "valentines_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "desktop",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        343.39,
+        192.61
+      ],
+      "ratio_error": 0.0012498460491925378,
+      "alt": "Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do Rio de Janeiro do outro lado da baía ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 1280,
+      "doc_client_width": 1280,
+      "band_scroll_width": 1078,
+      "band_client_width": 1078,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "mothers_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "desktop",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        258.38,
+        144.92
+      ],
+      "ratio_error": 0.0012725604160295223,
+      "alt": "Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao fundo, uma torre irlandesa e um morro do Rio de Janeiro diante da baía ao amanhecer.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 834,
+      "doc_client_width": 834,
+      "band_scroll_width": 800,
+      "band_client_width": 800,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "easter",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "tablet",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        256.23,
+        144.61
+      ],
+      "ratio_error": 0.009677505185575752,
+      "alt": "Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra com musgo junto ao rio Liffey, com a Ha'penny Bridge e o casario de Dublin ao fundo na luz dourada do fim da tarde.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 834,
+      "doc_client_width": 834,
+      "band_scroll_width": 797,
+      "band_client_width": 797,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "st_patricks_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "tablet",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        264.73,
+        148.48
+      ],
+      "ratio_error": 0.0013260773505312518,
+      "alt": "Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de pedra, com a Ha'penny Bridge de Dublin e um morro do Rio de Janeiro do outro lado da água ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 834,
+      "doc_client_width": 834,
+      "band_scroll_width": 802,
+      "band_client_width": 802,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "valentines_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "tablet",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        256.13,
+        143.66
+      ],
+      "ratio_error": 0.0013173100974988028,
+      "alt": "Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do Rio de Janeiro do outro lado da baía ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 834,
+      "doc_client_width": 834,
+      "band_scroll_width": 800,
+      "band_client_width": 800,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "mothers_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "tablet",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp",
+      "natural": [
+        256,
+        143
+      ],
+      "rendered": [
+        254,
+        142.47
+      ],
+      "ratio_error": 0.0012625331544120488,
+      "alt": "Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao fundo, uma torre irlandesa e um morro do Rio de Janeiro diante da baía ao amanhecer.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 320,
+      "doc_client_width": 320,
+      "band_scroll_width": 286,
+      "band_client_width": 286,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "easter",
+      "locale": "pt_BR",
+      "theme": "dark",
+      "viewport": "mobile",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp",
+      "natural": [
+        256,
+        143
+      ],
+      "rendered": [
+        251,
+        141.67
+      ],
+      "ratio_error": 0.009885012572358631,
+      "alt": "Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra com musgo junto ao rio Liffey, com a Ha'penny Bridge e o casario de Dublin ao fundo na luz dourada do fim da tarde.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 320,
+      "doc_client_width": 320,
+      "band_scroll_width": 283,
+      "band_client_width": 283,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "st_patricks_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "mobile",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp",
+      "natural": [
+        256,
+        143
+      ],
+      "rendered": [
+        272,
+        152.56
+      ],
+      "ratio_error": 0.0012912881037452362,
+      "alt": "Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de pedra, com a Ha'penny Bridge de Dublin e um morro do Rio de Janeiro do outro lado da água ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 320,
+      "doc_client_width": 320,
+      "band_scroll_width": 288,
+      "band_client_width": 288,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "valentines_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "mobile",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp",
+      "natural": [
+        256,
+        143
+      ],
+      "rendered": [
+        250,
+        140.23
+      ],
+      "ratio_error": 0.0011452225728141308,
+      "alt": "Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do Rio de Janeiro do outro lado da baía ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 320,
+      "doc_client_width": 320,
+      "band_scroll_width": 286,
+      "band_client_width": 286,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "mothers_day",
+      "locale": "pt_BR",
+      "theme": "dark",
+      "viewport": "mobile",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 2,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-832.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        362.44,
+        203.42
+      ],
+      "ratio_error": 0.00011908143476024868,
+      "alt": "Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao fundo, uma torre irlandesa e um morro do Rio de Janeiro diante da baía ao amanhecer.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 1280,
+      "doc_client_width": 1280,
+      "band_scroll_width": 1118,
+      "band_client_width": 1118,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "easter",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "desktop-retina",
+      "candidate_width": 832
+    },
+    {
+      "missing": false,
+      "dpr": 2,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-832.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        358.69,
+        202.2
+      ],
+      "ratio_error": 0.007687665664975585,
+      "alt": "Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra com musgo junto ao rio Liffey, com a Ha'penny Bridge e o casario de Dublin ao fundo na luz dourada do fim da tarde.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 1280,
+      "doc_client_width": 1280,
+      "band_scroll_width": 1115,
+      "band_client_width": 1115,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "st_patricks_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "desktop-retina",
+      "candidate_width": 832
+    },
+    {
+      "missing": false,
+      "dpr": 2,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-832.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        329.11,
+        184.72
+      ],
+      "ratio_error": 9.364459322935836e-05,
+      "alt": "Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de pedra, com a Ha'penny Bridge de Dublin e um morro do Rio de Janeiro do outro lado da água ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 1280,
+      "doc_client_width": 1280,
+      "band_scroll_width": 1000,
+      "band_client_width": 1000,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "valentines_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "desktop-retina",
+      "candidate_width": 832
+    },
+    {
+      "missing": false,
+      "dpr": 2,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-832.webp",
+      "natural": [
+        420,
+        235
+      ],
+      "rendered": [
+        343.39,
+        192.73
+      ],
+      "ratio_error": 9.356916002167814e-05,
+      "alt": "Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do Rio de Janeiro do outro lado da baía ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 1280,
+      "doc_client_width": 1280,
+      "band_scroll_width": 1078,
+      "band_client_width": 1078,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "mothers_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "desktop-retina",
+      "candidate_width": 832
+    },
+    {
+      "missing": false,
+      "dpr": 2,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp",
+      "natural": [
+        256,
+        143
+      ],
+      "rendered": [
+        254,
+        142.47
+      ],
+      "ratio_error": 0.0012625331544120488,
+      "alt": "Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao fundo, uma torre irlandesa e um morro do Rio de Janeiro diante da baía ao amanhecer.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 320,
+      "doc_client_width": 320,
+      "band_scroll_width": 286,
+      "band_client_width": 286,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "easter",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "mobile-retina",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 2,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp",
+      "natural": [
+        256,
+        143
+      ],
+      "rendered": [
+        251,
+        141.67
+      ],
+      "ratio_error": 0.009885012572358631,
+      "alt": "Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra com musgo junto ao rio Liffey, com a Ha'penny Bridge e o casario de Dublin ao fundo na luz dourada do fim da tarde.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 320,
+      "doc_client_width": 320,
+      "band_scroll_width": 283,
+      "band_client_width": 283,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "st_patricks_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "mobile-retina",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 2,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp",
+      "natural": [
+        256,
+        143
+      ],
+      "rendered": [
+        272,
+        152.56
+      ],
+      "ratio_error": 0.0012912881037452362,
+      "alt": "Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de pedra, com a Ha'penny Bridge de Dublin e um morro do Rio de Janeiro do outro lado da água ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 320,
+      "doc_client_width": 320,
+      "band_scroll_width": 288,
+      "band_client_width": 288,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "valentines_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "mobile-retina",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 2,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp",
+      "natural": [
+        256,
+        143
+      ],
+      "rendered": [
+        250,
+        140.23
+      ],
+      "ratio_error": 0.0011452225728141308,
+      "alt": "Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do Rio de Janeiro do outro lado da baía ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 320,
+      "doc_client_width": 320,
+      "band_scroll_width": 286,
+      "band_client_width": 286,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "mothers_day",
+      "locale": "pt_BR",
+      "theme": "light",
+      "viewport": "mobile-retina",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp",
+      "natural": [
+        326,
+        182
+      ],
+      "rendered": [
+        324,
+        181.73
+      ],
+      "ratio_error": 0.0012371869682237246,
+      "alt": "A painted ivory egg, banded with green leaves, cracked open around a green sprout; white lilies and pink blossom in the grass in front, with an Irish round tower and a Rio de Janeiro mountain across the bay behind at sunrise.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 390,
+      "doc_client_width": 390,
+      "band_scroll_width": 356,
+      "band_client_width": 356,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "easter",
+      "locale": "en_GB",
+      "theme": "light",
+      "viewport": "reduced-motion-390",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp",
+      "natural": [
+        326,
+        182
+      ],
+      "rendered": [
+        321,
+        180.94
+      ],
+      "ratio_error": 0.00749131819240878,
+      "alt": "A fresh green clover with water droplets on its leaves, on a mossy stone ledge beside the River Liffey, with Dublin's Ha'penny Bridge and the city skyline behind it in golden evening light.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 390,
+      "doc_client_width": 390,
+      "band_scroll_width": 353,
+      "band_client_width": 353,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "st_patricks_day",
+      "locale": "en_GB",
+      "theme": "light",
+      "viewport": "reduced-motion-390",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp",
+      "natural": [
+        326,
+        182
+      ],
+      "rendered": [
+        342,
+        191.83
+      ],
+      "ratio_error": 0.0012613897019182474,
+      "alt": "A red satin ribbon curled into a heart on a stone ledge, with Dublin's Ha'penny Bridge and a Rio de Janeiro mountain across the water at sunset.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 390,
+      "doc_client_width": 390,
+      "band_scroll_width": 358,
+      "band_client_width": 358,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "valentines_day",
+      "locale": "en_GB",
+      "theme": "light",
+      "viewport": "reduced-motion-390",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp",
+      "natural": [
+        326,
+        182
+      ],
+      "rendered": [
+        320,
+        179.5
+      ],
+      "ratio_error": 0.0011452225728141308,
+      "alt": "A golden heart-shaped frame filled with pink and ivory flowers and green leaves, standing on a stone ledge, with an Irish round tower and a Rio de Janeiro mountain across the bay at sunset.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 390,
+      "doc_client_width": 390,
+      "band_scroll_width": 356,
+      "band_client_width": 356,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "mothers_day",
+      "locale": "en_GB",
+      "theme": "light",
+      "viewport": "reduced-motion-390",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp",
+      "natural": [
+        326,
+        182
+      ],
+      "rendered": [
+        324,
+        181.73
+      ],
+      "ratio_error": 0.0012371869682237246,
+      "alt": "Um ovo de casca marfim pintado com folhas verdes, aberto em volta de um broto verde; lírios brancos e flores cor-de-rosa na grama à frente e, ao fundo, uma torre irlandesa e um morro do Rio de Janeiro diante da baía ao amanhecer.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 390,
+      "doc_client_width": 390,
+      "band_scroll_width": 356,
+      "band_client_width": 356,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "easter",
+      "locale": "pt_BR",
+      "theme": "dark",
+      "viewport": "dark-390",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp",
+      "natural": [
+        326,
+        182
+      ],
+      "rendered": [
+        321,
+        180.94
+      ],
+      "ratio_error": 0.00749131819240878,
+      "alt": "Um trevo verde e viçoso com gotas de água nas folhas, sobre um muro de pedra com musgo junto ao rio Liffey, com a Ha'penny Bridge e o casario de Dublin ao fundo na luz dourada do fim da tarde.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 390,
+      "doc_client_width": 390,
+      "band_scroll_width": 353,
+      "band_client_width": 353,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "st_patricks_day",
+      "locale": "pt_BR",
+      "theme": "dark",
+      "viewport": "dark-390",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp",
+      "natural": [
+        326,
+        182
+      ],
+      "rendered": [
+        342,
+        191.83
+      ],
+      "ratio_error": 0.0012613897019182474,
+      "alt": "Um fio de cetim vermelho enrolado em forma de coração sobre um peitoril de pedra, com a Ha'penny Bridge de Dublin e um morro do Rio de Janeiro do outro lado da água ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 390,
+      "doc_client_width": 390,
+      "band_scroll_width": 358,
+      "band_client_width": 358,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "valentines_day",
+      "locale": "pt_BR",
+      "theme": "dark",
+      "viewport": "dark-390",
+      "candidate_width": 640
+    },
+    {
+      "missing": false,
+      "dpr": 1,
+      "current_src": "http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp",
+      "natural": [
+        326,
+        182
+      ],
+      "rendered": [
+        320,
+        179.5
+      ],
+      "ratio_error": 0.0011452225728141308,
+      "alt": "Uma moldura dourada em forma de coração com flores rosadas e marfim e folhas verdes, sobre um peitoril de pedra, com uma torre irlandesa e um morro do Rio de Janeiro do outro lado da baía ao pôr do sol.",
+      "has_sizes": true,
+      "intrinsic_attrs": [
+        "832",
+        "467"
+      ],
+      "loading": "lazy",
+      "doc_scroll_width": 390,
+      "doc_client_width": 390,
+      "band_scroll_width": 356,
+      "band_client_width": 356,
+      "motif_mark_hidden": true,
+      "image_visible": true,
+      "package": "mothers_day",
+      "locale": "pt_BR",
+      "theme": "dark",
+      "viewport": "dark-390",
+      "candidate_width": 640
+    }
+  ],
+  "nojs": [
+    {
+      "package": "easter",
+      "images": 1,
+      "headings": 1
+    },
+    {
+      "package": "st_patricks_day",
+      "images": 1,
+      "headings": 1
+    },
+    {
+      "package": "valentines_day",
+      "images": 1,
+      "headings": 1
+    },
+    {
+      "package": "mothers_day",
+      "images": 1,
+      "headings": 1
+    }
+  ],
+  "requests": [
+    {
+      "package": "easter",
+      "viewport": "desktop",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp"
+      ]
+    },
+    {
+      "package": "st_patricks_day",
+      "viewport": "desktop",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp"
+      ]
+    },
+    {
+      "package": "valentines_day",
+      "viewport": "desktop",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp"
+      ]
+    },
+    {
+      "package": "mothers_day",
+      "viewport": "desktop",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp"
+      ]
+    },
+    {
+      "package": "easter",
+      "viewport": "tablet",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp"
+      ]
+    },
+    {
+      "package": "st_patricks_day",
+      "viewport": "tablet",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp"
+      ]
+    },
+    {
+      "package": "valentines_day",
+      "viewport": "tablet",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp"
+      ]
+    },
+    {
+      "package": "mothers_day",
+      "viewport": "tablet",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp"
+      ]
+    },
+    {
+      "package": "easter",
+      "viewport": "mobile",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/easter/easter-hero-640.webp"
+      ]
+    },
+    {
+      "package": "st_patricks_day",
+      "viewport": "mobile",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/st_patricks_day/st-patricks-day-hero-640.webp"
+      ]
+    },
+    {
+      "package": "valentines_day",
+      "viewport": "mobile",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/valentines_day/valentines-day-hero-640.webp"
+      ]
+    },
+    {
+      "package": "mothers_day",
+      "viewport": "mobile",
+      "urls": [
+        "200 http://localhost:8080/wp-content/themes/conexao-br-irlanda/assets/images/presentations/mothers_day/mothers-day-hero-640.webp"
+      ]
+    }
+  ],
+  "failures": [],
+  "result": "PASS"
+}

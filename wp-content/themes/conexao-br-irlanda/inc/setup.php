@@ -126,7 +126,7 @@ function conexao_image_sizes() {
 	// the browser only needs a ~160–320 device-px 16:9 candidate; the 640×360
 	// banner above is kept as the desktop candidate via srcset.
 	add_image_size( 'conexao-event-preview', 240, 135, true );
-	// Homepage Hero Apoiador carousel tile (see
+	// Homepage Hero Parceiro carousel tile (see
 	// conexao_sponsor_carousel_image()). The tile renders ~170 CSS px wide on
 	// phones and ~30vw on desktop; a 512px-wide proportional derivative
 	// covers both without shipping the 768/960+ originals. Uncropped so the
@@ -159,7 +159,7 @@ function conexao_custom_image_sizes( $sizes ) {
 			'conexao-hero'         => __( 'Hero do Portal', 'conexao-br-irlanda' ),
 			'conexao-thumb'        => __( 'Miniatura do Portal', 'conexao-br-irlanda' ),
 			'conexao-event-preview' => __( 'Prévia de Evento (16:9)', 'conexao-br-irlanda' ),
-			'conexao-sponsor-tile'  => __( 'Tile do Apoiador (512px)', 'conexao-br-irlanda' ),
+			'conexao-sponsor-tile'  => __( 'Tile do Parceiro (512px)', 'conexao-br-irlanda' ),
 			'conexao-event-banner' => __( 'Banner de Evento', 'conexao-br-irlanda' ),
 			'conexao-provider-logo' => __( 'Logo de Provedor de Cursos', 'conexao-br-irlanda' ),
 			'conexao-job-portrait' => __( 'Vaga Vertical (Instagram)', 'conexao-br-irlanda' ),

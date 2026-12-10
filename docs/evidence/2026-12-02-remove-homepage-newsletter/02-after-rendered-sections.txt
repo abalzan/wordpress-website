@@ -1,0 +1,57 @@
+AFTER — rendered homepage section order, newsletter absence and neighbour integrity
+Captured: 2026-12-02, local Docker stack (http://localhost:8080)
+Branch: feature/modern-editorial-redesign  HEAD: 5575797 (uncommitted working tree)
+
+== GET http://localhost:8080/ ==
+   HTTP 200, 93036 bytes
+   newsletter-section occurrences: 0
+   any "newsletter" token in the HTML: 0
+   <section> order:
+     1	     "hero-section"
+     2	     "quick-access-section"
+     3	     "section section--featured"
+     4	     "help-section"
+     5	     "section section--gray section--latest-news"
+     6	     "section section--events"
+     7	     "section section--gray section--jobs"
+     8	     "quote-section"
+   present <footer: 1
+   present quick-access-section: 1
+   present section--featured: 1
+   present help-section: 3
+   present section--latest-news: 1
+   present section--events: 1
+   present section--jobs: 1
+   present quote-section: 1
+
+== GET http://localhost:8080/en/ ==
+   HTTP 200, 92897 bytes
+   newsletter-section occurrences: 0
+   any "newsletter" token in the HTML: 0
+   <section> order:
+     1	     "hero-section"
+     2	     "quick-access-section"
+     3	     "section section--featured"
+     4	     "help-section"
+     5	     "section section--gray section--latest-news"
+     6	     "section section--events"
+     7	     "section section--gray section--jobs"
+     8	     "quote-section"
+   present <footer: 1
+   present quick-access-section: 1
+   present section--featured: 1
+   present help-section: 3
+   present section--latest-news: 1
+   present section--events: 1
+   present section--jobs: 1
+   present quote-section: 1
+
+== boundary: end of the jobs band -> the quote band (no empty container, no spacer element) ==
+</section>
+
+
+<section class="quote-section">
+
+== served homepage CSS ==
+home.css: 35486 bytes, newsletter occurrences: 0
+design-system.css: 17228 bytes, newsletter occurrences: 0

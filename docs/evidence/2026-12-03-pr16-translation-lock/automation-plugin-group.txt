@@ -1,0 +1,51 @@
+conexao test harness
+  repository:    /home/andrei/IdeaProjects/wordpress-website
+  php:           8.5.4
+  environment:   host (docker compose exec)
+  base url:      http://localhost:8080
+
+In-process PHP suites (serial, one process per suite)
+[PASS] plugin/conexao-translation-automation/test-automation-admin-trigger.php (1.00s) — 113 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-apply-safety.php (0.89s) — 107 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-batch.php (3.08s) — 243 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-lock.php (0.83s) — 62 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-model-a.php (2.33s) — 145 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-trigger.php (1.55s) — 99 passed, 0 failed
+
+In-process PHP suites (parallel, workers=1)
+[PASS] plugin/conexao-translation-automation/test-automation-audit.php (1.04s) — 80 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-boundary.php (0.78s) — 147 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-change-detection.php (0.68s) — 108 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-promotion.php (1.06s) — 17 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider-implementation.php (11.58s) — 144 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider-secrets.php (0.58s) — 17 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-provider.php (0.54s) — 222 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-secret-scan.php (0.57s) — 113 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-translation-plan.php (1.32s) — 157 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-automation-transport-shape.php (14.57s) — 64 passed, 0 failed
+[PASS] plugin/conexao-translation-automation/test-manual-translation-workflow.php (0.62s) — 66 passed, 0 failed
+
+PHP suite timing
+  SERIAL group:   6 suite(s), 9.68s total
+  PARALLEL group: 11 suite(s), 33.34s total (worker-measured)
+  PHP layer total: 6 serial + 11 parallel = 17 suite(s)
+  Ten slowest suites (by measured duration):
+    14.57s  plugin/conexao-translation-automation/test-automation-transport-shape.php
+    11.58s  plugin/conexao-translation-automation/test-automation-provider-implementation.php
+    3.08s  plugin/conexao-translation-automation/test-automation-batch.php
+    2.33s  plugin/conexao-translation-automation/test-automation-model-a.php
+    1.55s  plugin/conexao-translation-automation/test-automation-trigger.php
+    1.32s  plugin/conexao-translation-automation/test-automation-translation-plan.php
+    1.06s  plugin/conexao-translation-automation/test-automation-promotion.php
+    1.04s  plugin/conexao-translation-automation/test-automation-audit.php
+    1.00s  plugin/conexao-translation-automation/test-automation-admin-trigger.php
+    0.89s  plugin/conexao-translation-automation/test-automation-apply-safety.php
+no static script-contract suites discovered under tests/scripts/
+no HTTP acceptance suites matched --only conexao-translation-automation
+
+----------------------------------------
+In-process PHP suites: 17 total, 17 passed, 0 failed
+Assertions: 1904 passed, 0 failed
+HTTP acceptance suites: 0 total, 0 passed, 0 failed
+----------------------------------------
+ALL TESTS PASSED

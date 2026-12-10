@@ -1,0 +1,180 @@
+
+== light-320 == theme=light cards=8 sw/cw=320/320 grid=280px
+   heights: [429]
+   cta bottoms: [913, 1363, 1812, 2261, 2711, 3160, 3610, 4059]
+   title tops: [718, 1168, 1617, 2066, 2516, 2965, 3415, 3864]
+   desc tops: [777, 1227, 1676, 2125, 2575, 3024, 3473, 3923]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(278, 150)]
+
+== dark-320 == theme=dark cards=8 sw/cw=320/320 grid=280px
+   heights: [429]
+   cta bottoms: [913, 1363, 1812, 2261, 2711, 3160, 3610, 4059]
+   title tops: [718, 1168, 1617, 2066, 2516, 2965, 3415, 3864]
+   desc tops: [777, 1227, 1676, 2125, 2575, 3024, 3473, 3923]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(278, 150)]
+
+== light-360 == theme=light cards=8 sw/cw=360/360 grid=320px
+   heights: [429]
+   cta bottoms: [913, 1363, 1812, 2261, 2711, 3160, 3610, 4059]
+   title tops: [718, 1168, 1617, 2066, 2516, 2965, 3415, 3864]
+   desc tops: [777, 1227, 1676, 2125, 2575, 3024, 3473, 3923]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(318, 150)]
+
+== dark-360 == theme=dark cards=8 sw/cw=360/360 grid=320px
+   heights: [429]
+   cta bottoms: [913, 1363, 1812, 2261, 2711, 3160, 3610, 4059]
+   title tops: [718, 1168, 1617, 2066, 2516, 2965, 3415, 3864]
+   desc tops: [777, 1227, 1676, 2125, 2575, 3024, 3473, 3923]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(318, 150)]
+
+== light-375 == theme=light cards=8 sw/cw=375/375 grid=335px
+   heights: [429]
+   cta bottoms: [913, 1363, 1812, 2261, 2711, 3160, 3610, 4059]
+   title tops: [718, 1168, 1617, 2066, 2516, 2965, 3415, 3864]
+   desc tops: [777, 1227, 1676, 2125, 2575, 3024, 3473, 3923]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(333, 150)]
+
+== dark-375 == theme=dark cards=8 sw/cw=375/375 grid=335px
+   heights: [429]
+   cta bottoms: [913, 1363, 1812, 2261, 2711, 3160, 3610, 4059]
+   title tops: [718, 1168, 1617, 2066, 2516, 2965, 3415, 3864]
+   desc tops: [777, 1227, 1676, 2125, 2575, 3024, 3473, 3923]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(333, 150)]
+
+== light-390 == theme=light cards=8 sw/cw=390/390 grid=350px
+   heights: [429]
+   cta bottoms: [885, 1335, 1784, 2233, 2683, 3132, 3581, 4031]
+   title tops: [690, 1140, 1589, 2038, 2488, 2937, 3386, 3836]
+   desc tops: [749, 1198, 1648, 2097, 2547, 2996, 3445, 3895]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(348, 150)]
+
+== dark-390 == theme=dark cards=8 sw/cw=390/390 grid=350px
+   heights: [429]
+   cta bottoms: [885, 1335, 1784, 2233, 2683, 3132, 3581, 4031]
+   title tops: [690, 1140, 1589, 2038, 2488, 2937, 3386, 3836]
+   desc tops: [749, 1198, 1648, 2097, 2547, 2996, 3445, 3895]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(348, 150)]
+
+== light-430 == theme=light cards=8 sw/cw=430/430 grid=390px
+   heights: [429]
+   cta bottoms: [848, 1297, 1746, 2196, 2645, 3094, 3544, 3993]
+   title tops: [653, 1102, 1551, 2001, 2450, 2899, 3349, 3798]
+   desc tops: [711, 1161, 1610, 2060, 2509, 2958, 3408, 3857]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(388, 150)]
+
+== dark-430 == theme=dark cards=8 sw/cw=430/430 grid=390px
+   heights: [429]
+   cta bottoms: [848, 1297, 1746, 2196, 2645, 3094, 3544, 3993]
+   title tops: [653, 1102, 1551, 2001, 2450, 2899, 3349, 3798]
+   desc tops: [711, 1161, 1610, 2060, 2509, 2958, 3408, 3857]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(388, 150)]
+
+== light-768 == theme=light cards=8 sw/cw=768/768 grid=728px
+   heights: [407]
+   cta bottoms: [764, 1191, 1618, 2045, 2472, 2899, 3325, 3752]
+   title tops: [591, 1018, 1445, 1872, 2299, 2726, 3153, 3580]
+   desc tops: [650, 1077, 1504, 1931, 2358, 2785, 3212, 3639]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(726, 150)]
+
+== dark-768 == theme=dark cards=8 sw/cw=768/768 grid=728px
+   heights: [407]
+   cta bottoms: [764, 1191, 1618, 2045, 2472, 2899, 3325, 3752]
+   title tops: [591, 1018, 1445, 1872, 2299, 2726, 3153, 3580]
+   desc tops: [650, 1077, 1504, 1931, 2358, 2785, 3212, 3639]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(726, 150)]
+
+== light-1024 == theme=light cards=8 sw/cw=1024/1024 grid=477.766px 477.766px
+   heights: [429]
+   cta bottoms: [809, 1259, 1709, 2159]
+   title tops: [614, 1064, 1514, 1964]
+   desc tops: [673, 1123, 1573, 2023]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(476, 150)]
+
+== dark-1024 == theme=dark cards=8 sw/cw=1024/1024 grid=477.766px 477.766px
+   heights: [429]
+   cta bottoms: [809, 1259, 1709, 2159]
+   title tops: [614, 1064, 1514, 1964]
+   desc tops: [673, 1123, 1573, 2023]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(476, 150)]
+
+== light-1280 == theme=light cards=8 sw/cw=1280/1280 grid=393.594px 393.609px 393.594px
+   heights: [429]
+   cta bottoms: [849, 1304, 1759]
+   title tops: [654, 1109, 1564]
+   desc tops: [713, 1168, 1623]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(392, 150)]
+
+== dark-1280 == theme=dark cards=8 sw/cw=1280/1280 grid=393.594px 393.609px 393.594px
+   heights: [429]
+   cta bottoms: [849, 1304, 1759]
+   title tops: [654, 1109, 1564]
+   desc tops: [713, 1168, 1623]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(392, 150)]
+
+== light-1440 == theme=light cards=8 sw/cw=1440/1440 grid=394.656px 394.672px 394.656px
+   heights: [429]
+   cta bottoms: [852, 1309, 1767]
+   title tops: [657, 1114, 1572]
+   desc tops: [716, 1173, 1630]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(393, 150)]
+
+== dark-1440 == theme=dark cards=8 sw/cw=1440/1440 grid=394.656px 394.672px 394.656px
+   heights: [429]
+   cta bottoms: [852, 1309, 1767]
+   title tops: [657, 1114, 1572]
+   desc tops: [716, 1173, 1630]
+   desc parents: ['p.provider-card-excerpt']
+   empty p: [0] breaks: [0]
+   img boxes: [(101, 101), (180, 101), (192, 101)]
+   logo boxes: [(393, 150)]

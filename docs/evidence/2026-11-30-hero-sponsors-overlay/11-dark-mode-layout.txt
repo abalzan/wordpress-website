@@ -1,0 +1,29 @@
+{
+  "viewport": [
+    1440,
+    1000
+  ],
+  "theme": "dark",
+  "overflow": 0,
+  "hero": {
+    "x": 0,
+    "y": 77,
+    "width": 1440,
+    "height": 636.8125
+  },
+  "panel": {
+    "x": 959.5625,
+    "y": 133,
+    "width": 380.4375,
+    "height": 524.8125
+  },
+  "image": {
+    "x": 0,
+    "y": 77,
+    "width": 1440,
+    "height": 636.8125
+  },
+  "titleColor": "rgb(234, 241, 236)",
+  "panelInsideHero": true,
+  "panelInsideBackground": false
+}

@@ -1,0 +1,23 @@
+# Local Stage L aggregate (15 gates) against the synthetic site built from a FRESH database.
+# Produced by: python3 scripts/verify-permanent-gates.py --out <tmp>/gate.json
+
+[PASS   ] taxonomy                   taxonomy_policy          exit=0 18 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] translation_completeness   translation_completeness exit=0 23 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 293 allowlisted
+[PASS   ] cache_scoping              cache_scoping            exit=0 9 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] cache_scoping              cache_scoping_static     exit=0 2 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] redirect_precedence        redirect_precedence      exit=0 15 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] documentation_drift        documentation_drift      exit=0 17 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] i18n_freshness             i18n_freshness           exit=0 3 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_assets       commemorative_no_asset_without_event exit=0 5 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_security     commemorative_no_public_activation exit=0 5 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_privacy      commemorative_cpt_privacy exit=0 11 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_dispatch     commemorative_single_package exit=0 6 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_a11y         commemorative_ambient_decorative exit=0 7 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_assets       commemorative_placement_assets exit=0 4 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_runtime      commemorative_ambient_runtime exit=0 154 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_polylang     commemorative_translation_ownership exit=0 30 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+
+Violations: 0 (0 pre-existing, 0 new)
+AGGREGATE: PASS
+----------------------------------------
+gate.json written: /tmp/ci16/gate.json

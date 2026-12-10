@@ -799,7 +799,7 @@ function conexao_popular_posts( $limit = 5 ) {
  * conexao_popular_posts() ("Mais Lidos" = what's popular): this
  * ranks strictly by publication date, newest first, and sources
  * Blog posts (post) ONLY — no Guias, Eventos, Cursos, Lazer,
- * Empregos or Apoiadores.
+ * Empregos or Parceiros.
  *
  * Architecture mirrors conexao_popular_posts(): a single bounded
  * query stores only the post IDs in a transient (5 minutes,
@@ -842,16 +842,16 @@ function conexao_latest_blog_posts( $limit = 3 ) {
 }
 
 /**
- * Resolve an Apoiador's canonical image attachment ID.
+ * Resolve a Parceiro's canonical image attachment ID.
  *
  * Data model (see docs/content-model.md):
  *
- *   _sponsor_image → single portrait "Imagem do Apoiador" used at every
+ *   _sponsor_image → single portrait "Imagem do Parceiro" used at every
  *                    breakpoint (desktop carousel, mobile carousel, detail
  *                    page).
  *
  * Backward compatibility with records created before the consolidation — no
- * administrator action is ever required for existing Apoiadores to keep
+ * administrator action is ever required for existing Parceiros to keep
  * working:
  *
  *   _sponsor_image → _sponsor_mobile_image → _sponsor_desktop_image →

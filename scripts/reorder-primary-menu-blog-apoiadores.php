@@ -5,7 +5,7 @@
  * Canonical top-level order enforced by this script:
  *
  *   1. Início          (/)
- *   2. Apoiadores      (/apoiadores/)
+ *   2. Parceiros       (/apoiadores/)
  *   3. Guias           (/guias/)
  *   4. Eventos         (/eventos/)
  *   5. Cursos          (/cursos/)
@@ -39,7 +39,7 @@
 require_once __DIR__ . '/lib/bootstrap.php';
 conexao_script_load_wordpress();
 
-echo "=== Reordering primary navigation (Blog <-> Apoiadores swap) ===\n\n";
+echo "=== Reordering primary navigation (Blog <-> Parceiros swap) ===\n\n";
 
 /**
  * Canonical top-level section order. Mirrors the $order array used by the
@@ -127,6 +127,7 @@ function conexao_reorder_get_section_key( $item ) {
 		'empregos'        => 'empregos',
 		'jobs'            => 'empregos',
 		'apoiadores'      => 'apoiadores',
+		'parceiros'       => 'apoiadores',
 		'sponsors'        => 'apoiadores',
 		'contato'         => 'contato',
 		'contact'         => 'contato',

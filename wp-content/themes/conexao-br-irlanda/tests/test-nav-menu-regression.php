@@ -147,7 +147,7 @@ foreach ( $expected_urls as $suffix ) {
 		$missing[] = $suffix;
 	}
 }
-assert_true( array() === $missing, 'A12 stored menu carries the canonical curated destinations (Início, Apoiadores, Guias, Eventos, Cursos, Empregos, Blog, Contato)');
+assert_true( array() === $missing, 'A12 stored menu carries the canonical curated destinations (Início, Parceiros, Guias, Eventos, Cursos, Empregos, Blog, Contato)');
 $noticias = array_filter( $urls, static function ( $url ) {
 	return false !== strpos( $url, '/noticias' );
 } );
@@ -181,7 +181,7 @@ $canonical = conexao_canonical_primary_nav_items();
 assert_true( 9 === count( $canonical ), 'B4a canonical item builder returns exactly the nine canonical sections', 'got ' . count( $canonical ) );
 
 $canonical_titles = wp_list_pluck( $canonical, 'title' );
-$expected_titles  = array( 'Início', 'Apoiadores', 'Guias', 'Eventos', 'Cursos', 'Lazer e turismo', 'Empregos', 'Blog', 'Contato' );
+$expected_titles  = array( 'Início', 'Parceiros', 'Guias', 'Eventos', 'Cursos', 'Lazer e turismo', 'Empregos', 'Blog', 'Contato' );
 assert_true( $expected_titles === $canonical_titles, 'B4b canonical items are the documented nine, in the documented order', 'got ' . wp_json_encode( $canonical_titles ) );
 
 // Idempotent / pure: a second call must produce the same result, not mutate.

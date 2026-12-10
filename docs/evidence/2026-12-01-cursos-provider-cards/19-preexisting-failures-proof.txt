@@ -1,0 +1,58 @@
+# Pre-existing failure proof: the two failing theme suites with the change STASHED (baseline tree)
+# git stash push -- template-parts/provider-card.php assets tests/test-en-course-provider-category-filter.php
+
+=== BASELINE (change stashed) test-stage32-bilingual.php ===
+  FAIL: the PT event master is replaced by its EN translation
+  FAIL: the EN event and its PT master share the SAME town term
+  FAIL: the Portuguese-source event carries _event_source_language=pt
+  FAIL: the Portuguese-source event stays a Portuguese record
+  FAIL: the EN translation copies the source-language meta verbatim
+  FAIL: the pilot PT event carries an export UUID
+  FAIL: the pilot export UUID is owned by exactly the PT master and its linked EN translation, and by no third record — owners= expected=0,155
+  FAIL: pilot event #0 stores its export UUID exactly once — rows=0
+  FAIL: pilot event #155 stores its export UUID exactly once — rows=0
+41 passed, 9 failed
+=== BASELINE (change stashed) test-stage41-rest-language.php ===
+  FAIL: default collection contains the PT master
+  FAIL: lang=pt contains the PT master
+  FAIL: lang=en contains the untranslated PT event as B2 fallback
+  FAIL: detail ?lang=xx -> 400
+  FAIL: PT master carries conexao_language
+  FAIL: PT master lang=pt
+  FAIL: PT master is_fallback=false under lang=pt
+  FAIL: PT master translations.en points at the EN translation
+  FAIL: PT master translations.en carries the EN permalink
+  FAIL: B2 fallback record keeps lang=pt (the record language)
+  FAIL: B2 fallback is_fallback=true under lang=en
+  FAIL: B2 fallback link stays the PT canonical (no /en/ shell URL)
+  FAIL: PT event detail with lang=pt -> 200 pt record
+  FAIL: PT detail link is the PT permalink
+  FAIL: B2 event detail with lang=en -> 200
+  FAIL: B2 event detail: lang=pt, is_fallback=true
+  FAIL: B2 detail link is the PT canonical
+  FAIL: PT master with EN translation, lang=en -> 404 conexao_rest_language_unavailable
+  FAIL: 404 carries the EN translation pointer (id)
+  FAIL: /wp/v2/event lang=pt contains #154
+  FAIL: /wp/v2/event lang=pt contains #159
+  FAIL: /wp/v2/event lang=en contains #159
+  FAIL: include + lang=en drops the replaced PT master, keeps the B2 record
+  FAIL: both EN pages together return the three requested EN-side records exactly once — paged=155,158
+  FAIL: _event_source identical on PT master and EN translation
+  FAIL: _event_source_id identical on PT master and EN translation
+  FAIL: _event_export_uuid shared by PT master and EN translation
+  FAIL: source-inherited EN event has a distinct export uuid (separate identity)
+  FAIL: PT events filtered by shared county dublin contain the PT Dublin event
+  FAIL: PT search returns the PT masters
+  FAIL: event collection search lang=pt: PT record in, EN record out
+  FAIL: PT warm-up keeps the PT master; EN read still replaces it
+  FAIL: after creating the EN translation, the EN event collection contains it
+  FAIL: new EN translation reports lang=en, no fallback, PT link
+  FAIL: after trashing the EN translation, the PT master returns exactly once (B2)
+  FAIL: no-lang detail of a PT record -> 200
+  FAIL: legacy event payload keeps every pre-existing field (id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,content,excerpt,author,featured_media,meta,conexao_category,conexao_county,conexao_tag,conexao_town,_links)
+185 passed, 37 failed
+=== AFTER (change applied) ===
+--- test-stage32-bilingual.php
+41 passed, 9 failed
+--- test-stage41-rest-language.php
+185 passed, 37 failed

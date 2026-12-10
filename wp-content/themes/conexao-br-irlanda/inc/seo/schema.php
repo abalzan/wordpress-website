@@ -229,7 +229,7 @@ function conexao_seo_schema_singular() {
 		echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>' . "\n";
 	}
 
-	// --- Apoiador (Organization / LocalBusiness) ---
+	// --- Parceiro (Organization / LocalBusiness) ---
 	if ( 'sponsor' === $type ) {
 		$sponsor_link = get_post_meta( $post_id, '_sponsor_link', true );
 		$counties     = get_the_terms( $post_id, 'conexao_county' );
@@ -430,7 +430,7 @@ function conexao_cpt_label( $post_type ) {
 		'guide'    => __( 'Guias Práticos', 'conexao-br-irlanda' ),
 		'event'    => __( 'Eventos', 'conexao-br-irlanda' ),
 		'job'      => __( 'Empregos', 'conexao-br-irlanda' ),
-		'sponsor'  => __( 'Apoiadores', 'conexao-br-irlanda' ),
+		'sponsor'  => __( 'Parceiros', 'conexao-br-irlanda' ),
 		'leisure'  => __( 'Lazer e Turismo', 'conexao-br-irlanda' ),
 		'post'     => __( 'Blog', 'conexao-br-irlanda' ),
 	);

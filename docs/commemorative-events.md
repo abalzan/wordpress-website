@@ -68,9 +68,12 @@ A package definition is validated before use (`conexao_commemorative_validate_pa
 - an invalid **token** value is dropped (the CSS fallback applies).
 
 Nothing is echoed, warned about or fatal: an incomplete package simply renders
-less. Two packages are implemented (`halloween`, `christmas`); the other four are
-**registered identities with no placements** — a valid `_ce_presentation` value that
-renders nothing until its placement map ships.
+less. **Seven packages are implemented** — `halloween`, `christmas`, `new_year`,
+`st_patricks_day`, `valentines_day`, `easter` and `mothers_day` — each declaring
+`status => 'implemented'`, which `test-commemorative-packages.php` asserts. Two of
+them (`valentines_day`, `mothers_day`) each serve **two separate event records**:
+one package is a shared *visual identity*, never a merged event, and the records keep
+their own windows, occurrence years and copy (`commemorative-content.md` §1.5/§1.7).
 
 ## 2. Presentation rules
 
@@ -133,8 +136,38 @@ renders nothing until its placement map ships.
   the exact visitor experience) while never touching the dismissal key — a
   reload shows the popup again — and its card is positioned so the
   non-dismissible preview banner, the admin bar and the header all stay visible
-  above it. Only `christmas` does this today
-  ([theme internals](themes/conexao-br-irlanda.md#the-homepage-welcome--display-frequency-and-failure-behaviour)).
+  above it.
+  **Six packages do this today.** `christmas` and `new_year` ship their own
+  template, controller (`createWelcome()` in their own package script) and
+  stylesheet. `valentines_day`, `st_patricks_day`, `easter` and `mothers_day` opt
+  into the **shared component** instead: the placement declares
+  `options.welcome` in the registry (its heading id and paragraph id, for
+  `aria-labelledby` / `aria-describedby`), and
+  `template-parts/commemorative/homepage-hero.php` renders the root, the
+  parse-time capability guard, the CLOSED dialog, the close control and the
+  fallback card around the package's own single content template, while
+  `assets/js/commemorative.js` → `createWelcomeDialog()` owns the interaction and
+  `assets/css/commemorative.css` → `.ce-welcome` owns the chrome. Each package
+  contributes only its own artwork, palette, copy and four identity tokens
+  (`--ce-welcome-radius`, `--ce-welcome-backdrop`, `--ce-welcome-surface`,
+  `--ce-welcome-ink`), so the popup is native to the celebration and no package
+  re-implements the modal. The dismissal key is derived from the **event key**, so
+  the two occasions that share one visual identity keep separate sessions.
+  ([theme internals](themes/conexao-br-irlanda.md#the-homepage-welcome--display-frequency-and-failure-behaviour))
+- **A package that keeps a band in the flow must stay POSITIONED.** The framework
+  lifts `homepage_hero` with `position: absolute; z-index: 20`. A package that
+  overrides the positioning for its own in-flow card overrides it to
+  **`position: relative`**, never `position: static`: `z-index` does not apply to a
+  static box, so a static card is painted *under* the homepage hero's own
+  `position: absolute; z-index: 0` photograph. It is present in the DOM, invisible
+  on screen, and the signed administrator preview looks like a banner with no
+  experience. `new_year`, `st_patricks_day`, `valentines_day`, `easter` and
+  `mothers_day` keep that override because their no-JS fallback card is rendered in
+  the flow (the open card is in the browser's top layer and needs no stacking);
+  `halloween` keeps the absolute overlay and `christmas` renders only inside a
+  `showModal()` dialog, so neither needs it. Proven by
+  `test-commemorative-packages.php` ("A flow band must stay positioned") and the
+  browser review.
 
 ## 3. Timing and caps
 
@@ -358,4 +391,4 @@ Tested with:
 - **Conexão BR Irlanda** (custom theme) — full presentation support
 - **Twenty Twenty-Five** (default WordPress theme) — plugin initializes, event admin works, scheduling works, records accessible, preview works, no fatal errors
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation (the page-owned landing_page precedence invariant was added from conexao_commemorative_placement_context())_
+_Last verified: 2026-12-01 by the seasonal campaign packages change (the implemented-package sentence now names all seven packages and the dual-occasion rule; every other statement re-checked against inc/commemorative-presentations.php)_

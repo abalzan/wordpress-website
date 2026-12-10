@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
-"""Featured Apoiadores carousel — mobile compactness + reachability regression.
+"""Featured Apoiadores carousel — hero overlay placement + reachability regression.
 
 ## Why this suite exists
 
-The homepage Hero renders the Featured Apoiadores carousel inside a two-column
-composition: on a phone the carousel's own column is only ~135px wide (the hero
-copy keeps the larger share). Each Apoiador gets a pagination dot that is a
-24x24px hit target (WCAG 2.5.8) laid out with `gap: 0`, so ten dots need 240px
-plus padding — nearly twice the column. Measured at 360x800 with ten featured
-Apoiadores, the control block was 258x34px: it overhung the carousel by ~60px
-on each side, crossed into the hero copy column, and pushed its last two dots
-past the viewport edge, where `.hero-section { overflow: hidden }` clipped them
-— dot 10 no longer hit-tested to itself, i.e. its slide could not be reached by
-tapping its own control.
+The Featured Apoiadores carousel overlays the homepage hero image, before
+Quick Access. It must remain inside hero content, not the image element, while
+the lower sponsor strip stays after the newsletter. Every Apoiador gets a
+24x24px pagination target (WCAG 2.5.8), and the carousel stays contained at
+narrow widths without page-level overflow.
 
 That defect is invisible to a static check (the markup is correct), to an HTTP
 request (the bytes are correct) and to the in-process layer (the DOM is
@@ -21,8 +16,8 @@ Chromium.
 
 ## What this suite proves
 
-  Mobile (360x800, 375x812, 390x844, 412x915, 430x932), for the server-rendered
-  carousel AND for a production-like ten-dot carousel:
+  Mobile (320x740, 360x800, 375x812, 390x844, 412x915, 430x932), for the
+  server-rendered carousel AND for a production-like ten-dot carousel:
 
     1. one dot per slide, every dot a real `<button>`;
     2. every target is at least 24x24px and same-row centres are >= 24px apart
@@ -33,21 +28,23 @@ Chromium.
        two-row layout measures 50px with ten dots);
     5. the controls add no layout height (carousel height <= tile height + slack);
     6. every dot is inside the viewport and hit-tests to itself (reachable);
-    7. no page-level horizontal overflow, and the block never meets the hero
-       copy column.
+    7. no page-level horizontal overflow;
+    8. the single carousel overlays the hero image inside hero content, Quick
+       Access follows the hero, and the standard strip remains after newsletter.
 
   Accessibility (390x844 and 1440x1000):
 
-    8. the group keeps `role="group"` + an accessible name; every dot keeps a
+    9. the group keeps `role="group"` + an accessible name; every dot keeps a
        unique `aria-label` naming its Apoiador;
-    9. exactly one dot is `aria-current="true"`, and it is the `.is-active` one;
-   10. Tab reaches the dots and the focus ring is really painted;
-   11. ArrowRight/ArrowLeft/Home/End move the active dot (carousel keyboard nav);
-   12. the polite live region keeps announcing "Apoiador N de M";
-   13. the LAST dot is clickable and selects the last slide (direct navigation to
+   10. exactly one dot is `aria-current="true"`, and it is the `.is-active` one;
+   11. Tab reaches the dots and the focus ring is really painted;
+   12. ArrowRight/ArrowLeft/Home/End move the active dot (carousel keyboard nav);
+   13. the polite live region keeps announcing "Apoiador N de M";
+   14. the LAST dot is clickable and selects the last slide (direct navigation to
        every slide still works — nothing became decorative);
-   14. exactly two arrows and no duplicated/extra interactive carousel controls.
+   15. exactly two arrows and no duplicated/extra interactive carousel controls.
 
+  Laptop (1280x900) and desktop (1440x1000): the section order remains stable.
   Desktop (1440x1000): the dots keep their documented desktop presentation
   (38px tall block, `6px 10px` padding, one row, 8px visual dot, 20x8px active
   pill, 10px inset from the tile bottom, 24px centres) — the mobile fix must not
@@ -57,11 +54,8 @@ Chromium.
 ## Negative control (why this is not a vacuous test)
 
 `--negative-control` injects a `<style>` block inside `@media (max-width: 768px)`
-that restores the PRE-FIX mobile rules (single flex row, `padding: 4px 8px`,
-`left: 50%`, `translateX(-50%)`, 6px/16px visual dots). The very same checks are
-then run and MUST FAIL — the suite reports the failure and exits 0 only if the
-expected checks went red. If they still passed, the suite would be measuring
-nothing.
+that moves the sponsor panel below the hero image. The overlay checks must fail,
+while desktop checks stay green.
 
 ## Deployment / conventions
 
@@ -97,8 +91,9 @@ BASE = os.environ.get("CONEXAO_TEST_BASE_URL", "http://localhost:8080").rstrip("
 ALLOWED_HOSTS = {"localhost", "127.0.0.1"}
 
 # The three bands the component has to survive.
-PHONE_VIEWPORTS = [(360, 800), (375, 812), (390, 844), (412, 915), (430, 932)]
+PHONE_VIEWPORTS = [(320, 740), (360, 800), (375, 812), (390, 844), (412, 915), (430, 932)]
 BLOCK_EDGE_VIEWPORT = (768, 1024)  # last width where the <=768px block applies
+LAPTOP_VIEWPORT = (1280, 900)
 DESKTOP_VIEWPORT = (1440, 1000)
 
 # Measured design bounds. MAX_DOT_BLOCK_HEIGHT is the compactness budget: the
@@ -119,36 +114,11 @@ DESKTOP_DOT_VISUAL = (8.0, 8.0)
 DESKTOP_ACTIVE_VISUAL = (20.0, 8.0)
 DESKTOP_TILE_INSET = 10.0
 
-# The pre-fix mobile rules (B-original shape, verified numerically at git HEAD
-# on 2026-10-08: at 360x800 the 10-dot block measures 258x34px, overhangs the
-# ~135px carousel column by ~60px per side, and pushes dot 10 off-viewport
-# where .hero-section{overflow:hidden} clips it), injected by
-# --negative-control. Scoped to the same media query the fix lives in, so a
-# desktop check must stay green.
+# Move the panel out of the hero-image overlap at mobile widths. This mutation
+# is scoped to mobile so the desktop contract remains unchanged.
 REGRESSION_CSS = """
 @media (max-width: 768px) {
-  /* Pre-fix mobile rules (B-original, git HEAD): one flex row of 24px targets
-     (`gap: 0`) centred with left:50% + translateX(-50%). At 360x800 the 10-dot
-     block measured 258x34px, overhanging the ~135px carousel column by ~60px
-     on each side and pushing the last 2 dots past the viewport, where
-     .hero-section{overflow:hidden} clipped them (dot 10 no longer hit-tested
-     to itself -> unreachable). */
-  .hero-sponsors .sponsors-carousel-dots {
-    left: 50%;
-    right: auto;
-    width: auto;
-    max-width: none;
-    margin: 0;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0;
-    padding: 4px 8px;
-    bottom: 8px;
-  }
-  .hero-sponsors .sponsors-carousel-dot::before { width: 6px; height: 6px; }
-  .hero-sponsors .sponsors-carousel-dot.is-active::before { width: 16px; }
+  .front-page .hero-sponsors { transform: translateY(100vh); }
 }
 """
 
@@ -239,10 +209,16 @@ PROBE = r"""
     for (let i = 1; i < xs.length; i++) rowGaps.push(px(xs[i] - xs[i - 1]));
   });
 
+  const heroSponsors = root.closest('.hero-sponsors');
+  const heroContent = root.closest('.hero-content--with-sponsors');
+  const hero = document.querySelector('.hero-section');
+  const heroBackground = document.querySelector('.hero-background');
+  const quickAccess = document.querySelector('.quick-access-section');
+  const newsletter = document.querySelector('.newsletter-section');
+  const sponsorStrip = document.querySelector('.section--sponsors');
   const stage = root.querySelector('.sponsors-carousel-stage');
   const tile = root.querySelector('.sponsor-tile');
   const viewport = root.querySelector('.sponsors-carousel-viewport');
-  const copy = document.querySelector('.hero-copy');
   const status = root.querySelector('[data-sponsors-status]');
   const cs = (el, prop) => (el ? getComputedStyle(el)[prop] : null);
   // The inactive dot's visual is what a plain dot looks like: dot 0 starts
@@ -252,14 +228,36 @@ PROBE = r"""
   const activeEl = all.find((d) => d.classList.contains('is-active'));
   const activeBefore = activeEl ? getComputedStyle(activeEl, '::before') : null;
   const group = rect(dots);
+  const heroSponsorsBox = rect(heroSponsors);
+  const heroBackgroundBox = rect(heroBackground);
   const tileBox = rect(tile);
   const stageBox = rect(stage);
   const viewportBox = rect(viewport);
+  const overlapWidth = heroSponsorsBox && heroBackgroundBox
+    ? Math.max(0, Math.min(heroSponsorsBox.right, heroBackgroundBox.right)
+      - Math.max(heroSponsorsBox.left, heroBackgroundBox.left)) : 0;
+  const overlapHeight = heroSponsorsBox && heroBackgroundBox
+    ? Math.max(0, Math.min(heroSponsorsBox.bottom, heroBackgroundBox.bottom)
+      - Math.max(heroSponsorsBox.top, heroBackgroundBox.top)) : 0;
 
   return {
     present: true,
     viewport: { w: window.innerWidth, h: window.innerHeight },
     overflowPx: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    featuredSectionCount: document.querySelectorAll('.featured-sponsors-section').length,
+    heroSponsorCount: document.querySelectorAll('.hero-sponsors').length,
+    carouselCount: document.querySelectorAll('.sponsors-carousel--hero').length,
+    hero: rect(hero),
+    heroSponsors: heroSponsorsBox,
+    heroBackground: heroBackgroundBox,
+    sponsorInsideHero: !!(hero && heroContent && hero.contains(root) && heroContent.contains(root)),
+    sponsorOutsideBackground: !!(heroBackground && !heroBackground.contains(root)),
+    sponsorOverlapsBackground: overlapWidth > 0 && overlapHeight > 0,
+    quickAccessImmediatelyAfterHero: !!(hero && quickAccess
+      && hero.nextElementSibling === quickAccess),
+    quickAccess: rect(quickAccess),
+    newsletter: rect(newsletter),
+    sponsorStrip: rect(sponsorStrip),
     stage: stageBox,
     viewportBox: viewportBox,
     tile: tileBox,
@@ -292,10 +290,9 @@ PROBE = r"""
     arrowLabels: Array.from(root.querySelectorAll('.sponsors-carousel-arrow'))
       .map((a) => a.getAttribute('aria-label') || ''),
     dotAttrCount: root.querySelectorAll('[data-sponsors-dot]').length,
-    copyRight: copy ? rect(copy).right : null,
-    copyLeft: copy ? rect(copy).left : null,
     reach: all.map((el, i) => {
-      const r = rects[i];
+      el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      const r = rect(el);
       const cx = r.x + r.w / 2;
       const cy = r.y + r.h / 2;
       const inViewport = cx >= 0 && cx <= window.innerWidth && cy >= 0 && cy <= window.innerHeight;
@@ -314,6 +311,35 @@ PROBE = r"""
 
 def probe(page, synthesize=0):
     return page.evaluate(PROBE, {"synthesize": synthesize})
+
+
+def homepage_order_checks(d, tag):
+    """Assert hero overlay placement, Quick Access order and lower strip."""
+    check(d["overflowPx"] == 0,
+          f"{tag}: no horizontal page overflow "
+          f"(scrollWidth-clientWidth={d['overflowPx']})")
+    check(d["featuredSectionCount"] == 0 and d["heroSponsorCount"] == 1
+          and d["carouselCount"] == 1,
+          f"{tag}: exactly one hero panel/carousel and no standalone band "
+          f"({d['heroSponsorCount']} panels, {d['carouselCount']} carousels, "
+          f"{d['featuredSectionCount']} standalone sections)")
+    check(d["sponsorInsideHero"] and d["sponsorOutsideBackground"],
+          f"{tag}: the panel is inside hero content but outside the background image")
+    check(d["sponsorOverlapsBackground"],
+          f"{tag}: the sponsor panel overlaps the hero background image "
+          f"(panel={d['heroSponsors']}, image={d['heroBackground']})")
+    if d["hero"] and d["quickAccess"]:
+        check(d["hero"]["bottom"] <= d["quickAccess"]["top"]
+              and d["quickAccessImmediatelyAfterHero"],
+              f"{tag}: Quick Access immediately follows the hero "
+              f"({d['hero']['bottom']} <= {d['quickAccess']['top']})")
+    else:
+        check(False, f"{tag}: hero and Quick Access are present")
+    if d["newsletter"] and d["sponsorStrip"]:
+        check(d["newsletter"]["bottom"] <= d["sponsorStrip"]["top"],
+              f"{tag}: the standard sponsor strip remains after the newsletter")
+    else:
+        check(False, f"{tag}: newsletter and separate standard sponsor strip render")
 
 
 
@@ -352,18 +378,15 @@ def mobile_checks(page, width, height, synthesize, budget, label):
     check(c["h"] <= t["h"] + CAROUSEL_SLACK,
           f"{tag}: the controls add no layout height "
           f"(carousel {c['h']}px <= tile {t['h']}px + {CAROUSEL_SLACK})")
-    check(d["overflowPx"] == 0,
-          f"{tag}: no horizontal page overflow (scrollWidth-clientWidth={d['overflowPx']})")
     check(d["clippedCount"] == 0,
           f"{tag}: no dot is pushed outside the viewport ({d['clippedCount']} clipped)")
     unreachable = [r["i"] + 1 for r in d["reach"] if not (r["inViewport"] and r["self"])]
     check(not unreachable,
           f"{tag}: every dot is on screen and hit-tests to itself "
           f"(unreachable: {unreachable or 'none'})")
-    if d["copyRight"] is not None:
-        check(g["left"] >= d["copyRight"],
-              f"{tag}: the controls never reach into the hero copy column "
-              f"(block left {g['left']} >= copy right {d['copyRight']})")
+    homepage_order_checks(d, tag)
+    check(d["arrowCount"] == 2,
+          f"{tag}: previous/next controls are present ({d['arrowCount']} arrows)")
     return d
 
 
@@ -491,6 +514,7 @@ def desktop_checks(page, synthesize):
     tag = "desktop 1440x1000"
     if not check(d.get("present"), f"{tag}: carousel present"):
         return d
+    homepage_order_checks(d, tag)
     check(d["groupPadding"] == DESKTOP_BLOCK_PADDING,
           f"{tag}: the dots keep their desktop padding {DESKTOP_BLOCK_PADDING!r} "
           f"(got {d['groupPadding']!r})")
@@ -514,7 +538,6 @@ def desktop_checks(page, synthesize):
     check(d["dotGapMin"] >= MIN_CENTER_DISTANCE,
           f"{tag}: dot centres stay {MIN_CENTER_DISTANCE}px apart in their row "
           f"(got {d['dotGapMin']})")
-    check(d["overflowPx"] == 0, f"{tag}: no horizontal overflow")
     return d
 
 
@@ -571,6 +594,18 @@ def run(args) -> int:
 
         failures_before_desktop = len(FAILURES)
 
+        context = browser.new_context(viewport={"width": LAPTOP_VIEWPORT[0],
+                                               "height": LAPTOP_VIEWPORT[1]},
+                                      reduced_motion="reduce", device_scale_factor=1)
+        page = context.new_page()
+        page.set_default_timeout(60000)
+        page.goto(BASE + "/", wait_until="domcontentloaded", timeout=90000)
+        page.wait_for_selector(".sponsors-carousel--hero", timeout=60000)
+        page.wait_for_timeout(700)
+        print(f"\n-- laptop {LAPTOP_VIEWPORT[0]}x{LAPTOP_VIEWPORT[1]}")
+        homepage_order_checks(probe(page), "laptop 1280x900")
+        context.close()
+
         context = browser.new_context(viewport={"width": DESKTOP_VIEWPORT[0],
                                                "height": DESKTOP_VIEWPORT[1]},
                                       reduced_motion="reduce", device_scale_factor=1)
@@ -591,7 +626,7 @@ def run(args) -> int:
     print(f"assertions passed: {PASSED}")
     print(f"assertions failed: {len(FAILURES)}")
     if args.negative_control:
-        print("negative control: the pre-fix mobile CSS was re-injected")
+        print("negative control: sponsor panel was moved out of the hero overlay")
         print(f"  mobile/accessibility failures (expected > 0): {failures_before_desktop}")
         print(f"  desktop failures (expected 0): {desktop_failures}")
         if failures_before_desktop > 0 and desktop_failures == 0:
@@ -610,7 +645,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--negative-control", "--self-test", action="store_true",
                         dest="negative_control",
-                        help="re-inject the pre-fix mobile CSS and require the checks to fail")
+                        help="move the sponsor panel out of the mobile hero and require checks to fail")
     parser.add_argument("--dots", type=int, default=10,
                         help="production-like dot count measured on mobile/desktop (default 10)")
     args = parser.parse_args()

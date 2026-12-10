@@ -85,8 +85,8 @@ MOBILE_COLUMNS = 1
 
 # (language slug, path, expected h1)
 TARGETS = (
-    ("pt", "/apoiadores/", "Apoiadores"),
-    ("en", "/en/apoiadores/", "Supporters"),
+    ("pt", "/apoiadores/", "Parceiros"),
+    ("en", "/en/apoiadores/", "Parceiros"),
 )
 
 PASSED = 0

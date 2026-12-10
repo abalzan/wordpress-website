@@ -56,6 +56,7 @@
 	var WELCOME_OPEN_CLASS = 'is-welcome-open';
 	var WELCOME_LOCK_CLASS = 'ce-new-year-welcome-locked';
 	var WELCOME_STORAGE_KEY = 'ce_new_year_welcome_dismissed_v1';
+	var WELCOME_OBSTRUCTION_PROPERTY = '--ce-new-year-welcome-obstruction-top';
 
 	var AMBIENT_MARKER_SELECTOR = '.ce-new-year-ambient-marker';
 
@@ -130,6 +131,20 @@
 	}
 
 	/**
+	 * The shared framework, when it is on the page.
+	 *
+	 * The New Year package never re-implements a shared capability: the ambient
+	 * scheduler and the top-obstruction measurement both live in
+	 * `assets/js/commemorative.js`, which is a dependency of this file.
+	 *
+	 * @param {Object|null} view The window-like object to read from.
+	 * @returns {Object|null} The framework API, or null.
+	 */
+	function frameworkFor(view) {
+		return view && view.ConexaoCommemorative ? view.ConexaoCommemorative : null;
+	}
+
+	/**
 	 * Build the homepage welcome controller for one `[data-ce-welcome]` root.
 	 *
 	 * The server renders the WHOLE hero once inside a CLOSED `<dialog>`, plus a
@@ -189,6 +204,93 @@
 		function hideClose() {
 			if (closeButton && typeof closeButton.setAttribute === 'function') {
 				closeButton.setAttribute('hidden', 'hidden');
+			}
+		}
+
+		// The close control ships `hidden` and is revealed ONLY while the modal is
+		// open, so a page that never opened it never shows a dead button.
+		function revealClose() {
+			if (closeButton && typeof closeButton.removeAttribute === 'function') {
+				closeButton.removeAttribute('hidden');
+			}
+		}
+
+		/**
+		 * Write the measured top obstruction onto the dialog.
+		 *
+		 * The card lives in the browser's top layer, which paints ABOVE the
+		 * WordPress admin bar, the sticky header and the signed-preview notice. The
+		 * stylesheet pins the card below
+		 * `max(16px, safe-area, var(--ce-new-year-welcome-obstruction-top))`, so this
+		 * one value keeps every one of them visible above the card. The measurement
+		 * itself belongs to the shared framework — this package never re-implements it.
+		 */
+		function measureObstruction() {
+			var api = frameworkFor(view);
+
+			if (!modal || !api || typeof api.measureTopObstruction !== 'function') {
+				return;
+			}
+
+			if (!dialog || !dialog.style || typeof dialog.style.setProperty !== 'function') {
+				return;
+			}
+
+			var top = 0;
+
+			try {
+				top = api.measureTopObstruction(doc);
+			} catch (error) {
+				top = 0;
+			}
+
+			dialog.style.setProperty(WELCOME_OBSTRUCTION_PROPERTY, top + 'px');
+		}
+
+		function clearObstruction() {
+			if (!dialog || !dialog.style || typeof dialog.style.removeProperty !== 'function') {
+				return;
+			}
+
+			dialog.style.removeProperty(WELCOME_OBSTRUCTION_PROPERTY);
+		}
+
+		// Layout can still settle AFTER the first measurement (late images, web
+		// fonts, a header that reflows, a resize or an orientation change), so the
+		// obstruction is re-measured while — and only while — the card is open.
+		var obstructionBound = false;
+
+		function bindObstructionListeners() {
+			if (obstructionBound) {
+				return;
+			}
+
+			obstructionBound = true;
+
+			if (view && typeof view.addEventListener === 'function') {
+				view.addEventListener('resize', measureObstruction);
+				view.addEventListener('orientationchange', measureObstruction);
+				view.addEventListener('load', measureObstruction);
+			}
+
+			if (doc && doc.fonts && doc.fonts.ready && typeof doc.fonts.ready.then === 'function') {
+				doc.fonts.ready.then(measureObstruction).catch(function () {
+					// A font set that never resolves only costs the offset.
+				});
+			}
+		}
+
+		function unbindObstructionListeners() {
+			if (!obstructionBound) {
+				return;
+			}
+
+			obstructionBound = false;
+
+			if (view && typeof view.removeEventListener === 'function') {
+				view.removeEventListener('resize', measureObstruction);
+				view.removeEventListener('orientationchange', measureObstruction);
+				view.removeEventListener('load', measureObstruction);
 			}
 		}
 
@@ -337,6 +439,8 @@
 			}
 
 			setState(isPreview() ? 'preview' : 'dismissed');
+			clearObstruction();
+			unbindObstructionListeners();
 			unlockScroll();
 			restoreFocus();
 		}
@@ -370,6 +474,14 @@
 			modal = true;
 
 			setState(isPreview() ? 'preview' : 'open');
+
+			// The control ships hidden; it becomes real only now.
+			revealClose();
+
+			// Pin the card below the admin bar, the sticky header and the
+			// signed-preview notice (the top layer would otherwise cover them).
+			measureObstruction();
+			bindObstructionListeners();
 
 			if (closeButton && typeof closeButton.focus === 'function') {
 				closeButton.focus({ preventScroll: true });
@@ -419,6 +531,16 @@
 			});
 		}
 
+		// The fallback card's own trigger. It ships `hidden` and is never revealed
+		// automatically (the signed preview auto-opens the modal), but it stays
+		// wired so a maintainer who reveals it by hand drives the SAME modal — and
+		// so no dead control can ever exist in the fallback.
+		var previewTrigger = root.querySelector(WELCOME_PREVIEW_OPEN_SELECTOR);
+
+		if (previewTrigger && typeof previewTrigger.addEventListener === 'function') {
+			previewTrigger.addEventListener('click', onPreviewTriggerClick);
+		}
+
 		// Auto-open on the first eligible homepage view of a tab session.
 		if (!isPreview() && !flag.read()) {
 			if (doc && doc.readyState === 'loading') {
@@ -428,6 +550,15 @@
 			} else {
 				open();
 			}
+		}
+
+		// A dismissal in THIS tab session suppresses the public welcome and leaves
+		// nothing inline: no band, no card, no reserved height. Without this the
+		// page state would stay whatever the parse-time guard set, and the guard's
+		// own timeout would reveal the compact fallback card to a visitor who had
+		// already dismissed the modal — once per page view.
+		if (!isPreview() && flag.read()) {
+			setState('dismissed');
 		}
 
 		if (isPreview()) {
@@ -482,7 +613,32 @@
 	}
 
 	/**
-	 * Boot the package: welcome first, then ambient.
+	 * Boot the ambient placement through the SHARED framework.
+	 *
+	 * This was the missing link: `createAmbientDecoration()` has existed since the
+	 * package shipped, but nothing ever handed it to the shared scheduler, so the New
+	 * Year ambient layer never appeared on any page. The framework owns the interval,
+	 * the per-session cap, the visibility pause, the reduced-motion stop and the node
+	 * cleanup; this package only supplies the artwork.
+	 *
+	 * @returns {Object|null} The running scheduler, or null when the shared framework
+	 *                        is unavailable.
+	 */
+	function bootAmbient() {
+		var shared = frameworkFor(win);
+
+		if (!shared || typeof shared.bootAmbientPlacement !== 'function') {
+			return null;
+		}
+
+		return shared.bootAmbientPlacement({
+			packageSlug: 'new_year',
+			decorate: createAmbientDecoration
+		});
+	}
+
+	/**
+	 * Boot the package: welcome first, then the ambient layer.
 	 *
 	 * @returns {void}
 	 */
@@ -496,11 +652,14 @@
 		if (root) {
 			createWelcome(root);
 		}
+
+		bootAmbient();
 	}
 
 	return {
 		createWelcome: createWelcome,
 		createAmbientDecoration: createAmbientDecoration,
+		bootAmbient: bootAmbient,
 		boot: boot
 	};
 });

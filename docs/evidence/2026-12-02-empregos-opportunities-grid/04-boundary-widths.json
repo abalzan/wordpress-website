@@ -1,0 +1,7 @@
+{
+  "note": "Boundary probe around the two declared breakpoints (same page, same method as 01/02). Confirms 2-up holds across the whole tablet range and 3-up starts at 1200px.",
+  "viewport_769": {"columns": 2, "gap": "20px", "cardWidths": [351, 351, 351], "horizontalScroll": false},
+  "viewport_800": {"columns": 2, "gap": "20px", "cardWidths": [366, 366, 366], "horizontalScroll": false},
+  "viewport_1199": {"columns": 2, "gap": "23.98px", "cardWidths": [564, 564, 564], "horizontalScroll": false},
+  "viewport_1200": {"columns": 3, "gap": "24px", "cardWidths": [368, 368, 368], "horizontalScroll": false}
+}

@@ -1,0 +1,29 @@
+== Stage L permanent invariant gates ==
+   repository: /home/andrei/IdeaProjects/wordpress-website
+   sha:        78899bf763c4f74388573f937e56ca4dd2a3e593
+
+[FAIL   ] taxonomy                   taxonomy_policy          exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] translation_completeness   translation_completeness exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] cache_scoping              cache_scoping            exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] cache_scoping              cache_scoping_static     exit=0 2 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] redirect_precedence        redirect_precedence      exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] documentation_drift        documentation_drift      exit=0 17 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] i18n_freshness             i18n_freshness           exit=0 3 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] commemorative_assets       commemorative_no_asset_without_event exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] commemorative_security     commemorative_no_public_activation exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] commemorative_privacy      commemorative_cpt_privacy exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] commemorative_dispatch     commemorative_single_package exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] commemorative_a11y         commemorative_ambient_decorative exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] commemorative_assets       commemorative_placement_assets exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[PASS   ] commemorative_runtime      commemorative_ambient_runtime exit=0 154 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+[FAIL   ] commemorative_polylang     commemorative_translation_ownership exit=1 0 passed, 0 failed, 0 violation(s) (0 pre-existing, 0 new), 0 allowlisted
+
+----------------------------------------
+Gates: 15 total, 4 passed, 11 failed, 0 blocked
+Assertions: 176 passed, 0 failed
+Violations: 0 (0 pre-existing, 0 new)
+AGGREGATE: FAIL
+----------------------------------------
+gate.json written: docs/evidence/2026-12-03-stage-l/gate.json
+
+One or more permanent invariant gates FAILED. This is a real repository/data violation, not a harness problem: the gates are blocking by design and must not be weakened to obtain a green run.

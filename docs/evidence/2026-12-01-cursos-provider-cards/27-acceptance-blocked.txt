@@ -1,0 +1,15 @@
+conexao test harness
+  repository:    /home/andrei/IdeaProjects/wordpress-website
+  php:           8.5.4
+  environment:   host (docker compose exec)
+  base url:      http://localhost:8080
+
+HTTP acceptance suites (base: http://localhost:8080)
+BLOCKED: HTTP acceptance server database does not match CONEXAO_TEST_DB_NAME; no request was sent
+
+----------------------------------------
+In-process PHP suites: 0 total, 0 passed, 0 failed
+HTTP acceptance suites: 0 total, 0 passed, 0 failed
+  acceptance environment: BLOCKED
+----------------------------------------
+TESTS FAILED

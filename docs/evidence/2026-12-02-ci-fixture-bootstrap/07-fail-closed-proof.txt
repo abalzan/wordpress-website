@@ -1,0 +1,13 @@
+# Negative proof 1 — the PT post fixture dataset fails closed (no WordPress needed).
+# Command: php -r (require scripts/lib/bootstrap.php + scripts/data/ci-fixture-posts.php, call the dataset)
+# Expected: exit 1 and an actionable ERROR line, never an empty dataset.
+exit=1
+ERROR: the authored English blog manifest is unavailable (conexao_en_translation_manifest_data_blog_v1() is not defined), so the synthetic PT `post` fixtures cannot be derived. It ships with the conexao-en-translation plugin: activate that plugin and re-run. The fixture dataset is READ FROM the manifest so that a fixture post can never exist without an authored English row to pair with.
+
+# Negative proof 2 — step 0 fails before writing anything on a site with no engine.
+# Environment: freshly installed WordPress, NO plugin activated, verbatim ci.yml bootstrap step.
+bootstrap exit=1
+ERROR: the shared translation-rollout engine is not loaded (Conexao_Translation_Rollout_Engine is undefined), so every EN stage in step 6 would fail and the site would be built with its English half missing. Activate the conexao-translation-rollout plugin (plugins.json: platform, production) and re-run: `wp plugin activate conexao-translation-rollout`. Nothing has been written by this run.
+
+=== step 0: prerequisites (shared engine, stages, Polylang) ===
+bootstrap exit=1

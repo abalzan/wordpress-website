@@ -3,11 +3,31 @@
    Horizontal Flexbox Navigation Bar
    ============================================ */
 
+/* ===== OWNERSHIP =====
+   This file owns the WHOLE shared header: the row, the logo box, the primary
+   navigation, the language switcher slot, the search, the "Anuncie Aqui" CTAs
+   and the mobile drawer. `header.php` is the single markup source and every
+   template reaches it through `get_header()`, so the header must look and
+   behave identically on every route.
+
+   Corollary, and the reason this note exists: no route-scoped layer may restyle
+   it. `assets/css/editorial.css` (loaded last on every route except the front
+   page) used to re-declare the header, which is exactly how the header ended up
+   with a different height, container width, logo box, type scale and control
+   order depending on the page. §6 of that file now states the boundary and
+   `tests/test-header-shared-consistency.php` fails if header selectors return.
+
+   The header still takes its COLOURS from the shared semantic tokens
+   (`--color-*`), so it follows the active route palette — light and dark — like
+   every other component. Geometry, spacing, type and behaviour are declared
+   here and only here. */
+
 /* ===== Container =====
-   The header reuses the site-wide .site-container (max-width 1200px,
-   margin-inline: auto) defined in main.css. No separate header container
-   is used so the header aligns exactly with the hero, sections and footer.
-*/
+   The header reuses the site-wide .site-container, margin-inline: auto, so the
+   header aligns exactly with the hero, sections and footer. The WIDTH is pinned
+   to `--conexao-container-base` (the route-independent content width declared
+   once in main.css) instead of `--conexao-container`, which the editorial layer
+   re-points to 1240px for page bodies: shared chrome must not move with it. */
 
 /* ===== Site Header ===== */
 .site-header {
@@ -47,6 +67,9 @@ body.admin-bar .site-header {
   align-items: center;
   gap: 12px;
   min-width: 0;
+  /* Route-independent row geometry — see the Container note at the top. */
+  width: min(var(--conexao-container-base, 1200px), calc(100% - 48px));
+  margin-inline: auto;
 }
 
 /* ===== Logo ===== */
@@ -88,6 +111,28 @@ body.admin-bar .site-header {
 
 .site-header .site-logo-img--dark {
   display: none;
+}
+
+/* ===== No-JS dark fallback for the logo =====
+   With JavaScript enabled the inline snippet in header.php always writes
+   `data-theme`, so the attribute swap above and dark-mode.css decide the logo
+   (exactly one visible variant). When JavaScript is disabled or blocked the
+   attribute does not exist, and the OS preference is the only signal available:
+   this block is the stylesheet half of that decision. It is scoped to
+   `:root:not([data-theme])`, i.e. it stops matching the moment the attribute
+   exists, so it can never fight the resolved theme.
+
+   It lives here, with the shared header, because it is header behaviour: it was
+   declared in the route-scoped editorial layer, which meant the fallback only
+   existed on some routes. Every route gets it now. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .site-header .site-logo-img--light {
+    display: none;
+  }
+
+  :root:not([data-theme]) .site-header .site-logo-img--dark {
+    display: block;
+  }
 }
 
 .site-name {
@@ -265,18 +310,6 @@ body.admin-bar .site-header {
   gap: 12px;
   flex-shrink: 0;
   min-width: 0;
-}
-
-/* Theme toggle ordering
-   The toggle is rendered once in .header-actions, in source order ahead of
-   the mobile PT | EN switcher — the order the <=1024px header row needs
-   (theme toggle → PT | EN → Anuncie Aqui). On desktop it stays at the END
-   of the actions row, the position main.js used to move it to, so the
-   desktop header is visually unchanged. The mobile block resets `order`.
-   Location-independent 44x44 styling and sun/moon visibility live in
-   dark-mode.css. */
-.header-actions .theme-toggle {
-  order: 1;
 }
 
 /* ===== Language switcher (Stage 2) =====
@@ -1003,12 +1036,6 @@ a.language-switcher-item:hover {
     margin-left: auto;
   }
 
-  /* Theme toggle first in the right-hand group (source order).
-     Reset the desktop `order: 1` used to keep it at the row end. */
-  .header-actions .theme-toggle {
-    order: initial;
-  }
-
   .site-name {
     font-size: 1.125rem;
   }
@@ -1039,6 +1066,9 @@ a.language-switcher-item:hover {
     justify-content: flex-start;
     align-items: center;
     column-gap: 8px;
+    /* Mobile gutter of the shared container (main.css), pinned with the row so
+       a route layer cannot narrow or widen it. */
+    width: min(100%, calc(100% - 32px));
   }
 
   /* Logo — directly after the hamburger, left-aligned. The image keeps its
@@ -1097,12 +1127,6 @@ a.language-switcher-item:hover {
     order: initial;
     gap: 8px;
     margin-left: auto;
-  }
-
-  /* Theme toggle first in the right-hand group, then PT | EN, then the CTA.
-     Source order already expresses this; reset the desktop `order: 1`. */
-  .header-actions .theme-toggle {
-    order: initial;
   }
 
   /* The separate mobile search toggle/overlay is gone: search lives inside the
