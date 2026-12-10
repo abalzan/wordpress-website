@@ -68,6 +68,7 @@ final class Conexao_Commemorative {
 
 		if ( is_admin() ) {
 			Conexao_Commemorative_Admin::boot();
+			Conexao_Commemorative_Seed_Admin::boot();
 		}
 	}
 

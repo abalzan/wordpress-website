@@ -1,0 +1,119 @@
+{
+  "schema": "conexao-commemorative-manifest",
+  "version": 1,
+  "generated_at": "2026-12-10",
+  "source": "Conexao_Commemorative_Migration::definitions() (wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-migration.php)",
+  "source_plugin_version": "1.0.0",
+  "identity_meta": "_ce_event_key",
+  "shared_meta_keys": [
+    "_ce_description",
+    "_ce_enabled",
+    "_ce_priority",
+    "_ce_year_precedence",
+    "_ce_presentation",
+    "_ce_rule",
+    "_ce_date",
+    "_ce_variable",
+    "_ce_one_off_date",
+    "_ce_window_start",
+    "_ce_window_end",
+    "_ce_lead_in_days"
+  ],
+  "translated_meta_keys": [
+    "_ce_heading",
+    "_ce_subheading",
+    "_ce_cta_label",
+    "_ce_cta_url"
+  ],
+  "events": [
+    {
+      "event_key": "christmas",
+      "title_pt": "Natal",
+      "title_en": "Christmas",
+      "presentation": "christmas",
+      "presentation_status": "implemented",
+      "presentation_registered": true,
+      "rule": "fixed_annual",
+      "lead_in_days": 15,
+      "enabled": "1",
+      "priority": "10",
+      "description": "Migrado do registro legado (fixed_annual 12-25, lead 15).",
+      "_ce_date": "12-25"
+    },
+    {
+      "event_key": "halloween",
+      "title_pt": "Halloween",
+      "title_en": "Halloween",
+      "presentation": "halloween",
+      "presentation_status": "implemented",
+      "presentation_registered": true,
+      "rule": "fixed_annual",
+      "lead_in_days": 15,
+      "enabled": "1",
+      "priority": "10",
+      "description": "Migrado do registro legado (fixed_annual 10-31, lead 15).",
+      "_ce_date": "10-31"
+    },
+    {
+      "event_key": "new_year",
+      "title_pt": "Ano Novo",
+      "title_en": "New Year",
+      "presentation": "new_year",
+      "presentation_status": "implemented",
+      "presentation_registered": true,
+      "rule": "window",
+      "lead_in_days": 0,
+      "enabled": "1",
+      "priority": "10",
+      "description": "Janela explícita de sete dias 12-26 → 01-01 (correção intencional do r10).",
+      "_ce_window_start": "12-26",
+      "_ce_window_end": "01-01"
+    },
+    {
+      "event_key": "st_patricks_day",
+      "title_pt": "Dia de São Patrício",
+      "title_en": "St Patrick's Day",
+      "presentation": "st_patricks_day",
+      "presentation_status": "implemented",
+      "presentation_registered": true,
+      "rule": "fixed_annual",
+      "lead_in_days": 15,
+      "enabled": "1",
+      "priority": "10",
+      "description": "Migrado do registro legado (fixed_annual 03-17, lead 15).",
+      "_ce_date": "03-17"
+    },
+    {
+      "event_key": "valentines_day",
+      "title_pt": "Dia dos Namorados",
+      "title_en": "Valentine's Day",
+      "presentation": "valentines_day",
+      "presentation_status": "implemented",
+      "presentation_registered": true,
+      "rule": "fixed_annual",
+      "lead_in_days": 15,
+      "enabled": "1",
+      "priority": "10",
+      "description": "Migrado do registro legado (fixed_annual 02-14, lead 15).",
+      "_ce_date": "02-14"
+    },
+    {
+      "event_key": "easter",
+      "title_pt": "Páscoa",
+      "title_en": "Easter",
+      "presentation": "easter",
+      "presentation_status": "implemented",
+      "presentation_registered": true,
+      "rule": "variable_annual",
+      "lead_in_days": 10,
+      "enabled": "1",
+      "priority": "10",
+      "description": "variable_annual easter, lead 10 dias: a janela de 2027 abre em 18/03, depois do Dia de São Patrício (17/03).",
+      "_ce_variable": "easter"
+    }
+  ],
+  "counts": {
+    "canonical": 6,
+    "implemented_presentations": 6
+  }
+}

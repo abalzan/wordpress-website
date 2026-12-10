@@ -40,7 +40,7 @@ Plugins load in registry order, and dependencies always precede their dependents
 2. **conexao-content** (`platform`, active) v1.0.1. **Required on production.**
 3. **conexao-admin-ux** (`platform`, active) v1.1.0. **Required on production.**
 4. **conexao-event-runtime** (`platform`, active) v1.2.4. **Required on production.** Declared dependencies (`Requires Plugins` header): `conexao-data-model`.
-5. **conexao-commemorative** (`platform`, active) v1.0.0. **Required on production.** Declared dependencies (`Requires Plugins` header): `conexao-data-model`.
+5. **conexao-commemorative** (`platform`, active) v1.1.0. **Required on production.** Declared dependencies (`Requires Plugins` header): `conexao-data-model`.
 6. **conexao-event-importer** (`tooling`, active) v1.10.2. **Never required on production.** Declared dependencies (`Requires Plugins` header): `conexao-data-model`, `conexao-event-runtime`.
 7. **conexao-leisure-migration** (`tooling`, active) v2.1.0. **Never required on production.**
 8. **conexao-sponsor-migration** (`tooling`, active) v1.1.0. **Never required on production.**
