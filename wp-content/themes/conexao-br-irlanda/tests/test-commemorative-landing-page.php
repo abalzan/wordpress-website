@@ -240,11 +240,27 @@ $landing_routes = array(
 		'page'         => $pt_page,
 		'own_copy'     => 'Dois céus, uma mesma estrela',
 		'foreign_copy' => 'Two skies, one star',
+		'chapters'     => array(
+			'Capítulo 1 · Dois países, dois céus',
+			'Capítulo 2 · Sob o céu brasileiro',
+			'Capítulo 3 · Sob o céu irlandês',
+			'Capítulo 4 · Onde as nossas tradições se encontram',
+			'Capítulo 5 · Um Natal, uma estrela',
+		),
+		'closing'      => 'lar nem sempre é um lugar',
 	),
 	'en' => array(
 		'page'         => $en_page,
 		'own_copy'     => 'Two skies, one star',
 		'foreign_copy' => 'Dois céus, uma mesma estrela',
+		'chapters'     => array(
+			'Chapter 1 · Two countries, two skies',
+			'Chapter 2 · Under the Brazilian sky',
+			'Chapter 3 · Under the Irish sky',
+			'Chapter 4 · Where our traditions meet',
+			'Chapter 5 · One Christmas, one star',
+		),
+		'closing'      => 'home is not always a place',
 	),
 );
 
@@ -292,6 +308,12 @@ foreach ( $landing_routes as $landing_lang => $landing_route ) {
 	assert_equals( count( $landing_modules ), count( array_unique( $landing_modules ) ), $landing_lang . ': no landing module renders twice' );
 	assert_contains( $landing_route['own_copy'], $active_markup, $landing_lang . ': the page copy is in the route language' );
 	assert_not_contains( $landing_route['foreign_copy'], $active_markup, $landing_lang . ': the other language copy never leaks in' );
+
+	foreach ( $landing_route['chapters'] as $landing_chapter ) {
+		assert_contains( $landing_chapter, $active_markup, $landing_lang . ': chapter label renders — ' . $landing_chapter );
+	}
+
+	assert_contains( $landing_route['closing'], $active_markup, $landing_lang . ': the closing message renders in the route language' );
 }
 
 conexao_landing_test_language( $landing_original_language );

@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conexão BR Irlanda — Commemorative Events 1.0.0\n"
+"Project-Id-Version: Conexão BR Irlanda — Commemorative Events 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conexao-br-irlanda\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30 20:33+0000\n"
+"POT-Creation-Date: 2026-12-10 14:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -22,29 +22,32 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:58
 msgid "Página comemorativa dedicada"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:186
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:198
 msgid "Experiência de Halloween"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:261
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:273
 msgid "Experiência de Natal"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:344
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:356
 msgid "Experiência de Ano Novo"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:419
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:438
 msgid "Experiência do Dia de São Patrício"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:429
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:526
 msgid "Experiência do Dia dos Namorados"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:439
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:613
 msgid "Experiência de Páscoa"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1208
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:699
+msgid "Experiência do Dia das Mães"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1551
 msgid "Pré-visualização"
 msgstr ""
 #. translators: %s: event key.
-#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1212
+#: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:1555
 #, php-format
 msgid ""
 "Você está vendo uma pré-visualização privada do evento \"%s\". Esta página "
@@ -259,6 +262,218 @@ msgstr ""
 #: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-cache.php:538
 msgid "Você não tem permissão para purgar os caches comemorativos."
 msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:130
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:131
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:512
+msgid "Christmas Landing Pages Seed"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:156
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:504
+msgid "You do not have permission to seed commemorative landing pages."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:513
+msgid ""
+"Creates the opt-in Christmas landing pages (PT /natal/ + linked EN /en/"
+"christmas/) that are missing. Existing pages are never updated, converted or "
+"deleted. Run Preview, download the snapshot, then Apply."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:517
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:465
+msgid "Dry-run plan"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:520
+msgid "Current pages"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:523
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:471
+msgid "Actions"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:527
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:475
+msgid "Apply history (rollback source)"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:547
+msgid ""
+"Apply refused: an existing page already uses a landing slug but is not an "
+"opt-in commemorative landing page. Resolve it manually first."
+msgstr ""
+#. translators: 1: would-create count, 2: already-present count.
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:557
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:505
+#, php-format
+msgid "Preview (no writes): would create %1$d, already present %2$d."
+msgstr ""
+#. translators: 1: created count, 2: skipped count.
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:562
+#, php-format
+msgid ""
+"Applied: created %1$d, skipped %2$d. Download a fresh snapshot and check the "
+"pages table below."
+msgstr ""
+#. translators: 1: would-create count, 2: already-present count, 3: conflicts count.
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:579
+#, php-format
+msgid "Would create: %1$d · already present: %2$d · conflicts: %3$d."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:587
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:617
+msgid "Language"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:588
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:618
+msgid "Slug"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:589
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:576
+msgid "Title"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:590
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:544
+msgid "Action"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:591
+msgid "Page ID"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:592
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:621
+msgid "Status"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:619
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:574
+msgid "Present"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:620
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:575
+msgid "ID"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:622
+msgid "Opt-in"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:623
+msgid "URL"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:632
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:588
+msgid "missing"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:635
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:638
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:591
+msgid "yes"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:638
+msgid "no"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:659
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:617
+msgid "Preview (dry run — no writes)"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:660
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:618
+msgid "Recompute the plan. Writes nothing."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:666
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:624
+msgid "Download pre-write snapshot (JSON)"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:667
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:625
+msgid "Save this file outside the website before applying."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:673
+msgid "Apply — create missing landing pages"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:674
+msgid ""
+"Creates missing PT + EN pages only. Existing pages are never updated, "
+"converted or deleted."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:696
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:654
+msgid "Time"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:697
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:655
+msgid "Created"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:698
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:656
+msgid "Skipped"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-landing-admin.php:699
+msgid "Pages (language → ID)"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:85
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:86
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:460
+msgid "Commemorative Events Seed"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:111
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:452
+msgid "You do not have permission to seed commemorative events."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:461
+msgid ""
+"Creates the six canonical commemorative-event records (PT + linked EN) that "
+"are missing. Existing records are never updated or deleted. Run Preview, "
+"download the snapshot, then Apply."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:468
+msgid "Current records"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:495
+msgid ""
+"Apply refused: the plan reports conflicts. Resolve them in the event list "
+"first."
+msgstr ""
+#. translators: 1: created count, 2: skipped count.
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:510
+#, php-format
+msgid ""
+"Applied: created %1$d, skipped %2$d. Download a fresh snapshot and check the "
+"records table below."
+msgstr ""
+#. translators: 1: canonical count, 2: would-create count, 3: already-present count, 4: conflicts count.
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:527
+#, php-format
+msgid ""
+"Canonical: %1$d · would create: %2$d · already present: %3$d · conflicts: "
+"%4$d · implemented presentations: %5$d · planned/unavailable: %6$d · invalid "
+"schedules: %7$d."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:539
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:573
+msgid "Event key"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:540
+msgid "Title (PT / EN)"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:541
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:577
+msgid "Presentation"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:542
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:578
+msgid "Rule"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:543
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:579
+msgid "Next window"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:580
+msgid "Reason"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:631
+msgid "Apply — create missing records"
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:632
+msgid ""
+"Creates missing PT + EN records only. Existing records are never updated or "
+"deleted."
+msgstr ""
+#: wp-content/plugins/conexao-commemorative/includes/class-conexao-commemorative-seed-admin.php:657
+msgid "Records (key → ID)"
+msgstr ""
 #: wp-content/plugins/conexao-commemorative/includes/functions.php:206
 msgid "Elegível agora"
 msgstr ""
@@ -298,5 +513,5 @@ msgstr ""
 
 #. Version of the plugin
 #: wp-content/plugins/conexao-commemorative/conexao-commemorative.php:1
-msgid "1.0.0"
+msgid "1.2.0"
 msgstr ""

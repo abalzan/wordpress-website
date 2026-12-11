@@ -9,7 +9,7 @@
 | **Build** | yes |
 | **Compose mount** | yes |
 | **Dependencies** | `conexao-data-model` |
-| **Version** | 1.1.0 (authoritative source: `wp-content/plugins/conexao-commemorative/conexao-commemorative.php` header) |
+| **Version** | 1.2.0 (authoritative source: `wp-content/plugins/conexao-commemorative/conexao-commemorative.php` header) |
 | **Registry** | [`plugins.json`](../../plugins.json) |
 
 > **Production platform plugin.** Part of the production steady state.
@@ -146,6 +146,7 @@ convention and executed by `./scripts/run-tests.sh`:
 | `test-commemorative-preview.php` | the conjunctive authorisation matrix and the no-persistence guarantee |
 | `test-commemorative-migration.php` | idempotent dry-run-first seed, EN identity split, no resurrection of a deleted event |
 | `test-commemorative-seed-admin.php` | production seed screen: report counts, snapshot shape, capability+nonce refusal, idempotent apply |
+| `test-commemorative-landing-admin.php` | production landing-page seed screen: definitions match the registry slugs, plan/snapshot read-only, idempotent apply, capability+nonce refusal |
 
 ## Production seed screen (Tools → Commemorative Events Seed)
 
@@ -160,6 +161,22 @@ creates missing PT + linked EN records only, records created IDs in
 `conexao_commemorative_seed_runs` (the rollback source — delete exactly
 those IDs to roll back), and re-arms the cache boundary. Existing records
 are never updated or deleted.
+
+## Christmas landing-page seed screen (Tools → Christmas Landing Pages Seed)
+
+`Conexao_Commemorative_Landing_Admin` is the production counterpart of the
+local-only `scripts/seed-commemorative-landing-pages.php`: the same
+`manage_options` + per-action nonce pattern, creating the opt-in PT
+`/natal/` page and its linked EN `/en/christmas/` translation (template
+`page-commemorative-landing.php` + `_ce_landing_package = christmas`). The
+page definitions live in the class (`definitions()`) as the single source;
+the local script keeps a fallback copy for installs where the plugin is
+inactive. Preview is a zero-write dry run (create/skip/conflict per
+language); Snapshot downloads the current page state as JSON; Apply creates
+missing pages only — an existing non-opt-in page at a landing slug is a
+conflict and apply refuses — records created IDs in
+`conexao_commemorative_landing_runs` (the rollback source), and links the
+Polylang pair. Existing pages are never updated, converted or deleted.
 
 ## Stage scope
 
@@ -254,4 +271,4 @@ The plugin is **fully theme-independent**. It has no direct dependencies on the
 
 Run with: `./scripts/run-tests.sh --only conexao-commemorative`
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation (the authoritative-reference pointer was corrected after the historical-document prune)_
+_Last verified: 2026-12-10 by the Christmas landing-page seed screen (the landing seed section and suite row were added; version 1.2.0)_

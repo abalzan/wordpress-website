@@ -25,8 +25,12 @@
  *     carousel. The controller hides it the moment it owns the welcome;
  *   - dismissal is capped to the TAB SESSION (`sessionStorage`, every access
  *     guarded, with an in-memory fallback) and never persisted beyond it: no
- *     cookie, option, post meta, account or remote storage. After dismissal
- *     NOTHING is rendered inline — no band, no reserved hero height, no residue;
+ *     cookie, option, post meta, account or remote storage. After dismissal a
+ *     COMPACT BAND (star, heading, one invitation line, the same CTA — no
+ *     artwork, no second copy) stays in the flow under the hero content, so
+ *     the Christmas experience remains reachable without reopening the popup;
+ *     it is visible ONLY in the `dismissed` state and reserves no hero height
+ *     beyond its own box;
  *   - the signed private preview (see the preview attribute below) auto-opens
  *     the SAME modal, so the editor inspects the exact visitor experience; the
  *     card is pinned below the preview notice, the admin bar and the sticky
@@ -103,6 +107,14 @@ $ce_art_alt = $ce_english
 	: __( 'Uma estrela de Natal acesa sobre uma praia de verão no Brasil, à esquerda, e uma vila irlandesa coberta de neve, com janelas iluminadas e um castelo no alto, à direita.', 'conexao-br-irlanda' );
 
 $ce_kicker = $ce_english ? __( 'Christmas · Brazil and Ireland', 'conexao-br-irlanda' ) : __( 'Natal · Brasil e Irlanda', 'conexao-br-irlanda' );
+
+// The compact band's invitation line: shown only after the welcome has been
+// dismissed in this tab session (see the stylesheet's `dismissed` state), so
+// the homepage keeps a quiet, permanent door into the Christmas experience
+// without a second hero or a second copy of the artwork.
+$ce_band_copy = $ce_english
+	? __( 'Different skies, different traditions, one shared Christmas. Celebrating the connections between Brazil and Ireland.', 'conexao-br-irlanda' )
+	: __( 'Céus diferentes, tradições diferentes, um Natal compartilhado. Celebrando as conexões entre o Brasil e a Irlanda.', 'conexao-br-irlanda' );
 
 // The close control names what it closes, so the visible label is also the
 // accessible name in both languages (WCAG 2.4.6 / 2.5.3).
@@ -195,10 +207,6 @@ $ce_is_preview = function_exists( 'conexao_commemorative_is_preview' ) && conexa
 					fetchpriority="low"
 					draggable="false"
 				>
-				<!-- Subtle snowfall overlay -->
-				<div class="ce-christmas-hero__snowfall" aria-hidden="true"></div>
-				<!-- Star twinkle effect -->
-				<div class="ce-christmas-hero__star-twinkle" aria-hidden="true"></div>
 			</figure>
 			<div class="ce-christmas-hero__body">
 				<p class="ce-christmas-hero__kicker">
@@ -249,5 +257,36 @@ $ce_is_preview = function_exists( 'conexao_commemorative_is_preview' ) && conexa
 		>
 			<?php echo esc_html( $ce_preview_label ); ?>
 		</button>
+	</div>
+	<?php
+	/*
+	 * The compact band: the permanent homepage door into the Christmas
+	 * experience. It carries no artwork and no second copy of the modal
+	 * paragraph — the shared star, the record's heading, one invitation line
+	 * and the same CTA. The stylesheet shows it ONLY in the `dismissed`
+	 * state (a public visitor closed the welcome this tab session); in every
+	 * other state — no JavaScript, `pending`, `open`, `fallback`, signed
+	 * preview — it stays hidden, so the modal contract is unchanged and no
+	 * visitor ever sees two Christmas cards at once.
+	 */
+	?>
+	<div class="ce-xmas-welcome__band" data-ce-welcome-band>
+		<span class="ce-xmas-welcome__band-star" aria-hidden="true">
+			<?php
+			get_template_part(
+				'template-parts/commemorative/christmas/star',
+				null,
+				array(
+					'id'    => 'band',
+					'class' => 'ce-xmas-welcome__band-star-svg',
+				)
+			);
+			?>
+		</span>
+		<p class="ce-xmas-welcome__band-title"><?php echo esc_html( $ce_heading ); ?></p>
+		<p class="ce-xmas-welcome__band-copy"><?php echo esc_html( $ce_band_copy ); ?></p>
+		<a class="btn btn-primary ce-xmas-welcome__band-cta" href="<?php echo esc_url( $ce_cta_href ); ?>">
+			<?php echo esc_html( $ce_cta ); ?>
+		</a>
 	</div>
 </div>

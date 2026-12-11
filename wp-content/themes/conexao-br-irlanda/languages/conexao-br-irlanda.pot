@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02 15:12+0000\n"
+"POT-Creation-Date: 2026-12-10 14:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -36,7 +36,7 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:112
 #: wp-content/themes/conexao-br-irlanda/front-page.php:176
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:111
-#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:849
+#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:864
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:431
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:122
 msgid "Eventos"
@@ -173,7 +173,7 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:110
 #: wp-content/themes/conexao-br-irlanda/front-page.php:193
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:110
-#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:848
+#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:863
 #: wp-content/themes/conexao-br-irlanda/template-parts/guide-filters.php:36
 msgid "Guias"
 msgstr ""
@@ -190,13 +190,13 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/front-page.php:172
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:113
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:408
-#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:850
+#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:865
 msgid "Lazer e turismo"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:115
 #: wp-content/themes/conexao-br-irlanda/front-page.php:173
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:114
-#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:854
+#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:869
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:432
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:48
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:125
@@ -205,7 +205,8 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:116
 #: wp-content/themes/conexao-br-irlanda/front-page.php:184
 #: wp-content/themes/conexao-br-irlanda/inc/navigation.php:109
-#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:855
+#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:423
+#: wp-content/themes/conexao-br-irlanda/inc/navigation.php:870
 #: wp-content/themes/conexao-br-irlanda/inc/seo/schema.php:433
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:53
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:128
@@ -475,7 +476,7 @@ msgid "Que esta época traga alegria, união e momentos especiais."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/assets.php:165
 #: wp-content/themes/conexao-br-irlanda/inc/i18n.php:147
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:109
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:121
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:100
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:70
 msgid "Fechar"
@@ -486,7 +487,7 @@ msgstr ""
 msgid "Seasonal Occasion: %s"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/commemorative-modules.php:173
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:162
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:168
 msgid "Evento"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:50
@@ -964,7 +965,7 @@ msgstr ""
 msgid "Nacional"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/recruitment-agencies.php:155
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:96
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:109
 msgid "Irlanda"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/recruitment-agencies.php:155
@@ -1059,9 +1060,8 @@ msgid ""
 "construção e mais."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/meta.php:62
-msgid ""
-"Conheça as organizações e empresas que apoiam a comunidade brasileira na "
-"Irlanda."
+#: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:158
+msgid "Conheça os parceiros que apoiam a comunidade brasileira na Irlanda."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/meta.php:64
 msgid ""
@@ -1127,9 +1127,6 @@ msgid "Encontre eventos, encontros e atividades na Irlanda."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:155
 msgid "Oportunidades de emprego para brasileiros na Irlanda."
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:158
-msgid "Conheça os negócios que apoiam a comunidade brasileira na Irlanda."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:161
 msgid ""
@@ -1298,7 +1295,7 @@ msgstr ""
 msgid "Próximos eventos"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/single-sponsor.php:72
-msgid "Todos os apoiadores"
+msgid "Todos os Parceiros"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/single-sponsor.php:148
 msgid "Entre em contato"
@@ -1313,66 +1310,76 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/job-resources.php:40
 msgid "(abre em nova aba)"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:73
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:77
 msgid "One Christmas, two skies"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:73
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:77
 msgid "Um Natal, dois céus"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:78
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:82
 msgid ""
 "In Brazil the light stays late and the evening arrives slowly; in Ireland "
 "the dark comes early and the windows light up. In between, the same star — "
 "and the same wish to be close to the people who matter."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:79
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:83
 msgid ""
 "No Brasil, a luz fica até tarde e a noite chega devagar; na Irlanda, "
 "escurece cedo e são as janelas que acendem. Entre os dois, a mesma estrela — "
 "e a mesma vontade de estar perto de quem importa."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:96
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:100
 msgid "Explore both skies"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:96
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:100
 msgid "Explorar os dois céus"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:97
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:101
 msgid "See the Christmas calendar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:97
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:101
 msgid "Ver a agenda de Natal"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:102
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:106
 msgid ""
 "One lit Christmas star above a summer beach in Brazil, on the left, and a "
 "snow-covered Irish village with warm windows and a castle on a hill, on the "
 "right."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:103
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:107
 msgid ""
 "Uma estrela de Natal acesa sobre uma praia de verão no Brasil, à esquerda, e "
 "uma vila irlandesa coberta de neve, com janelas iluminadas e um castelo no "
 "alto, à direita."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:105
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:109
 msgid "Christmas · Brazil and Ireland"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:105
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:109
 msgid "Natal · Brasil e Irlanda"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:109
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:116
+msgid ""
+"Different skies, different traditions, one shared Christmas. Celebrating the "
+"connections between Brazil and Ireland."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:117
+msgid ""
+"Céus diferentes, tradições diferentes, um Natal compartilhado. Celebrando as "
+"conexões entre o Brasil e a Irlanda."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:121
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:100
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:70
 msgid "Close"
 msgstr ""
 #. translators: preview-only trigger label.
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:116
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:128
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:103
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:172
 msgid "Open the welcome preview"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:117
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:129
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:104
 msgid "Abrir a pré-visualização do boas-vindas"
 msgstr ""
@@ -1382,173 +1389,185 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:40
 msgid "Dois céus, uma mesma estrela"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:42
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:47
+msgid "Chapter 1 · Two countries, two skies"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:47
+msgid "Capítulo 1 · Dois países, dois céus"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:48
+msgid "Chapter 2 · Under the Brazilian sky"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:48
+msgid "Capítulo 2 · Sob o céu brasileiro"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:49
+msgid "Chapter 3 · Under the Irish sky"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:49
+msgid "Capítulo 3 · Sob o céu irlandês"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:55
 msgid ""
 "The same star appears on both sides of the Atlantic. Choose a sky to light "
 "up, and notice what changes — and what stays the same."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:43
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:56
 msgid ""
 "A mesma estrela aparece dos dois lados do Atlântico. Escolha um céu para "
 "acender e repare no que muda — e no que continua igual."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:53
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:66
 msgid "Brazil"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:54
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:67
 msgid "summer"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:55
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:68
 msgid "Summer, and the night takes its time"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:56
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:69
 msgid ""
 "December in Brazil is summer. The sun is slow to go down, the street stays "
 "busy, and the meal can happen on a balcony, in a back garden or on the "
 "pavement — fan on, ice in everything, somebody complaining about the heat."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:58
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:71
 msgid ""
 "Daylight becomes part of the decoration: the evening starts in the light."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:59
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:72
 msgid "The table usually spills out of the house."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:60
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:73
 msgid "People drop by after midnight — and stay."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:62
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:75
 msgid ""
 "This is one picture among many. Brazil is huge, and every household keeps "
 "Christmas its own way."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:65
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:78
 msgid "Ireland"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:66
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:79
 msgid "winter"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:67
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:80
 msgid "Winter, and the windows do the lighting"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:68
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:81
 msgid ""
 "December in Ireland is winter. The dark arrives in the middle of the "
 "afternoon, and that is when the light inside becomes a signal: a lit window, "
 "a fire, lights in the garden, a candle on the table."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:70
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:83
 msgid "The dark comes early, and it makes the light at home count for more."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:71
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:84
 msgid "The cold gathers everyone into the same room."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:72
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:85
 msgid "A walk at dusk, just to see the lights on your own street."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:74
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:87
 msgid ""
 "Not a rule either: some people spend Christmas far from family, some work "
 "that day, and some do not celebrate it at all."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:77
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:90
 msgid ""
 "What crosses both skies is not the weather. It is the gesture: someone "
 "thinks of you, and does something about it."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:78
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:91
 msgid ""
 "Illustration: the same star over a Brazilian summer evening and an Irish "
 "winter night."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:79
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:92
 msgid "Choose a sky"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:80
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:93
 msgid ""
 "A large Christmas star at the centre, with arcs of light reaching a "
 "Brazilian beach and city on the left and a snowy Irish hillside with a stone "
 "tower on the right."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:84
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:97
 msgid "Brasil"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:85
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:98
 msgid "verão"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:86
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:99
 msgid "Verão, e a noite custa a chegar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:87
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:100
 msgid ""
 "Dezembro no Brasil é verão. O sol demora a cair, a rua continua cheia e a "
 "ceia pode acontecer na varanda, no quintal ou na calçada — ventilador "
 "ligado, gelo em tudo, alguém reclamando do calor."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:89
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:102
 msgid "A luz do dia entra na decoração: a noite começa claro."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:90
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:103
 msgid "A mesa costuma se espalhar para fora de casa."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:91
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:104
 msgid "As visitas chegam depois da meia-noite — e ficam."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:93
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:106
 msgid ""
 "Isto é um retrato entre muitos. O Brasil é grande, e cada casa guarda o seu "
 "jeito de fazer Natal."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:97
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:110
 msgid "inverno"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:98
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:111
 msgid "Inverno, e são as janelas que acendem"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:99
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:112
 msgid ""
 "Dezembro na Irlanda é inverno. Escurece no meio da tarde, e é aí que a luz "
 "de dentro vira sinal: janela acesa, lareira, luzinhas no jardim, uma vela na "
 "mesa."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:101
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:114
 msgid "A escuridão chega cedo, e faz a luz de casa valer mais."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:102
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:115
 msgid "O frio junta todo mundo no mesmo cômodo."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:103
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:116
 msgid "Um passeio no fim da tarde só para ver as luzes da sua rua."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:105
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:118
 msgid ""
 "Também não é regra: há quem passe o Natal longe da família, quem trabalhe "
 "nesse dia e quem não comemore."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:108
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:121
 msgid ""
 "O que atravessa os dois céus não é o clima. É o gesto: alguém pensa em você "
 "e faz alguma coisa a respeito."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:109
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:122
 msgid ""
 "Ilustração: a mesma estrela sobre um fim de tarde de verão no Brasil e uma "
 "noite de inverno na Irlanda."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:110
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:123
 msgid "Escolha um céu"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:111
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:124
 msgid ""
 "Uma grande estrela de Natal no centro, com arcos de luz que chegam a uma "
 "praia e a uma cidade brasileiras à esquerda e a uma encosta irlandesa "
 "coberta de neve, com uma torre de pedra, à direita."
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:118
-msgid "The journey"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:118
-msgid "A viagem"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:41
 msgid "What crosses both skies"
@@ -1642,125 +1661,137 @@ msgid ""
 "esquerda, uma vila de pedra coberta de neve com um castelo à direita, e uma "
 "árvore de Natal iluminada com presentes entre as duas."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:133
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:95
+msgid "Chapter 4 · Where our traditions meet"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:95
+msgid "Capítulo 4 · Onde as nossas tradições se encontram"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:96
+msgid "Chapter 5 · One Christmas, one star"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:96
+msgid "Capítulo 5 · Um Natal, uma estrela"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:139
 msgid "Christmas calendar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:134
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:140
 msgid ""
 "Concerts, markets and community gatherings at this time of year — all "
 "already published in the portal calendar."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:135
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:141
 msgid "A place for the solstice"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:136
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:142
 msgid ""
 "In the Irish winter the solstice has an address: the passage tomb at "
 "Newgrange, County Meath."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:137
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:143
 msgid "Looking after the winter"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:138
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:144
 msgid ""
 "Short days and little light affect many people. This guide explains what "
 "helps and where to look for support."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:139
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:145
 msgid "Winter reading"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:140
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:146
 msgid "Writing from our community for the longest nights of the year."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:141
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:147
 msgid "Useful guides for the holidays"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:142
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:148
 msgid ""
 "If you are travelling or hosting at this time of year, these guides answer "
 "the usual questions."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:143
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:149
 msgid "Place"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:144
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:150
 msgid "Guide"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:145
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:151
 msgid "Article"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:146
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:152
 msgid "Event"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:149
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:155
 msgid "Agenda de Natal"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:150
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:156
 msgid ""
 "Concertos, feiras e encontros da comunidade nesta época do ano, todos já "
 "publicados na agenda do portal."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:151
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:157
 msgid "Um lugar para o solstício"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:152
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:158
 msgid ""
 "No inverno irlandês, o solstício tem um endereço: a passagem de Newgrange, "
 "no condado de Meath."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:153
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:159
 msgid "Cuidar do inverno"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:154
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:160
 msgid ""
 "Dias curtos e pouca luz afetam muita gente. Este guia explica o que fazer e "
 "onde procurar apoio."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:155
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:161
 msgid "Leituras de inverno"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:156
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:162
 msgid "Textos da nossa comunidade para as noites mais longas do ano."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:157
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:163
 msgid "Guias úteis para as festas"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:158
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:164
 msgid ""
 "Se vai viajar ou receber visita nesta época, estes guias resolvem as dúvidas "
 "mais comuns."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:159
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:165
 msgid "Lugar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:160
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:166
 msgid "Guia"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:161
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:167
 msgid "Artigo"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:279
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:285
 msgid "A light that outlasts December"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:280
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:286
 msgid ""
-"Whether Christmas is your celebration or not, December still carries "
-"meetings, rest and good food. The portal calendar keeps going after the "
-"holidays — and this page stays here."
+"Whether beneath the warm Brazilian summer sky or the quiet Irish winter sky, "
+"Christmas reminds us that home is not always a place. Sometimes it is the "
+"people, memories and connections we carry with us."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:281
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:287
 msgid "See what is on this season"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:284
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:290
 msgid "Uma luz que continua depois de dezembro"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:285
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:291
 msgid ""
-"Se o Natal é a sua festa ou não, dezembro também traz encontro, descanso e "
-"comida boa. A agenda do portal continua viva depois das festas — e esta "
-"página fica aqui."
+"Seja sob o céu quente do verão brasileiro ou sob o céu silencioso do inverno "
+"irlandês, o Natal nos lembra que lar nem sempre é um lugar. Às vezes, são as "
+"pessoas, as memórias e as conexões que carregamos conosco."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:286
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:292
 msgid "Ver o que acontece nesta época"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/easter/hero.php:40
@@ -2389,10 +2420,10 @@ msgstr ""
 msgid "Parceiro anterior"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:124
-msgid "Próximo apoiador"
+msgid "Próximo parceiro"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:135
-msgid "Navegar entre apoiadores"
+msgid "Navegar entre parceiros"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:140
 #, php-format

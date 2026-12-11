@@ -127,8 +127,12 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   record and asset plan: no new event, package, placement, scheduler or route.
   Without JavaScript — or if `showModal()` is unavailable or throws — a **compact
   fallback card** in the flow under the hero content carries the heading and the
-  same CTA; the dialog is never left open as a non-modal inline card, and after
-  dismissal nothing is rendered inline at all (no band, no reserved hero height).
+  same CTA; the dialog is never left open as a non-modal inline card. After
+  dismissal the shared-component packages render nothing inline; **`christmas`
+  alone** additionally shows a compact band (star, heading, invitation line,
+  same CTA — no artwork, no second copy) visible ONLY in the `dismissed` state,
+  so the experience stays reachable on the homepage without reopening the popup
+  (2026-12-10). No reserved hero height in any state.
   The open card is pinned to the **top** of the viewport — horizontally centred,
   below the safe area and below any top obstruction (admin bar, signed-preview
   notice, sticky header) — never vertically centred. The signed private preview
@@ -164,8 +168,10 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   experience. `new_year`, `st_patricks_day`, `valentines_day`, `easter` and
   `mothers_day` keep that override because their no-JS fallback card is rendered in
   the flow (the open card is in the browser's top layer and needs no stacking);
-  `halloween` keeps the absolute overlay and `christmas` renders only inside a
-  `showModal()` dialog, so neither needs it. Proven by
+  `halloween` keeps the absolute overlay and `christmas` renders its hero only
+  inside a `showModal()` dialog (its post-dismissal band is `position: relative`
+  like the fallback card), so neither needs the override for the hero itself.
+  Proven by
   `test-commemorative-packages.php` ("A flow band must stay positioned") and the
   browser review.
 
@@ -391,4 +397,4 @@ Tested with:
 - **Conexão BR Irlanda** (custom theme) — full presentation support
 - **Twenty Twenty-Five** (default WordPress theme) — plugin initializes, event admin works, scheduling works, records accessible, preview works, no fatal errors
 
-_Last verified: 2026-12-01 by the seasonal campaign packages change (the implemented-package sentence now names all seven packages and the dual-occasion rule; every other statement re-checked against inc/commemorative-presentations.php)_
+_Last verified: 2026-12-10 by the Christmas two-skies experience change (the welcome bullet now documents the christmas-only post-dismissal compact band; the flow-band bullet notes the band is position:relative; every other statement re-checked against inc/commemorative-presentations.php)_

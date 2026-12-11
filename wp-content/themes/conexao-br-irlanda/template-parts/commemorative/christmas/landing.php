@@ -89,9 +89,15 @@ $ce_threads = $ce_english
 	);
 
 $ce_postcard_uri = get_template_directory_uri() . '/assets/images/presentations/christmas/two-skies/';
+
+// Chapter 4 heads the shared-threads section below; chapter 5 heads the
+// closing panel. Both are server-rendered labels in the page's own language.
+$ce_chapter_meet = $ce_english ? __( 'Chapter 4 · Where our traditions meet', 'conexao-br-irlanda' ) : __( 'Capítulo 4 · Onde as nossas tradições se encontram', 'conexao-br-irlanda' );
+$ce_chapter_star = $ce_english ? __( 'Chapter 5 · One Christmas, one star', 'conexao-br-irlanda' ) : __( 'Capítulo 5 · Um Natal, uma estrela', 'conexao-br-irlanda' );
 ?>
 <section class="ce-christmas-threads" aria-labelledby="ce-christmas-threads-title">
 	<div class="ce-christmas-threads__intro">
+		<p class="ce-christmas-threads__kicker"><?php echo esc_html( $ce_chapter_meet ); ?></p>
 		<h2 class="ce-christmas-threads__title" id="ce-christmas-threads-title"><?php echo esc_html( $ce_threads['title'] ); ?></h2>
 		<p class="ce-christmas-threads__lede"><?php echo esc_html( $ce_threads['intro'] ); ?></p>
 	</div>
@@ -277,12 +283,12 @@ foreach ( $ce_modules as $ce_module ) {
 $ce_closing_lines = $ce_english
 	? array(
 		'title' => __( 'A light that outlasts December', 'conexao-br-irlanda' ),
-		'text'  => __( 'Whether Christmas is your celebration or not, December still carries meetings, rest and good food. The portal calendar keeps going after the holidays — and this page stays here.', 'conexao-br-irlanda' ),
+		'text'  => __( 'Whether beneath the warm Brazilian summer sky or the quiet Irish winter sky, Christmas reminds us that home is not always a place. Sometimes it is the people, memories and connections we carry with us.', 'conexao-br-irlanda' ),
 		'cta'   => __( 'See what is on this season', 'conexao-br-irlanda' ),
 	)
 	: array(
 		'title' => __( 'Uma luz que continua depois de dezembro', 'conexao-br-irlanda' ),
-		'text'  => __( 'Se o Natal é a sua festa ou não, dezembro também traz encontro, descanso e comida boa. A agenda do portal continua viva depois das festas — e esta página fica aqui.', 'conexao-br-irlanda' ),
+		'text'  => __( 'Seja sob o céu quente do verão brasileiro ou sob o céu silencioso do inverno irlandês, o Natal nos lembra que lar nem sempre é um lugar. Às vezes, são as pessoas, as memórias e as conexões que carregamos conosco.', 'conexao-br-irlanda' ),
 		'cta'   => __( 'Ver o que acontece nesta época', 'conexao-br-irlanda' ),
 	);
 ?>
@@ -299,6 +305,7 @@ $ce_closing_lines = $ce_english
 		);
 		?>
 	</span>
+	<p class="ce-christmas-closing__kicker"><?php echo esc_html( $ce_chapter_star ); ?></p>
 	<h2 class="ce-christmas-closing__title" id="ce-christmas-closing-title"><?php echo esc_html( $ce_closing_lines['title'] ); ?></h2>
 	<p class="ce-christmas-closing__text"><?php echo esc_html( $ce_closing_lines['text'] ); ?></p>
 	<p class="ce-christmas-closing__actions">
