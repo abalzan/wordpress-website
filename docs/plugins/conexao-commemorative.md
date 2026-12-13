@@ -146,7 +146,7 @@ convention and executed by `./scripts/run-tests.sh`:
 | `test-commemorative-preview.php` | the conjunctive authorisation matrix and the no-persistence guarantee |
 | `test-commemorative-migration.php` | idempotent dry-run-first seed, EN identity split, no resurrection of a deleted event |
 | `test-commemorative-seed-admin.php` | production seed screen: report counts, snapshot shape, capability+nonce refusal, idempotent apply |
-| `test-commemorative-landing-admin.php` | production landing-page seed screen: definitions match the registry slugs, plan/snapshot read-only, idempotent apply, capability+nonce refusal |
+| `test-commemorative-landing-admin.php` | production landing-page seed screen for Christmas and New Year: package definitions and slugs, unknown-package fail-closed behavior, read-only plan/snapshot and idempotent apply, capability+nonce refusal |
 
 ## Production seed screen (Tools → Commemorative Events Seed)
 
@@ -162,19 +162,20 @@ creates missing PT + linked EN records only, records created IDs in
 those IDs to roll back), and re-arms the cache boundary. Existing records
 are never updated or deleted.
 
-## Christmas landing-page seed screen (Tools → Christmas Landing Pages Seed)
+## Commemorative landing-page seed screen (Tools → Commemorative Landing Pages Seed)
 
 `Conexao_Commemorative_Landing_Admin` is the production counterpart of the
 local-only `scripts/seed-commemorative-landing-pages.php`: the same
-`manage_options` + per-action nonce pattern, creating the opt-in PT
-`/natal/` page and its linked EN `/en/christmas/` translation (template
-`page-commemorative-landing.php` + `_ce_landing_package = christmas`). The
-page definitions live in the class (`definitions()`) as the single source;
+`manage_options` + per-action nonce pattern, with an explicit package selector
+for Christmas (`/natal/` + `/en/christmas/`) or New Year (`/ano-novo/` +
+`/en/new-year/`). Each pair uses `page-commemorative-landing.php`, the matching
+`_ce_landing_package` value and a Polylang translation link. The package
+definitions live in the class (`definitions($package)`) as the single source;
 the local script keeps a fallback copy for installs where the plugin is
 inactive. Preview is a zero-write dry run (create/skip/conflict per
 language); Snapshot downloads the current page state as JSON; Apply creates
 missing pages only — an existing non-opt-in page at a landing slug is a
-conflict and apply refuses — records created IDs in
+conflict and apply refuses — records created IDs and package in
 `conexao_commemorative_landing_runs` (the rollback source), and links the
 Polylang pair. Existing pages are never updated, converted or deleted.
 
@@ -271,4 +272,4 @@ The plugin is **fully theme-independent**. It has no direct dependencies on the
 
 Run with: `./scripts/run-tests.sh --only conexao-commemorative`
 
-_Last verified: 2026-12-10 by the Christmas landing-page seed screen (the landing seed section and suite row were added; version 1.2.0)_
+_Last verified: 2026-12-13 by the New Year signature experience change (the landing seed screen now documents its package selector and both PT/EN page pairs)_

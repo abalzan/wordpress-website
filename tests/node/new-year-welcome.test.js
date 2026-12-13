@@ -320,7 +320,7 @@ test('the signed preview auto-opens the same modal and never writes the dismissa
 	assert.strictEqual(again.dialog.showModalCount, 1, 'the preview reopens after a reload');
 });
 
-test('a public dismissal is capped to the tab session and leaves nothing inline', () => {
+test('a public dismissal persists for the tab session and selects the dismissed band state', () => {
 	const store = storage(false);
 	const parts = scene({ store: store });
 	const welcome = controller(parts, { store: store });
@@ -334,7 +334,7 @@ test('a public dismissal is capped to the tab session and leaves nothing inline'
 	assert.strictEqual(parts.closeButton.hasAttribute('hidden'), true, 'the close control hides again');
 	assert.strictEqual(parts.body.style.position, '', 'the background scroll is restored');
 
-	// Same session: a second page view does NOT reopen.
+	// Same session: a second page view does NOT reopen and retains the band state.
 	const again = scene({ store: store });
 	const secondWelcome = controller(again, { store: store });
 

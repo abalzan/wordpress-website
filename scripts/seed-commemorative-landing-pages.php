@@ -1,15 +1,17 @@
 #!/usr/bin/env php
 <?php
 /**
- * Seed the opt-in commemorative landing pages (Christmas) — local only.
+ * Seed the opt-in commemorative landing pages (Christmas, New Year) — local only.
  *
- * Purpose: create the PT `/natal/` page and its linked EN `/en/christmas/`
- *          translation, each opted into the `christmas` experience package through
- *          the assigned template + `_ce_landing_package` meta. This is the r10
- *          §7.13 landing-page fixture: a NORMAL page, never a CPT route.
+ * Purpose: create the PT page and its linked EN translation for ONE package
+ *          (`--package=christmas` by default, or `--package=new_year`), each
+ *          opted into its experience package through the assigned template +
+ *          `_ce_landing_package` meta. This is the r10 §7.13 landing-page
+ *          fixture: a NORMAL page, never a CPT route.
  *
- * Scope: local-write (creates at most two pages). It never updates or deletes an
- *        existing page, and it never touches the `commemorative_event` records.
+ * Scope: local-write (creates at most two pages per run). It never updates or
+ *        deletes an existing page, and it never touches the
+ *        `commemorative_event` records.
  *
  * Safety: dry-run is the default and performs zero writes. `--apply` is the only
  *         mode that writes, it is idempotent (a second run reports created=0), and
@@ -19,7 +21,7 @@
  *
  * Usage (from the project root):
  *   docker compose exec -T wordpress php /var/www/html/scripts/seed-commemorative-landing-pages.php --dry-run
- *   docker compose exec -T wordpress php /var/www/html/scripts/seed-commemorative-landing-pages.php --apply
+ *   docker compose exec -T wordpress php /var/www/html/scripts/seed-commemorative-landing-pages.php --apply --package=new_year
  *
  * @package Conexao_BR_Scripts
  */
@@ -29,8 +31,8 @@ require_once __DIR__ . '/lib/bootstrap.php';
 $ctx = conexao_script_boot(
 	array(
 		'script'             => 'scripts/seed-commemorative-landing-pages.php',
-		'purpose'            => 'Create the opt-in commemorative landing pages (PT /natal/ + linked EN /christmas/) for the christmas package (idempotent, dry-run first).',
-		'scope'              => 'local-write (creates at most two pages; never updates or deletes an existing page)',
+		'purpose'            => 'Create the opt-in commemorative landing pages for one package (christmas: PT /natal/ + linked EN /christmas/; new_year: PT /ano-novo/ + linked EN /new-year/) (idempotent, dry-run first).',
+		'scope'              => 'local-write (creates at most two pages per run; never updates or deletes an existing page)',
 		'safety'             => 'Dry-run is the default and writes nothing. --apply creates only the pages that do not exist, refuses to convert an existing non-commemorative page, and never touches commemorative_event records.',
 		'safety_level'       => 'local-write',
 		'writes'             => true,
@@ -39,7 +41,8 @@ $ctx = conexao_script_boot(
 		'modes_description'  => "  --dry-run   Plan only; performs zero writes (DEFAULT).\n"
 			. "  --apply     Create the missing landing pages.\n"
 			. "  --json      Emit the result as JSON on stdout.\n",
-		'arguments'          => "  (no extra arguments)\n",
+		'arguments'          => "  --package=<slug>   Package to seed: christmas (default) or new_year.\n",
+		'extra_flags'        => array( '--package' => 'package' ),
 	)
 );
 
@@ -52,20 +55,49 @@ if ( ! function_exists( 'conexao_commemorative_package_definitions' ) ) {
 const CONEXAO_LANDING_TEMPLATE = 'page-commemorative-landing.php';
 const CONEXAO_LANDING_PACKAGE  = 'christmas';
 
-$definitions = array(
-	'pt' => array(
-		'title'    => 'Natal',
-		'slug'     => 'natal',
-		'language' => 'pt',
-		'intro'    => '<p>O Natal da comunidade brasileira na Irlanda: a agenda de concertos e feiras, o solstício em Newgrange, os cuidados com o inverno e leituras para as noites longas.</p><p>Tudo aqui aponta para conteúdo já publicado no portal — e esta página continua disponível depois das festas.</p>',
-	),
-	'en' => array(
-		'title'    => 'Christmas',
-		'slug'     => 'christmas',
-		'language' => 'en',
-		'intro'    => '<p>Christmas for the Brazilian community in Ireland: concerts and markets, the solstice at Newgrange, looking after yourself through the winter and reading for the long nights.</p><p>Everything here links to content already published on the portal — and this page stays available after the season ends.</p>',
-	),
-);
+/*
+ * The definitions live in the plugin's landing admin (`definitions()`), once,
+ * so this script and the production screen can never drift apart. The local
+ * fallback below is used only when the plugin is inactive — and the script
+ * then fails closed before writing anything (see the guard after this block).
+ */
+$ce_landing_package = isset( $ctx['extra']['package'] ) && is_string( $ctx['extra']['package'] ) && '' !== $ctx['extra']['package']
+	? $ctx['extra']['package']
+	: CONEXAO_LANDING_PACKAGE;
+
+if ( class_exists( 'Conexao_Commemorative_Landing_Admin' ) && method_exists( 'Conexao_Commemorative_Landing_Admin', 'resolve_package' ) ) {
+	$ce_landing_resolved = Conexao_Commemorative_Landing_Admin::resolve_package( $ce_landing_package );
+
+	if ( '' === $ce_landing_resolved ) {
+		fwrite( STDERR, sprintf( "ERROR: unknown package \"%s\". Supported: christmas, new_year.\n", $ce_landing_package ) );
+
+		return 2;
+	}
+
+	$ce_landing_package = $ce_landing_resolved;
+	$definitions        = Conexao_Commemorative_Landing_Admin::definitions( $ce_landing_package );
+} else {
+	$definitions = array(
+		'pt' => array(
+			'title'    => 'Natal',
+			'slug'     => 'natal',
+			'language' => 'pt',
+			'intro'    => '<p>O Natal da comunidade brasileira na Irlanda: a agenda de concertos e feiras, o solstício em Newgrange, os cuidados com o inverno e leituras para as noites longas.</p><p>Tudo aqui aponta para conteúdo já publicado no portal — e esta página continua disponível depois das festas.</p>',
+		),
+		'en' => array(
+			'title'    => 'Christmas',
+			'slug'     => 'christmas',
+			'language' => 'en',
+			'intro'    => '<p>Christmas for the Brazilian community in Ireland: concerts and markets, the solstice at Newgrange, looking after yourself through the winter and reading for the long nights.</p><p>Everything here links to content already published on the portal — and this page stays available after the season ends.</p>',
+		),
+	);
+
+	if ( CONEXAO_LANDING_PACKAGE !== $ce_landing_package ) {
+		fwrite( STDERR, "ERROR: the conexao-commemorative plugin is not active, so only the christmas fallback definitions are available. Activate it and re-run.\n" );
+
+		return 2;
+	}
+}
 
 /**
  * Find an existing page by slug in one language.
@@ -109,10 +141,12 @@ function conexao_landing_find( $slug, $language ) {
  * @return bool
  */
 function conexao_landing_is_opted_in( WP_Post $page ) {
+	global $ce_landing_package;
+
 	$template = (string) get_post_meta( $page->ID, '_wp_page_template', true );
 	$package  = (string) get_post_meta( $page->ID, '_ce_landing_package', true );
 
-	return CONEXAO_LANDING_TEMPLATE === $template && CONEXAO_LANDING_PACKAGE === $package;
+	return CONEXAO_LANDING_TEMPLATE === $template && $ce_landing_package === $package;
 }
 
 echo "inventory (read-only):\n";
@@ -211,7 +245,7 @@ if ( $apply ) {
 		$page_id = (int) $page_id;
 
 		update_post_meta( $page_id, '_wp_page_template', CONEXAO_LANDING_TEMPLATE );
-		update_post_meta( $page_id, '_ce_landing_package', CONEXAO_LANDING_PACKAGE );
+		update_post_meta( $page_id, '_ce_landing_package', $ce_landing_package );
 
 		if ( function_exists( 'pll_set_post_language' ) ) {
 			pll_set_post_language( $page_id, $language );
@@ -242,10 +276,10 @@ foreach ( $definitions as $language => $definition ) {
 	$page = conexao_landing_find( $definition['slug'], $language );
 
 	$verify[ $language ] = array(
-		'id'       => $page ? (int) $page->ID : 0,
-		'status'   => $page ? $page->post_status : 'missing',
-		'opt_in'   => $page ? conexao_landing_is_opted_in( $page ) : false,
-		'linked'   => false,
+		'id'     => $page ? (int) $page->ID : 0,
+		'status' => $page ? $page->post_status : 'missing',
+		'opt_in' => $page ? conexao_landing_is_opted_in( $page ) : false,
+		'linked' => false,
 	);
 }
 

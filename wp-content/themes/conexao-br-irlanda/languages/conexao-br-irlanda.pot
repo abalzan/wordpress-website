@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10 14:47+0000\n"
+"POT-Creation-Date: 2026-12-13 20:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -488,6 +488,7 @@ msgid "Seasonal Occasion: %s"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/commemorative-modules.php:173
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:168
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:205
 msgid "Evento"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/commemorative-presentations.php:50
@@ -966,6 +967,7 @@ msgid "Nacional"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/recruitment-agencies.php:155
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:109
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:183
 msgid "Irlanda"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/recruitment-agencies.php:155
@@ -1376,7 +1378,7 @@ msgstr ""
 #. translators: preview-only trigger label.
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:128
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:103
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:172
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:190
 msgid "Open the welcome preview"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:129
@@ -1418,9 +1420,11 @@ msgid ""
 "acender e repare no que muda — e no que continua igual."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:66
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:87
 msgid "Brazil"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:67
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:88
 msgid "summer"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:68
@@ -1448,9 +1452,11 @@ msgid ""
 "Christmas its own way."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:78
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:99
 msgid "Ireland"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:79
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:100
 msgid "winter"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:80
@@ -1496,9 +1502,11 @@ msgid ""
 "tower on the right."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:97
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:171
 msgid "Brasil"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:98
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:172
 msgid "verão"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:99
@@ -1525,6 +1533,7 @@ msgid ""
 "jeito de fazer Natal."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:110
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:184
 msgid "inverno"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/journey.php:111
@@ -1715,12 +1724,14 @@ msgstr ""
 msgid "Place"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:150
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:118
 msgid "Guide"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:151
 msgid "Article"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:152
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:121
 msgid "Event"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:155
@@ -1765,6 +1776,7 @@ msgstr ""
 msgid "Lugar"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:166
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:202
 msgid "Guia"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/landing.php:167
@@ -1867,10 +1879,12 @@ msgid "Fechar mensagem de Halloween"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:122
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:60
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:133
 msgid "See the events calendar"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:122
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:60
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:217
 msgid "Ver a agenda de eventos"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/mothers_day/hero.php:53
@@ -1946,22 +1960,19 @@ msgid ""
 "Rio de Janeiro do outro lado da baía ao pôr do sol."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:36
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:47
 msgid "Two countries, one new beginning"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:36
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:47
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:82
 msgid "Dois países, um novo começo"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:41
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:42
 msgid ""
 "Two countries, two cultures, one shared celebration. May the New Year bring "
 "new opportunities, meaningful connections, happiness, and prosperity to our "
 "Brazilian and Irish communities."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:42
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:43
 msgid ""
 "Dois países, duas culturas, uma celebração compartilhada. Que o Ano Novo "
 "traga novas oportunidades, conexões significativas, felicidade e "
@@ -1974,33 +1985,469 @@ msgstr ""
 msgid "Ver a página de Ano Novo"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:65
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:34
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:57
 msgid ""
 "New Year celebration: fireworks over a shared night sky above Rio de Janeiro "
 "and Dublin, with champagne glasses and festive ribbons in the foreground."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:66
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:35
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:141
 msgid ""
 "Celebração de Ano Novo: fogos de artifício sobre um céu noturno "
 "compartilhado acima do Rio de Janeiro e de Dublin, com taças de champanhe e "
 "fitas festivas ao primeiro plano."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:68
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:45
 msgid "New Year · Brazil and Ireland"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:68
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:45
 msgid "Ano Novo · Brasil e Irlanda"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:38
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:78
+msgid ""
+"One night, two cities, one shared celebration. Explore the New Year "
+"experience."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:79
+msgid ""
+"Uma noite, duas cidades, uma celebração compartilhada. Explore a experiência "
+"de Ano Novo."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:81
+msgid "Two Countries, One New Beginning"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:84
+msgid "Explore the New Year experience"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:85
+msgid "Conheça a experiência de Ano Novo"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:53
+msgid "Chapter 1 · One night, two cities"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:54
+msgid "One night, two cities"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:55
+msgid ""
+"When the year turns, it turns twice for us: once beneath the Brazilian "
+"summer sky, and once in the Irish winter night. The same midnight, two "
+"celebrations — and a community that belongs to both."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:56
 msgid ""
 "One sky, two cities: Rio de Janeiro and Dublin welcome the New Year together."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:39
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:58
+msgid "Chapter 2 · The moment we begin again"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:59
+msgid "The moment we begin again"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:60
+msgid ""
+"A new year is not a blank page. It is a page we turn, carrying everything "
+"the last one taught us."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:63
+msgid "Looking back"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:64
+msgid ""
+"Naming what the year held — the moves, the arrivals, the people who stayed."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:67
+msgid "Celebrating what held"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:68
+msgid "Marking the achievements, large and small, that carried us here."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:71
+msgid "Learning from the hard parts"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:72
+msgid ""
+"Letting difficulties teach without letting them define the next chapter."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:75
+msgid "Making room"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:76
+msgid ""
+"Clearing space — in the calendar, at home, in our plans — for what comes "
+"next."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:79
+msgid "Beginning again"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:80
+msgid "Starting another chapter, together, with the people who make it ours."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:83
+msgid "Chapter 3 · Two ways of celebrating"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:84
+msgid "Two ways of celebrating"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:85
+msgid ""
+"The same turn of the year, marked in summer heat and in winter dark. Neither "
+"way is the “right” one — they are simply ours."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:89
+msgid "White clothes, warm night, open doors"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:90
+msgid ""
+"In Brazil the year turns in summer. Many people wear white for Réveillon — a "
+"custom associated with peace and renewal — and gather with family and "
+"friends outdoors, where the night stays warm and the celebration can spill "
+"into the street."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:92
+msgid "Family and friends together, often outdoors in the summer heat."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:93
+msgid "White clothing is common for some, a personal choice for others."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:94
+msgid ""
+"Fireworks over the water in coastal cities, gatherings at home elsewhere."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:96
+msgid ""
+"Brazil is continental: coastal, inland, religious and secular celebrations "
+"differ widely, and every household keeps its own way."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:101
+msgid "Early dark, warm rooms, close company"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:102
+msgid ""
+"In Ireland the year turns in winter. The dark arrives early, and the "
+"celebration gathers indoors — family and friends at home, community "
+"gatherings, and local events that welcome the new year together."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:104
+msgid "Winter atmosphere: an early night that brings everyone inside."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:105
+msgid "Family, friends and community gatherings, at home and in local venues."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:106
+msgid "A quieter, warmer welcome — and a new year that starts in the dark."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:108
+msgid ""
+"Not a rule either: customs vary by family, town and person, and many people "
+"mark the turn of the year in their own way."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:110
+msgid "Chapter 4 · Building a future between two countries"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:111
+msgid "Building a future between two countries"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:112
+msgid ""
+"A new beginning is also practical: a job, a course, a document sorted, a "
+"community to belong to. These are doors already open in the portal — start "
+"with whichever one your next chapter needs."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:113
+msgid "Chapter 5 · One new beginning together"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:114
+msgid "One new beginning together"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:115
+msgid ""
+"Whether celebrating beneath the Brazilian summer sky or welcoming the future "
+"in the Irish winter, every new year carries the possibility of a new "
+"beginning. And wherever life takes us, we build stronger connections when we "
+"move forward together."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:116
+msgid "Explore the community portal"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:117
+msgid "See what is on in the community"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:119
+msgid "Job"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:120
+msgid "Course"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:122
+msgid "Work to begin the year"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:123
+msgid "Published opportunities in the portal — a first step, or a next one."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:124
+msgid "Learning for the year ahead"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:125
+msgid "Course providers already listed in the portal directory."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:126
+msgid "Practical guides for a new start"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:127
+msgid "Documents, recognition and everyday essentials for life in Ireland."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:128
+msgid "Community gatherings ahead"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:129
+msgid "Upcoming events already published in the portal calendar."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:130
+msgid "See all jobs"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:131
+msgid "See all courses"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:132
+msgid "See all guides"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:137
+msgid "Capítulo 1 · Uma noite, duas cidades"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:138
+msgid "Uma noite, duas cidades"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:139
+msgid ""
+"Quando o ano vira, ele vira duas vezes para nós: uma sob o céu de verão "
+"brasileiro e outra na noite de inverno irlandesa. A mesma meia-noite, duas "
+"celebrações — e uma comunidade que pertence às duas."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:140
 msgid ""
 "Um céu, duas cidades: o Rio de Janeiro e Dublin recebem o Ano Novo juntos."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:142
+msgid "Capítulo 2 · O momento de recomeçar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:143
+msgid "O momento de recomeçar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:144
+msgid ""
+"Um ano novo não é uma página em branco. É uma página que viramos, carregando "
+"tudo o que o ano anterior nos ensinou."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:147
+msgid "Olhar para trás"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:148
+msgid ""
+"Nomear o que o ano guardou — as mudanças, as chegadas, as pessoas que "
+"ficaram."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:151
+msgid "Celebrar o que sustentou"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:152
+msgid "Marcar as conquistas, grandes e pequenas, que nos trouxeram até aqui."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:155
+msgid "Aprender com o difícil"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:156
+msgid ""
+"Deixar as dificuldades ensinarem, sem deixar que elas definam o próximo "
+"capítulo."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:159
+msgid "Abrir espaço"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:160
+msgid ""
+"Fazer espaço — na agenda, em casa, nos planos — para o que vem a seguir."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:163
+msgid "Recomeçar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:164
+msgid "Começar outro capítulo, juntos, com as pessoas que fazem dele o nosso."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:167
+msgid "Capítulo 3 · Duas formas de celebrar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:168
+msgid "Duas formas de celebrar"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:169
+msgid ""
+"A mesma virada de ano, marcada no calor do verão e no escuro do inverno. "
+"Nenhuma das duas é a “certa” — são simplesmente as nossas."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:173
+msgid "Roupa branca, noite quente, portas abertas"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:174
+msgid ""
+"No Brasil, o ano vira no verão. Muita gente usa branco no Réveillon — um "
+"costume associado à paz e à renovação — e se reúne com família e amigos ao "
+"ar livre, onde a noite continua quente e a celebração pode se espalhar pela "
+"rua."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:176
+msgid "Família e amigos juntos, muitas vezes ao ar livre no calor do verão."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:177
+msgid "A roupa branca é comum para alguns e uma escolha pessoal para outros."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:178
+msgid ""
+"Fogos sobre a água nas cidades litorâneas, encontros em casa em outros "
+"lugares."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:180
+msgid ""
+"O Brasil é continental: celebrações litorâneas, do interior, religiosas e "
+"seculares diferem muito, e cada casa guarda o seu jeito."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:185
+msgid "Escuro cedo, salas aquecidas, companhia perto"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:186
+msgid ""
+"Na Irlanda, o ano vira no inverno. O escuro chega cedo, e a celebração se "
+"reúne em ambientes fechados — família e amigos em casa, encontros da "
+"comunidade e eventos locais que recebem o ano novo juntos."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:188
+msgid ""
+"Atmosfera de inverno: uma noite cedo que reúne todo mundo dentro de casa."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:189
+msgid "Família, amigos e encontros da comunidade, em casa e em espaços locais."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:190
+msgid ""
+"Uma recepção mais tranquila e acolhedora — e um ano novo que começa no "
+"escuro."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:192
+msgid ""
+"Também não é regra: os costumes variam por família, cidade e pessoa, e muita "
+"gente marca a virada do ano do seu próprio jeito."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:194
+msgid "Capítulo 4 · Construindo o futuro entre dois países"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:195
+msgid "Construindo o futuro entre dois países"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:196
+msgid ""
+"Um novo começo também é prático: um emprego, um curso, um documento "
+"resolvido, uma comunidade para pertencer. Estas são portas já abertas no "
+"portal — comece pela que o seu próximo capítulo precisa."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:197
+msgid "Capítulo 5 · Um novo começo, juntos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:198
+msgid "Um novo começo, juntos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:199
+msgid ""
+"Seja celebrando sob o céu de verão brasileiro ou recebendo o futuro no "
+"inverno irlandês, cada ano novo carrega a possibilidade de um novo começo. "
+"E, onde quer que a vida nos leve, construímos conexões mais fortes quando "
+"avançamos juntos."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:200
+msgid "Explorar o portal da comunidade"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:201
+msgid "Ver o que acontece na comunidade"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:203
+msgid "Emprego"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:204
+msgid "Curso"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:206
+msgid "Trabalho para começar o ano"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:207
+msgid ""
+"Oportunidades já publicadas no portal — um primeiro passo, ou um próximo."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:208
+msgid "Aprender para o ano que vem"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:209
+msgid "Provedores de cursos já listados no diretório do portal."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:210
+msgid "Guias práticos para um novo começo"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:211
+msgid "Documentos, reconhecimento e o essencial do dia a dia na Irlanda."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:212
+msgid "Encontros da comunidade pela frente"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:213
+msgid "Eventos já publicados na agenda do portal."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:214
+msgid "Ver todos os empregos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:215
+msgid "Ver todos os cursos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/landing.php:216
+msgid "Ver todos os guias"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:42
+msgid "The Shared Light"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:43
+msgid "One light, lit together"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:44
+msgid ""
+"A small light for the year ahead — lit by whoever passes by, and shared by "
+"everyone who sees it."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:45
+msgid "Light our shared light"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:46
+msgid "May the next chapter be written together."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:47
+msgid "You can light it, or simply keep reading — both are fine."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:50
+msgid "A luz compartilhada"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:51
+msgid "Uma luz, acesa juntos"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:52
+msgid ""
+"Uma pequena luz para o ano que vem — acesa por quem passa e compartilhada "
+"por quem vê."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:53
+msgid "Acender a nossa luz"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:54
+msgid "Que o próximo capítulo seja escrito juntos."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/shared-light.php:55
+msgid ""
+"Você pode acendê-la ou simplesmente continuar lendo — os dois estão certos."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/st_patricks_day/hero.php:38
 msgid "St Patrick's Day, Ireland and us"

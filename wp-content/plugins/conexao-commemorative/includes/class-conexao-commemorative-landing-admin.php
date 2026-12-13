@@ -1,20 +1,28 @@
 <?php
 /**
- * Production landing-page seed screen for the Christmas package.
+ * Production landing-page seed screen for the Christmas and New Year packages.
  *
  * Production is WordPress.com: no SSH, no WP-CLI, no database, so the
  * local-only CLI seed (`scripts/seed-commemorative-landing-pages.php`) can
  * never run there. This screen is its production counterpart (standard
- * §0.12): it creates the two opt-in commemorative landing pages — PT
- * `/natal/` and its linked EN `/en/christmas/` translation — each carrying
- * the `page-commemorative-landing.php` template and the
- * `_ce_landing_package = christmas` meta the theme dispatcher requires.
+ * §0.12): it creates the opt-in commemorative landing pages for ONE package
+ * at a time — Christmas (PT `/natal/` + linked EN `/en/christmas/`) or New
+ * Year (PT `/ano-novo/` + linked EN `/en/new-year/`) — each carrying the
+ * `page-commemorative-landing.php` template and the
+ * `_ce_landing_package = <package>` meta the theme dispatcher requires.
  *
  * The page definitions live HERE, once, so the local CLI script and this
  * screen can never drift apart: the script reads them through
  * `definitions()` when the plugin is active. (The script keeps its own
  * fallback copy for installs where the plugin is inactive, where it fails
  * closed before writing anything.)
+ *
+ * The package is an explicit, allowlisted request parameter (`ce_package`,
+ * `christmas` by default). Every public method takes it as an optional
+ * argument and falls back to `christmas`, so existing callers — and the
+ * Christmas behaviour — are unchanged. An unknown package fails closed:
+ * `definitions()` returns an empty map and the plan/snapshot/apply paths
+ * create nothing.
  *
  * Safety contract (the six-step content-write contract):
  *   - Preview is a dry run: it reports create / skip / conflict per language
@@ -38,7 +46,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Tools screen that seeds the Christmas commemorative landing pages.
+ * Tools screen that seeds the commemorative landing pages (Christmas, New Year).
  */
 final class Conexao_Commemorative_Landing_Admin {
 
@@ -78,34 +86,94 @@ final class Conexao_Commemorative_Landing_Admin {
 	const TEMPLATE = 'page-commemorative-landing.php';
 
 	/**
-	 * The experience package these pages belong to.
+	 * The default experience package these pages belong to.
+	 *
+	 * Kept as the historical constant so existing callers and tests keep
+	 * naming the Christmas package; `new_year` is the second supported
+	 * package (see `supported_packages()`).
 	 */
 	const PACKAGE = 'christmas';
 
 	/**
-	 * The two landing-page definitions, keyed by Polylang language slug.
-	 *
-	 * The slugs MUST match the theme registry's declared `page_slugs` for
-	 * the christmas package (`pt => natal`, `en => christmas`); a page whose
-	 * slug does not match renders nothing (fail-closed in the dispatcher).
+	 * Every package this screen can seed, keyed by package slug.
 	 *
 	 * @return array<string,array>
 	 */
-	public static function definitions() {
+	public static function supported_packages() {
 		return array(
-			'pt' => array(
-				'title'    => 'Natal',
-				'slug'     => 'natal',
-				'language' => 'pt',
-				'intro'    => '<p>O Natal da comunidade brasileira na Irlanda: a agenda de concertos e feiras, o solstício em Newgrange, os cuidados com o inverno e leituras para as noites longas.</p><p>Tudo aqui aponta para conteúdo já publicado no portal — e esta página continua disponível depois das festas.</p>',
+			'christmas' => array(
+				'label' => __( 'Christmas', 'conexao-commemorative' ),
+				'pages' => array(
+					'pt' => array(
+						'title'    => 'Natal',
+						'slug'     => 'natal',
+						'language' => 'pt',
+						'intro'    => '<p>O Natal da comunidade brasileira na Irlanda: a agenda de concertos e feiras, o solstício em Newgrange, os cuidados com o inverno e leituras para as noites longas.</p><p>Tudo aqui aponta para conteúdo já publicado no portal — e esta página continua disponível depois das festas.</p>',
+					),
+					'en' => array(
+						'title'    => 'Christmas',
+						'slug'     => 'christmas',
+						'language' => 'en',
+						'intro'    => '<p>Christmas for the Brazilian community in Ireland: concerts and markets, the solstice at Newgrange, looking after yourself through the winter and reading for the long nights.</p><p>Everything here links to content already published on the portal — and this page stays available after the season ends.</p>',
+					),
+				),
 			),
-			'en' => array(
-				'title'    => 'Christmas',
-				'slug'     => 'christmas',
-				'language' => 'en',
-				'intro'    => '<p>Christmas for the Brazilian community in Ireland: concerts and markets, the solstice at Newgrange, looking after yourself through the winter and reading for the long nights.</p><p>Everything here links to content already published on the portal — and this page stays available after the season ends.</p>',
+			'new_year'  => array(
+				'label' => __( 'New Year', 'conexao-commemorative' ),
+				'pages' => array(
+					'pt' => array(
+						'title'    => 'Ano Novo',
+						'slug'     => 'ano-novo',
+						'language' => 'pt',
+						'intro'    => '<p>Dois países, um novo começo: o Ano Novo da comunidade brasileira na Irlanda — uma noite, duas cidades, e um futuro construído juntos.</p><p>Tudo aqui aponta para conteúdo já publicado no portal — e esta página continua disponível depois das festas.</p>',
+					),
+					'en' => array(
+						'title'    => 'New Year',
+						'slug'     => 'new-year',
+						'language' => 'en',
+						'intro'    => '<p>Two countries, one new beginning: New Year for the Brazilian community in Ireland — one night, two cities, and a future built together.</p><p>Everything here links to content already published on the portal — and this page stays available after the season ends.</p>',
+					),
+				),
 			),
 		);
+	}
+
+	/**
+	 * Resolve a requested package slug against the allowlist.
+	 *
+	 * An empty request means the default package (`christmas`); an unknown
+	 * slug resolves to '' so callers fail closed instead of seeding the
+	 * wrong package.
+	 *
+	 * @param string $package Requested package slug.
+	 * @return string The allowlisted slug, or '' when unknown.
+	 */
+	public static function resolve_package( $package = '' ) {
+		$package = '' !== (string) $package ? (string) $package : self::PACKAGE;
+
+		return isset( self::supported_packages()[ $package ] ) ? $package : '';
+	}
+
+	/**
+	 * The landing-page definitions for one package, keyed by language slug.
+	 *
+	 * The slugs MUST match the theme registry's declared `page_slugs` for
+	 * the package (`christmas`: `pt => natal`, `en => christmas`; `new_year`:
+	 * `pt => ano-novo`, `en => new-year`); a page whose slug does not match
+	 * renders nothing (fail-closed in the dispatcher). An unknown package
+	 * returns an empty map.
+	 *
+	 * @param string $package Package slug (default: christmas).
+	 * @return array<string,array>
+	 */
+	public static function definitions( $package = '' ) {
+		$resolved = self::resolve_package( $package );
+
+		if ( '' === $resolved ) {
+			return array();
+		}
+
+		return self::supported_packages()[ $resolved ]['pages'];
 	}
 
 	/**
@@ -127,8 +195,8 @@ final class Conexao_Commemorative_Landing_Admin {
 	 */
 	public static function register_menu() {
 		add_management_page(
-			__( 'Christmas Landing Pages Seed', 'conexao-commemorative' ),
-			__( 'Christmas Landing Pages Seed', 'conexao-commemorative' ),
+			__( 'Commemorative Landing Pages Seed', 'conexao-commemorative' ),
+			__( 'Commemorative Landing Pages Seed', 'conexao-commemorative' ),
 			self::CAPABILITY,
 			self::PAGE_SLUG,
 			array( __CLASS__, 'render_page' )
@@ -138,10 +206,35 @@ final class Conexao_Commemorative_Landing_Admin {
 	/**
 	 * The page URL the handlers redirect back to.
 	 *
+	 * @param string $package Package slug to keep selected after the redirect.
 	 * @return string
 	 */
-	private static function page_url() {
-		return admin_url( 'tools.php?page=' . self::PAGE_SLUG );
+	private static function page_url( $package = '' ) {
+		$args     = array( 'page' => self::PAGE_SLUG );
+		$resolved = self::resolve_package( $package );
+
+		if ( '' !== $resolved && self::PACKAGE !== $resolved ) {
+			$args['ce_package'] = $resolved;
+		}
+
+		return add_query_arg( $args, admin_url( 'tools.php' ) );
+	}
+
+	/**
+	 * The package named by the current request, allowlist-checked.
+	 *
+	 * Reads the `ce_package` POST field (the forms carry it as a hidden
+	 * field); anything unknown resolves to the default package so a forged
+	 * value can never widen the operation.
+	 *
+	 * @return string
+	 */
+	private static function requested_package() {
+		$requested = isset( $_POST['ce_package'] ) ? sanitize_key( wp_unslash( $_POST['ce_package'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is verified by authorise() before this value is used.
+
+		$resolved = self::resolve_package( $requested );
+
+		return '' !== $resolved ? $resolved : self::PACKAGE;
 	}
 
 	/**
@@ -168,7 +261,8 @@ final class Conexao_Commemorative_Landing_Admin {
 	public static function handle_preview() {
 		self::authorise( self::ACTION_PREVIEW, 'conexao_ce_landing_preview_nonce' );
 
-		$plan = self::build_plan();
+		$package = self::requested_package();
+		$plan    = self::build_plan( $package );
 
 		wp_safe_redirect(
 			add_query_arg(
@@ -178,7 +272,7 @@ final class Conexao_Commemorative_Landing_Admin {
 					'ce_landing_skip'   => (string) $plan['counts']['already_present'],
 					'ce_landing_conf'   => (string) $plan['counts']['conflicts'],
 				),
-				self::page_url()
+				self::page_url( $package )
 			)
 		);
 		exit;
@@ -193,7 +287,7 @@ final class Conexao_Commemorative_Landing_Admin {
 	public static function handle_snapshot() {
 		self::authorise( self::ACTION_SNAPSHOT, 'conexao_ce_landing_snapshot_nonce' );
 
-		$payload = self::snapshot();
+		$payload = self::snapshot( self::requested_package() );
 
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );
@@ -212,19 +306,21 @@ final class Conexao_Commemorative_Landing_Admin {
 	public static function handle_apply() {
 		self::authorise( self::ACTION_APPLY, 'conexao_ce_landing_apply_nonce' );
 
-		$plan = self::build_plan();
+		$package = self::requested_package();
+		$plan    = self::build_plan( $package );
 
 		if ( $plan['counts']['conflicts'] > 0 ) {
-			wp_safe_redirect( add_query_arg( 'ce_landing_notice', 'conflicts', self::page_url() ) );
+			wp_safe_redirect( add_query_arg( 'ce_landing_notice', 'conflicts', self::page_url( $package ) ) );
 			exit;
 		}
 
-		$result = self::apply();
+		$result = self::apply( $package );
 
 		$runs   = self::seed_runs();
 		$runs[] = array(
 			'time'    => current_time( 'mysql' ),
 			'user'    => get_current_user_id(),
+			'package' => $package,
 			'created' => $result['created'],
 			'skipped' => $result['skipped'],
 			'pages'   => $result['pages'],
@@ -238,7 +334,7 @@ final class Conexao_Commemorative_Landing_Admin {
 					'ce_landing_create' => (string) count( $result['created'] ),
 					'ce_landing_skip'   => (string) count( $result['skipped'] ),
 				),
-				self::page_url()
+				self::page_url( $package )
 			)
 		);
 		exit;
@@ -293,35 +389,40 @@ final class Conexao_Commemorative_Landing_Admin {
 	/**
 	 * Whether an existing page is already our opt-in landing page.
 	 *
-	 * @param WP_Post $page Page.
+	 * @param WP_Post $page    Page.
+	 * @param string  $package Package slug (default: christmas).
 	 * @return bool
 	 */
-	public static function is_opted_in( WP_Post $page ) {
+	public static function is_opted_in( WP_Post $page, $package = '' ) {
 		$template = (string) get_post_meta( $page->ID, '_wp_page_template', true );
-		$package  = (string) get_post_meta( $page->ID, '_ce_landing_package', true );
+		$meta     = (string) get_post_meta( $page->ID, '_ce_landing_package', true );
+		$resolved = self::resolve_package( $package );
 
-		return self::TEMPLATE === $template && self::PACKAGE === $package;
+		return '' !== $resolved && self::TEMPLATE === $template && $resolved === $meta;
 	}
 
 	/**
 	 * The dry-run plan: one row per language with its action.
 	 *
+	 * @param string $package Package slug (default: christmas).
 	 * @return array
 	 */
-	public static function build_plan() {
-		$rows   = array();
-		$counts = array(
+	public static function build_plan( $package = '' ) {
+		$resolved = self::resolve_package( $package );
+		$definitions = '' !== $resolved ? self::definitions( $resolved ) : array();
+		$rows     = array();
+		$counts   = array(
 			'would_create'    => 0,
 			'already_present' => 0,
 			'conflicts'       => 0,
 		);
 
-		foreach ( self::definitions() as $language => $definition ) {
+		foreach ( $definitions as $language => $definition ) {
 			$page   = self::find_page( $definition['slug'], $language );
 			$action = 'create';
 
 			if ( null !== $page ) {
-				$action = self::is_opted_in( $page ) ? 'skip' : 'conflict';
+				$action = self::is_opted_in( $page, $resolved ) ? 'skip' : 'conflict';
 			}
 
 			if ( 'create' === $action ) {
@@ -353,10 +454,21 @@ final class Conexao_Commemorative_Landing_Admin {
 	 * deletes an existing page). Refuses — creates nothing — when any
 	 * language reports a conflict.
 	 *
+	 * @param string $package Package slug (default: christmas).
 	 * @return array{created:array<string,int>,skipped:array<string,int>,pages:array}
 	 */
-	public static function apply() {
-		$plan = self::build_plan();
+	public static function apply( $package = '' ) {
+		$resolved = self::resolve_package( $package );
+
+		if ( '' === $resolved ) {
+			return array(
+				'created' => array(),
+				'skipped' => array(),
+				'pages'   => array(),
+			);
+		}
+
+		$plan = self::build_plan( $resolved );
 
 		if ( $plan['counts']['conflicts'] > 0 ) {
 			return array(
@@ -375,7 +487,7 @@ final class Conexao_Commemorative_Landing_Admin {
 				continue;
 			}
 
-			$definition = self::definitions()[ $row['language'] ];
+			$definition = self::definitions( $resolved )[ $row['language'] ];
 
 			$page_id = wp_insert_post(
 				array(
@@ -389,13 +501,23 @@ final class Conexao_Commemorative_Landing_Admin {
 			);
 
 			if ( is_wp_error( $page_id ) ) {
-				continue;
+				wp_die(
+					esc_html(
+						sprintf(
+							/* translators: %s: language slug. */
+							__( 'Could not create the %s landing page. Resolve the issue and safely retry Apply.', 'conexao-commemorative' ),
+							$row['language']
+						)
+					),
+					'',
+					array( 'response' => 500 )
+				);
 			}
 
 			$page_id = (int) $page_id;
 
 			update_post_meta( $page_id, '_wp_page_template', self::TEMPLATE );
-			update_post_meta( $page_id, '_ce_landing_package', self::PACKAGE );
+			update_post_meta( $page_id, '_ce_landing_package', $resolved );
 
 			if ( function_exists( 'pll_set_post_language' ) ) {
 				pll_set_post_language( $page_id, $row['language'] );
@@ -420,29 +542,32 @@ final class Conexao_Commemorative_Landing_Admin {
 		return array(
 			'created' => $created,
 			'skipped' => $skipped,
-			'pages'   => self::verification_rows(),
+			'pages'   => self::verification_rows( $resolved ),
 		);
 	}
 
 	/**
 	 * Pre-write snapshot: the current state of both landing pages.
 	 *
+	 * @param string $package Package slug (default: christmas).
 	 * @return array
 	 */
-	public static function snapshot() {
-		$pages = array();
+	public static function snapshot( $package = '' ) {
+		$resolved = self::resolve_package( $package );
+		$definitions = '' !== $resolved ? self::definitions( $resolved ) : array();
+		$pages    = array();
 
-		foreach ( self::definitions() as $language => $definition ) {
+		foreach ( $definitions as $language => $definition ) {
 			$page = self::find_page( $definition['slug'], $language );
 
 			$pages[ $language ] = array(
-				'slug'    => $definition['slug'],
-				'title'   => $definition['title'],
-				'id'      => $page ? (int) $page->ID : 0,
-				'status'  => $page ? (string) $page->post_status : 'missing',
-				'opt_in'  => $page ? self::is_opted_in( $page ) : false,
-				'linked'  => false,
-				'meta'    => $page ? array(
+				'slug'   => $definition['slug'],
+				'title'  => $definition['title'],
+				'id'     => $page ? (int) $page->ID : 0,
+				'status' => $page ? (string) $page->post_status : 'missing',
+				'opt_in' => $page ? self::is_opted_in( $page, $resolved ) : false,
+				'linked' => false,
+				'meta'   => $page ? array(
 					'_wp_page_template'   => (string) get_post_meta( $page->ID, '_wp_page_template', true ),
 					'_ce_landing_package' => (string) get_post_meta( $page->ID, '_ce_landing_package', true ),
 				) : array(),
@@ -457,26 +582,29 @@ final class Conexao_Commemorative_Landing_Admin {
 		}
 
 		return array(
-			'schema'       => 'conexao-commemorative-landing-snapshot',
-			'version'      => 1,
-			'exported_at'  => current_time( 'mysql' ),
-			'site_url'     => home_url( '/' ),
-			'package'      => self::PACKAGE,
-			'template'     => self::TEMPLATE,
-			'pages'        => $pages,
-			'seed_runs'    => self::seed_runs(),
+			'schema'      => 'conexao-commemorative-landing-snapshot',
+			'version'     => 1,
+			'exported_at' => current_time( 'mysql' ),
+			'site_url'    => home_url( '/' ),
+			'package'     => $resolved,
+			'template'    => self::TEMPLATE,
+			'pages'       => $pages,
+			'seed_runs'   => self::seed_runs(),
 		);
 	}
 
 	/**
 	 * Post-apply verification rows: one per language.
 	 *
+	 * @param string $package Package slug (default: christmas).
 	 * @return array
 	 */
-	public static function verification_rows() {
-		$rows = array();
+	public static function verification_rows( $package = '' ) {
+		$resolved = self::resolve_package( $package );
+		$definitions = '' !== $resolved ? self::definitions( $resolved ) : array();
+		$rows     = array();
 
-		foreach ( self::definitions() as $language => $definition ) {
+		foreach ( $definitions as $language => $definition ) {
 			$page = self::find_page( $definition['slug'], $language );
 
 			$rows[] = array(
@@ -486,7 +614,7 @@ final class Conexao_Commemorative_Landing_Admin {
 				'present'  => null !== $page,
 				'id'       => $page ? (int) $page->ID : 0,
 				'status'   => $page ? (string) $page->post_status : 'missing',
-				'opt_in'   => $page ? self::is_opted_in( $page ) : false,
+				'opt_in'   => $page ? self::is_opted_in( $page, $resolved ) : false,
 				'url'      => $page ? (string) get_permalink( $page ) : '',
 			);
 		}
@@ -504,13 +632,19 @@ final class Conexao_Commemorative_Landing_Admin {
 			wp_die( esc_html__( 'You do not have permission to seed commemorative landing pages.', 'conexao-commemorative' ), '', array( 'response' => 403 ) );
 		}
 
-		$plan = self::build_plan();
-		$rows = self::verification_rows();
+		$package = isset( $_GET['ce_package'] ) ? sanitize_key( wp_unslash( $_GET['ce_package'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only package selector, allowlist-checked below.
+		$package = self::resolve_package( $package );
+		$package = '' !== $package ? $package : self::PACKAGE;
+
+		$plan = self::build_plan( $package );
+		$rows = self::verification_rows( $package );
 		$runs = self::seed_runs();
 
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__( 'Christmas Landing Pages Seed', 'conexao-commemorative' ) . '</h1>';
-		echo '<p>' . esc_html__( 'Creates the opt-in Christmas landing pages (PT /natal/ + linked EN /en/christmas/) that are missing. Existing pages are never updated, converted or deleted. Run Preview, download the snapshot, then Apply.', 'conexao-commemorative' ) . '</p>';
+		echo '<h1>' . esc_html__( 'Commemorative Landing Pages Seed', 'conexao-commemorative' ) . '</h1>';
+		echo '<p>' . esc_html__( 'Creates the opt-in commemorative landing pages that are missing — Christmas (PT /natal/ + linked EN /en/christmas/) or New Year (PT /ano-novo/ + linked EN /en/new-year/). Existing pages are never updated, converted or deleted. Run Preview, download the snapshot, then Apply.', 'conexao-commemorative' ) . '</p>';
+
+		self::render_package_selector( $package );
 
 		self::render_notice();
 
@@ -521,7 +655,7 @@ final class Conexao_Commemorative_Landing_Admin {
 		self::render_verification_table( $rows );
 
 		echo '<h2>' . esc_html__( 'Actions', 'conexao-commemorative' ) . '</h2>';
-		self::render_forms();
+		self::render_forms( $package );
 
 		if ( ! empty( $runs ) ) {
 			echo '<h2>' . esc_html__( 'Apply history (rollback source)', 'conexao-commemorative' ) . '</h2>';
@@ -529,6 +663,28 @@ final class Conexao_Commemorative_Landing_Admin {
 		}
 
 		echo '</div>';
+	}
+
+	/**
+	 * Render the package selector (a plain GET form; the allowlist in
+	 * `resolve_package()` is the only authority on what can be selected).
+	 *
+	 * @param string $package Currently selected package slug.
+	 * @return void
+	 */
+	private static function render_package_selector( $package ) {
+		echo '<form method="get" action="' . esc_url( admin_url( 'tools.php' ) ) . '" style="margin-bottom:1em;">';
+		echo '<input type="hidden" name="page" value="' . esc_attr( self::PAGE_SLUG ) . '" />';
+		echo '<label for="ce-landing-package">' . esc_html__( 'Experience package', 'conexao-commemorative' ) . '</label> ';
+		echo '<select id="ce-landing-package" name="ce_package">';
+
+		foreach ( self::supported_packages() as $slug => $definition ) {
+			echo '<option value="' . esc_attr( $slug ) . '"' . selected( $package, $slug, false ) . '>' . esc_html( $definition['label'] ) . '</option>';
+		}
+
+		echo '</select> ';
+		echo '<button type="submit" class="button">' . esc_html__( 'Show', 'conexao-commemorative' ) . '</button>';
+		echo '</form>';
 	}
 
 	/**
@@ -648,9 +804,10 @@ final class Conexao_Commemorative_Landing_Admin {
 	/**
 	 * Render the Preview / Snapshot / Apply forms.
 	 *
+	 * @param string $package Package slug the forms act on (hidden field).
 	 * @return void
 	 */
-	private static function render_forms() {
+	private static function render_forms( $package = '' ) {
 		$forms = array(
 			array(
 				'action'      => self::ACTION_PREVIEW,
@@ -678,6 +835,7 @@ final class Conexao_Commemorative_Landing_Admin {
 		foreach ( $forms as $form ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin-bottom:1em;">';
 			echo '<input type="hidden" name="action" value="' . esc_attr( $form['action'] ) . '" />';
+			echo '<input type="hidden" name="ce_package" value="' . esc_attr( self::resolve_package( $package ) ) . '" />';
 			wp_nonce_field( $form['nonce'], $form['field'] );
 			echo '<p><button type="submit" class="button">' . esc_html( $form['label'] ) . '</button> ';
 			echo '<span class="description">' . esc_html( $form['description'] ) . '</span></p>';
@@ -694,6 +852,7 @@ final class Conexao_Commemorative_Landing_Admin {
 	private static function render_runs_table( $runs ) {
 		echo '<table class="widefat striped"><thead><tr>';
 		echo '<th>' . esc_html__( 'Time', 'conexao-commemorative' ) . '</th>';
+		echo '<th>' . esc_html__( 'Package', 'conexao-commemorative' ) . '</th>';
 		echo '<th>' . esc_html__( 'Created', 'conexao-commemorative' ) . '</th>';
 		echo '<th>' . esc_html__( 'Skipped', 'conexao-commemorative' ) . '</th>';
 		echo '<th>' . esc_html__( 'Pages (language → ID)', 'conexao-commemorative' ) . '</th>';
@@ -708,10 +867,13 @@ final class Conexao_Commemorative_Landing_Admin {
 				}
 			}
 
+			$run_package = isset( $run['package'] ) && '' !== self::resolve_package( (string) $run['package'] ) ? (string) $run['package'] : self::PACKAGE;
+
 			echo '<tr>';
 			echo '<td>' . esc_html( isset( $run['time'] ) ? (string) $run['time'] : '' ) . '</td>';
-			echo '<td>' . esc_html( isset( $run['created'] ) ? (string) $run['created'] : '' ) . '</td>';
-			echo '<td>' . esc_html( isset( $run['skipped'] ) ? (string) $run['skipped'] : '' ) . '</td>';
+			echo '<td>' . esc_html( $run_package ) . '</td>';
+			echo '<td>' . esc_html( isset( $run['created'] ) ? (string) count( (array) $run['created'] ) : '0' ) . '</td>';
+			echo '<td>' . esc_html( isset( $run['skipped'] ) ? (string) count( (array) $run['skipped'] ) : '0' ) . '</td>';
 			echo '<td>' . esc_html( implode( ', ', $pairs ) ) . '</td>';
 			echo '</tr>';
 		}

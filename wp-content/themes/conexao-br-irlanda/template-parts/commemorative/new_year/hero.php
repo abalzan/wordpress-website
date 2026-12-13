@@ -69,6 +69,24 @@ $ce_kicker = $ce_english ? __( 'New Year · Brazil and Ireland', 'conexao-br-irl
 
 $ce_close_label = $ce_english ? __( 'Close', 'conexao-br-irlanda' ) : __( 'Fechar', 'conexao-br-irlanda' );
 
+// The compact band's invitation line: shown only after the welcome has been
+// dismissed in this tab session (see the stylesheet's `dismissed` state), so
+// the homepage keeps a quiet, permanent door into the New Year experience
+// without a second popup. The band carries a small thumbnail of the SAME
+// approved artwork the dialog uses — no new image file is created.
+$ce_band_copy = $ce_english
+	? __( 'One night, two cities, one shared celebration. Explore the New Year experience.', 'conexao-br-irlanda' )
+	: __( 'Uma noite, duas cidades, uma celebração compartilhada. Explore a experiência de Ano Novo.', 'conexao-br-irlanda' );
+$ce_band_heading = $ce_english
+	? __( 'Two Countries, One New Beginning', 'conexao-br-irlanda' )
+	: __( 'Dois países, um novo começo', 'conexao-br-irlanda' );
+$ce_band_cta = $ce_english
+	? __( 'Explore the New Year experience', 'conexao-br-irlanda' )
+	: __( 'Conheça a experiência de Ano Novo', 'conexao-br-irlanda' );
+$ce_band_href = $ce_landing instanceof WP_Post
+	? (string) get_permalink( $ce_landing )
+	: conexao_lang_url( $ce_english ? '/en/new-year/' : '/ano-novo/' );
+
 $ce_is_preview = function_exists( 'conexao_commemorative_is_preview' ) && conexao_commemorative_is_preview();
 ?>
 <div class="ce-new-year-welcome" data-ce-welcome<?php echo $ce_is_preview ? ' data-ce-welcome-preview="1"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static attribute, no user data. ?>>
@@ -172,5 +190,38 @@ $ce_is_preview = function_exists( 'conexao_commemorative_is_preview' ) && conexa
 			echo esc_html( __( 'Open the welcome preview', 'conexao-br-irlanda' ) );
 			?>
 		</button>
+	</div>
+	<?php
+	/*
+	 * The compact band: the permanent homepage door into the New Year
+	 * experience, visible ONLY after the welcome has been dismissed in this
+	 * tab session (`data-ce-welcome-state="dismissed"`, set by the existing
+	 * session-dismissal controller — no new cookie, option or tracking). It
+	 * carries a small thumbnail of the same approved artwork, the record's
+	 * heading, one invitation line and the same CTA as the dialog. In every
+	 * other state — no JavaScript, `pending`, `open`, `fallback`, signed
+	 * preview — it stays hidden, so no visitor ever sees two New Year cards
+	 * at once and the preview never writes the visitor's dismissal state.
+	 */
+	?>
+	<div class="ce-new-year-welcome__band" data-ce-welcome-band>
+		<span class="ce-new-year-welcome__band-art" aria-hidden="true">
+			<img
+				src="<?php echo esc_url( $ce_art_uri . 'new_year-hero-840.webp' ); ?>"
+				srcset="<?php echo esc_url( $ce_art_uri . 'new_year-hero-840.webp' ); ?> 840w, <?php echo esc_url( $ce_art_uri . 'new_year-hero-1200.webp' ); ?> 1200w"
+				sizes="120px"
+				width="840"
+				height="473"
+				alt=""
+				loading="lazy"
+				decoding="async"
+				draggable="false"
+			>
+		</span>
+		<p class="ce-new-year-welcome__band-title"><?php echo esc_html( $ce_band_heading ); ?></p>
+		<p class="ce-new-year-welcome__band-copy"><?php echo esc_html( $ce_band_copy ); ?></p>
+		<a class="btn btn-primary ce-new-year-welcome__band-cta" href="<?php echo esc_url( $ce_band_href ); ?>">
+			<?php echo esc_html( $ce_band_cta ); ?>
+		</a>
 	</div>
 </div>

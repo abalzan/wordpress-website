@@ -3,14 +3,14 @@
  * Commemorative landing-page seed-admin suite (production importer screen).
  *
  * Proves, against the REAL screen class:
- *   - the definitions match the theme registry's declared landing slugs
- *     (pt=natal, en=christmas) and the opt-in template/package pair;
+ *   - the definitions match the theme registry's declared landing slugs for
+ *     Christmas (pt=natal, en=christmas) and New Year (pt=ano-novo, en=new-year);
  *   - the plan classifies each language honestly (create / skip / conflict)
  *     and writes nothing;
  *   - the snapshot shape carries both pages + opt-in meta + link state and
  *     writes nothing;
- *   - apply is idempotent: a second run creates nothing, and an existing
- *     opted-in page is skipped, never updated;
+ *   - apply is idempotent for both packages: a second run creates nothing,
+ *     and an existing opted-in page is skipped, never updated;
  *   - a slug conflict refuses the whole apply (creates nothing);
  *   - every handler refuses an unauthenticated caller and an administrator
  *     without a valid nonce (capability + nonce, both required).
@@ -72,6 +72,31 @@ foreach ( $ce_landing_defs as $ce_landing_lang => $ce_landing_def ) {
 	assert_equals( $ce_landing_before[ $ce_landing_lang ], $ce_landing_after_id, 'plan + snapshot write nothing for ' . $ce_landing_lang );
 }
 
+test_section( 'New Year is an independent, allowlisted package' );
+
+$ce_new_year_defs = Conexao_Commemorative_Landing_Admin::definitions( 'new_year' );
+
+assert_equals( array( 'pt', 'en' ), array_keys( $ce_new_year_defs ), 'New Year has one definition per language' );
+assert_equals( 'ano-novo', $ce_new_year_defs['pt']['slug'], 'New Year PT uses the registered slug' );
+assert_equals( 'new-year', $ce_new_year_defs['en']['slug'], 'New Year EN uses the registered slug' );
+assert_equals( '', Conexao_Commemorative_Landing_Admin::resolve_package( 'unknown' ), 'an unknown package fails closed' );
+assert_equals( array(), Conexao_Commemorative_Landing_Admin::definitions( 'unknown' ), 'an unknown package has no definitions' );
+assert_equals( array(), Conexao_Commemorative_Landing_Admin::build_plan( 'unknown' )['rows'], 'an unknown package produces no plan rows' );
+assert_equals( array(), Conexao_Commemorative_Landing_Admin::snapshot( 'unknown' )['pages'], 'an unknown package produces no snapshot pages' );
+assert_equals( array(), Conexao_Commemorative_Landing_Admin::verification_rows( 'unknown' ), 'an unknown package produces no verification rows' );
+assert_equals(
+	array( 'created' => array(), 'skipped' => array(), 'pages' => array() ),
+	Conexao_Commemorative_Landing_Admin::apply( 'unknown' ),
+	'an unknown package creates and changes nothing'
+);
+
+$ce_new_year_plan     = Conexao_Commemorative_Landing_Admin::build_plan( 'new_year' );
+$ce_new_year_snapshot = Conexao_Commemorative_Landing_Admin::snapshot( 'new_year' );
+
+assert_equals( 2, count( $ce_new_year_plan['rows'] ), 'the New Year dry run classifies both languages' );
+assert_equals( 'new_year', $ce_new_year_snapshot['package'], 'the New Year snapshot names its package' );
+assert_equals( array( 'pt', 'en' ), array_keys( $ce_new_year_snapshot['pages'] ), 'the New Year snapshot covers both languages' );
+
 test_section( 'Apply creates missing pages only and is idempotent' );
 
 $ce_landing_first  = Conexao_Commemorative_Landing_Admin::apply();
@@ -88,6 +113,36 @@ foreach ( $ce_landing_rows as $ce_landing_row ) {
 	assert_true( $ce_landing_row['present'], 'landing page present after apply for ' . $ce_landing_row['language'] );
 	assert_true( $ce_landing_row['opt_in'], 'landing page opted in after apply for ' . $ce_landing_row['language'] );
 	assert_equals( 'publish', $ce_landing_row['status'], 'landing page published for ' . $ce_landing_row['language'] );
+}
+
+test_section( 'New Year apply creates missing pages only and is idempotent' );
+
+$ce_new_year_before = array();
+foreach ( $ce_new_year_defs as $ce_new_year_lang => $ce_new_year_def ) {
+	$ce_new_year_page = Conexao_Commemorative_Landing_Admin::find_page( $ce_new_year_def['slug'], $ce_new_year_lang );
+	$ce_new_year_before[ $ce_new_year_lang ] = $ce_new_year_page ? (int) $ce_new_year_page->ID : 0;
+}
+
+$ce_new_year_first  = Conexao_Commemorative_Landing_Admin::apply( 'new_year' );
+$ce_new_year_second = Conexao_Commemorative_Landing_Admin::apply( 'new_year' );
+
+assert_equals( array(), $ce_new_year_second['created'], 'the second New Year apply creates nothing' );
+$ce_new_year_rows = Conexao_Commemorative_Landing_Admin::verification_rows( 'new_year' );
+assert_equals( 2, count( $ce_new_year_rows ), 'New Year verification covers both languages' );
+
+foreach ( $ce_new_year_rows as $ce_new_year_row ) {
+	assert_true( $ce_new_year_row['present'], 'New Year page is present for ' . $ce_new_year_row['language'] );
+	assert_true( $ce_new_year_row['opt_in'], 'New Year page has the correct opt-in for ' . $ce_new_year_row['language'] );
+	assert_equals( 'publish', $ce_new_year_row['status'], 'New Year page is published for ' . $ce_new_year_row['language'] );
+}
+
+if ( function_exists( 'pll_get_post_translations' ) && $ce_new_year_rows[0]['id'] > 0 ) {
+	$ce_new_year_translations = pll_get_post_translations( (int) $ce_new_year_rows[0]['id'] );
+
+	assert_true(
+		isset( $ce_new_year_translations['en'] ) && (int) $ce_new_year_translations['en'] === (int) $ce_new_year_rows[1]['id'],
+		'the New Year PT/EN pair is linked through Polylang'
+	);
 }
 
 if ( function_exists( 'pll_get_post_translations' ) && $ce_landing_rows[0]['id'] > 0 ) {
@@ -165,6 +220,12 @@ wp_set_current_user( 0 );
 foreach ( $ce_landing_defs as $ce_landing_lang => $ce_landing_def ) {
 	if ( 0 === $ce_landing_before[ $ce_landing_lang ] && ! empty( $ce_landing_first['created'][ $ce_landing_lang ] ) ) {
 		wp_delete_post( (int) $ce_landing_first['created'][ $ce_landing_lang ], true );
+	}
+}
+
+foreach ( $ce_new_year_defs as $ce_new_year_lang => $ce_new_year_def ) {
+	if ( 0 === $ce_new_year_before[ $ce_new_year_lang ] && ! empty( $ce_new_year_first['created'][ $ce_new_year_lang ] ) ) {
+		wp_delete_post( (int) $ce_new_year_first['created'][ $ce_new_year_lang ], true );
 	}
 }
 
