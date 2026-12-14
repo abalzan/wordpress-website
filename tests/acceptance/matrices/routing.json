@@ -118,6 +118,21 @@
       "note": "Apoiadores is a SINGLE-PAGE directory: every published Apoiador renders on /apoiadores/ and no pagination is generated — the shared component (template-parts/pagination.php) would emit .conexao-pagination + a.page-numbers + a rel=next/prev pair, and archive.php would tag the grid data-load-more/data-infinite-scroll. This row is the HTTP half of the regression proof (in-process half: theme tests/test-sponsor-archive-single-page.php, which also proves the check can fail); it goes red the moment a page size is reintroduced in inc/archive-query.php. 'Carregar mais' is deliberately NOT asserted absent: it is a global localized JS string, not a control."
     },
     {
+      "id": "pt-apoiadores-editorial-featured-presentation",
+      "url": "/apoiadores/",
+      "expect_status": 200,
+      "expect_contains": [
+        "Parceiros que fazem a diferença",
+        "Conheça as pessoas e empresas que acreditam na nossa comunidade e ajudam a construir uma conexão cada vez mais forte entre brasileiros e Irlanda.",
+        "sponsor-featured-directory",
+        "Parceiros em destaque"
+      ],
+      "expect_absent": [
+        "Partners who make a difference"
+      ],
+      "note": "The Portuguese directory exposes the stronger editorial introduction and the data-driven featured-partner showcase while retaining the existing archive."
+    },
+    {
       "id": "pt-apoiadores-page-2-is-not-a-view",
       "url": "/apoiadores/page/2/",
       "expect_status": 404,
@@ -455,6 +470,21 @@
         "data-infinite-scroll"
       ],
       "note": "The English Apoiadores view is the SAME single-page directory (one query layer serves both languages): the B2 EN set renders in full and no pagination is generated. Same assertions as the PT row, so a language-specific regression cannot hide."
+    },
+    {
+      "id": "en-apoiadores-editorial-featured-presentation",
+      "url": "/en/apoiadores/",
+      "expect_status": 200,
+      "expect_contains": [
+        "Partners who make a difference",
+        "Meet the people and businesses who believe in our community and help build stronger connections between Brazilians and Ireland.",
+        "sponsor-featured-directory",
+        "Featured partners"
+      ],
+      "expect_absent": [
+        "Parceiros que fazem a diferença"
+      ],
+      "note": "The English directory keeps the same featured data path and renders the translated editorial introduction without leaking Portuguese UI copy."
     },
     {
       "id": "en-apoiadores-page-2-is-not-a-view",

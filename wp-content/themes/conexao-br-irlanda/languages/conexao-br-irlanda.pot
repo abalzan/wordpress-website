@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13 20:23+0000\n"
+"POT-Creation-Date: 2026-12-13 21:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -117,9 +117,19 @@ msgid "Oportunidades"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/archive.php:74
 msgctxt "archive eyebrow"
-msgid "Parceiros da Comunidade"
+msgid "Parceiros que fazem a diferença"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/archive.php:191
+#: wp-content/themes/conexao-br-irlanda/archive.php:76
+msgid ""
+"Conheça as pessoas e empresas que acreditam na nossa comunidade e ajudam a "
+"construir uma conexão cada vez mais forte entre brasileiros e Irlanda."
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/archive.php:173
+#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:43
+msgid "Parceiro em destaque"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/archive.php:210
+#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:48
 msgid "Conhecer o Parceiro"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/comments.php:8
@@ -1177,7 +1187,7 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/setup.php:165
 msgid "Vaga Vertical (Instagram)"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/sponsors.php:406
+#: wp-content/themes/conexao-br-irlanda/inc/sponsors.php:411
 msgid "Website"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/ui.php:23
@@ -2861,6 +2871,7 @@ msgstr[1] ""
 msgid "Nenhum county encontrado"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:71
+#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:25
 msgid "Parceiros em destaque"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:119
@@ -2982,6 +2993,12 @@ msgid "Compartilhar no LinkedIn"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/share-buttons.php:34
 msgid "Copiar link"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:24
+msgid "Reconhecimento à comunidade"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:27
+msgid "Juntos, fortalecemos nossa comunidade."
 msgstr ""
 #: wp-content/plugins/conexao-data-model/includes/class-agency.php:43
 msgid "Armazém"

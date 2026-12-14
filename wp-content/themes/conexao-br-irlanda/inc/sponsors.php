@@ -55,9 +55,11 @@ function conexao_sponsor_image_id( $sponsor_id ) {
  *
  * @param int    $sponsor_id    Sponsor post ID.
  * @param string $sponsor_title Sponsor name (alt-text fallback).
+ * @param bool   $eager         Whether to load the image eagerly.
+ * @param string $sizes         Optional rendered-width hint for the surface.
  * @return string Image HTML, or '' when the sponsor has no usable image.
  */
-function conexao_sponsor_carousel_image( $sponsor_id, $sponsor_title = '', $eager = false ) {
+function conexao_sponsor_carousel_image( $sponsor_id, $sponsor_title = '', $eager = false, $sizes = '' ) {
 	$attachment_id = conexao_sponsor_image_id( $sponsor_id );
 
 	if ( ! $attachment_id ) {
@@ -95,7 +97,10 @@ function conexao_sponsor_carousel_image( $sponsor_id, $sponsor_title = '', $eage
 	// browser on the small candidate instead of the 768/960px originals —
 	// the tile never renders wider than ~350 CSS px, so DPR-2 needs at most
 	// ~700 device px and 512 is the closest adequate candidate.
-	$html .= ' sizes="(min-width: 769px) 30vw, 46vw"';
+	if ( '' === $sizes ) {
+		$sizes = '(min-width: 769px) 30vw, 46vw';
+	}
+	$html .= ' sizes="' . esc_attr( $sizes ) . '"';
 	if ( $dimensions ) {
 		$html .= ' width="' . esc_attr( (string) (int) $dimensions[1] ) . '"'
 			. ' height="' . esc_attr( (string) (int) $dimensions[2] ) . '"';

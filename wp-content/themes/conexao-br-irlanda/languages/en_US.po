@@ -475,7 +475,20 @@ msgctxt "archive eyebrow"
 msgid "Parceiros da Comunidade"
 msgstr "Community Partners"
 
-#: archive.php:193
+#: archive.php:75
+msgctxt "archive eyebrow"
+msgid "Parceiros que fazem a diferença"
+msgstr "Partners who make a difference"
+
+#: archive.php:77
+msgid "Conheça as pessoas e empresas que acreditam na nossa comunidade e ajudam a construir uma conexão cada vez mais forte entre brasileiros e Irlanda."
+msgstr "Meet the people and businesses who believe in our community and help build stronger connections between Brazilians and Ireland."
+
+#: archive.php:173 template-parts/sponsor-featured-directory.php:42
+msgid "Parceiro em destaque"
+msgstr "Featured partner"
+
+#: archive.php:210 template-parts/sponsor-featured-directory.php:48
 msgid "Conhecer o Parceiro"
 msgstr "Meet the Partner"
 
@@ -1694,6 +1707,14 @@ msgstr "No town found"
 #: template-parts/featured-sponsors.php:70
 msgid "Parceiros em destaque"
 msgstr "Featured partners"
+
+#: template-parts/sponsor-featured-directory.php:24
+msgid "Reconhecimento à comunidade"
+msgstr "Recognising our community"
+
+#: template-parts/sponsor-featured-directory.php:27
+msgid "Juntos, fortalecemos nossa comunidade."
+msgstr "Together, we make our community stronger."
 
 #: template-parts/featured-sponsors.php:118
 msgid "Parceiro anterior"
