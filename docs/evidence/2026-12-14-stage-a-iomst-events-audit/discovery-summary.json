@@ -1,0 +1,67 @@
+{
+  "snapshot_date": "2026-12-14",
+  "timezone": "Europe/Dublin",
+  "source_page": "https://iomst.ie/events/",
+  "rest_endpoint": "https://iomst.ie/wp-json/wp/v2/events",
+  "rest_post_type": "events",
+  "rest_total_header": 2199,
+  "rest_total_pages_header": 22,
+  "rest_pages_fetched": 22,
+  "records_fetched": 2199,
+  "unique_ids": 2199,
+  "unique_slugs": 2199,
+  "statuses": {"publish": 2199},
+  "acf_nonempty_counts": {
+    "start_date": 2195,
+    "end_date": 2194,
+    "county": 2199,
+    "location:": 2171,
+    "type_of_market": 2180,
+    "website": 913,
+    "email": 122,
+    "phone_number": 161,
+    "how_to_apply_to_trade": 2172
+  },
+  "missing_start_date": [
+    {"id": 59738, "slug": "kgk-heritage-christmas-market"},
+    {"id": 67440, "slug": "dun-laoghaire-record-cassette-cd-fair"},
+    {"id": 73451, "slug": "cooley-car-boot-sale"},
+    {"id": 75581, "slug": "end-of-summer-market"}
+  ],
+  "start_year_counts": {"2023": 44, "2024": 243, "2025": 533, "2026": 1288, "2027": 87},
+  "current_or_future_rule": "end_date or start_date >= 2026-12-14; missing dates excluded",
+  "current_or_future_count": 121,
+  "current_or_future_start_date_range": ["2026-11-04", "2027-11-14"],
+  "taxonomy_term_counts_current_or_future": {
+    "Market (329)": 37,
+    "Event (336)": 34,
+    "Christmas (321)": 31,
+    "Fair (319)": 29,
+    "Festival (326)": 15,
+    "Show (331)": 8,
+    "Multiple Dates (406)": 8,
+    "Agricultural (342)": 5,
+    "Weekly (407)": 5,
+    "Exhibition (364)": 2,
+    "Monthly 1st week (421)": 2,
+    "Monthly Last week (420)": 1
+  },
+  "current_or_future_top_counties_by_raw_acf": {
+    "Dublin": 25,
+    "Cork": 12,
+    "Galway": 11,
+    "Antrim": 7,
+    "Kildare": 5,
+    "Limerick": 5,
+    "Mayo": 4,
+    "Offaly": 4,
+    "Laois": 4,
+    "Wexford": 4
+  },
+  "separate_markets_cpt": {
+    "endpoint": "https://iomst.ie/wp-json/wp/v2/markets",
+    "total": 418,
+    "included": false,
+    "reason": "separate CPT; requested scope is the public events source"
+  }
+}
