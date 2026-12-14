@@ -314,6 +314,38 @@ foreach ( $landing_routes as $landing_lang => $landing_route ) {
 	}
 
 	assert_contains( $landing_route['closing'], $active_markup, $landing_lang . ': the closing message renders in the route language' );
+
+	$partner_copy = 'en' === $landing_lang
+		? array(
+			'heading' => 'Celebrating together. Supporting our community.',
+			'body'    => 'Behind every celebration is a community of people and businesses helping us stay connected. Meet the partners who support Conexão Brasil-Irlanda.',
+			'link'    => 'Discover our Partners',
+			'path'    => '/en/apoiadores',
+		)
+		: array(
+			'heading' => 'Celebrar juntos. Fortalecer nossa comunidade.',
+			'body'    => 'Por trás de cada celebração existe uma comunidade de pessoas e empresas que ajudam a manter essa conexão viva. Conheça os parceiros que apoiam a Conexão Brasil-Irlanda.',
+			'link'    => 'Conheça nossos Parceiros',
+			'path'    => '/apoiadores',
+		);
+	$partner_invitation_position = strpos( $active_markup, 'ce-partner-invitation' );
+	$closing_copy_position       = strpos( $active_markup, $landing_route['closing'] );
+
+	assert_equals( 1, substr_count( $active_markup, 'class="ce-partner-invitation"' ), $landing_lang . ': the invitation renders exactly once' );
+	assert_contains( $partner_copy['heading'], $active_markup, $landing_lang . ': the invitation heading is localized' );
+	assert_contains( $partner_copy['body'], $active_markup, $landing_lang . ': the invitation copy is localized' );
+	assert_contains( $partner_copy['link'], $active_markup, $landing_lang . ': the CTA is localized' );
+	assert_true( false !== $partner_invitation_position && false !== $closing_copy_position && $partner_invitation_position > $closing_copy_position, $landing_lang . ': the invitation follows the event-specific closing content' );
+	assert_equals(
+		$partner_copy['path'],
+		untrailingslashit( (string) wp_parse_url( conexao_lang_url( '/apoiadores/' ), PHP_URL_PATH ) ),
+		$landing_lang . ': the existing partner archive URL resolves in the current language'
+	);
+	assert_contains(
+		'href="' . esc_url( conexao_lang_url( '/apoiadores/' ) ) . '"',
+		$active_markup,
+		$landing_lang . ': the CTA links to the localized partner archive'
+	);
 }
 
 conexao_landing_test_language( $landing_original_language );
@@ -341,6 +373,7 @@ if ( $guide_page instanceof WP_Post ) {
 	$plain_markup   = (string) ob_get_clean();
 
 	assert_true( ! $plain_rendered && '' === $plain_markup, 'the landing placement outputs nothing on an unrelated page' );
+	assert_not_contains( 'ce-partner-invitation', $plain_markup, 'an unrelated page never renders the partner invitation' );
 }
 
 test_section( 'Preview authorisation is unchanged' );

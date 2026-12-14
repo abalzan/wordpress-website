@@ -112,6 +112,11 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
 - **A landing page is a page.** It is not a modal, not a CPT route. It carries the
   template *and* `_ce_landing_package`, renders from the PAGE's copy (never the event
   schedule, so it survives the window), and is excluded from the sitemap.
+- **The shared landing shell ends with a partner invitation.** It follows the
+  selected package's own landing content, uses the current language's copy and
+  `conexao_lang_url( '/apoiadores/' )`, and renders only on an opted-in
+  commemorative landing page. It is not a placement, ambient decoration or part
+  of the homepage hero.
 - **The `landing_page` placement is PAGE-owned, and the page opt-in wins.**
   When a package also declares `landing_page` on the `landing` route, the same
   placement id appears in the request plan while its event is active, carrying no
@@ -400,4 +405,4 @@ Tested with:
 - **Conexão BR Irlanda** (custom theme) — full presentation support
 - **Twenty Twenty-Five** (default WordPress theme) — plugin initializes, event admin works, scheduling works, records accessible, preview works, no fatal errors
 
-_Last verified: 2026-12-13 by the New Year signature experience change (the welcome contract now includes the package-scoped post-dismissal New Year band; every other statement re-checked against inc/commemorative-presentations.php)_
+_Last verified: 2026-12-14 by the partner invitation addition (the shared landing shell now ends with the localized partner-directory callout; package, placement, and scheduling facts re-checked against inc/commemorative-presentations.php)_
