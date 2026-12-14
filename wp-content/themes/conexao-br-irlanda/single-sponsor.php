@@ -174,6 +174,39 @@ if ( function_exists( 'conexao_b2_fallback_notice' ) ) {
 
 				</div><!-- /.sponsor-single-layout -->
 
+				<?php
+				// Related partners: by shared category or county, limit 3, excluding current post.
+				$related_sponsors = conexao_seo_related_sponsors( $sponsor_id, 3 );
+				if ( ! empty( $related_sponsors ) ) :
+					?>
+					<section class="related-posts" aria-labelledby="sponsor-related-title">
+						<h3 class="related-posts-title" id="sponsor-related-title"><?php esc_html_e( 'Parceiros relacionados', 'conexao-br-irlanda' ); ?></h3>
+						<div class="related-posts-grid">
+							<?php foreach ( $related_sponsors as $related ) : ?>
+								<?php
+								$related_image_id   = conexao_sponsor_image_id( $related['id'] );
+								$related_image_html = '';
+								if ( $related_image_id ) {
+									$related_src = wp_get_attachment_image_url( $related_image_id, 'medium' );
+									if ( $related_src ) {
+										$related_image_html = '<img src="' . esc_url( $related_src ) . '" alt="' . esc_attr( $related['title'] ) . '" loading="lazy" decoding="async" />';
+									}
+								}
+								?>
+								<article class="related-post-card">
+									<?php if ( $related_image_html ) : ?>
+										<a href="<?php echo esc_url( $related['url'] ); ?>" class="related-post-thumb"><?php echo $related_image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above from escaped parts. ?></a>
+									<?php endif; ?>
+									<div class="related-post-content">
+										<h4 class="related-post-title"><a href="<?php echo esc_url( $related['url'] ); ?>"><?php echo esc_html( $related['title'] ); ?></a></h4>
+									</div>
+								</article>
+							<?php endforeach; ?>
+						</div>
+					</section>
+				<?php endif; ?>
+
+
 			</article>
 
 		</main>
