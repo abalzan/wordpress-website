@@ -25,12 +25,10 @@
  *     carousel. The controller hides it the moment it owns the welcome;
  *   - dismissal is capped to the TAB SESSION (`sessionStorage`, every access
  *     guarded, with an in-memory fallback) and never persisted beyond it: no
- *     cookie, option, post meta, account or remote storage. After dismissal a
- *     COMPACT BAND (star, heading, one invitation line, the same CTA — no
- *     artwork, no second copy) stays in the flow under the hero content, so
- *     the Christmas experience remains reachable without reopening the popup;
- *     it is visible ONLY in the `dismissed` state and reserves no hero height
- *     beyond its own box;
+ *     cookie, option, post meta, account or remote storage. After dismissal the
+ *     dialog stays closed, the fallback stays hidden and the dormant compact-band
+ *     markup remains hidden, so no duplicate Christmas promotion remains under
+ *     the hero;
  *   - the signed private preview (see the preview attribute below) auto-opens
  *     the SAME modal, so the editor inspects the exact visitor experience; the
  *     card is pinned below the preview notice, the admin bar and the sticky
@@ -51,7 +49,7 @@
  * sentence is ever placed on top of the photograph (contrast is guaranteed by
  * construction and survives both site themes). The art keeps its intrinsic 16:9
  * box, so both seasonal worlds stay visible at every width instead of one being
- * cropped away on a phone — in the band and in the dialog.
+ * cropped away on a phone in the dialog.
  *
  * One CTA only (r10 §7.12 / brief §5.1): the event record may override it; otherwise
  * it leads to this package's own landing page, and to the shared calendar only when
@@ -108,10 +106,9 @@ $ce_art_alt = $ce_english
 
 $ce_kicker = $ce_english ? __( 'Christmas · Brazil and Ireland', 'conexao-br-irlanda' ) : __( 'Natal · Brasil e Irlanda', 'conexao-br-irlanda' );
 
-// The compact band's invitation line: shown only after the welcome has been
-// dismissed in this tab session (see the stylesheet's `dismissed` state), so
-// the homepage keeps a quiet, permanent door into the Christmas experience
-// without a second hero or a second copy of the artwork.
+// The dormant compact-band copy remains server-rendered for markup compatibility,
+// but the package stylesheet keeps the band hidden in every welcome state. The
+// popup dismissal must remove the entire welcome promotion from view.
 $ce_band_copy = $ce_english
 	? __( 'Different skies, different traditions, one shared Christmas. Celebrating the connections between Brazil and Ireland.', 'conexao-br-irlanda' )
 	: __( 'Céus diferentes, tradições diferentes, um Natal compartilhado. Celebrando as conexões entre o Brasil e a Irlanda.', 'conexao-br-irlanda' );
@@ -260,14 +257,10 @@ $ce_is_preview = function_exists( 'conexao_commemorative_is_preview' ) && conexa
 	</div>
 	<?php
 	/*
-	 * The compact band: the permanent homepage door into the Christmas
-	 * experience. It carries no artwork and no second copy of the modal
-	 * paragraph — the shared star, the record's heading, one invitation line
-	 * and the same CTA. The stylesheet shows it ONLY in the `dismissed`
-	 * state (a public visitor closed the welcome this tab session); in every
-	 * other state — no JavaScript, `pending`, `open`, `fallback`, signed
-	 * preview — it stays hidden, so the modal contract is unchanged and no
-	 * visitor ever sees two Christmas cards at once.
+	 * The dormant compact band carries no artwork and no second copy of the modal
+	 * paragraph. It stays hidden in every state, including `dismissed`, so closing
+	 * the popup dismisses the entire welcome promotion and no visitor sees two
+	 * Christmas cards at once.
 	 */
 	?>
 	<div class="ce-xmas-welcome__band" data-ce-welcome-band>

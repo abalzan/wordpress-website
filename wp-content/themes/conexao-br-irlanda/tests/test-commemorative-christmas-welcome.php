@@ -467,7 +467,7 @@ assert_contains( 'min-width: 44px', $ce_welcome_css, 'the close control is a 44 
 assert_contains( 'min-height: 44px', $ce_welcome_css, 'the close control is a 44 px target' );
 assert_contains( 'ce-xmas-welcome-in', $ce_welcome_css, 'the entrance motion is the package\'s own, not a global animation' );
 
-test_section( 'The layout contract: compact band only after dismissal, in-flow placement, scoped states' );
+test_section( 'The layout contract: dismissal leaves no compact band, in-flow placement, scoped states' );
 
 assert_true(
 	false === strpos( $ce_welcome_css, 'padding-bottom: clamp(286px' ),
@@ -476,12 +476,16 @@ assert_true(
 assert_contains(
 	':root[data-ce-welcome-state="dismissed"] .ce-xmas-welcome__band',
 	$ce_welcome_css,
-	'the compact band is visible only in the dismissed state'
+	'the dismissed state explicitly keeps the compact band hidden'
 );
 assert_contains(
 	'.ce-xmas-welcome__band {',
 	$ce_welcome_css,
-	'the compact band is hidden by default in every other state'
+	'the compact band is hidden by default'
+);
+assert_true(
+	false === strpos( $ce_welcome_css, ':root[data-ce-welcome-state="dismissed"] .ce-xmas-welcome__band {\n  position: relative;' ),
+	'the dismissed state has no visible compact-band presentation'
 );
 assert_true(
 	false === strpos( $ce_welcome_css, 'ce-christmas-hero__snowfall' ),
@@ -497,7 +501,7 @@ assert_contains(
 	'the welcome placement is in normal flow at every width (no absolute band inside the hero)'
 );
 assert_contains( 'data-ce-welcome-state="pending"', $ce_welcome_css, 'the guard state hides the fallback before first paint' );
-assert_contains( 'data-ce-welcome-state="dismissed"', $ce_welcome_css, 'the dismissed state hides the fallback and shows the compact band' );
+assert_contains( 'data-ce-welcome-state="dismissed"', $ce_welcome_css, 'the dismissed state hides the fallback and compact band' );
 assert_contains( '.ce-xmas-welcome__fallback', $ce_welcome_css, 'the fallback card is styled in the package stylesheet' );
 assert_true(
 	1 !== preg_match( '/(^|\n)\s*dialog\s*[,{]/', $ce_welcome_css ),

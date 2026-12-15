@@ -115,7 +115,7 @@ def modal_state(page) -> dict:
             const dialog = document.querySelector('.ce-xmas-welcome__dialog');
             const close = document.querySelector('[data-ce-welcome-close]');
             const root = document.querySelector('.ce-xmas-welcome[data-ce-welcome]');
-            const band = document.querySelector('.ce-christmas-hero');
+            const band = document.querySelector('.ce-xmas-welcome__band');
             const fallback = document.querySelector('[data-ce-welcome-fallback]');
             const trigger = document.querySelector('[data-ce-welcome-preview-open]');
             const box = dialog ? dialog.getBoundingClientRect() : null;
@@ -775,6 +775,7 @@ def harness_phase(browser, base: str, names: dict, out_dir: str) -> dict:
     after_close = modal_state(page)
     hero_closed = page.evaluate(hero_geometry)
     result["dismissal"] = {"locked": locked, "after": after_close, "hero_open": hero_open, "hero_closed": hero_closed}
+    page.screenshot(path=os.path.join(out_dir, "welcome-harness-dismissed-390x844.png"))
 
     check(locked[0] == "fixed", "harness: the background is locked while open")
     check(

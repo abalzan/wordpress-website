@@ -133,14 +133,15 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   Without JavaScript — or if `showModal()` is unavailable or throws — a **compact
   fallback card** in the flow under the hero content carries the heading and the
   same CTA; the dialog is never left open as a non-modal inline card. After
-  dismissal the shared-component packages render nothing inline; **`christmas`
-  and `new_year`** additionally show package-scoped compact bands visible ONLY
-  in the `dismissed` state, so the experience stays reachable on the homepage
-  without reopening the popup. Christmas uses its star motif; New Year uses a
+  dismissal the shared-component packages and **`christmas`** render nothing
+  inline; **`new_year`** additionally shows its package-scoped compact band ONLY
+  in the `dismissed` state, so that experience stays reachable on the homepage
+  without reopening the popup. Christmas keeps its dormant band markup hidden
+  in every state to prevent a duplicate welcome promotion. New Year uses a
   thumbnail of its existing hero artwork, localized copy and a direct link to
-  its own landing page. Both reuse their existing tab-session dismissal; neither
-  adds a popup, cookie, option or tracking state. No reserved hero height in any
-  state.
+  its own landing page. Both packages reuse their existing tab-session
+  dismissal; neither adds a popup, cookie, option or tracking state. No
+  reserved hero height in any state.
   The open card is pinned to the **top** of the viewport — horizontally centred,
   below the safe area and below any top obstruction (admin bar, signed-preview
   notice, sticky header) — never vertically centred. The signed private preview
