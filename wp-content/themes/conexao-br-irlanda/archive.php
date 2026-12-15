@@ -85,6 +85,11 @@ if ( $is_event_archive ) {
 		'filters'     => '',
 	);
 }
+
+// Render the shared filter bar after the reusable partner showcase so the
+// requested archive order remains: page header → partners → filters.
+$archive_filters           = $archive_header['filters'];
+$archive_header['filters'] = '';
 ?>
 
 <div class="<?php echo esc_attr( $container_class ); ?>">
@@ -92,8 +97,12 @@ if ( $is_event_archive ) {
 
 		<?php get_template_part( 'template-parts/archive', 'header', $archive_header ); ?>
 
-		<?php if ( $is_sponsor_archive ) : ?>
+		<?php if ( $is_guide_archive || $is_event_archive || $is_course_archive || $is_leisure_archive ) : ?>
 			<?php get_template_part( 'template-parts/sponsor-featured-directory' ); ?>
+		<?php endif; ?>
+
+		<?php if ( $archive_filters ) : ?>
+			<?php get_template_part( 'template-parts/' . $archive_filters, 'filters' ); ?>
 		<?php endif; ?>
 
 		<?php // Leisure only: stable wrapper the instant mobile filtering

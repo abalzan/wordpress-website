@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13 21:44+0000\n"
+"POT-Creation-Date: 2026-12-14 22:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -124,12 +124,12 @@ msgid ""
 "Conheça as pessoas e empresas que acreditam na nossa comunidade e ajudam a "
 "construir uma conexão cada vez mais forte entre brasileiros e Irlanda."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/archive.php:173
-#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:43
+#: wp-content/themes/conexao-br-irlanda/archive.php:182
+#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:35
 msgid "Parceiro em destaque"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/archive.php:210
-#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:48
+#: wp-content/themes/conexao-br-irlanda/archive.php:219
+#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:41
 msgid "Conhecer o Parceiro"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/comments.php:8
@@ -221,6 +221,7 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:53
 #: wp-content/themes/conexao-br-irlanda/inc/seo/titles.php:128
 #: wp-content/themes/conexao-br-irlanda/page-landing.php:128
+#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:20
 msgid "Parceiros"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/footer.php:122
@@ -439,14 +440,14 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/home.php:30
 msgid "Informações, dicas e notícias para a comunidade brasileira na Irlanda."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/home.php:46
+#: wp-content/themes/conexao-br-irlanda/home.php:48
 msgid "Categorias do blog"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/home.php:47
+#: wp-content/themes/conexao-br-irlanda/home.php:49
 #: wp-content/themes/conexao-br-irlanda/inc/shortcodes.php:84
 msgid "Categorias"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/home.php:49
+#: wp-content/themes/conexao-br-irlanda/home.php:51
 #: wp-content/themes/conexao-br-irlanda/inc/shortcodes.php:85
 #: wp-content/themes/conexao-br-irlanda/template-parts/course-filters.php:53
 #: wp-content/themes/conexao-br-irlanda/template-parts/employment-opportunities.php:366
@@ -460,13 +461,13 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/leisure-filters.php:546
 msgid "Todos"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/home.php:112
+#: wp-content/themes/conexao-br-irlanda/home.php:114
 msgid "Nenhum artigo publicado ainda."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/home.php:115
+#: wp-content/themes/conexao-br-irlanda/home.php:117
 msgid "Novos artigos serão publicados aqui em breve."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/home.php:117
+#: wp-content/themes/conexao-br-irlanda/home.php:119
 #, php-format
 msgid ""
 "Pronto para publicar seu primeiro artigo? <a href=\"%s\">Comece aqui</a>."
@@ -1187,7 +1188,7 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/setup.php:165
 msgid "Vaga Vertical (Instagram)"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/inc/sponsors.php:411
+#: wp-content/themes/conexao-br-irlanda/inc/sponsors.php:490
 msgid "Website"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/ui.php:23
@@ -1199,12 +1200,12 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/index.php:25
 msgid "Ler mais →"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/page-empregos.php:78
+#: wp-content/themes/conexao-br-irlanda/page-empregos.php:80
 #: wp-content/themes/conexao-br-irlanda/page.php:59
 #: wp-content/themes/conexao-br-irlanda/single.php:63
 msgid "Páginas:"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/page-empregos.php:98
+#: wp-content/themes/conexao-br-irlanda/page-empregos.php:100
 msgid "Ver vagas no Instagram"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/page-landing.php:211
@@ -1321,6 +1322,9 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/job-resources-preview.php:40
 #: wp-content/themes/conexao-br-irlanda/template-parts/job-resources.php:40
 msgid "(abre em nova aba)"
+msgstr ""
+#: wp-content/themes/conexao-br-irlanda/single-sponsor.php:183
+msgid "Parceiros relacionados"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:77
 msgid "One Christmas, two skies"
@@ -2871,7 +2875,6 @@ msgstr[1] ""
 msgid "Nenhum county encontrado"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:71
-#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:25
 msgid "Parceiros em destaque"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/featured-sponsors.php:119
@@ -2993,12 +2996,6 @@ msgid "Compartilhar no LinkedIn"
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/template-parts/share-buttons.php:34
 msgid "Copiar link"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:24
-msgid "Reconhecimento à comunidade"
-msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/sponsor-featured-directory.php:27
-msgid "Juntos, fortalecemos nossa comunidade."
 msgstr ""
 #: wp-content/plugins/conexao-data-model/includes/class-agency.php:43
 msgid "Armazém"
