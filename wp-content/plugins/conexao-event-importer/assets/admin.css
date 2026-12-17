@@ -784,3 +784,135 @@
 .conexao-event-sources .widefat th.check-column input[type="checkbox"] {
 	margin: 0;
 }
+
+/* Unified event cleanup screen. */
+.conexao-event-cleanup {
+	max-width: 960px;
+}
+
+.conexao-cleanup-card {
+	max-width: 900px;
+	margin: 24px 0;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+
+.conexao-cleanup-card h2 {
+	margin-top: 0;
+}
+
+.conexao-cleanup-card--action {
+	border-left: 4px solid #2271b1;
+}
+
+.conexao-cleanup-card--action .button-primary {
+	min-height: 40px;
+	padding: 4px 18px;
+	font-size: 14px;
+}
+
+.conexao-cleanup-status-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.conexao-cleanup-status-head h2 {
+	margin-bottom: 6px;
+}
+
+.conexao-cleanup-status-head p {
+	margin-top: 0;
+}
+
+.conexao-cleanup-badge {
+	display: inline-block;
+	flex: 0 0 auto;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+
+.conexao-cleanup-badge--queued,
+.conexao-cleanup-badge--running {
+	background: #e5f5fa;
+	color: #135e96;
+}
+
+.conexao-cleanup-badge--completed {
+	background: #edfaef;
+	color: #146b2e;
+}
+
+.conexao-cleanup-badge--completed_with_errors,
+.conexao-cleanup-badge--failed,
+.conexao-cleanup-badge--paused_capacity,
+.conexao-cleanup-badge--paused_capacity_review {
+	background: #fcf0e3;
+	color: #8a4b08;
+}
+
+.conexao-cleanup-progress {
+	height: 10px;
+	margin: 20px 0 24px;
+	overflow: hidden;
+	background: #dcdcde;
+	border-radius: 999px;
+}
+
+.conexao-cleanup-progress-bar {
+	height: 100%;
+	min-width: 2px;
+	background: #2271b1;
+	border-radius: inherit;
+	transition: width .3s ease;
+}
+
+.conexao-cleanup-stats {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.conexao-cleanup-stat {
+	padding: 14px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+}
+
+.conexao-cleanup-stat-label {
+	display: block;
+	min-height: 34px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.conexao-cleanup-stat strong {
+	display: block;
+	margin-top: 5px;
+	color: #1d2327;
+	font-size: 24px;
+	line-height: 1.2;
+}
+
+.conexao-cleanup-safety-note {
+	max-width: 900px;
+}
+
+@media screen and (max-width: 782px) {
+	.conexao-cleanup-status-head {
+		flex-direction: column;
+	}
+
+	.conexao-cleanup-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
