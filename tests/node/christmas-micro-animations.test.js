@@ -540,7 +540,7 @@ test('content reveal does not run on non-landing routes', () => {
 test('journey pulse adds a one-time glow class and removes it on animation end', () => {
 	const doc = fakeDocument();
 	const starBody = element({ tag: 'span', class: 'ce-xmas-star__body' });
-	const star = element({ tag: 'span', class: 'ce-christmas-journey__star-svg' });
+	const star = element({ tag: 'span', class: 'ce-christmas-journey__thread-star-svg' });
 	star.appendChild(starBody);
 	const journey = element({ tag: 'section', class: 'ce-christmas-journey' });
 	journey.appendChild(star);
@@ -550,7 +550,7 @@ test('journey pulse adds a one-time glow class and removes it on animation end',
 	api.pulseJourneyStar(journey, doc, view);
 
 	assert.ok(
-		journey.querySelector('.ce-christmas-journey__star-svg').classList.contains('ce-xmas-journey-star--pulse'),
+		journey.querySelector('.ce-christmas-journey__thread-star-svg').classList.contains('ce-xmas-journey-star--pulse'),
 		'pulse class added on first visibility'
 	);
 

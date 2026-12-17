@@ -4,7 +4,8 @@
  *
  * Wraps the existing Conexao_Event_Cleanup engine in a bounded, resumable
  * batch process with a durable keyset cursor, row-lock fencing, per-record
- * failure handling, and a persistent attachment-review queue.
+ * failure handling, and a persistent attachment queue. The admin path queues
+ * this runner on WordPress Cron; the browser is never part of execution.
  *
  * ## Design
  *
@@ -12,8 +13,8 @@
  * (rev. 12, approved). Key points:
  *
  * - Event eligibility and event-post deletion semantics are UNCHANGED.
- * - Automatic attachment deletion is DISABLED; attachments are preserved by
- *   default and recorded in the attachment-review queue.
+ * - Attachment decisions are deferred to the durable queue and made in bounded
+ *   worker batches after the event transaction commits.
  * - The cursor is the last processed ID; the next query uses ID < cursor_id.
  * - Each event's delete + queue enqueue + run-state checkpoint commit or roll
  *   back together (one transaction, row lock on the lock option).
@@ -96,11 +97,25 @@ final class Conexao_Event_Cleanup_Run {
 	private $clock_fn;
 
 	/**
+	 * Existing cleanup engine used for eligibility and media safety checks.
+	 *
+	 * @var Conexao_Event_Cleanup
+	 */
+	private $cleanup;
+
+	/**
 	 * Run status: in progress.
 	 *
 	 * @var string
 	 */
 	const STATUS_RUNNING = 'running';
+
+	/**
+	 * Run status: queued for a server-side worker.
+	 *
+	 * @var string
+	 */
+	const STATUS_QUEUED = 'queued';
 
 	/**
 	 * Run status: completed.
@@ -144,6 +159,18 @@ final class Conexao_Event_Cleanup_Run {
 	 */
 	const STATUS_PAUSED_CAPACITY_REVIEW = 'paused_capacity_review';
 
+	/** WordPress Cron hook for one cleanup worker batch. @var string */
+	const HOOK = 'conexao_event_cleanup_background';
+
+	/** Delay before the first or next worker batch. @var int */
+	const BACKGROUND_DELAY = 5;
+
+	/** Maximum attachments resolved by one worker request. @var int */
+	const ATTACHMENT_BATCH = 25;
+
+	/** Maximum attachment cleanup attempts before attention is needed. @var int */
+	const MAX_ATTACHMENT_ATTEMPTS = 3;
+
 	/**
 	 * Resolve the run-state option name (production vs per-process test store).
 	 *
@@ -171,16 +198,377 @@ final class Conexao_Event_Cleanup_Run {
 	/**
 	 * Constructor.
 	 *
-	 * @param callable|null $clock_fn Optional clock function for time-budget tracking.
+	 * @param callable|null              $clock_fn Optional clock function for time-budget tracking.
 	 *                                Defaults to a monotonic clock (hrtime if available, else microtime).
+	 * @param Conexao_Event_Cleanup|null $cleanup  Existing cleanup engine.
 	 */
-	public function __construct( ?callable $clock_fn = null ) {
+	public function __construct( ?callable $clock_fn = null, ?Conexao_Event_Cleanup $cleanup = null ) {
+		$this->cleanup  = $cleanup ?? new Conexao_Event_Cleanup();
 		$this->clock_fn = $clock_fn ?? function (): float {
 			if ( function_exists( 'hrtime' ) ) {
 				return hrtime( true ) / 1e9;
 			}
 			return microtime( true );
 		};
+	}
+
+	/**
+	 * Queue a complete cleanup without doing destructive work in the request.
+	 *
+	 * @param array $args Optional batch configuration.
+	 * @return array { ok: bool, run_id: string, status: string, reason: string }
+	 */
+	public function queue_background( array $args = array() ): array {
+		Conexao_Event_Cleanup_Lock::ensure_row_exists();
+		Conexao_Event_Cleanup_Attachment_Review::ensure_row_exists();
+		Conexao_Event_Cleanup_Retry_Queue::ensure_row_exists();
+
+		$existing = $this->read_run_state();
+		$active   = array( self::STATUS_QUEUED, self::STATUS_RUNNING, self::STATUS_PAUSED_CAPACITY, self::STATUS_PAUSED_CAPACITY_REVIEW );
+
+		if ( ! empty( $existing['run_id'] ) && in_array( $existing['status'] ?? '', $active, true ) ) {
+			return array(
+				'ok'        => true,
+				'run_id'    => (string) $existing['run_id'],
+				'status'    => (string) $existing['status'],
+				'reason'    => 'cleanup already queued or running',
+				'duplicate' => true,
+			);
+		}
+
+		$batch_time_seconds = isset( $args['batch_time_seconds'] ) ? max( 5, (int) $args['batch_time_seconds'] ) : self::DEFAULT_BATCH_TIME_SECONDS;
+
+		$run_id = 'cleanup_' . wp_generate_password( 12, false, false );
+
+		$lock = Conexao_Event_Cleanup_Lock::acquire(
+			array(
+				'run_id' => $run_id,
+				'ttl'    => max( 60, 2 * $batch_time_seconds ),
+			)
+		);
+
+		if ( ! $lock['held'] ) {
+			return array(
+				'ok'      => false,
+				'run_id'  => '',
+				'status'  => self::STATUS_FAILED,
+				'reason'  => $lock['reason'],
+				'outcome' => $lock['outcome'],
+			);
+		}
+
+		$retry_queue = isset( $existing['retry_queue'] ) && is_array( $existing['retry_queue'] ) ? $existing['retry_queue'] : array();
+		foreach ( array( 'failed_events', 'failed_events_final' ) as $failure_key ) {
+			$failures = isset( $existing[ $failure_key ] ) && is_array( $existing[ $failure_key ] ) ? $existing[ $failure_key ] : array();
+			foreach ( $failures as $event_id => $failure ) {
+				$retry_queue[ (int) $event_id ] = array(
+					'event_id'        => (int) $event_id,
+					'added_at'        => time(),
+					'last_retry_at'   => 0,
+					'retry_reason'    => isset( $failure['last_reason'] ) ? sanitize_text_field( $failure['last_reason'] ) : '',
+					'attempts'        => 0,
+					'first_failed_at' => isset( $failure['first_failed_at'] ) ? (int) $failure['first_failed_at'] : time(),
+					'status'          => 'pending',
+				);
+			}
+		}
+
+		$now = time();
+		$this->write_run_state(
+			array(
+				'run_id'                    => $run_id,
+				'status'                    => self::STATUS_QUEUED,
+				'created'                   => $now,
+				'updated'                   => $now,
+				'cursor_id'                 => PHP_INT_MAX,
+				'last_scanned_id'           => 0,
+				'total_candidates'          => $this->count_candidate_rows(),
+				'records_processed'         => 0,
+				'events_deleted'            => 0,
+				'images_deleted'            => 0,
+				'images_preserved'          => 0,
+				'attachments_processed'     => 0,
+				'other_records_cleaned'     => 0,
+				'technical_attention'       => 0,
+				'errors'                    => array(),
+				'failed_events'             => array(),
+				'failed_events_final'       => array(),
+				'retry_queue'               => $retry_queue,
+				'batch_count'               => 0,
+				'last_batch_events_deleted' => 0,
+				'last_batch_time_seconds'   => 0.0,
+				'owner_lock_id'             => $run_id,
+				'fence_token'               => $lock['record']['fence_token'],
+				'lease_expires_at'          => $now + max( 60, 2 * $batch_time_seconds ),
+				'next_run_at'               => 0,
+				'background_job'            => true,
+				'summary_persisted'         => false,
+			)
+		);
+
+		if ( ! $this->schedule_background( $run_id ) ) {
+			$state = $this->read_run_state();
+
+			$state['status'] = self::STATUS_FAILED;
+
+			$state['updated'] = time();
+
+			$state['errors'][] = 'The cleanup worker could not be scheduled.';
+			$this->write_run_state( $state );
+			Conexao_Event_Cleanup_Lock::release( $run_id );
+			return array(
+				'ok'     => false,
+				'run_id' => $run_id,
+				'status' => self::STATUS_FAILED,
+				'reason' => 'worker could not be scheduled',
+			);
+		}
+
+		return array(
+			'ok'     => true,
+			'run_id' => $run_id,
+			'status' => self::STATUS_QUEUED,
+			'reason' => 'cleanup queued',
+		);
+	}
+
+	/**
+	 * Arm one future Cron event for a run.
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return bool
+	 */
+	public function schedule_background( string $run_id ): bool {
+		$state = $this->read_run_state();
+		if ( empty( $state['run_id'] ) || $run_id !== (string) $state['run_id'] ) {
+			return false;
+		}
+
+		$next = wp_next_scheduled( self::HOOK, array( $run_id ) );
+		if ( false !== $next ) {
+			$state['next_run_at'] = (int) $next;
+
+			$state['updated'] = time();
+			$this->write_run_state( $state );
+			return true;
+		}
+
+		$run_at = time() + self::BACKGROUND_DELAY;
+
+		$scheduled = wp_schedule_single_event( $run_at, self::HOOK, array( $run_id ) );
+		if ( false === $scheduled ) {
+			return false;
+		}
+
+		$state['next_run_at'] = $run_at;
+
+		$state['updated'] = time();
+		$this->write_run_state( $state );
+		return true;
+	}
+
+	/**
+	 * Cron callback for one complete-cleanup batch.
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return array Batch outcome.
+	 */
+	public function handle_background( string $run_id ): array {
+		if ( ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			return array(
+				'ok'     => false,
+				'reason' => 'not a server-side worker context',
+			);
+		}
+
+		$result = $this->run_background_batch( $run_id );
+		$state  = $this->read_run_state();
+		if ( ! empty( $state['run_id'] ) && $run_id === (string) $state['run_id'] && self::STATUS_RUNNING === ( $state['status'] ?? '' ) ) {
+			$this->schedule_background( $run_id );
+		}
+		return $result;
+	}
+
+	/**
+	 * Run one background batch, including deferred attachment work.
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return array Batch outcome.
+	 */
+	public function run_background_batch( string $run_id ): array {
+		$state = $this->read_run_state();
+		if ( empty( $state['run_id'] ) || $run_id !== (string) $state['run_id'] ) {
+			return array(
+				'ok'     => false,
+				'reason' => 'run not found',
+			);
+		}
+
+		$batch = $this->start(
+			array(
+				'batch_events'       => self::DEFAULT_BATCH_EVENTS,
+				'batch_time_seconds' => self::DEFAULT_BATCH_TIME_SECONDS,
+				'scan_window'        => self::DEFAULT_SCAN_WINDOW,
+			)
+		);
+		$state = $this->read_run_state();
+		$this->process_attachment_cleanup_batch( $state );
+		$state = $this->read_run_state();
+
+		$review  = Conexao_Event_Cleanup_Attachment_Review::read();
+		$pending = Conexao_Event_Cleanup_Attachment_Review::pending_count( $review['data'] );
+		if ( self::STATUS_PAUSED_CAPACITY === ( $state['status'] ?? '' ) ) {
+			$state['technical_attention'] = (int) ( $state['technical_attention'] ?? 0 ) + count( $state['failed_events'] ?? array() );
+
+			$state['status'] = self::STATUS_COMPLETED_WITH_ERRORS;
+
+			$state['updated'] = time();
+			$this->write_run_state( $state );
+			$state = $this->read_run_state();
+		}
+		if ( self::STATUS_PAUSED_CAPACITY_REVIEW === ( $state['status'] ?? '' ) && $pending < Conexao_Event_Cleanup_Attachment_Review::MAX_PENDING ) {
+			// The attachment batch may have freed queue capacity. Resume the
+			// event scan automatically; no manual review action is required.
+			$state['status'] = self::STATUS_RUNNING;
+
+			$state['updated'] = time();
+			$this->write_run_state( $state );
+			$state = $this->read_run_state();
+		}
+		if ( $pending > 0 && in_array( $state['status'] ?? '', array( self::STATUS_COMPLETED, self::STATUS_COMPLETED_WITH_ERRORS ), true ) ) {
+			// Event scanning can finish before the durable media queue does. Keep
+			// the run active so the Cron callback arms the next media batch.
+			$state['status'] = self::STATUS_RUNNING;
+
+			$state['updated'] = time();
+			$this->write_run_state( $state );
+		} elseif ( 0 === $pending && in_array( $state['status'] ?? '', array( self::STATUS_COMPLETED, self::STATUS_COMPLETED_WITH_ERRORS, self::STATUS_FAILED, self::STATUS_CANCELLED ), true ) ) {
+			if ( in_array( $state['status'], array( self::STATUS_COMPLETED, self::STATUS_COMPLETED_WITH_ERRORS ), true ) ) {
+				$state['status'] = ( empty( $state['failed_events_final'] ) && empty( $state['errors'] ) && 0 === (int) ( $state['technical_attention'] ?? 0 ) )
+					? self::STATUS_COMPLETED
+					: self::STATUS_COMPLETED_WITH_ERRORS;
+			}
+			$state['updated'] = time();
+			if ( empty( $state['summary_persisted'] ) ) {
+				$state['summary_persisted'] = true;
+				$this->cleanup->persist_runner_summary( $state );
+			}
+			$this->write_run_state( $state );
+			Conexao_Event_Cleanup_Lock::release( $run_id );
+		}
+
+		return array(
+			'ok'                  => true,
+			'status'              => $state['status'] ?? ( $batch['status'] ?? self::STATUS_FAILED ),
+			'pending_attachments' => $pending,
+		);
+	}
+
+	/**
+	 * Process a bounded set of pending attachment decisions.
+	 *
+	 * @param array $state Current run state.
+	 * @return int Number of pending entries left after this batch.
+	 */
+	private function process_attachment_cleanup_batch( array &$state ): int {
+		$queue = Conexao_Event_Cleanup_Attachment_Review::read();
+		$done  = 0;
+
+		foreach ( $queue['data']['entries'] as $attachment_id => $entry ) {
+			if ( self::ATTACHMENT_BATCH <= $done || 'pending' !== ( $entry['status'] ?? '' ) ) {
+				continue;
+			}
+
+			$attachment_id = (int) $attachment_id;
+			$owner_event_id = isset( $entry['event_id'] ) ? (int) $entry['event_id'] : 0;
+			$resolution     = $this->cleanup->delete_attachment_if_safe( $attachment_id, $owner_event_id );
+			if ( in_array( $resolution, array( 'deleted', 'preserved', 'already_gone' ), true ) ) {
+				$resolved = Conexao_Event_Cleanup_Attachment_Review::resolve_cleanup( $attachment_id, 'cleanup-worker', time(), 'preserved' === $resolution ? 'preserved_shared' : $resolution );
+				if ( $resolved['ok'] ) {
+					$state['attachments_processed'] = (int) ( $state['attachments_processed'] ?? 0 ) + 1;
+					if ( 'deleted' === $resolution ) {
+						$state['images_deleted'] = (int) ( $state['images_deleted'] ?? 0 ) + 1;
+					} elseif ( 'preserved' === $resolution ) {
+						$state['images_preserved'] = (int) ( $state['images_preserved'] ?? 0 ) + 1;
+					}
+				}
+			} else {
+				$failure = Conexao_Event_Cleanup_Attachment_Review::record_cleanup_failure(
+					$attachment_id,
+					'cleanup-worker',
+					time(),
+					'Attachment deletion failed after the safety checks.',
+					self::MAX_ATTACHMENT_ATTEMPTS
+				);
+				if ( ! empty( $failure['terminal'] ) ) {
+					$state['technical_attention'] = (int) ( $state['technical_attention'] ?? 0 ) + 1;
+					$this->append_error( $state, 'An event attachment could not be deleted after the retry limit.' );
+				}
+			}
+			++$done;
+		}
+
+		$state['updated'] = time();
+		$this->write_run_state( $state );
+		$queue = Conexao_Event_Cleanup_Attachment_Review::read();
+		return Conexao_Event_Cleanup_Attachment_Review::pending_count( $queue['data'] );
+	}
+
+	/**
+	 * Count the stable event rows used by the progress denominator.
+	 *
+	 * @return int
+	 */
+	private function count_candidate_rows(): int {
+		$meta_query = array(
+			'relation' => 'AND',
+			array(
+				'key'     => '_event_date',
+				'compare' => 'EXISTS',
+			),
+			array(
+				'key'     => '_event_date',
+				'value'   => '',
+				'compare' => '!=',
+			),
+		);
+
+		if ( class_exists( 'Conexao_Import_Settings' ) && 'imported_only' === Conexao_Import_Settings::get( 'cleanup_scope', 'all' ) ) {
+			$meta_query[] = array(
+				'key'   => '_event_imported',
+				'value' => '1',
+			);
+		}
+
+		$query = new WP_Query(
+			array(
+				'post_type'              => 'event',
+				'post_status'            => 'any',
+				'posts_per_page'         => 1,
+				'fields'                 => 'ids',
+				'no_found_rows'          => false,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+				'lang'                   => '',
+				'suppress_filters'       => true,
+				'meta_query'             => $meta_query,
+			)
+		);
+
+		return max( 0, (int) $query->found_posts );
+	}
+
+	/**
+	 * Append a bounded technical detail to server-side run state.
+	 *
+	 * @param array  $state Run state (by reference).
+	 * @param string $error Safe diagnostic message.
+	 * @return void
+	 */
+	private function append_error( array &$state, string $error ): void {
+		$errors = isset( $state['errors'] ) && is_array( $state['errors'] ) ? $state['errors'] : array();
+		$errors[] = sanitize_text_field( $error );
+		$state['errors'] = array_slice( $errors, -50 );
 	}
 
 	/**
@@ -216,6 +604,7 @@ final class Conexao_Event_Cleanup_Run {
 		);
 
 		$resumable_statuses = array(
+			self::STATUS_QUEUED,
 			self::STATUS_RUNNING,
 			self::STATUS_PAUSED_CAPACITY,
 			self::STATUS_PAUSED_CAPACITY_REVIEW,
@@ -330,12 +719,12 @@ final class Conexao_Event_Cleanup_Run {
 		$batch_result = $this->process_batch( $batch_events, $batch_time_seconds, $scan_window );
 
 		return array(
-				'ok'           => true,
-				'run_id'       => $run_state['run_id'],
-				'status'       => $batch_result['status'],
-				'reason'       => $batch_result['reason'],
-				'batch_result' => $batch_result,
-			);
+			'ok'           => true,
+			'run_id'       => $run_state['run_id'],
+			'status'       => $batch_result['status'],
+			'reason'       => $batch_result['reason'],
+			'batch_result' => $batch_result,
+		);
 	}
 
 	/**
@@ -390,7 +779,7 @@ final class Conexao_Event_Cleanup_Run {
 				$run_state['updated']                   = time();
 				$this->write_run_state( $run_state );
 
-				if ( in_array( $run_state['status'], array( self::STATUS_COMPLETED, self::STATUS_COMPLETED_WITH_ERRORS, self::STATUS_CANCELLED, self::STATUS_FAILED ), true ) ) {
+					if ( empty( $run_state['background_job'] ) && in_array( $run_state['status'], array( self::STATUS_COMPLETED, self::STATUS_COMPLETED_WITH_ERRORS, self::STATUS_CANCELLED, self::STATUS_FAILED ), true ) ) {
 					Conexao_Event_Cleanup_Lock::release( $run_state['run_id'] );
 				}
 
@@ -416,6 +805,9 @@ final class Conexao_Event_Cleanup_Run {
 				: self::STATUS_COMPLETED_WITH_ERRORS;
 			$run_state['updated'] = time();
 			$this->write_run_state( $run_state );
+			if ( empty( $run_state['background_job'] ) ) {
+				Conexao_Event_Cleanup_Lock::release( $run_state['run_id'] );
+			}
 
 			return array(
 				'status' => $run_state['status'],
@@ -444,12 +836,14 @@ final class Conexao_Event_Cleanup_Run {
 			if ( ! $this->is_eligible( $candidate_id ) ) {
 				// Ineligible: skip, cursor advances past it.
 				$last_committed_id = $candidate_id;
+				$run_state['records_processed'] = (int) ( $run_state['records_processed'] ?? 0 ) + 1;
 				continue;
 			}
 
 			// Already gone (idempotent no-op).
 			if ( null === get_post( $candidate_id ) ) {
 				$last_committed_id = $candidate_id;
+				$run_state['records_processed'] = (int) ( $run_state['records_processed'] ?? 0 ) + 1;
 				continue;
 			}
 
@@ -457,6 +851,7 @@ final class Conexao_Event_Cleanup_Run {
 			if ( isset( $run_state['failed_events_final'][ $candidate_id ] ) ) {
 				// Record "skipped: exhausted retries" and move on.
 				$last_committed_id = $candidate_id;
+				$run_state['records_processed'] = (int) ( $run_state['records_processed'] ?? 0 ) + 1;
 				continue;
 			}
 
@@ -465,6 +860,7 @@ final class Conexao_Event_Cleanup_Run {
 			if ( isset( $run_state['failed_events'][ $candidate_id ] ) ) {
 				// Record "skipped: awaiting operator retry" and move on.
 				$last_committed_id = $candidate_id;
+				$run_state['records_processed'] = (int) ( $run_state['records_processed'] ?? 0 ) + 1;
 				continue;
 			}
 
@@ -476,7 +872,11 @@ final class Conexao_Event_Cleanup_Run {
 				$last_deleted_id     = $candidate_id;
 				$last_committed_id   = $candidate_id;
 				$run_state['events_deleted']++;
-				$run_state['images_preserved'] += $delete_result['images_preserved'];
+				$run_state['records_processed'] = (int) ( $run_state['records_processed'] ?? 0 ) + 1;
+				$run_state['other_records_cleaned'] = (int) ( $run_state['other_records_cleaned'] ?? 0 ) + (int) ( $delete_result['other_records_cleaned'] ?? 0 );
+				if ( empty( $run_state['background_job'] ) ) {
+					$run_state['images_preserved'] += $delete_result['images_preserved'];
+				}
 			} elseif ( 'queue_capacity' === $delete_result['reason'] ) {
 				// The attachment-review queue is full. The event was NOT
 				// deleted (the transaction rolled back). Pause the run so
@@ -490,6 +890,7 @@ final class Conexao_Event_Cleanup_Run {
 				// Failed: record, increment attempts, cursor advances.
 				$this->record_failure( $run_state, $candidate_id, $delete_result['reason'] );
 				$last_committed_id = $candidate_id;
+				$run_state['records_processed'] = (int) ( $run_state['records_processed'] ?? 0 ) + 1;
 
 				// Check capacity.
 				if ( count( $run_state['failed_events'] ) >= self::MAX_FAILED_TRACKED ) {
@@ -545,7 +946,7 @@ final class Conexao_Event_Cleanup_Run {
 		$this->write_run_state( $run_state );
 
 		// Release the lock if the run is terminal.
-		if ( in_array( $run_state['status'], array( self::STATUS_COMPLETED, self::STATUS_COMPLETED_WITH_ERRORS, self::STATUS_CANCELLED, self::STATUS_FAILED ), true ) ) {
+		if ( empty( $run_state['background_job'] ) && in_array( $run_state['status'], array( self::STATUS_COMPLETED, self::STATUS_COMPLETED_WITH_ERRORS, self::STATUS_CANCELLED, self::STATUS_FAILED ), true ) ) {
 			Conexao_Event_Cleanup_Lock::release( $run_state['run_id'] );
 		}
 
@@ -695,6 +1096,8 @@ final class Conexao_Event_Cleanup_Run {
 			);
 		}
 
+		$other_records_cleaned = $this->count_event_related_records( $event_id );
+
 		$option = Conexao_Event_Cleanup_Attachment_Review::option_name();
 
 		// Start the transaction.
@@ -807,7 +1210,26 @@ final class Conexao_Event_Cleanup_Run {
 			'ok'               => true,
 			'reason'           => 'deleted',
 			'images_preserved' => count( $attachment_ids ),
+			'other_records_cleaned' => $other_records_cleaned,
 		);
+	}
+
+	/**
+	 * Count event-owned metadata and taxonomy relationships removed by core.
+	 *
+	 * @param int $event_id Event post ID.
+	 * @return int
+	 */
+	private function count_event_related_records( int $event_id ): int {
+		$count = count( get_post_meta( $event_id ) );
+		foreach ( get_object_taxonomies( 'event' ) as $taxonomy ) {
+			$terms = wp_get_object_terms( $event_id, $taxonomy, array( 'fields' => 'ids' ) );
+			if ( ! is_wp_error( $terms ) ) {
+				$count += count( $terms );
+			}
+		}
+
+		return $count;
 	}
 
 	/**
@@ -894,7 +1316,11 @@ final class Conexao_Event_Cleanup_Run {
 				$last_deleted_id   = $event_id;
 				$last_committed_id = $event_id;
 				$run_state['events_deleted']++;
-				$run_state['images_preserved'] += $delete_result['images_preserved'];
+				if ( empty( $run_state['background_job'] ) ) {
+					$run_state['images_preserved'] += $delete_result['images_preserved'];
+				}
+				$run_state['records_processed'] = (int) ( $run_state['records_processed'] ?? 0 ) + 1;
+				$run_state['other_records_cleaned'] = (int) ( $run_state['other_records_cleaned'] ?? 0 ) + (int) ( $delete_result['other_records_cleaned'] ?? 0 );
 
 				// Mark as successfully retried (remove from queue).
 				$mark_result = Conexao_Event_Cleanup_Retry_Queue::mark_retried( $event_id, time() );
@@ -983,6 +1409,36 @@ final class Conexao_Event_Cleanup_Run {
 				'mime_type'     => $mime_type ?: 'unknown',
 				'source'        => 'featured',
 			);
+		}
+
+		// Imported galleries and other explicitly event-owned media use the
+		// attachment's WordPress parent relationship. Unparented media is never
+		// guessed from titles, URLs, or arbitrary event meta.
+		$parented = get_posts(
+			array(
+				'post_type'              => 'attachment',
+				'post_parent'            => $event_id,
+				'post_status'            => 'inherit',
+				'posts_per_page'         => 100,
+				'fields'                 => 'ids',
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			)
+		);
+		foreach ( $parented as $parented_id ) {
+			$parented_id = (int) $parented_id;
+			$parent_mime_type = get_post_mime_type( $parented_id );
+			if ( ! is_string( $parent_mime_type ) || '' === $parent_mime_type ) {
+				$parent_mime_type = 'unknown';
+			}
+			if ( ! in_array( $parented_id, array_column( $attachments, 'attachment_id' ), true ) ) {
+				$attachments[] = array(
+					'attachment_id' => $parented_id,
+					'mime_type'     => $parent_mime_type,
+					'source'        => 'event-owned',
+				);
+			}
 		}
 
 		return $attachments;

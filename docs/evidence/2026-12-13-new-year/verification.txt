@@ -1,0 +1,38 @@
+New Year signature experience — verification summary
+Date: 2026-12-13
+Branch: comemorative-events
+Start/final HEAD: b190ee20352d45ae6a5c64eea506251793ec1c2a (worktree uncommitted)
+
+node --test tests/node/new-year-welcome.test.js tests/node/new-year-shared-light.test.js
+  exit 0; tests 17; pass 17; fail 0
+
+./scripts/run-tests.sh --only theme
+  exit 1; suites 79; pass 65; fail 14
+  assertions pass 5239; fail 175
+  test-commemorative-new-year-journey.php: 26 passed, 0 failed
+  test-commemorative-packages.php: 388 passed, 0 failed
+  The 14 failing suite names are recorded in the accompanying report.
+
+./scripts/run-tests.sh --only conexao-commemorative
+  exit 0; suites 9; pass 9; fail 0
+  assertions pass 397; fail 0
+
+./scripts/run-tests.sh --scripts
+  exit 0; suites 22; pass 22; fail 0
+  verify-commemorative-runtime.py: 164 passed, 0 failed
+
+./scripts/lint.sh
+  exit 0; PHP syntax clean across 612 files
+  PHPCS: no new violations against baseline
+  PHPStan level 5: no errors
+
+Local HTTP probes (read-only; http://localhost:8080):
+  GET /                         200
+  GET /ano-novo/                404
+  GET /en/new-year/             301 -> /eventos/new-year-wellness-retreat-pause-rest-relax-ballymaloe-2027/
+  REST ?slug=ano-novo&lang=pt   []
+  REST ?slug=new-year&lang=en   []
+  No landing-page records were created or changed during this task.
+
+Production writes, deploys, uploads and plugin activations: none.
+Christmas presentation CSS/JS diff: empty.

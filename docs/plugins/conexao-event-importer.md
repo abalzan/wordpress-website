@@ -81,8 +81,10 @@ PRODUCTION (WordPress.com):
   Import exported JSON → Event posts + Media Library attachments
 ```
 
-There is no cron, no scheduled importing, no REST trigger, and no automatic
-production-side fetching. Everything is manual/on-demand.
+There is no scheduled importing, no REST trigger, and no automatic
+production-side fetching. Importing remains manual/on-demand. Event Cleanup is
+the exception: its admin action queues a bounded, server-side WP-Cron worker so
+large cleanup runs do not depend on an open browser tab.
 
 ## Responsibilities
 
@@ -98,7 +100,8 @@ production-side fetching. Everything is manual/on-demand.
   90-day retention — see [Import logging](#import-logging))
 - Inspect a run's log inline in the Import History table, matched by `run_id`
   (see [Import History lives on the dashboard](#import-history-lives-on-the-dashboard-v1100))
-- Manual cleanup of expired events and their exclusively-owned images
+- Complete cleanup of expired events, old failed cleanup records, and their
+  explicitly event-owned media through the protected Cleanup screen
 - Auto-expire published events once their end date/time passes — expiry
   marking runs at the end of each import run (no cron; see
   [Expiry execution path](#expiry-execution-path-no-cron) above)
@@ -1878,11 +1881,43 @@ Submenus:
 - Export Events — JSON download (with embedded images)
 - Import Events — JSON upload/import (creates attachments from embedded data)
 - Image Sync — bulk sideload of remaining external banner images
-- Cleanup — manual trigger + status/history
+- Cleanup — one **Run Complete Cleanup** action with aggregate status/progress
 There is no separate Import History submenu: `admin.php?page=conexao-import-history`
 was retired in v1.10.0 (see below). There is no separate Import Logs submenu
 either: `admin.php?page=conexao-import-log` was retired once run-level log
 inspection moved into the Import History table (see below).
+
+### Complete event cleanup
+
+The protected `conexao-event-cleanup` screen exposes one destructive action:
+**Run Complete Cleanup**. It checks the existing expiry and cleanup-scope rules,
+promotes prior failed event records into the retry queue, and schedules one
+bounded WP-Cron batch at a time. The durable run state, attachment queue and
+site-wide fenced lock are stored in WordPress options, so closing the browser
+does not stop the job and a second click cannot start an overlapping run.
+
+The worker reuses `Conexao_Event_Cleanup_Run` and `Conexao_Event_Cleanup`; it
+does not create a second event-deletion path. Each event transaction enqueues
+its banner, featured image and explicitly parented event attachments before the
+event is deleted. A later bounded worker re-checks importer provenance and
+preserves an attachment if it is featured elsewhere, referenced by another
+event, found in content or metadata, or otherwise uncertain. Eligible files
+are deleted with `wp_delete_attachment( $id, true )`, which also removes
+generated image metadata and sizes. The screen reports only aggregate counts:
+events cleaned, attachments deleted, shared attachments preserved, other
+records cleaned, and technical items needing attention.
+
+The operator-facing statuses are **Queued**, **Running**, **Completed**,
+**Completed with issues**, and **Failed**. Detailed failure reasons remain in
+the server-side import/cleanup log; individual Retry, Dismiss and attachment
+review controls are intentionally not part of the normal screen.
+
+The historical `fence_check_failed` condition was caused by the lock acquiring
+code applying `sanitize_key()` to a mixed-case run identifier while the
+run-state retained the original identifier. The destructive transaction then
+correctly rejected the mismatch. The lock now validates allowed characters
+without changing case, and the mixed-case identity is covered by the cleanup
+runner regression test.
 
 ### Import History lives on the dashboard (v1.10.0)
 

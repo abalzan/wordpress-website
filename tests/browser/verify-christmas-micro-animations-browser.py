@@ -186,7 +186,7 @@ def main() -> int:
                 # the pulse is one-shot and removed after ~1 s, so it must be
                 # observed as soon as it can appear.
                 pulse_js = """() => {
-                          const s = document.querySelector('.ce-christmas-journey__star-svg');
+                          const s = document.querySelector('.ce-christmas-journey__thread-star-svg');
                           return !!(s && s.classList.contains('ce-xmas-journey-star--pulse'));
                         }"""
                 pulsed = False
@@ -196,7 +196,7 @@ def main() -> int:
                 except Exception:
                     pass
                 if not pulsed:
-                    page.evaluate("() => document.querySelector('.ce-christmas-journey').scrollIntoView({block:'center'})")
+                    page.evaluate("() => document.querySelector('.ce-christmas-journey__thread').scrollIntoView({block:'center'})")
                     try:
                         page.wait_for_function(pulse_js, timeout=3000)
                         pulsed = True

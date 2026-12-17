@@ -25,8 +25,10 @@
  *     carousel. The controller hides it the moment it owns the welcome;
  *   - dismissal is capped to the TAB SESSION (`sessionStorage`, every access
  *     guarded, with an in-memory fallback) and never persisted beyond it: no
- *     cookie, option, post meta, account or remote storage. After dismissal
- *     NOTHING is rendered inline — no band, no reserved hero height, no residue;
+ *     cookie, option, post meta, account or remote storage. After dismissal the
+ *     dialog stays closed, the fallback stays hidden and the dormant compact-band
+ *     markup remains hidden, so no duplicate Christmas promotion remains under
+ *     the hero;
  *   - the signed private preview (see the preview attribute below) auto-opens
  *     the SAME modal, so the editor inspects the exact visitor experience; the
  *     card is pinned below the preview notice, the admin bar and the sticky
@@ -47,7 +49,7 @@
  * sentence is ever placed on top of the photograph (contrast is guaranteed by
  * construction and survives both site themes). The art keeps its intrinsic 16:9
  * box, so both seasonal worlds stay visible at every width instead of one being
- * cropped away on a phone — in the band and in the dialog.
+ * cropped away on a phone in the dialog.
  *
  * One CTA only (r10 §7.12 / brief §5.1): the event record may override it; otherwise
  * it leads to this package's own landing page, and to the shared calendar only when
@@ -103,6 +105,13 @@ $ce_art_alt = $ce_english
 	: __( 'Uma estrela de Natal acesa sobre uma praia de verão no Brasil, à esquerda, e uma vila irlandesa coberta de neve, com janelas iluminadas e um castelo no alto, à direita.', 'conexao-br-irlanda' );
 
 $ce_kicker = $ce_english ? __( 'Christmas · Brazil and Ireland', 'conexao-br-irlanda' ) : __( 'Natal · Brasil e Irlanda', 'conexao-br-irlanda' );
+
+// The dormant compact-band copy remains server-rendered for markup compatibility,
+// but the package stylesheet keeps the band hidden in every welcome state. The
+// popup dismissal must remove the entire welcome promotion from view.
+$ce_band_copy = $ce_english
+	? __( 'Different skies, different traditions, one shared Christmas. Celebrating the connections between Brazil and Ireland.', 'conexao-br-irlanda' )
+	: __( 'Céus diferentes, tradições diferentes, um Natal compartilhado. Celebrando as conexões entre o Brasil e a Irlanda.', 'conexao-br-irlanda' );
 
 // The close control names what it closes, so the visible label is also the
 // accessible name in both languages (WCAG 2.4.6 / 2.5.3).
@@ -195,10 +204,6 @@ $ce_is_preview = function_exists( 'conexao_commemorative_is_preview' ) && conexa
 					fetchpriority="low"
 					draggable="false"
 				>
-				<!-- Subtle snowfall overlay -->
-				<div class="ce-christmas-hero__snowfall" aria-hidden="true"></div>
-				<!-- Star twinkle effect -->
-				<div class="ce-christmas-hero__star-twinkle" aria-hidden="true"></div>
 			</figure>
 			<div class="ce-christmas-hero__body">
 				<p class="ce-christmas-hero__kicker">
@@ -249,5 +254,32 @@ $ce_is_preview = function_exists( 'conexao_commemorative_is_preview' ) && conexa
 		>
 			<?php echo esc_html( $ce_preview_label ); ?>
 		</button>
+	</div>
+	<?php
+	/*
+	 * The dormant compact band carries no artwork and no second copy of the modal
+	 * paragraph. It stays hidden in every state, including `dismissed`, so closing
+	 * the popup dismisses the entire welcome promotion and no visitor sees two
+	 * Christmas cards at once.
+	 */
+	?>
+	<div class="ce-xmas-welcome__band" data-ce-welcome-band>
+		<span class="ce-xmas-welcome__band-star" aria-hidden="true">
+			<?php
+			get_template_part(
+				'template-parts/commemorative/christmas/star',
+				null,
+				array(
+					'id'    => 'band',
+					'class' => 'ce-xmas-welcome__band-star-svg',
+				)
+			);
+			?>
+		</span>
+		<p class="ce-xmas-welcome__band-title"><?php echo esc_html( $ce_heading ); ?></p>
+		<p class="ce-xmas-welcome__band-copy"><?php echo esc_html( $ce_band_copy ); ?></p>
+		<a class="btn btn-primary ce-xmas-welcome__band-cta" href="<?php echo esc_url( $ce_cta_href ); ?>">
+			<?php echo esc_html( $ce_cta ); ?>
+		</a>
 	</div>
 </div>

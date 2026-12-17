@@ -321,14 +321,14 @@ assert_true( '' !== $ce_ny_css, 'the New Year stylesheet exists' );
 
 foreach ( array( 'pending', 'open', 'dismissed', 'preview' ) as $state ) {
 	assert_contains(
-		':root[data-ce-welcome-state="' . $state . '"] .ce-new-year-welcome__fallback',
+		':root[data-ce-welcome-state="' . $state . '"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__fallback',
 		$ce_ny_css,
 		'the fallback card is hidden in the "' . $state . '" state'
 	);
 }
 
 assert_contains(
-	':root[data-ce-welcome-state="pending"] .ce-new-year-welcome__dialog',
+	':root[data-ce-welcome-state="pending"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__dialog',
 	$ce_ny_css,
 	'the parse-time guard can hide the dialog before first paint'
 );

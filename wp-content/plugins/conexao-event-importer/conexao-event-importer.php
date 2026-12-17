@@ -174,7 +174,7 @@ final class Conexao_Event_Importer {
 		$this->transfer  = new Conexao_Event_Transfer_Admin();
 		$this->image_sync = new Conexao_Event_Image_Sync_Admin();
 		$this->cleanup   = new Conexao_Event_Cleanup();
-		$this->cleanup_runner = new Conexao_Event_Cleanup_Run();
+		$this->cleanup_runner = new Conexao_Event_Cleanup_Run( null, $this->cleanup );
 		$this->cleanup_admin = new Conexao_Event_Cleanup_Admin( $this->cleanup, $this->cleanup_runner );
 
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
@@ -217,8 +217,14 @@ final class Conexao_Event_Importer {
 			'conexao-event-importer-admin',
 			'conexaoEventImporter',
 			array(
-				'ajaxUrl'   => admin_url( 'admin-post.php' ),
-				'i18n'      => array(
+				'ajaxUrl'       => admin_url( 'admin-post.php' ),
+				'cleanupStatus' => array(
+					'url'      => admin_url( 'admin-ajax.php' ),
+					'action'   => 'conexao_event_cleanup_status',
+					'nonce'    => wp_create_nonce( 'conexao_event_cleanup_status' ),
+					'interval' => 5000,
+				),
+				'i18n'          => array(
 					'importing'          => __( 'Importing… please wait. Do not close this page.', 'conexao-event-importer' ),
 					'importingFile'      => __( 'Importing file %1$d of %2$d…', 'conexao-event-importer' ),
 					'fileSuccess'        => __( 'File %d: completed successfully.', 'conexao-event-importer' ),
@@ -281,6 +287,7 @@ final class Conexao_Event_Importer {
 					'bulkSelectedMany'    => __( '%d sources selected', 'conexao-event-importer' ),
 					'bulkNoSelection'     => __( 'Select at least one Event Source before applying a bulk action.', 'conexao-event-importer' ),
 					'bulkNoAction'        => __( 'Choose a bulk action before applying it.', 'conexao-event-importer' ),
+					'cleanupInProgress'   => __( 'Cleanup in progress', 'conexao-event-importer' ),
 				),
 				'nonces'    => array(
 					'importFile' => wp_create_nonce( 'conexao_import_events_multi_file' ),
@@ -364,6 +371,17 @@ add_action(
 );
 
 Conexao_Event_Importer::instance();
+
+// Complete cleanup is a server-side Cron worker. The durable run state and
+// lock are the authority; the original admin request is never needed again.
+add_action(
+	Conexao_Event_Cleanup_Run::HOOK,
+	static function ( $run_id ) {
+		Conexao_Event_Importer::instance()->cleanup_runner->handle_background( (string) $run_id );
+	},
+	10,
+	1
+);
 
 register_activation_hook( __FILE__, array( 'Conexao_Event_Importer', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'Conexao_Event_Importer', 'deactivate' ) );

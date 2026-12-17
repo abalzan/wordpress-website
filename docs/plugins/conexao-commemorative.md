@@ -9,7 +9,7 @@
 | **Build** | yes |
 | **Compose mount** | yes |
 | **Dependencies** | `conexao-data-model` |
-| **Version** | 1.0.0 (authoritative source: `wp-content/plugins/conexao-commemorative/conexao-commemorative.php` header) |
+| **Version** | 1.2.0 (authoritative source: `wp-content/plugins/conexao-commemorative/conexao-commemorative.php` header) |
 | **Registry** | [`plugins.json`](../../plugins.json) |
 
 > **Production platform plugin.** Part of the production steady state.
@@ -145,6 +145,39 @@ convention and executed by `./scripts/run-tests.sh`:
 | `test-commemorative-admin.php` | the columns/overview for the next occurrence year, the precedence write/clear path, warnings |
 | `test-commemorative-preview.php` | the conjunctive authorisation matrix and the no-persistence guarantee |
 | `test-commemorative-migration.php` | idempotent dry-run-first seed, EN identity split, no resurrection of a deleted event |
+| `test-commemorative-seed-admin.php` | production seed screen: report counts, snapshot shape, capability+nonce refusal, idempotent apply |
+| `test-commemorative-landing-admin.php` | production landing-page seed screen for Christmas and New Year: package definitions and slugs, unknown-package fail-closed behavior, read-only plan/snapshot and idempotent apply, capability+nonce refusal |
+
+## Production seed screen (Tools → Commemorative Events Seed)
+
+Production is WordPress.com (no CLI/DB, CPT REST-closed), so the local CLI
+seed cannot run there. `Conexao_Commemorative_Seed_Admin` is the production
+counterpart: a `manage_options` + nonce Tools screen that wraps the existing
+`Conexao_Commemorative_Migration::plan()` / `::apply()` without copying it.
+Preview is a zero-write dry run (create/skip/conflicts, presentation
+readiness, schedule validity); Snapshot downloads every existing record +
+`_ce_*` meta as JSON (save it outside the web root before applying); Apply
+creates missing PT + linked EN records only, records created IDs in
+`conexao_commemorative_seed_runs` (the rollback source — delete exactly
+those IDs to roll back), and re-arms the cache boundary. Existing records
+are never updated or deleted.
+
+## Commemorative landing-page seed screen (Tools → Commemorative Landing Pages Seed)
+
+`Conexao_Commemorative_Landing_Admin` is the production counterpart of the
+local-only `scripts/seed-commemorative-landing-pages.php`: the same
+`manage_options` + per-action nonce pattern, with an explicit package selector
+for Christmas (`/natal/` + `/en/christmas/`) or New Year (`/ano-novo/` +
+`/en/new-year/`). Each pair uses `page-commemorative-landing.php`, the matching
+`_ce_landing_package` value and a Polylang translation link. The package
+definitions live in the class (`definitions($package)`) as the single source;
+the local script keeps a fallback copy for installs where the plugin is
+inactive. Preview is a zero-write dry run (create/skip/conflict per
+language); Snapshot downloads the current page state as JSON; Apply creates
+missing pages only — an existing non-opt-in page at a landing slug is a
+conflict and apply refuses — records created IDs and package in
+`conexao_commemorative_landing_runs` (the rollback source), and links the
+Polylang pair. Existing pages are never updated, converted or deleted.
 
 ## Stage scope
 
@@ -239,4 +272,4 @@ The plugin is **fully theme-independent**. It has no direct dependencies on the
 
 Run with: `./scripts/run-tests.sh --only conexao-commemorative`
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation (the authoritative-reference pointer was corrected after the historical-document prune)_
+_Last verified: 2026-12-13 by the New Year signature experience change (the landing seed screen now documents its package selector and both PT/EN page pairs)_

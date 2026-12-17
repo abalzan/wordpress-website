@@ -310,9 +310,15 @@
 	}
 
 	/**
-	 * The ambient decoration factory: creates a random Christmas decoration.
+	 * The ambient decoration factory: the one shared star, and nothing else.
 	 *
-	 * @returns {Element|null} A node for the shared scheduler, or null without assets.
+	 * The Christmas atmosphere is deliberately restrained — a single golden
+	 * star drifting near a viewport edge, created by the shared scheduler
+	 * (calm energy: 60–120 s apart, one at a time, session cap 3, paused on a
+	 * hidden tab, removed under reduced motion). No snowfall, no rotating
+	 * ornaments: the star is the package's signature motif everywhere.
+	 *
+	 * @returns {Element|null} A node for the shared scheduler, or null without the asset.
 	 */
 	function createStarDecoration() {
 		if (!win || !win.document) {
@@ -324,38 +330,22 @@
 			return null;
 		}
 
-		// Available decoration types with their asset data attributes and CSS classes
-		var decorations = [
-			{ type: 'star', assetAttr: 'data-ce-star-asset', className: 'ce-ambient-decoration', width: 60, height: 75 },
-			{ type: 'snowflake', assetAttr: 'data-ce-snowflake-asset', className: 'ce-ambient-decoration--snowflake', width: 32, height: 32 },
-			{ type: 'holly', assetAttr: 'data-ce-holly-asset', className: 'ce-ambient-decoration--holly', width: 36, height: 36 },
-			{ type: 'bell', assetAttr: 'data-ce-bell-asset', className: 'ce-ambient-decoration--bell', width: 36, height: 44 },
-			{ type: 'gift', assetAttr: 'data-ce-gift-asset', className: 'ce-ambient-decoration--gift', width: 40, height: 40 }
-		];
+		var asset = marker.getAttribute('data-ce-star-asset');
 
-		// Filter to only decorations that have assets available
-		var available = decorations.filter(function(d) {
-			return marker.getAttribute(d.assetAttr);
-		});
-
-		if (!available.length) {
+		if (!asset) {
 			return null;
 		}
 
-		// Pick a random decoration
-		var decoration = available[Math.floor(Math.random() * available.length)];
-		var asset = marker.getAttribute(decoration.assetAttr);
-
 		var node = win.document.createElement('span');
-		node.className = decoration.className;
+		node.className = 'ce-ambient-decoration';
 		var image = win.document.createElement('img');
 
 		image.src = asset;
 		image.alt = '';
 		image.setAttribute('aria-hidden', 'true');
 		image.setAttribute('draggable', 'false');
-		image.width = decoration.width;
-		image.height = decoration.height;
+		image.width = 60;
+		image.height = 75;
 		node.appendChild(image);
 
 		// Bounded, non-obstructive placement: near an edge, never centred, never over
@@ -365,7 +355,7 @@
 
 		node.style[edge] = (2 + Math.random() * 6).toFixed(2) + '%';
 		node.style.top = top.toFixed(2) + '%';
-		node.style.width = decoration.width + 'px';
+		node.style.width = '60px';
 
 		return node;
 	}
@@ -1077,6 +1067,28 @@ function createCtaSparkle(doc, view) {
 			return null;
 		}
 
+		// The journey star pulse is observed on the thread star itself: the
+		// journey section is tall, so it reveals long before either star
+		// enters the viewport, and a pulse fired then would glow unseen.
+		var starObserver = null;
+		var journeyStar = doc.querySelector('.ce-christmas-journey__thread-star-svg');
+
+		if (journeyStar && typeof view.IntersectionObserver === 'function') {
+			starObserver = new view.IntersectionObserver(function (entries) {
+				for (var i = 0; i < entries.length; i++) {
+					if (!entries[i].isIntersecting) {
+						continue;
+					}
+					pulseJourneyStar(journeyStar.closest ? journeyStar.closest('.ce-christmas-journey') : null, doc, view);
+					if (starObserver && typeof starObserver.disconnect === 'function') {
+						starObserver.disconnect();
+					}
+					break;
+				}
+			}, { threshold: 0.1 });
+			starObserver.observe(journeyStar);
+		}
+
 		function isInViewport(el) {
 			var rect = typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
 			if (!rect) {
@@ -1104,9 +1116,6 @@ function createCtaSparkle(doc, view) {
 				if (observer && typeof observer.unobserve === 'function') {
 					observer.unobserve(el);
 				}
-				if (el.classList && el.classList.contains('ce-christmas-journey')) {
-					pulseJourneyStar(el, doc, view);
-				}
 			}
 		}
 
@@ -1119,9 +1128,6 @@ function createCtaSparkle(doc, view) {
 			if (isInViewport(el)) {
 				if (el.classList) {
 					el.classList.add('ce-xmas-revealed');
-				}
-				if (el.classList && el.classList.contains('ce-christmas-journey')) {
-					pulseJourneyStar(el, doc, view);
 				}
 			} else {
 				if (el.classList) {
@@ -1136,6 +1142,9 @@ function createCtaSparkle(doc, view) {
 				if (observer && typeof observer.disconnect === 'function') {
 					observer.disconnect();
 				}
+				if (starObserver && typeof starObserver.disconnect === 'function') {
+					starObserver.disconnect();
+				}
 			}
 		};
 	}
@@ -1146,7 +1155,10 @@ function createCtaSparkle(doc, view) {
 	 * star travel between the two skies. Removed after one cycle.
 	 */
 	function pulseJourneyStar(journey, doc, view) {
-		var star = journey && typeof journey.querySelector === 'function' ? journey.querySelector('.ce-christmas-journey__star-svg') : null;
+		// The thread star below the panels is always rendered; the control star
+		// lives in the hidden tab bar and is below the fold when the journey
+		// first reveals, so pulsing it would glow unseen and expire.
+		var star = journey && typeof journey.querySelector === 'function' ? journey.querySelector('.ce-christmas-journey__thread-star-svg') : null;
 		if (!star || !star.classList || star.classList.contains('ce-xmas-journey-star--pulse')) {
 			return;
 		}

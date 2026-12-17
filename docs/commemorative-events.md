@@ -112,6 +112,11 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
 - **A landing page is a page.** It is not a modal, not a CPT route. It carries the
   template *and* `_ce_landing_package`, renders from the PAGE's copy (never the event
   schedule, so it survives the window), and is excluded from the sitemap.
+- **The shared landing shell ends with a partner invitation.** It follows the
+  selected package's own landing content, uses the current language's copy and
+  `conexao_lang_url( '/apoiadores/' )`, and renders only on an opted-in
+  commemorative landing page. It is not a placement, ambient decoration or part
+  of the homepage hero.
 - **The `landing_page` placement is PAGE-owned, and the page opt-in wins.**
   When a package also declares `landing_page` on the `landing` route, the same
   placement id appears in the request plan while its event is active, carrying no
@@ -127,8 +132,16 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   record and asset plan: no new event, package, placement, scheduler or route.
   Without JavaScript — or if `showModal()` is unavailable or throws — a **compact
   fallback card** in the flow under the hero content carries the heading and the
-  same CTA; the dialog is never left open as a non-modal inline card, and after
-  dismissal nothing is rendered inline at all (no band, no reserved hero height).
+  same CTA; the dialog is never left open as a non-modal inline card. After
+  dismissal the shared-component packages and **`christmas`** render nothing
+  inline; **`new_year`** additionally shows its package-scoped compact band ONLY
+  in the `dismissed` state, so that experience stays reachable on the homepage
+  without reopening the popup. Christmas keeps its dormant band markup hidden
+  in every state to prevent a duplicate welcome promotion. New Year uses a
+  thumbnail of its existing hero artwork, localized copy and a direct link to
+  its own landing page. Both packages reuse their existing tab-session
+  dismissal; neither adds a popup, cookie, option or tracking state. No
+  reserved hero height in any state.
   The open card is pinned to the **top** of the viewport — horizontally centred,
   below the safe area and below any top obstruction (admin bar, signed-preview
   notice, sticky header) — never vertically centred. The signed private preview
@@ -164,8 +177,10 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   experience. `new_year`, `st_patricks_day`, `valentines_day`, `easter` and
   `mothers_day` keep that override because their no-JS fallback card is rendered in
   the flow (the open card is in the browser's top layer and needs no stacking);
-  `halloween` keeps the absolute overlay and `christmas` renders only inside a
-  `showModal()` dialog, so neither needs it. Proven by
+  `halloween` keeps the absolute overlay and `christmas` renders its hero only
+  inside a `showModal()` dialog (its post-dismissal band is `position: relative`
+  like the fallback card), so neither needs the override for the hero itself.
+  Proven by
   `test-commemorative-packages.php` ("A flow band must stay positioned") and the
   browser review.
 
@@ -391,4 +406,4 @@ Tested with:
 - **Conexão BR Irlanda** (custom theme) — full presentation support
 - **Twenty Twenty-Five** (default WordPress theme) — plugin initializes, event admin works, scheduling works, records accessible, preview works, no fatal errors
 
-_Last verified: 2026-12-01 by the seasonal campaign packages change (the implemented-package sentence now names all seven packages and the dual-occasion rule; every other statement re-checked against inc/commemorative-presentations.php)_
+_Last verified: 2026-12-14 by the partner invitation addition (the shared landing shell now ends with the localized partner-directory callout; package, placement, and scheduling facts re-checked against inc/commemorative-presentations.php)_

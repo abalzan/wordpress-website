@@ -26,9 +26,20 @@ if ( ! $ce_page instanceof WP_Post ) {
 	return;
 }
 
-$ce_attributes = conexao_commemorative_wrapper_attributes( $ce );
-$ce_content    = isset( $ce['placement']['content'] ) ? (string) $ce['placement']['content'] : '';
-$ce_template_uri = get_template_directory_uri();
+$ce_attributes         = conexao_commemorative_wrapper_attributes( $ce );
+$ce_content            = isset( $ce['placement']['content'] ) ? (string) $ce['placement']['content'] : '';
+$ce_template_uri       = get_template_directory_uri();
+$ce_partner_invitation = 'en' === conexao_current_language_slug()
+	? array(
+		'heading' => 'Celebrating together. Supporting our community.',
+		'body'    => 'Behind every celebration is a community of people and businesses helping us stay connected. Meet the partners who support Conexão Brasil-Irlanda.',
+		'link'    => 'Discover our Partners',
+	)
+	: array(
+		'heading' => 'Celebrar juntos. Fortalecer nossa comunidade.',
+		'body'    => 'Por trás de cada celebração existe uma comunidade de pessoas e empresas que ajudam a manter essa conexão viva. Conheça os parceiros que apoiam a Conexão Brasil-Irlanda.',
+		'link'    => 'Conheça nossos Parceiros',
+	);
 ?>
 <div<?php echo $ce_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped by conexao_commemorative_wrapper_attributes(). ?> data-ce-landing="<?php echo esc_attr( (string) $ce['page_id'] ); ?>" data-ce-template-uri="<?php echo esc_url( $ce_template_uri ); ?>">
 	<div class="site-container ce-landing">
@@ -51,5 +62,15 @@ $ce_template_uri = get_template_directory_uri();
 			);
 		}
 		?>
+		<section class="ce-partner-invitation" aria-labelledby="ce-partner-invitation-title">
+			<div class="ce-partner-invitation__copy">
+				<h2 class="ce-partner-invitation__title" id="ce-partner-invitation-title"><?php echo esc_html( $ce_partner_invitation['heading'] ); ?></h2>
+				<p class="ce-partner-invitation__body"><?php echo esc_html( $ce_partner_invitation['body'] ); ?></p>
+			</div>
+			<a class="ce-partner-invitation__link" href="<?php echo esc_url( conexao_lang_url( '/apoiadores/' ) ); ?>">
+				<span><?php echo esc_html( $ce_partner_invitation['link'] ); ?></span>
+				<span aria-hidden="true">→</span>
+			</a>
+		</section>
 	</div>
 </div>

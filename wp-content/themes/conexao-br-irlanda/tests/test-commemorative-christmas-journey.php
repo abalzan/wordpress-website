@@ -69,6 +69,11 @@ assert_equals( 2, substr_count( $ce_journey, 'ce-christmas-journey__note' ), 'ea
 assert_equals( 6, substr_count( $ce_journey, '<li>' ), 'each perspective lists three observed details (2 x 3)' );
 assert_equals( 2, substr_count( $ce_journey, 'ce-christmas-journey__sky ' ), 'each perspective has its own sky scene' );
 
+assert_contains( 'Capítulo 1 · Dois países, dois céus', $ce_journey, 'chapter 1 heads the journey introduction' );
+assert_contains( 'Capítulo 2 · Sob o céu brasileiro', $ce_journey, 'chapter 2 labels the Brazilian sky panel' );
+assert_contains( 'Capítulo 3 · Sob o céu irlandês', $ce_journey, 'chapter 3 labels the Irish sky panel' );
+assert_equals( 2, substr_count( $ce_journey, 'ce-christmas-journey__chapter' ), 'each sky panel carries its chapter label' );
+
 assert_contains( 'data-ce-journey-controls hidden', $ce_journey, 'the control stays hidden until the script reveals it' );
 assert_not_contains( 'role="tab"', $ce_journey, 'the no-JS fallback does not pretend to be a tabs widget' );
 assert_not_contains( 'role="tablist"', $ce_journey, 'no tablist role before the script runs' );
@@ -157,17 +162,23 @@ $ce_hero = (string) ob_get_clean();
 
 assert_true( '' !== trim( $ce_hero ), 'the christmas hero renders inside its window' );
 assert_contains( 'ce-christmas-hero', $ce_hero, 'the package hero component renders' );
-assert_equals( 2, substr_count( $ce_hero, '<a ' ), 'the welcome offers exactly two anchors: the modal CTA and the fallback CTA' );
+assert_equals( 3, substr_count( $ce_hero, '<a ' ), 'the welcome offers exactly three anchors: the modal CTA, the fallback CTA and the band CTA' );
 assert_equals( 1, substr_count( $ce_hero, 'ce-christmas-hero__cta' ), 'the hero component itself keeps exactly one CTA' );
 assert_equals( 1, substr_count( $ce_hero, 'ce-xmas-welcome__fallback-cta' ), 'the fallback card keeps exactly one CTA' );
+assert_equals( 1, substr_count( $ce_hero, 'ce-xmas-welcome__band-cta' ), 'the compact band keeps exactly one CTA' );
 
 preg_match_all( '/<a [^>]*href="([^"]+)"/', $ce_hero, $ce_hero_hrefs );
 
-assert_equals( 2, count( $ce_hero_hrefs[1] ), 'both anchors carry an href' );
+assert_equals( 3, count( $ce_hero_hrefs[1] ), 'all three anchors carry an href' );
 assert_equals(
 	$ce_hero_hrefs[1][0],
 	$ce_hero_hrefs[1][1],
-	'one call to action: both CTAs lead to the SAME destination (modal state and fallback state)'
+	'one call to action: the modal and fallback CTAs lead to the SAME destination'
+);
+assert_equals(
+	$ce_hero_hrefs[1][0],
+	$ce_hero_hrefs[1][2],
+	'one call to action: the band CTA leads to the SAME destination'
 );
 assert_contains( 'btn btn-primary', $ce_hero, 'the single control is the primary button' );
 assert_contains( 'two-skies-hero-1200.webp', $ce_hero, 'the hero uses the warm-evening panorama' );
@@ -203,6 +214,10 @@ $ce_ambient = (string) ob_get_clean();
 assert_contains( 'data-ce-star-asset=', $ce_ambient, 'the ambient layer points at the star asset' );
 assert_contains( 'decorations/star.svg', $ce_ambient, 'the star asset path is the installed file' );
 assert_not_contains( 'bauble', $ce_ambient, 'no reference to the retired bauble survives' );
+assert_not_contains( 'data-ce-snowflake-asset', $ce_ambient, 'the ambient layer is the shared star only — no snowflake motif' );
+assert_not_contains( 'data-ce-holly-asset', $ce_ambient, 'the ambient layer is the shared star only — no holly motif' );
+assert_not_contains( 'data-ce-bell-asset', $ce_ambient, 'the ambient layer is the shared star only — no bell motif' );
+assert_not_contains( 'data-ce-gift-asset', $ce_ambient, 'the ambient layer is the shared star only — no gift motif' );
 assert_contains( 'aria-hidden="true"', $ce_ambient, 'the ambient layer stays decorative' );
 
 test_section( 'English is written, not poured from the Portuguese text' );
@@ -226,6 +241,10 @@ $ce_journey_en = conexao_christmas_test_render(
 remove_filter( 'conexao_current_locale', 'conexao_christmas_test_force_english' );
 
 assert_contains( 'Two skies, one star', $ce_journey_en, 'the English heading is real English' );
+assert_contains( 'Chapter 1 · Two countries, two skies', $ce_journey_en, 'chapter 1 is translated' );
+assert_contains( 'Chapter 2 · Under the Brazilian sky', $ce_journey_en, 'chapter 2 is translated' );
+assert_contains( 'Chapter 3 · Under the Irish sky', $ce_journey_en, 'chapter 3 is translated' );
+assert_not_contains( 'Capítulo 2', $ce_journey_en, 'no Portuguese chapter label leaks into the English rendering' );
 assert_contains( 'Winter, and the windows do the lighting', $ce_journey_en, 'the Irish perspective is translated' );
 assert_contains( 'Choose a sky', $ce_journey_en, 'the control label is translated' );
 assert_not_contains( 'Dois céus', $ce_journey_en, 'no Portuguese heading leaks into the English rendering' );

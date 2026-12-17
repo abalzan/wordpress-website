@@ -1,0 +1,166 @@
+{
+  "screenshots": [
+    "docs/evidence/2026-12-14-partner-invitation/christmas-desktop-light.png",
+    "docs/evidence/2026-12-14-partner-invitation/christmas-mobile-light.png",
+    "docs/evidence/2026-12-14-partner-invitation/christmas-desktop-dark.png",
+    "docs/evidence/2026-12-14-partner-invitation/christmas-mobile-dark.png"
+  ],
+  "checks": [
+    {
+      "route": "/natal/",
+      "device": "desktop",
+      "theme": "light",
+      "status": 200,
+      "viewportWidth": 1440,
+      "pageWidth": 1440,
+      "sectionWidth": 1088,
+      "linkHeight": 44,
+      "focusVisible": true,
+      "background": "rgb(237, 244, 238)",
+      "linkColor": "rgb(24, 37, 31)",
+      "linkBackground": "rgb(255, 255, 255)",
+      "contrast": 15.870005319350282,
+      "heading": "Celebrar juntos. Fortalecer nossa comunidade.",
+      "body": "Por trás de cada celebração existe uma comunidade de pessoas e empresas que ajudam a manter essa conexão viva. Conheça os parceiros que apoiam a Conexão Brasil-Irlanda.",
+      "linkText": "Conheça nossos Parceiros →",
+      "href": "http://localhost:8080/apoiadores/",
+      "count": 1,
+      "scriptsInsideCallout": 0
+    },
+    {
+      "route": "/natal/",
+      "device": "mobile",
+      "theme": "light",
+      "status": 200,
+      "viewportWidth": 390,
+      "pageWidth": 390,
+      "sectionWidth": 350,
+      "linkHeight": 44,
+      "focusVisible": true,
+      "background": "rgb(237, 244, 238)",
+      "linkColor": "rgb(24, 37, 31)",
+      "linkBackground": "rgb(255, 255, 255)",
+      "contrast": 15.870005319350282,
+      "heading": "Celebrar juntos. Fortalecer nossa comunidade.",
+      "body": "Por trás de cada celebração existe uma comunidade de pessoas e empresas que ajudam a manter essa conexão viva. Conheça os parceiros que apoiam a Conexão Brasil-Irlanda.",
+      "linkText": "Conheça nossos Parceiros →",
+      "href": "http://localhost:8080/apoiadores/",
+      "count": 1,
+      "scriptsInsideCallout": 0
+    },
+    {
+      "route": "/natal/",
+      "device": "mobile-320",
+      "theme": "light",
+      "viewportWidth": 320,
+      "pageWidth": 320
+    },
+    {
+      "route": "/natal/",
+      "device": "desktop",
+      "theme": "dark",
+      "status": 200,
+      "viewportWidth": 1440,
+      "pageWidth": 1440,
+      "sectionWidth": 1088,
+      "linkHeight": 44,
+      "focusVisible": true,
+      "background": "rgb(23, 44, 35)",
+      "linkColor": "rgb(234, 241, 236)",
+      "linkBackground": "rgb(18, 36, 29)",
+      "contrast": 14.116115427999421,
+      "heading": "Celebrar juntos. Fortalecer nossa comunidade.",
+      "body": "Por trás de cada celebração existe uma comunidade de pessoas e empresas que ajudam a manter essa conexão viva. Conheça os parceiros que apoiam a Conexão Brasil-Irlanda.",
+      "linkText": "Conheça nossos Parceiros →",
+      "href": "http://localhost:8080/apoiadores/",
+      "count": 1,
+      "scriptsInsideCallout": 0
+    },
+    {
+      "route": "/natal/",
+      "device": "mobile",
+      "theme": "dark",
+      "status": 200,
+      "viewportWidth": 390,
+      "pageWidth": 390,
+      "sectionWidth": 350,
+      "linkHeight": 44,
+      "focusVisible": true,
+      "background": "rgb(23, 44, 35)",
+      "linkColor": "rgb(234, 241, 236)",
+      "linkBackground": "rgb(18, 36, 29)",
+      "contrast": 14.116115427999421,
+      "heading": "Celebrar juntos. Fortalecer nossa comunidade.",
+      "body": "Por trás de cada celebração existe uma comunidade de pessoas e empresas que ajudam a manter essa conexão viva. Conheça os parceiros que apoiam a Conexão Brasil-Irlanda.",
+      "linkText": "Conheça nossos Parceiros →",
+      "href": "http://localhost:8080/apoiadores/",
+      "count": 1,
+      "scriptsInsideCallout": 0
+    },
+    {
+      "route": "/natal/",
+      "device": "mobile-320",
+      "theme": "dark",
+      "viewportWidth": 320,
+      "pageWidth": 320
+    },
+    {
+      "route": "/en/christmas/",
+      "status": 200,
+      "invitationCount": 1,
+      "title": "Christmas – Conexao BR Ireland (CI)",
+      "heading": "Celebrating together. Supporting our community.",
+      "body": "Behind every celebration is a community of people and businesses helping us stay connected. Meet the partners who support Conexão Brasil-Irlanda.",
+      "linkText": "Discover our Partners →",
+      "href": "http://localhost:8080/en/apoiadores/"
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "invitationCount": 0,
+      "title": "Conexao BR Ireland (CI) |",
+      "homepageHeroCount": 1
+    },
+    {
+      "route": "/documentos/",
+      "status": 200,
+      "invitationCount": 0,
+      "title": "Documentos – Conexao BR Ireland (CI)"
+    },
+    {
+      "route": "/ano-novo/",
+      "status": 404,
+      "invitationCount": 0,
+      "title": "Página não encontrada | Conexao BR Ireland (CI)"
+    },
+    {
+      "route": "/apoiadores/",
+      "status": 200,
+      "title": "Parceiros na Irlanda | Conexao BR Ireland (CI)"
+    },
+    {
+      "route": "/en/apoiadores/",
+      "status": 200,
+      "title": "Partners in Ireland | Conexao BR Ireland (CI)"
+    },
+    {
+      "interaction": "hover",
+      "theme": "light",
+      "before": "rgb(255, 255, 255)",
+      "after": "color(srgb 0.924392 0.953569 0.938196)",
+      "changed": true
+    },
+    {
+      "interaction": "hover",
+      "theme": "dark",
+      "before": "rgb(18, 36, 29)",
+      "after": "color(srgb 0.0793725 0.179451 0.135686)",
+      "changed": true
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "The local content set has no New Year landing page: /ano-novo/ returns 404. No page or event data was created for this verification.",
+    "Halloween and St Patrick’s Day have no dedicated landing placements in the current package registry, so there is no applicable landing route to render or screenshot for them."
+  ]
+}
