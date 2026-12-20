@@ -86,6 +86,22 @@ Rejected options for implementation:
 - Automatic category guessing: source taxonomy labels require an explicit
   reviewed mapping to the site’s event categories.
 
+## 5a. Geographic scope correction — Republic of Ireland only
+
+Stage B implementation and testing must include only the 26 counties in
+`Conexao_Counties::COUNTIES`. It must exclude Antrim, Armagh, Down, Fermanagh,
+Tyrone, Derry and Londonderry. Derry and Londonderry are aliases for the same
+excluded Northern Ireland county and must never be normalized into the
+repository county registry.
+
+The IOMST handler must reuse `Conexao_Counties::normalize()` as the sole county
+normalizer. It must not infer a county from a town, postcode, venue, address,
+Eircode or incomplete location text. Missing, empty and ambiguous county values
+must be reported and skipped. Records classified as Outside of Ireland must be
+skipped. Mixed or multi-location records are included only when every location
+can be established as within the Republic; a mixed Republic/Northern Ireland
+record is held for review.
+
 ## 6. Files expected to change
 
 | Path | Change | Why |
@@ -141,9 +157,12 @@ page on every run.
 
 ## 14. Test plan
 
-No production-code tests are added. Verification is the live source audit,
-evidence capture, `git diff --check`, and a final scope review. Runtime tests
-remain for Stage B only.
+No production writes or source activation are included. Stage B verification
+must cover all 26 Republic counties, every Northern Ireland exclusion alias,
+Outside of Ireland records, missing and ambiguous county values, mixed and
+multi-location records, and the rule that town/postcode/address text does not
+infer a county. Verification is the live source audit, evidence capture,
+`git diff --check`, targeted in-process tests, and a final scope review.
 
 ## 15. Acceptance matrix plan
 
@@ -173,7 +192,7 @@ No version bump, build, release ZIP, deployment, or registry change is in scope.
 |---|---|---|
 | The public HTML listing is partial or changes shape | high | Use REST enumeration, verify totals, and fail incomplete rather than reconcile. |
 | IOMST changes ACF names or taxonomy IDs | medium | Verify field presence and vocabulary on every run; keep a reviewed mapping. |
-| Northern Ireland counties do not fit the repository’s approved county model | high | Decide coverage explicitly; never coerce or guess a Republic-of-Ireland county. |
+| Northern Ireland counties do not fit the repository’s approved county model | high | Exclude them explicitly; never add them to the county registry or coerce them into a Republic county. |
 | A trade application link is mistaken for attendee registration | high | Parse labels and keep trade/application links separate from attendee links. |
 | Rights restrictions are ignored | medium | Import factual metadata and canonical links only pending operator/rights review. |
 | Scope expands into importer refactoring during Stage A | medium | Keep all `wp-content/` and runtime files unchanged. |

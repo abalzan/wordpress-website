@@ -45,7 +45,7 @@ All six Northern Ireland counties are explicitly excluded:
 - **Rate Limiting**: Approximately 0.5–1 second between page requests
 - **Incomplete Enumeration**: A partial REST walk must never hide previously imported events
 
-## 32-County Canonicalization
+## 26-County Canonicalization
 
 - The source uses the canonical list of 26 Republic of Ireland county slugs
 - County values are normalized and validated against the approved ROI list

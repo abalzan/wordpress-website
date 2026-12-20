@@ -238,6 +238,47 @@ $rest_event_ooi = array(
 $normalized_ooi = $source->normalize_event( $rest_event_ooi );
 assert_true( empty( $normalized_ooi['title'] ), 'normalize_event returns empty for Outside of Ireland' );
 
+$rest_event_missing_county = array(
+	'title' => array( 'rendered' => 'Test Event Missing County' ),
+	'slug' => 'test-event-missing-county',
+	'link' => 'https://iomst.ie/events/test-event-missing-county/',
+	'acf' => array(
+		'start_date' => '20261214',
+		'end_date' => '20261215',
+		'location' => 'Dublin',
+	)
+);
+$normalized_missing_county = $source->normalize_event( $rest_event_missing_county );
+assert_true( empty( $normalized_missing_county['title'] ), 'missing county is reported and skipped rather than inferred from town' );
+
+$rest_event_mixed = array(
+	'title' => array( 'rendered' => 'Test Event Mixed Locations' ),
+	'slug' => 'test-event-mixed-locations',
+	'link' => 'https://iomst.ie/events/test-event-mixed-locations/',
+	'acf' => array(
+		'start_date' => '20261214',
+		'end_date' => '20261215',
+		'county' => 'cork',
+		'location' => 'Cork City and Belfast'
+	)
+);
+$normalized_mixed = $source->normalize_event( $rest_event_mixed );
+assert_true( empty( $normalized_mixed['title'] ), 'mixed Republic/Northern Ireland locations are held rather than included' );
+
+$rest_event_multi_roi = array(
+	'title' => array( 'rendered' => 'Test Republic Multi-location Event' ),
+	'slug' => 'test-republic-multi-location-event',
+	'link' => 'https://iomst.ie/events/test-republic-multi-location-event/',
+	'acf' => array(
+		'start_date' => '20261214',
+		'end_date' => '20261215',
+		'county' => 'cork',
+		'location' => 'Cork City and Cobh'
+	)
+);
+$normalized_multi_roi = $source->normalize_event( $rest_event_multi_roi );
+assert_equals( 'cork', $normalized_multi_roi['county'], 'an explicit Republic county remains authoritative for unambiguous Republic locations' );
+
 test_finish( 'Full Source Integration' );
 
 echo "IOMST Importer Test Suite completed successfully!\n";
