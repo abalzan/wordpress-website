@@ -17,8 +17,12 @@ Repair the genuine failures from GitHub Actions run
 status option identifier confined to its owner while preserving AJAX and nonce
 compatibility; correct time-dependent Heritage Week test fixtures; and make the
 commemorative asset gate explicitly test a no-event clock plus active placements
-and their real enqueue path. Run focused and repository CI checks, commit and
-push to the existing branch, then verify the new PR workflow without merging.
+and their real enqueue path. After the first fixes, address the newly exposed
+HTTP acceptance failures by making the synthetic no-event baseline
+date-independent, comparing anonymous preview requests with normal public
+output, and correcting stale filter selectors. Run focused and repository CI
+checks, commit and push to the existing branch, then verify the PR workflow
+without merging.
 
 ## 2. Explicit non-goals
 
@@ -77,6 +81,13 @@ push to the existing branch, then verify the new PR workflow without merging.
   writes. The static isolation scan also detects the legacy AJAX/nonce string
   because it is identical to the protected option identifier and is repeated
   in the admin/bootstrap files.
+- The new PR run `51349831174` passed static, release and quality checks but
+  exposed HTTP acceptance assumptions: the synthetic seeder left Christmas
+  enabled on December 23, so event-free rows and the anonymous-preview
+  assertion treated a valid public presentation as preview activation. Four
+  partner-showcase rows also expected the guide filter class on event/leisure
+  archives, whose actual roots are `data-event-filters` and
+  `data-leisure-filters`.
 - The theme POT predates the Christmas hero source. The repository documents
   regeneration through `scripts/i18n-make-pot.sh`; `.po`/`.mo` translations
   will not be edited.
@@ -99,6 +110,16 @@ workflow gates based only on tests whose fixtures were not in the intended
 state. The evidence shows these would alter correct runtime behavior without
 addressing the demonstrated root cause.
 
+For HTTP acceptance, keep the production seeder's enabled defaults unchanged.
+After it creates the canonical commemorative records, the synthetic-site
+bootstrap will disable only records marked as created by that migration and
+fail closed if the fixture set is incomplete. This leaves the real preview
+engine testable for disabled records while making ordinary no-event routes
+independent of CI's calendar date. Compare anonymous signed-preview output with
+the ordinary public homepage so a genuinely active public event is not mistaken
+for an unauthorized preview. Correct stale route-matrix selectors to the
+actual event and leisure filter roots; retain their filter-presence checks.
+
 ## 6. Files expected to change
 
 | Path | Change | Why |
@@ -111,6 +132,10 @@ addressing the demonstrated root cause.
 | `wp-content/plugins/conexao-event-importer/tests/test-partial-enrichment-preservation.php` | Use future listing dates | Keep the event eligible while testing field ownership |
 | `wp-content/plugins/conexao-event-importer/tests/test-source-pagination-completeness.php` | Use future listing dates | Test pages without expiry filtering |
 | `wp-content/themes/conexao-br-irlanda/tests/test-commemorative-gate-assets.php` | Establish deterministic no-event and active enqueue cases | Prevent seasonal data from invalidating the gate |
+| `scripts/bootstrap-ci-fixtures.php` | Disable migration-seeded commemorative fixtures for the synthetic no-event baseline | Keep HTTP acceptance independent of run date without changing production seeding |
+| `tests/acceptance/verify-commemorative-http.py` | Compare anonymous signed-preview output with ordinary public output | Permit legitimate active event rendering while still rejecting preview activation |
+| `tests/acceptance/matrices/routing.json` | Use actual event/leisure filter-root selectors in four partner rows | Preserve filter assertions with selectors present on those archives |
+| `scripts/README.md`, `docs/testing.md` | Document deterministic event-free synthetic baseline | Keep fixture and test-layer contracts discoverable |
 | `wp-content/plugins/conexao-event-importer/tests/test-event-cleanup-background.php` | Assert stable AJAX action compatibility if needed | Protect the existing endpoint contract |
 | `docs/architecture.md`, `docs/plugins/README.md`, `docs/plugins/conexao-event-importer.md`, `docs/project-inventory.md` | Regenerate registry-owned version metadata | Keep generated component inventories synchronized with the required patch bump |
 | `docs/reports/2026-12-23-ci-pipeline-fixes.md` | Completion report | Record evidence and limitations |
@@ -128,9 +153,9 @@ addressing the demonstrated root cause.
 
 ## 8. Content / data impact
 
-- Records created / updated / deleted: none in production; test suites may
-  create and remove their own fixtures in the explicitly isolated local test
-  database.
+- Records created / updated / deleted: none in production. The synthetic-site
+  bootstrap disables only canonical commemorative fixtures already recorded as
+  seeded by the migration; no other event records are changed.
 - Portable identifier strategy: no cross-environment record identifiers are
   introduced.
 - Content write: no application content change or migration.
@@ -139,7 +164,8 @@ addressing the demonstrated root cause.
 ## 9. Route / HTTP impact
 
 - Routes added, removed or changed: none.
-- Redirects, sitemap coverage, and HTTP matrix rows: none.
+- Redirects and sitemap coverage: none. Four existing acceptance assertions
+  now use the actual event/leisure filter roots; no filter is added or removed.
 - The cleanup AJAX action remains byte-for-byte compatible.
 
 ## 10. Polylang / English impact
@@ -180,6 +206,8 @@ addressing the demonstrated root cause.
   plan/enqueue cases.
 - Script contracts: all static checks, including i18n freshness and operator
   log isolation.
+- HTTP acceptance: commemorative and routing suites against the synthetic
+  no-event fixture state.
 - Quality and gates: `./scripts/lint.sh` and Stage L permanent invariants.
 - Full CI-equivalent integration and the PR workflow after push.
 - Pass means zero failures, no newly introduced permanent violations, and the
@@ -187,9 +215,9 @@ addressing the demonstrated root cause.
 
 ## 15. Acceptance matrix plan
 
-No HTTP-visible behavior or routes change; no acceptance matrix rows are
-needed. Existing in-process route-kind and placement tests remain the relevant
-contract.
+No HTTP-visible behavior or routes change. The existing no-event and
+partner-placement rows remain; their test baseline and selectors are corrected
+to match the deterministic fixture state and rendered archive markup.
 
 ## 16. Rollback plan
 
@@ -202,9 +230,11 @@ production data or content needs rollback.
 | Document | Change | Procedure moved to (skill) |
 |---|---|---|
 | `docs/plans/2026-12-23-ci-pipeline-fixes.md` | Pre-change scope, findings, and gates | `wp-repository` / `wp-testing` |
+| `scripts/README.md`, `docs/testing.md` | Synthetic commemorative baseline behavior | `wp-testing` |
 | `docs/reports/2026-12-23-ci-pipeline-fixes.md` | Final outcomes and real verification numbers | `wp-repository` / `wp-testing` |
 
-No enduring runtime rule changes; canonical documentation stays unchanged.
+No enduring runtime behavior changes; canonical test documentation records the
+synthetic commemorative baseline and its acceptance semantics.
 
 ## 18. Release implications
 

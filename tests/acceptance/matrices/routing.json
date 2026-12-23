@@ -126,10 +126,10 @@
       "expect_status": 200,
       "expect_contains": [
         "sponsor-featured-directory",
-        "events-filter-bar"
+        "data-event-filters"
       ],
       "expect_absent": [],
-      "note": "The published partner showcase is present on the Portuguese Eventos page together with its existing event filters."
+      "note": "The published partner showcase is present on the Portuguese Eventos page together with its existing event-filter root."
     },
     {
       "id": "en-partner-showcase-eventos-placement",
@@ -137,10 +137,10 @@
       "expect_status": 200,
       "expect_contains": [
         "sponsor-featured-directory",
-        "events-filter-bar"
+        "data-event-filters"
       ],
       "expect_absent": [],
-      "note": "The published partner showcase is present on the English Eventos page together with its existing event filters."
+      "note": "The published partner showcase is present on the English Eventos page together with its existing event-filter root."
     },
     {
       "id": "pt-partner-showcase-cursos-placement",
@@ -170,10 +170,10 @@
       "expect_status": 200,
       "expect_contains": [
         "sponsor-featured-directory",
-        "events-filter-bar"
+        "data-leisure-filters"
       ],
       "expect_absent": [],
-      "note": "The published partner showcase is present on the Portuguese Lazer page together with its existing filters."
+      "note": "The published partner showcase is present on the Portuguese Lazer page together with its existing leisure-filter root."
     },
     {
       "id": "en-partner-showcase-lazer-placement",
@@ -181,10 +181,10 @@
       "expect_status": 200,
       "expect_contains": [
         "sponsor-featured-directory",
-        "events-filter-bar"
+        "data-leisure-filters"
       ],
       "expect_absent": [],
-      "note": "The published partner showcase is present on the English Lazer page together with its existing filters."
+      "note": "The published partner showcase is present on the English Lazer page together with its existing leisure-filter root."
     },
     {
       "id": "pt-partner-showcase-empregos-placement",

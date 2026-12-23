@@ -1057,6 +1057,10 @@ Two rules follow:
   workflow. `scripts/bootstrap-ci-fixtures.php` repeats the assertion as its
   **step 0** and fails before writing anything. A failed English stage is fatal
   **at that stage**.
+- The fixture bootstrap disables only the canonical commemorative records marked
+  as created by the seed migration. This gives no-event HTTP assertions a
+  date-independent baseline without changing the production seeder's enabled
+  defaults; authenticated signed-preview checks still exercise every package.
 - **`wp plugin activate` and `wp plugin is-active` are NOT evidence.** Both were
   observed lying here, and both lies had the same cause. WP-CLI **3** executes
   every `wp plugin …` command inside a **faked wp-admin request**: it reads

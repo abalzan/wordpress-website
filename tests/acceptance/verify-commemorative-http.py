@@ -13,7 +13,8 @@ Two layers, both read-only and both against the LOCAL WordPress:
      test administrator, opens the commemorative event editor, takes the signed
      preview link the engine prints, and proves that the preview renders the
      package on the homepage (hero + ambient) and on an internal page (ambient
-     only) while an unauthenticated visitor gets neither.
+     only) while an unauthenticated visitor gets no preview state beyond the
+     ordinary public presentation.
 
 Nothing here writes to WordPress, changes a schedule or contacts production.
 """
@@ -183,6 +184,14 @@ def main():
         ("easter", "ce-easter-hero", True),
     )
 
+    anonymous = urllib.request.build_opener()
+    baseline_status, baseline_body = get(anonymous, base + "/")
+    results.check(
+        baseline_status == 200,
+        "the ordinary public homepage is available for preview comparison",
+        "got %s" % baseline_status,
+    )
+
     for event_key, marker, shared_welcome in preview_packages:
         preview_url, post_id = find_preview_url(opener, base, event_key)
 
@@ -274,8 +283,9 @@ def main():
             "%s: the preview is visibly marked on internal pages too" % event_key,
         )
 
-        # The very same URL without the session must activate nothing.
-        anonymous = urllib.request.build_opener()
+        # A public event may be active at the current date. Compare its
+        # ordinary output with the signed URL rather than treating that valid
+        # presentation as evidence that the anonymous preview was activated.
         anonymous_status, anonymous_body = get(anonymous, preview_url)
 
         results.check(
@@ -284,9 +294,19 @@ def main():
             "got %s" % anonymous_status,
         )
         results.check(
-            'data-preview="1"' not in anonymous_body and "ce-package--" + event_key not in anonymous_body,
-            "%s: the same preview URL is inert for an unauthenticated visitor" % event_key,
+            'data-preview="1"' not in anonymous_body and "conexao-preview-banner" not in anonymous_body,
+            "%s: the signed URL adds no preview state for an unauthenticated visitor" % event_key,
         )
+        for package_marker in (
+            "ce-package--" + event_key,
+            marker,
+            "conexao-ce-css-presentations-" + event_key,
+            "conexao-ce-js-presentations-" + event_key,
+        ):
+            results.check(
+                (package_marker in anonymous_body) == (package_marker in baseline_body),
+                "%s: anonymous preview URL does not change ordinary output (%s)" % (event_key, package_marker),
+            )
 
     return results.finish()
 
