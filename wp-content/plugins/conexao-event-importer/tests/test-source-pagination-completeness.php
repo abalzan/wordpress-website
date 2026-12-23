@@ -57,6 +57,7 @@ register_shutdown_function(
 $GLOBALS['g2_http_responses'] = array();
 $GLOBALS['g2_http_requests']  = array();
 $GLOBALS['g2_http_double_on'] = false;
+$GLOBALS['g2_future_date']    = current_datetime()->modify( '+1 year' );
 
 add_filter( 'pre_http_request', 'g2_http_double', 10, 3 );
 
@@ -172,6 +173,8 @@ function g2_status( $code ) {
  * @return string HTML.
  */
 function g2_hw_page_html( array $events, array $links ) {
+	$future_year      = $GLOBALS['g2_future_date']->format( 'Y' );
+	$future_date_line = $GLOBALS['g2_future_date']->format( 'j F Y' );
 	$cards = '';
 	foreach ( $events as $event ) {
 		$cards .= sprintf(
@@ -181,7 +184,7 @@ function g2_hw_page_html( array $events, array $links ) {
 			esc_attr( $event[0] ),
 			esc_html( $event[1] ),
 			esc_attr( $event[2] ),
-			esc_html( '12 December 2026' )
+			esc_html( $future_date_line )
 		);
 	}
 
@@ -196,7 +199,7 @@ function g2_hw_page_html( array $events, array $links ) {
 
 	$nav = '' !== $anchors ? '<nav class="paging">' . $anchors . '</nav>' : '';
 
-	return '<html><head><title>2026 Events</title></head><body>' . $cards . $nav . '</body></html>';
+	return '<html><head><title>' . $future_year . ' Events</title></head><body>' . $cards . $nav . '</body></html>';
 }
 
 $hw_base   = 'https://www.heritageweek.ie/event-listings?q=&where%5B%5D=g2county';
@@ -370,14 +373,15 @@ $eb_url = 'https://www.eventbrite.ie/d/ireland--laois/all-events/';
  * @return string HTML.
  */
 function g2_eb_page_html( $page_count, $event_count = 1 ) {
+	$future_date = $GLOBALS['g2_future_date']->format( 'Y-m-d' );
 	$events = array();
 	for ( $i = 0; $i < $event_count; $i++ ) {
 		$events[] = array(
 			'id'         => '920000000' . $i,
 			'name'       => 'G2 event ' . $i,
 			'url'        => 'https://www.eventbrite.ie/e/g2-event-' . $i,
-			'start_date' => '2026-12-01',
-			'end_date'   => '2026-12-01',
+			'start_date' => $future_date,
+			'end_date'   => $future_date,
 			'timezone'   => 'Europe/Dublin',
 			'locations'  => array( array( 'type' => 'region', 'name' => 'Laois' ) ),
 		);
@@ -508,8 +512,8 @@ $partial_listing = array(
 					'id'         => '9300000001',
 					'name'       => 'G2 partial listing event',
 					'url'        => 'https://www.eventbrite.ie/e/g2-partial-1',
-					'start_date' => '2026-12-01',
-					'end_date'   => '2026-12-01',
+					'start_date' => $GLOBALS['g2_future_date']->format( 'Y-m-d' ),
+					'end_date'   => $GLOBALS['g2_future_date']->format( 'Y-m-d' ),
 					'timezone'   => 'Europe/Dublin',
 					'locations'  => array( array( 'type' => 'region', 'name' => 'Laois' ) ),
 				),

@@ -42,6 +42,18 @@ class Conexao_Event_Cleanup {
 	const STATUS_TEST_OPTION_PREFIX = 'conexao_event_cleanup_status__test__';
 
 	/**
+	 * Stable legacy AJAX action and nonce identifier for cleanup status.
+	 *
+	 * This intentionally remains the production status key for compatibility;
+	 * test isolation applies only to option reads and writes.
+	 *
+	 * @return string
+	 */
+	public static function status_ajax_action(): string {
+		return self::STATUS_OPTION;
+	}
+
+	/**
 	 * Prefix of the per-process test store for the history row.
 	 *
 	 * @var string

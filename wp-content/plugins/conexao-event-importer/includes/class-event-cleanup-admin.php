@@ -38,7 +38,7 @@ class Conexao_Event_Cleanup_Admin {
 
 		add_action( 'admin_menu', array( $this, 'register_admin_menu' ) );
 		add_action( 'admin_post_conexao_run_cleanup', array( $this, 'handle_run_cleanup' ) );
-		add_action( 'wp_ajax_conexao_event_cleanup_status', array( $this, 'handle_status_ajax' ) );
+		add_action( 'wp_ajax_' . Conexao_Event_Cleanup::status_ajax_action(), array( $this, 'handle_status_ajax' ) );
 	}
 
 	/** Register the Cleanup submenu page. */
@@ -76,7 +76,7 @@ class Conexao_Event_Cleanup_Admin {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to view cleanup status.', 'conexao-event-importer' ) ), 403 );
 		}
 
-		check_ajax_referer( 'conexao_event_cleanup_status', 'nonce' );
+		check_ajax_referer( Conexao_Event_Cleanup::status_ajax_action(), 'nonce' );
 		wp_send_json_success( $this->status_payload() );
 	}
 

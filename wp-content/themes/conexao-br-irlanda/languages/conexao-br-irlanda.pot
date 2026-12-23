@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14 22:00+0000\n"
+"POT-Creation-Date: 2026-12-23 12:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
@@ -487,7 +487,7 @@ msgid "Que esta época traga alegria, união e momentos especiais."
 msgstr ""
 #: wp-content/themes/conexao-br-irlanda/inc/assets.php:165
 #: wp-content/themes/conexao-br-irlanda/inc/i18n.php:147
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:121
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:118
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:100
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:70
 msgid "Fechar"
@@ -1326,76 +1326,76 @@ msgstr ""
 #: wp-content/themes/conexao-br-irlanda/single-sponsor.php:183
 msgid "Parceiros relacionados"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:77
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:75
 msgid "One Christmas, two skies"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:77
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:75
 msgid "Um Natal, dois céus"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:82
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:80
 msgid ""
 "In Brazil the light stays late and the evening arrives slowly; in Ireland "
 "the dark comes early and the windows light up. In between, the same star — "
 "and the same wish to be close to the people who matter."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:83
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:81
 msgid ""
 "No Brasil, a luz fica até tarde e a noite chega devagar; na Irlanda, "
 "escurece cedo e são as janelas que acendem. Entre os dois, a mesma estrela — "
 "e a mesma vontade de estar perto de quem importa."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:100
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:98
 msgid "Explore both skies"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:100
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:98
 msgid "Explorar os dois céus"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:101
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:99
 msgid "See the Christmas calendar"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:101
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:99
 msgid "Ver a agenda de Natal"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:106
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:104
 msgid ""
 "One lit Christmas star above a summer beach in Brazil, on the left, and a "
 "snow-covered Irish village with warm windows and a castle on a hill, on the "
 "right."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:107
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:105
 msgid ""
 "Uma estrela de Natal acesa sobre uma praia de verão no Brasil, à esquerda, e "
 "uma vila irlandesa coberta de neve, com janelas iluminadas e um castelo no "
 "alto, à direita."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:109
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:107
 msgid "Christmas · Brazil and Ireland"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:109
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:107
 msgid "Natal · Brasil e Irlanda"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:116
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:113
 msgid ""
 "Different skies, different traditions, one shared Christmas. Celebrating the "
 "connections between Brazil and Ireland."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:117
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:114
 msgid ""
 "Céus diferentes, tradições diferentes, um Natal compartilhado. Celebrando as "
 "conexões entre o Brasil e a Irlanda."
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:121
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:118
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:100
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:70
 msgid "Close"
 msgstr ""
 #. translators: preview-only trigger label.
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:128
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:125
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:103
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/new_year/hero.php:190
 msgid "Open the welcome preview"
 msgstr ""
-#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:129
+#: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/christmas/hero.php:126
 #: wp-content/themes/conexao-br-irlanda/template-parts/commemorative/homepage-hero.php:104
 msgid "Abrir a pré-visualização do boas-vindas"
 msgstr ""

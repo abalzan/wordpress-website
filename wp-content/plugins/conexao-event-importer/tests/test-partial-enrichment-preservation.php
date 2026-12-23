@@ -137,6 +137,7 @@ $s2p_source_id = 's2c_hw_partial';
 $s2p_listing   = 'https://www.heritageweek.ie/event-listings?q=&where%5B%5D=laois';
 $s2p_detail_1  = 'https://hw.test/e/88001';
 $s2p_detail_2  = 'https://hw.test/e/88002';
+$s2p_future_date = current_datetime()->modify( '+1 year' );
 
 /**
  * Build one Heritage Week listing card.
@@ -148,7 +149,13 @@ $s2p_detail_2  = 'https://hw.test/e/88002';
  * @param string $venue      Listing location line.
  * @return string
  */
-function s2p_card( $id, $title, $detail_url, $date_line = '12 December 2026', $venue = 'Card Venue' ) {
+function s2p_card( $id, $title, $detail_url, $date_line = '', $venue = 'Card Venue' ) {
+	global $s2p_future_date;
+
+	if ( '' === $date_line ) {
+		$date_line = $s2p_future_date->format( 'j F Y' );
+	}
+
 	return sprintf(
 		'<article class="item-summary" data-id="%1$s"><h3 class="title">%2$s</h3>'
 		. '<a class="link-block" href="%3$s">Read more</a>'
@@ -168,7 +175,9 @@ function s2p_card( $id, $title, $detail_url, $date_line = '12 December 2026', $v
  * @return string
  */
 function s2p_listing_html( array $cards ) {
-	return '<html><head><title>2026 Events</title></head><body>' . implode( '', $cards ) . '</body></html>';
+	global $s2p_future_date;
+
+	return '<html><head><title>' . $s2p_future_date->format( 'Y' ) . ' Events</title></head><body>' . implode( '', $cards ) . '</body></html>';
 }
 
 /**
@@ -200,13 +209,15 @@ function s2p_register_source() {
  * @return int Post ID.
  */
 function s2p_create_stored_event( array $overrides = array() ) {
+	global $s2p_future_date;
+
 	$values = array_merge(
 		array(
 			'source'      => 's2c_hw_partial',
 			'source_id'   => '88001',
 			'url'         => 'https://hw.test/e/88001',
 			'title'       => 'S2C Heritage event',
-			'date'        => '2026-12-12',
+			'date'        => $s2p_future_date->format( 'Y-m-d' ),
 			'venue'       => 'Grand Hall',
 			'location'    => 'Grand Hall',
 			'address'     => '1 Main Street, Portlaoise',
@@ -498,7 +509,7 @@ $normalized = $normalizer->normalize(
 		'source_id'   => '88001',
 		'title'       => 'S2C Heritage event',
 		'url'         => 'https://hw.test/e/88001',
-		'start_date'  => '2026-12-12',
+		'start_date'  => $s2p_future_date->format( 'Y-m-d' ),
 		'location'    => 'Grand Hall',
 		'venue'       => 'Grand Hall',
 		'description' => '',

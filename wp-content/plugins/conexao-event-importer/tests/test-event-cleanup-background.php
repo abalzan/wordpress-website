@@ -131,6 +131,12 @@ function cleanup_background_teardown( $runner ) {
 $cleanup = new Conexao_Event_Cleanup();
 $runner  = new Conexao_Event_Cleanup_Run( null, $cleanup );
 
+assert_equals(
+	'conexao_event_cleanup_status',
+	Conexao_Event_Cleanup::status_ajax_action(),
+	'the public AJAX/nonce identifier remains backward-compatible'
+);
+
 test_section( 'Mixed-case fence identity remains exact' );
 $fence_id = 'Cleanup_MixedCase_Run';
 $lock     = Conexao_Event_Cleanup_Lock::acquire( array( 'run_id' => $fence_id, 'ttl' => 60 ) );
