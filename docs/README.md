@@ -54,7 +54,7 @@ the source of a current instruction.
 | [`commemorative-events.md`](commemorative-events.md) | The seasonal presentation system: event vs package vs placement, the theme registry and dispatcher, route kinds, conditional assets, preview/cache boundaries |
 | [`commemorative-content.md`](commemorative-content.md) | The content playbooks: one seven-field brief per package, the content calendar, the overlap watchlist |
 | [`translation-manual-operator-runbook.md`](translation-manual-operator-runbook.md) | An occasional manual PT→EN run: lifecycle, inputs, safety controls, credentials, expected numbers, recovery, checklist |
-| [`importers/ivvcc-importer.md`](importers/ivvcc-importer.md), [`importers/mondello-park-importer.md`](importers/mondello-park-importer.md), [`importers/motorsport-ireland.md`](importers/motorsport-ireland.md) | How those three event sources are discovered and parsed |
+| [`importers/ivvcc-importer.md`](importers/ivvcc-importer.md), [`importers/mondello-park-importer.md`](importers/mondello-park-importer.md), [`importers/motorsport-ireland.md`](importers/motorsport-ireland.md), [`importers/iomst-importer.md`](importers/iomst-importer.md) | How the event sources are discovered and parsed |
 
 ## Templates and record directories
 
@@ -94,4 +94,4 @@ enforcement and the failure policy are owned by
 `python3 scripts/verify-permanent-gates.py` writes one `gate.json` built from
 real execution output.
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation_
+_Last verified: 2026-12-20 by IOMST importer documentation update_

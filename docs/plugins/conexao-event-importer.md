@@ -16,7 +16,7 @@
 <!-- END GENERATED PLUGIN REGISTRY: plugin lifecycle metadata -->
 
 - **Path**: `wp-content/plugins/conexao-event-importer/`
-- **Version**: 1.10.0
+- **Version**: 1.10.3
 - **Requires Plugins**: `conexao-data-model`, `conexao-event-runtime`
 - **Purpose**: Local-only event import/export tooling. Fetches events from external sources (Laois Tourism, National Heritage Week, Eventbrite multi-county) into the **local** WordPress installation, downloads all images into the local Media Library, then exports the complete event data as JSON for import into the production WordPress.com site.
 - **Rollout tooling — keep available on production.** All production-critical event behavior (meta/taxonomy registration, `_event_status` public query gate, status admin UI) lives in the separate [Event Runtime](conexao-event-runtime.md) plugin, so this plugin is **not required for runtime event rendering**. However, during the multi-county Events Expansion it is part of the rollout workflow and **must not be deactivated, removed, replaced, or treated as unnecessary production code**. It stays **dormant unless explicitly invoked**: there is no cron, polling, background sync, or frontend fetching, and production never contacts external sources.
@@ -89,7 +89,7 @@ large cleanup runs do not depend on an open browser tab.
 ## Responsibilities
 
 - Manage event source configurations (add, edit, toggle, delete)
-- Fetch events from external sources (iCalendar, HTML scraping, Eventbrite discovery/API) — **local only**
+- Fetch events from external sources (iCalendar, HTML scraping, REST, Eventbrite discovery/API) — **local only**
 - Normalize raw event data into structured WP post data
 - Filter out events whose date/time has already passed — past events are never created or updated by an import run
 - Deduplicate events by source + source_id (primary), URL, or content match — re-running never creates duplicates
@@ -173,6 +173,7 @@ production and a per-process test row when the shared test harness is loaded
 | `class-county-registry.php` | `Conexao_County_Registry` | Authoritative 26-county registry (EB slugs, region labels, HW `where[]`) |
 | `class-ivvcc-source.php` | `Conexao_Source_Ivvcc` | IVVCC EventON calendar scraping + detail enrichment (ships inactive; see [importers/ivvcc-importer.md](../importers/ivvcc-importer.md)) |
 | `class-motorsport-ireland-source.php` | `Conexao_Source_Motorsport_Ireland` | Motorsport Ireland Squarespace master-calendar scraping + JSON-LD date enrichment (ships inactive; see [importers/motorsport-ireland.md](../importers/motorsport-ireland.md)) |
+| `class-iomst-source.php` | `Conexao_Source_Iomst` | IOMST public Events CPT REST importer; inactive, Republic-only, and read-only dry-run scoped (see [importers/iomst-importer.md](../importers/iomst-importer.md)) |
 | `class-eventbrite-source.php` | `Conexao_Source_Eventbrite` | Eventbrite: official v3 API (when token set) or discovery-page scraping |
 
 ## Default Sources (seeded on activation)
@@ -187,9 +188,9 @@ On activation, the plugin seeds these default sources:
 | `ivvcc` | IVVCC | `website` | inactive |
 | `motorsport_ireland` | Motorsport Ireland | `website` | inactive |
 | `mondello_park` | Mondello Park | `website` | inactive |
+| `iomst` | IOMST — Irish Online Markets & Events | `website` | inactive |
 
-**Full registry size: 136 sources** (measured 2026-10-05 from the live local
-registry) — these 6 legacy defaults, plus 52 county sources, plus the 78
+**Full registry size: 137 sources** — these 7 defaults, plus 52 county sources, plus the 78
 Eventbrite date-window sources added by the G8 expansion
 (`eventbrite_<county>_events_{today,tomorrow,this_week}`, 26 × 3). All three
 halves are declared in code (no operator `wp eval` needed) and merged
@@ -200,7 +201,7 @@ idempotently by `Conexao_Event_Sources::get_all()`.
 The multi-county expansion introduced 52 county source registrations
 (26 Eventbrite + 26 Heritage Week) for the 26 Republic of Ireland counties,
 and the G8 expansion added 78 Eventbrite date-window registrations on top.
-Together with the six legacy defaults above this is a **136-source registry**.
+Together with the seven defaults above this is a **137-source registry**.
 All 130 county/window sources ship **inactive**: registering a source never
 starts an import. Eligibility of a source class is decided by the class itself,
 not by the registry entry.
@@ -2265,4 +2266,4 @@ meta group deleted, so a withdrawn series can never leave an orphan rule.
 - `includes/class-event-export.php` / `includes/class-event-import.php` — the local→production transfer (UUIDs + embedded images)
 - `includes/class-event-sources.php` — source CRUD + dashboard
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation (the duplicated Default Sources section was merged and historical report pointers replaced)_
+_Last verified: 2026-12-20 by IOMST Stage B implementation_

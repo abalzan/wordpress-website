@@ -1,284 +1,250 @@
 <?php
 /**
- * IOMST Importer Test Suite
+ * IOMST public Events CPT source contract tests.
  *
- * Tests for the IOMST events source importer.
- * Geographic scope: Republic of Ireland only (26 counties).
- * All Northern Ireland counties are explicitly excluded.
+ * No provider requests are sent; every HTTP response is intercepted locally.
  *
  * @package Conexao_Event_Importer
  */
 
-// Shared Stage E test bootstrap: the only place allowed to locate wp-load.php.
 require_once dirname( __DIR__, 4 ) . '/tests/bootstrap.php';
+require_once WP_PLUGIN_DIR . '/conexao-event-importer/conexao-event-importer.php';
 
-// -------------------------------------------------------
-// Test: Source Identity
-// -------------------------------------------------------
-test_section( 'Source Identity' );
-
-assert_true( function_exists( 'pll_set_post_language' ), 'polylang', 'Polylang is active' );
-assert_contains( 'IOMST', 'iomst', 'Source key iomst exists' );
-
-// Test: get_id() returns iomst
-$source = new Conexao_Source_Iomst( array() );
-assert_equals( $source->get_id(), 'iomst', 'get_id() returns iomst' );
-
-test_finish( 'Source Identity' );
-
-// -------------------------------------------------------
-// Test: Geography - Republic of Ireland Counties
-// -------------------------------------------------------
-test_section( 'Geography - Republic Counties' );
-
-$roi_counties = array(
-	'carlow', 'cavan', 'clare', 'cork', 'donegal', 'dublin',
-	'galway', 'kerry', 'kildare', 'kilkenny', 'laois', 'leitrim',
-	'limerick', 'longford', 'louth', 'mayo', 'meath', 'monaghan',
-	'offaly', 'roscommon', 'sligo', 'tipperary', 'waterford', 'westmeath',
-	'wexford', 'wicklow'
+test_require_operator_store_isolation();
+test_options_reset_test_store( array( 'import_log' ) );
+register_shutdown_function(
+	static function () {
+		test_options_reset_test_store( array( 'import_log' ) );
+	}
 );
 
-foreach ( $roi_counties as $county ) {
-	$county_lower = strtolower( $county );
-	$in_roi = in_array( $county_lower, $roi_counties, true );
-	assert_true( $in_roi, "County $county is in ROI list" );
+$GLOBALS['iomst_http_pages']    = array();
+$GLOBALS['iomst_http_requests'] = array();
+$GLOBALS['iomst_http_active']   = false;
+add_filter( 'pre_http_request', 'iomst_http_double', 10, 3 );
+
+/**
+ * Intercept IOMST HTTP requests and return the configured fixture page.
+ *
+ * @param false|array|WP_Error $preempt Existing preempted response.
+ * @param array                $args    Request arguments.
+ * @param string               $url     Requested URL.
+ * @return array|WP_Error
+ */
+function iomst_http_double( $preempt, $args, $url ) {
+	if ( empty( $GLOBALS['iomst_http_active'] ) ) {
+		return $preempt;
+	}
+
+	$GLOBALS['iomst_http_requests'][] = $url;
+	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+	$page = isset( $query['page'] ) ? (int) $query['page'] : 0;
+	if ( ! isset( $GLOBALS['iomst_http_pages'][ $page ] ) ) {
+		return new WP_Error( 'iomst_unmocked_page', 'No fixture response for page ' . $page );
+	}
+
+	return $GLOBALS['iomst_http_pages'][ $page ];
 }
 
-$ni_aliases = array( 'antrim', 'armagh', 'down', 'fermanagh', 'tyrone', 'derry', 'londonderry' );
-foreach ( $ni_aliases as $ni_county ) {
-	$in_roi = in_array( $ni_county, $roi_counties, true );
-	assert_false( $in_roi, "NI county $ni_county should be excluded" );
+/**
+ * Build a WordPress REST response for one IOMST page.
+ *
+ * @param array $items       Event records.
+ * @param int   $total       X-WP-Total value.
+ * @param int   $total_pages X-WP-TotalPages value.
+ * @return array
+ */
+function iomst_rest_response( $items, $total, $total_pages ) {
+	return array(
+		'response' => array(
+			'code'    => 200,
+			'message' => 'OK',
+		),
+		'headers'  => array(
+			'x-wp-total'      => (string) $total,
+			'x-wp-totalpages' => (string) $total_pages,
+		),
+		'body'     => wp_json_encode( $items ),
+		'cookies'  => array(),
+	);
+}
+
+/**
+ * Build one published IOMST event fixture.
+ *
+ * @param int    $id       Stable REST ID.
+ * @param string $county   Explicit source county.
+ * @param string $location Source location field.
+ * @return array
+ */
+function iomst_rest_event( $id, $county = 'Cork', $location = 'Cork City' ) {
+	return array(
+		'id'     => $id,
+		'status' => 'publish',
+		'link'   => 'https://iomst.ie/events/test-event-' . $id . '/',
+		'title'  => array( 'rendered' => 'Test event ' . $id ),
+		'acf'    => array(
+			'start_date'            => '20991214',
+			'end_date'              => '20991215',
+			'county'                => $county,
+			'location'              => $location,
+			'type_of_market'        => 'Monthly',
+			'website'               => 'https://tickets.example.test/event',
+			'how_to_apply_to_trade' => 'https://vendors.example.test/apply',
+		),
+		'type_of_events' => array( 'Weekly' ),
+	);
 }
 
 $source = new Conexao_Source_Iomst( array() );
-$result = $source->normalize_county_slug( 'cork' );
-assert_equals( $result, 'cork', 'normalize_county_slug returns cork for cork' );
 
-$result = $source->normalize_county_slug( 'antrim' );
-assert_equals( $result, 'ni-excluded', 'normalize_county_slug returns ni-excluded for antrim' );
+test_section( 'Registration and identity' );
 
-$result = $source->normalize_county_slug( 'unknown' );
-assert_equals( $result, '', 'normalize_county_slug returns empty for unknown county' );
+$defaults = ( new Conexao_Event_Sources() )->get_defaults();
+assert_set( $defaults, 'iomst', 'IOMST source is registered in defaults' );
+assert_equals( 'inactive', $defaults['iomst']['status'], 'IOMST is inactive by default' );
+assert_equals( 'iomst', $source->get_id(), 'source identity is iomst' );
+assert_equals( 26, count( Conexao_Data_Model_Counties::all() ), 'shared county registry contains exactly 26 counties' );
 
-$result = $source->normalize_county_slug( '' );
-assert_equals( $result, '', 'normalize_county_slug returns empty for missing county' );
+test_section( 'Republic-only geography' );
 
-test_finish( 'Geography - Republic Counties' );
+foreach ( Conexao_Data_Model_Counties::all() as $slug => $name ) {
+	assert_equals( $slug, $source->normalize_county_slug( $name ), 'shared registry county is accepted: ' . $name );
+}
 
-// -------------------------------------------------------
-// Test: Date Validation
-// -------------------------------------------------------
-test_section( 'Date Validation' );
+foreach ( array( 'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Tyrone', 'Derry', 'Londonderry', 'Derry/Londonderry' ) as $county ) {
+	assert_equals( 'ni-excluded', $source->normalize_county_slug( $county ), 'Northern Ireland county/alias is excluded: ' . $county );
+	$decision = $source->geographic_decision(
+		array( 'acf' => array( 'county' => $county, 'location' => '' ) )
+	);
+	assert_equals( 'northern_ireland_location', $decision['reason'], 'Northern Ireland county is explicitly held: ' . $county );
+}
 
-// Test validate_yyyymdd
-$result = $source->validate_yyyymdd( '20261214' );
-assert_true( $result, 'validate_yyyymdd returns true for valid YYYYMMDD' );
-
-$result = $source->validate_yyyymdd( '2026-12-14' );
-assert_false( $result, 'validate_yyyymdd returns false for d/m/Y format' );
-
-$result = $source->validate_yyyymdd( '' );
-assert_false( $result, 'validate_yyyymdd returns false for empty date' );
-
-// Test yyyymdd_to_timestamp
-$ts = $source->yyyymdd_to_timestamp( '20261214' );
-assert_true( $ts !== false, 'yyyymdd_to_timestamp returns a timestamp for valid date' );
-
-// Test get_europe_dublin_now
-$now = $source->get_europe_dublin_now();
-assert_true( $now > 0, 'get_europe_dublin_now returns a valid timestamp' );
-
-test_finish( 'Date Validation' );
-
-// -------------------------------------------------------
-// Test: Category Mapping
-// -------------------------------------------------------
-test_section( 'Category Mapping' );
-
-$result = $source->map_category( 'Christmas', array() );
-assert_equals( $result, 'Christmas', 'map_category maps Christmas to Christmas' );
-
-$result = $source->map_category( 'Fair', array() );
-assert_equals( $result, 'Fair', 'map_category maps Fair to Fair' );
-
-$result = $source->map_category( 'Agricultural', array() );
-assert_equals( $result, 'Agriculture', 'map_category maps Agricultural to Agriculture' );
-
-$result = $source->map_category( 'Unknown Category', array() );
-assert_equals( $result, '', 'map_category returns empty for unknown category' );
-
-$result = $source->map_category( '', array( 'Festival' ) );
-assert_equals( $result, 'Festival', 'map_category maps type_of_events Festival to Festival' );
-
-$result = $source->map_category( '', array( 'Weekly' ) );
-assert_equals( $result, 'Weekly', 'map_category maps type_of_events Weekly to Weekly' );
-
-$result = $source->map_category( '', array( 'Unknown Event Type' ) );
-assert_equals( $result, '', 'map_category returns empty for unknown type_of_events' );
-
-test_finish( 'Category Mapping' );
-
-// -------------------------------------------------------
-// Test: Link Classification
-// -------------------------------------------------------
-test_section( 'Link Classification' );
-
-$result = $source->classify_iomst_link( 'https://example.com/events', array() );
-assert_equals( $result, 'https://example.com/events', 'classify_iomst_link returns normal website' );
-
-$result = $source->classify_iomst_link( 'Apply to Trade', array() );
-assert_equals( $result, '', 'classify_iomst_link returns empty for Apply to trade' );
-
-$result = $source->classify_iomst_link( 'Become a Trader', array() );
-assert_equals( $result, '', 'classify_iomst_link returns empty for Become a Trader' );
-
-$result = $source->classify_iomst_link( 'Exhibitor Portal', array() );
-assert_equals( $result, '', 'classify_iomst_link returns empty for Exhibitor Portal' );
-
-$result = $source->classify_iomst_link( 'Vendor Application', array() );
-assert_equals( $result, '', 'classify_iomst_link returns empty for Vendor Application' );
-
-$result = $source->classify_iomst_link( 'Sponsorship', array() );
-assert_equals( $result, '', 'classify_iomst_link returns empty for Sponsorship' );
-
-test_finish( 'Link Classification' );
-
-// -------------------------------------------------------
-// Test: Outside of Ireland Detection
-// -------------------------------------------------------
-test_section( 'Outside of Ireland Detection' );
-
-$rest_event = array(
-	'acf' => array(
-		'location' => 'Some event outside of Ireland',
-		'county' => 'cork'
-	)
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => '', 'location' => 'Dublin City' ) )
 );
-$result = $source->is_outside_ireland( $rest_event );
-assert_true( $result, 'is_outside_ireland returns true for location with outside of ireland' );
+assert_equals( 'missing_county', $decision['reason'], 'missing county is not inferred from a town' );
 
-$rest_event = array(
-	'acf' => array(
-		'location' => 'Some event outside ireland',
-		'county' => 'cork'
-	)
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => 'Outside of Ireland', 'location' => 'Cork' ) )
 );
-$result = $source->is_outside_ireland( $rest_event );
-assert_true( $result, 'is_outside_ireland returns true for location with outside ireland' );
+assert_equals( 'outside_of_ireland', $decision['reason'], 'Outside of Ireland classification is excluded' );
 
-$rest_event = array(
-	'acf' => array(
-		'location' => 'Marlborough Street, Dublin',
-		'county' => 'dublin'
-	)
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => 'Derry/Londonderry', 'location' => 'Derry' ) )
 );
-$result = $source->is_outside_ireland( $rest_event );
-assert_false( $result, 'is_outside_ireland returns false for normal location' );
+assert_equals( 'northern_ireland_location', $decision['reason'], 'Derry/Londonderry are explicitly treated as the excluded NI county' );
 
-test_finish( 'Outside of Ireland Detection' );
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => 'Cork', 'location' => 'Cork City and Belfast' ) )
+);
+assert_true( empty( $decision['eligible'] ), 'mixed/ambiguous Republic and Northern Ireland locations are held' );
 
-// -------------------------------------------------------
-// Test: Full Source Integration
-// -------------------------------------------------------
-test_section( 'Full Source Integration' );
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => 'Cork', 'location' => 'Cork City and Cobh' ) )
+);
+assert_equals( 'ambiguous_multiple_locations', $decision['reason'], 'multiple towns without explicit county proof are held' );
 
-$rest_event = array(
-	'title' => array( 'rendered' => 'Test Event' ),
-	'slug' => 'test-event',
-	'link' => 'https://iomst.ie/events/test-event/',
-	'acf' => array(
-		'start_date' => '20261214',
-		'end_date' => '20261215',
-		'county' => 'cork',
-		'location' => 'Cork City',
-		'website' => 'https://example.com'
-	),
-	'type_of_events' => array( 'Festival' ),
-	'acf' => array(
-		'type_of_market' => 'Fair'
-	)
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => 'Cork and Kerry', 'location' => 'County Cork and County Kerry' ) )
+);
+assert_equals(
+	'multiple_republic_counties_not_representable',
+	$decision['reason'],
+	'multiple proven ROI counties are held rather than stored as one county'
 );
 
-$normalized = $source->normalize_event( $rest_event );
-assert_true( ! empty( $normalized['title'] ), 'normalize_event returns event with title' );
-assert_equals( $normalized['county'], 'cork', 'normalize_event returns correct county' );
-assert_equals( $normalized['start_date'], '20261214', 'normalize_event returns correct start_date' );
-assert_equals( $normalized['end_date'], '20261215', 'normalize_event returns correct end_date' );
-assert_equals( $normalized['category'], 'Fair', 'normalize_event returns mapped category' );
-assert_equals( $normalized['registration_cta'], 'https://example.com', 'normalize_event returns website as registration CTA' );
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => 'Cork', 'location' => 'County Cork and Co. Cork' ) )
+);
+assert_true( ! empty( $decision['eligible'] ), 'multiple locations explicitly established in the same county remain eligible' );
 
-$rest_event_ni = array(
-	'title' => array( 'rendered' => 'Test Event NI' ),
-	'slug' => 'test-event-ni',
-	'link' => 'https://iomst.ie/events/test-event-ni/',
-	'acf' => array(
-		'start_date' => '20261214',
-		'end_date' => '20261215',
-		'county' => 'antrim',
-		'location' => 'Belfast'
-	)
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => 'Cork and Kerry', 'location' => 'Cork City and County Kerry' ) )
+);
+assert_equals(
+	'ambiguous_multiple_locations',
+	$decision['reason'],
+	'a town name is not accepted as explicit county evidence for a multi-location record'
 );
 
-$normalized_ni = $source->normalize_event( $rest_event_ni );
-assert_true( empty( $normalized_ni['title'] ), 'normalize_event returns empty for NI county' );
-
-$rest_event_ooi = array(
-	'title' => array( 'rendered' => 'Test Event OOI' ),
-	'slug' => 'test-event-ooi',
-	'link' => 'https://iomst.ie/events/test-event-ooi/',
-	'acf' => array(
-		'start_date' => '20261214',
-		'end_date' => '20261215',
-		'county' => 'cork',
-		'location' => 'Outside of Ireland'
-	)
+$decision = $source->geographic_decision(
+	array( 'acf' => array( 'county' => 'Cork', 'location' => 'County Kerry' ) )
 );
+assert_equals( 'conflicting_location_county', $decision['reason'], 'an explicit location county cannot contradict the source county' );
 
-$normalized_ooi = $source->normalize_event( $rest_event_ooi );
-assert_true( empty( $normalized_ooi['title'] ), 'normalize_event returns empty for Outside of Ireland' );
+test_section( 'Date and category contracts' );
 
-$rest_event_missing_county = array(
-	'title' => array( 'rendered' => 'Test Event Missing County' ),
-	'slug' => 'test-event-missing-county',
-	'link' => 'https://iomst.ie/events/test-event-missing-county/',
-	'acf' => array(
-		'start_date' => '20261214',
-		'end_date' => '20261215',
-		'location' => 'Dublin',
-	)
+assert_equals( '2099-12-14', $source->normalize_iomst_date( '20991214' ), 'ACF date becomes a Dublin-local date-only value' );
+assert_equals( '', $source->normalize_iomst_date( '20260230' ), 'impossible ACF date is rejected' );
+assert_equals( '', $source->normalize_iomst_date( '14/12/2099' ), 'non-authoritative date format is rejected' );
+assert_equals( 'Christmas', $source->map_category( 'Christmas', array() ), 'known source category maps explicitly' );
+assert_equals( 'Agriculture', $source->map_category( 'Agricultural', array() ), 'agricultural source label maps explicitly' );
+assert_equals( '', $source->map_category( 'Monthly', array() ), 'scheduling labels are not mapped as categories' );
+assert_equals( '', $source->map_category( 'Unreviewed label', array() ), 'unknown source category is not guessed' );
+
+test_section( 'REST pagination and identity' );
+
+$page_one = array();
+for ( $id = 1; $id <= 100; ++$id ) {
+	$page_one[] = iomst_rest_event( $id );
+}
+$page_two = array( iomst_rest_event( 101 ) );
+$GLOBALS['iomst_http_pages'] = array(
+	1 => iomst_rest_response( $page_one, 101, 2 ),
+	2 => iomst_rest_response( $page_two, 101, 2 ),
 );
-$normalized_missing_county = $source->normalize_event( $rest_event_missing_county );
-assert_true( empty( $normalized_missing_county['title'] ), 'missing county is reported and skipped rather than inferred from town' );
+$GLOBALS['iomst_http_requests'] = array();
+$GLOBALS['iomst_http_active']   = true;
 
-$rest_event_mixed = array(
-	'title' => array( 'rendered' => 'Test Event Mixed Locations' ),
-	'slug' => 'test-event-mixed-locations',
-	'link' => 'https://iomst.ie/events/test-event-mixed-locations/',
-	'acf' => array(
-		'start_date' => '20261214',
-		'end_date' => '20261215',
-		'county' => 'cork',
-		'location' => 'Cork City and Belfast'
-	)
+$events = $source->fetch_events();
+$GLOBALS['iomst_http_active'] = false;
+
+assert_equals( 101, count( $events ), 'the source follows all REST pages' );
+assert_true( $source->is_fetch_complete(), 'a consistent final page marks enumeration complete' );
+assert_equals( '1', $events[0]['source_id'], 'source identity uses the REST post ID string' );
+assert_equals( '101', $events[100]['source_id'], 'last page preserves its stable REST ID' );
+assert_equals( 'https://iomst.ie/events/test-event-1/', $events[0]['url'], 'canonical source URL is preserved' );
+assert_equals( 'Cork', $events[0]['county'], 'county is canonicalized through the shared registry' );
+assert_equals( '2099-12-14', $events[0]['start_date'], 'ACF start date is authoritative and date-only' );
+assert_equals( false, $events[0]['generate_map_url'], 'the source does not generate map URLs from potentially incomplete locations' );
+$normalized_event = ( new Conexao_Event_Normalizer( new Conexao_Event_Location() ) )->normalize( $events[0] );
+assert_equals( false, $normalized_event['generate_map_url'], 'the normalizer preserves the source map-generation policy' );
+assert_not_set( $events[0], 'ticket_url', 'unlabeled attendee website is not put into a ticket field' );
+assert_not_set( $events[0], 'registration_cta', 'trade/application URL is not promoted to attendee registration' );
+assert_not_set( $events[0], 'website', 'the unlabeled website field is not imported' );
+assert_not_set( $events[0], 'how_to_apply_to_trade', 'the trade application URL is not imported' );
+assert_equals( 2, count( $GLOBALS['iomst_http_requests'] ), 'one request is made per enumerated page' );
+
+test_section( 'Incomplete pagination fails closed' );
+
+$page_one = array();
+for ( $id = 1; $id <= 100; ++$id ) {
+	$page_one[] = iomst_rest_event( 200 + $id );
+}
+$GLOBALS['iomst_http_pages'] = array(
+	1 => iomst_rest_response( $page_one, 101, 2 ),
+	2 => new WP_Error( 'iomst_page_failure', 'simulated failure' ),
 );
-$normalized_mixed = $source->normalize_event( $rest_event_mixed );
-assert_true( empty( $normalized_mixed['title'] ), 'mixed Republic/Northern Ireland locations are held rather than included' );
+$GLOBALS['iomst_http_requests'] = array();
+$GLOBALS['iomst_http_active']   = true;
+add_filter( 'conexao_event_importer_http_max_retries', 'iomst_one_http_attempt' );
+$incomplete_source = new Conexao_Source_Iomst( array() );
+$partial_events    = $incomplete_source->fetch_events();
+$GLOBALS['iomst_http_active'] = false;
+remove_filter( 'conexao_event_importer_http_max_retries', 'iomst_one_http_attempt' );
 
-$rest_event_multi_roi = array(
-	'title' => array( 'rendered' => 'Test Republic Multi-location Event' ),
-	'slug' => 'test-republic-multi-location-event',
-	'link' => 'https://iomst.ie/events/test-republic-multi-location-event/',
-	'acf' => array(
-		'start_date' => '20261214',
-		'end_date' => '20261215',
-		'county' => 'cork',
-		'location' => 'Cork City and Cobh'
-	)
-);
-$normalized_multi_roi = $source->normalize_event( $rest_event_multi_roi );
-assert_equals( 'cork', $normalized_multi_roi['county'], 'an explicit Republic county remains authoritative for unambiguous Republic locations' );
+assert_equals( 100, count( $partial_events ), 'successfully fetched events remain available after a later page fails' );
+assert_true( ! $incomplete_source->is_fetch_complete(), 'a failed page marks the listing incomplete' );
+assert_equals( 2, count( $GLOBALS['iomst_http_requests'] ), 'failed continuation page is attempted once' );
 
-test_finish( 'Full Source Integration' );
+test_finish( 'IOMST Importer' );
 
-echo "IOMST Importer Test Suite completed successfully!\n";
+/**
+ * Limit the shared retry loop to one request in the failure fixture.
+ *
+ * @return int
+ */
+function iomst_one_http_attempt() {
+	return 1;
+}

@@ -48,6 +48,7 @@ require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-heritage-week-
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-ivvcc-source.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-motorsport-ireland-source.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-mondello-park-source.php';
+require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-iomst-source.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/class-eventbrite-pacing.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/class-eventbrite-client.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/class-eventbrite-parser.php';

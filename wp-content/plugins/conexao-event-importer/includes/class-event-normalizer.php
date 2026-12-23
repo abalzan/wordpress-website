@@ -25,6 +25,7 @@ class Conexao_Event_Normalizer {
 	 *   end_date:string, end_time:string, county:string, town:string, venue:string,
 	 *   address:string, banner:string, category:string, organizer:string, price:string,
 	 *   source:string, source_id:string, source_url:string,
+	 *   generate_map_url?:bool,
 	 *   validation_errors:array
 	 * }
 	 */
@@ -214,6 +215,10 @@ class Conexao_Event_Normalizer {
 				: array(),
 			'validation_errors' => $validation_errors,
 		);
+
+		if ( array_key_exists( 'generate_map_url', $raw ) ) {
+			$result['generate_map_url'] = (bool) $raw['generate_map_url'];
+		}
 
 		/*
 		 * Stage 2 / P5 — per-field enrichment state.

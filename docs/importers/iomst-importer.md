@@ -1,189 +1,91 @@
-# IOMST Importer Documentation
+# IOMST Importer
 
-## Source Overview
+## Source contract
 
-- **Source Key**: `iomst`
-- **Display Name**: `IOMST — Irish Online Markets & Events`
-- **Type**: website
-- **Discovery URL**: `https://iomst.ie/wp-json/wp/v2/events`
-- **Status**: inactive by default
+- **Source key**: `iomst`
+- **Display name**: IOMST — Irish Online Markets & Events
+- **Source type**: website
+- **Endpoint**: the public `/wp-json/wp/v2/events` Events CPT only; the separate
+  Markets CPT is out of scope.
+- **Default status**: inactive. Enabling the source requires an explicit local
+  operator action.
+- **Fetch mode**: sequential REST pagination; no HTML discovery or detail-page
+  enrichment.
 
-## Geographic Scope
+The handler uses the shared request budget, response reuse, retry/backoff, and
+the importer completeness signal. It validates `X-WP-Total` and
+`X-WP-TotalPages`, every expected page size, published status, and unique
+positive REST IDs. Missing or inconsistent pagination metadata, a malformed
+page, repeated/missing IDs, or a failed page makes the enumeration incomplete.
+Incomplete enumeration cannot authorize absence-based reconciliation.
 
-### Republic of Ireland (26 counties)
+## Geographic scope
 
-The IOMST source includes all eligible public events across the Republic of Ireland:
+Only events positively established as being within the Republic of Ireland are
+eligible. The handler reuses `Conexao_Data_Model_Counties`, the authoritative
+26-county registry; it does not add terms or county support.
 
-- Carlow, Cavan, Clare, Cork, Donegal, Dublin
-- Galway, Kerry, Kildare, Kilkenny, Laois, Leitrim
-- Limerick, Longford, Louth, Mayo, Meath, Monaghan
-- Offaly, Roscommon, Sligo, Tipperary, Waterford, Westmeath
-- Wexford, Wicklow
+- Include all 26 Republic counties.
+- Exclude Antrim, Armagh, Down, Fermanagh, Tyrone, and Derry/Londonderry.
+  `Derry` and `Londonderry` are aliases for the same excluded Northern Ireland
+  county.
+- Exclude records classified as `Outside of Ireland`.
+- Missing, unknown, or ambiguous county data is logged with the event ID and
+  held; a town, postcode, address, or venue is never used to infer a county.
+- For multiple locations, every component must explicitly identify an approved
+  Republic county (for example, `County Cork` or `Co. Cork`), and each named
+  county must agree with the source county field. A town name alone is not
+  county evidence. Otherwise the event is held for review. Even when all
+  locations are proven Republic locations, a multi-county record is held
+  because the shared event model stores only one county per event.
+- An explicit Northern Ireland county name or alias in location text is
+  excluded even if the source county field claims a Republic county.
 
-### Northern Ireland (excluded)
+Held records are not returned to the content importer. The run log includes a
+record-level warning and a summary by hold reason, so operators can review them
+without turning an ambiguous listing into an event.
 
-All six Northern Ireland counties are explicitly excluded:
-- Antrim, Armagh, Down, Fermanagh, Tyrone, Derry/Londonderry
+## Data mapping
 
-### Alias Handling
-- `Derry` and `Londonderry` are treated as aliases for the same Northern Ireland county
-- Both are excluded, not mapped to Republic counties
+| IOMST field | Importer field | Rule |
+|---|---|---|
+| REST `id` | `source_id` | Decimal REST ID string; stable identity is `iomst:{id}`. |
+| REST `link` | `url` / `source_url` | HTTPS `iomst.ie` `/events/` permalink only. |
+| REST `title.rendered` | `title` | Plain factual title; no body copy. |
+| ACF `start_date` | `start_date` | Authoritative `YYYYMMDD`; validate and convert to date-only `Y-m-d` without UTC conversion. |
+| ACF `end_date` | `end_date` | Same date contract; invalid or missing end date remains empty. |
+| ACF `county` | `county` | Normalize only through the shared 26-county registry. |
+| ACF `location` | `location` | Source-supplied text only; no address is inferred and automatic map-URL generation is disabled for this source. |
+| ACF `type_of_market` / REST `type_of_events` | `category` | Explicit allowlist only; scheduling labels and unknown labels are not mapped. A mapped category is forwarded only if its term already exists; no term is created. |
+| ACF `website`, `how_to_apply_to_trade` | — | Not copied. The source has no labeled attendee-ticket field and the shared event contract has no attendee-ticket property. Trade/vendor/application URLs are never stored as attendee links. |
 
-### Exclusion Rules
-- Records classified as `Outside of Ireland` are skipped
-- Records with missing or ambiguous geographical scope are reported and held
-- Events with genuinely ambiguous geography are not guessed or inferred
+The source date values are calendar dates interpreted in Europe/Dublin and are
+preserved as date-only values. The shared importer applies its date eligibility
+filter using the configured WordPress timezone, which must remain
+`Europe/Dublin` for this source's agreed boundary behavior.
 
-## REST Discovery and Pagination
+The importer does not copy descriptions, promotional HTML, photographs, logos,
+PDFs, price, organizer copy, or ticket terms. The source canonical URL remains
+separate from any external attendee or vendor link.
 
-- **Endpoint**: `https://iomst.ie/wp-json/wp/v2/events?per_page=100`
-- **Pagination**: Sequential page fetching using `X-WP-Total` and `X-WP-TotalPages` headers
-- **Page Validation**: Every expected page must be received; record count must reconcile with total
-- **Unique IDs**: Duplicate REST IDs are collapsed; canonical slugs are verified
-- **Published Status**: Only records with `publish` status are considered
-- **Pagination Boundary**: HTML pagination (`/events/page/2/`) is not used as the primary mechanism
-- **Rate Limiting**: Approximately 0.5–1 second between page requests
-- **Incomplete Enumeration**: A partial REST walk must never hide previously imported events
+## Categories
 
-## 26-County Canonicalization
+Explicit source labels reviewed for mapping are Agricultural, Car boot,
+Christmas, Christmas Festival, Christmas fair, Event, Exhibition, Fair,
+Festival, Halloween, Market, and Show. The mapping is intentionally partial.
+Monthly, Weekly, Multiple Dates, and related scheduling labels are not event
+categories and are not expanded into occurrences. Unknown labels remain
+uncategorized and are never used to create taxonomy terms.
 
-- The source uses the canonical list of 26 Republic of Ireland county slugs
-- County values are normalized and validated against the approved ROI list
-- Northern Ireland county names (Antrim, Armagh, Down, Fermanagh, Tyrone, Derry, Londonderry) are excluded
-- The `normalize_county_slug()` method handles source county name variations
-- Derry/Londonderry aliases are explicitly excluded, not mapped to ROI counties
+## Rights and operating boundary
 
-## Date Authority
+Only factual metadata and the canonical source URL are considered. No source
+content is copied beyond those fields, and this implementation does not claim
+that IOMST or event organizers granted republication permission. Rights review
+remains a gate before any content transfer or production use.
 
-- **Authoritative Fields**: `acf.start_date` and `acf.end_date` in `YYYYMMDD` format
-- **Timezone**: Europe/Dublin for determining current date eligibility
-- **Date Handling**: Europe/Dublin timezone used at execution time
-- **Missing Start Date**: Events with missing or invalid start dates are skipped
-- **Missing End Date**: End date preserved as missing; single-day event semantics used
-- **TBA/TBC**: Invalid unless an authoritative date subsequently exists in structured source
-- **No UTC Conversion**: Dates are never converted to UTC
-- **Europe/Dublin Boundary**: Current date determined at Europe/Dublin timezone at execution time
+This source is implemented for local operation and read-only dry runs only.
+This change does not activate IOMST, run a live import, write event content,
+deploy, or access production.
 
-## Location Handling
-
-- **Source Location Fields**: `acf.location` (may contain venue, town, street address, Eircode, Google Maps anchor, multiple venues)
-- **HTML Parsing**: Safe HTML parsing and text extraction; HTML entities handled
-- **Map Links**: Explicit Google Maps URLs are preserved; not generated from incomplete addresses
-- **Multiple Venues**: Meaningful source text preserved without falsely choosing one venue
-- **Malformed Map Links**: Malformed or ambiguous map links are omitted and logged
-- **No Address Generation**: Address fields are not generated from incomplete data
-- **No County Inference**: County is not inferred from town or Eircode unless verified by normalizer
-
-## Category Mapping
-
-- **Source Labels**: `type_of_events[]` and `acf.type_of_market` (17 observed event types)
-- **Mapping Rules**:
-  1. Map only known source labels to existing `conexao_category` terms
-  2. Map only to existing appropriate categories
-  3. Do not automatically create taxonomy terms
-  4. Do not guess an unknown label
-  5. Log unknown categories clearly
-  6. Do not discard valid event solely because category is unmapped (model permits empty category)
-- **Monthly/Weekly Labels**: These describe scheduling type, not event category
-- Do not map recurrence labels blindly into event categories
-- Do not expand them into recurring occurrences
-- Each REST record remains one event identity
-
-## Attendee vs Trade Link Rules
-
-- **`acf.website`**: NOT automatically an attendee-registration URL
-- **Vendor/Trade Links**: Must NEVER be stored as attendee registration/ticket metadata
-  - `Apply to Trade`, `Become a Trader`, `Exhibitor Portal`, `vendor application forms`
-  are never stored as attendee registration
-- **Attendee Links**: Only populated when link explicitly represents attendee-facing booking/registration
-- **No Attendee Link**: Left empty when no attendee link available
-- **Canonical URL**: Preserved independently as `_event_url`
-
-## Source Identity
-
-- **`_event_source`**: `iomst`
-- **`_event_source_id`**: IOMST REST post ID as string
-- **Composite Identity**: `iomst:{REST_ID}`
-- **Identity Preservation**: Exact source REST ID, source slug, canonical REST `link`, source URL
-- **ID Usage**: IOMST source identifier, NOT local WordPress post ID
-- **Idempotency**: Rerunning import resolves existing source identity rather than creating new post
-
-## Content and Copyright Boundary
-
-### Factual Fields (potentially importable)
-- Event title, start date, end date
-- Source-supplied county, venue/location, address/Eircode
-- Explicitly mapped category
-- Canonical IOMST URL
-- Attendee URL, only where clearly identified
-
-### Do NOT Import
-- Promotional descriptions, full HTML content
-- Photographs, logos, PDFs, promotional graphics
-- Ticket terms, third-party marketing copy
-- Featured images (do not download)
-- Claim IOMST permission has been obtained
-
-### Rights Review Gate
-- Subject to operator rights review before local real import or production transfer
-- If source terms create unresolved uncertainty, flag as Stage C rights-review gate
-
-## Rate Limiting
-- REST pagination in bounded sequential requests
-- Approximately 0.5–1 second between page requests
-- 1–2 seconds between detail requests (if detail enrichment used)
-- Shared retry/backoff mechanism
-- Shared request budget
-- Detail enrichment only for eligible candidates (filtered by valid date and geography first)
-- Reasonable detail-page cap set; incomplete enumeration surfaced accurately
-
-## Error Handling
-- One malformed detail page must not abort remaining records
-- Failed REST page marks entire enumeration incomplete
-- Failed enumeration never hides previously imported events
-- Malformed detail page HTML handled safely
-- Source HTTP errors and transient DNS/TLS errors handled with retry/backoff
-
-## Incomplete Enumeration Safeguards
-- Partial REST walk must never hide previously imported events
-- Enumeration incomplete status reported accurately
-- No absence-based missing-event reconciliation
-- Failed REST page marks entire enumeration incomplete
-
-## Deduplication
-- IOMST REST post ID used as primary source identity
-- Store `_event_source = iomst` and `_event_source_id = {REST ID}`
-- Composite: `iomst:{REST_ID}`
-- Rerunning import resolves existing source identity
-- Different REST IDs remain separate events
-- Recurring market/fair records with distinct source IDs remain separate
-
-## Update Strategy
-- Source remains inactive by default
-- Operator activates source in wp-admin when ready for import
-- Dry-run mode prints create/update/skip decisions
-- No production writes or activation persisted
-
-## Local-Only Operating Procedure
-- Source registered and tested in local development environment
-- Live dry-run performed against production REST API (no writes)
-- Results reported with per-event table (PASS/SKIP/AMBIGUOUS)
-- Idempotency verified by running dry-run twice
-- Source deactivated after dry-run; configuration restored
-
-## Source Activation Procedure
-- Source registered with `status = inactive`
-- Operator activates via wp-admin when ready
-- Live dry-run performed before any production transfer
-- Rights review gate before production deployment
-- Manual production transfer decided by operator
-
-## Known Limitations
-- Northern Ireland counties explicitly excluded (26 ROI counties only)
-- No detail-page enrichment during enumeration (REST fields only)
-- Category mapping limited to known source labels
-- Link classification based on label text, not destination verification
-- Content copyright boundary requires operator rights review
-- Detailed description, image, and PDF import not performed
-- Rights review required before production deployment
-
+_Last verified: 2026-12-20 by IOMST Stage B implementation_
