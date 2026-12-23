@@ -521,11 +521,11 @@ function conexao_ci_disable_seeded_commemorative_fixtures( array &$stats ): void
 	$seeded_keys   = array_intersect( $expected_keys, Conexao_Commemorative_Migration::seeded_keys() );
 	$existing      = array();
 
-	foreach ( Conexao_Commemorative_Migration::plan()['skip'] as $item ) {
-		$key = (string) ( $item['key'] ?? '' );
-		$id  = (int) ( $item['id'] ?? 0 );
+	foreach ( $expected_keys as $key ) {
+		$event = Conexao_Commemorative_Repository::find_by_event_key( $key );
+		$id    = is_array( $event ) ? (int) ( $event['id'] ?? 0 ) : 0;
 
-		if ( in_array( $key, $expected_keys, true ) && $id > 0 ) {
+		if ( $id > 0 && Conexao_Commemorative_Repository::is_canonical_language( $id ) ) {
 			$existing[ $key ] = $id;
 		}
 	}
@@ -550,6 +550,7 @@ function conexao_ci_disable_seeded_commemorative_fixtures( array &$stats ): void
 		}
 	}
 
+	Conexao_Commemorative_Repository::reset_cache();
 	printf( "  Disabled %d migration-seeded commemorative fixtures for the no-event HTTP baseline.\n", count( $existing ) );
 }
 

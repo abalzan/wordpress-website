@@ -88,6 +88,12 @@ without merging.
   partner-showcase rows also expected the guide filter class on event/leisure
   archives, whose actual roots are `data-event-filters` and
   `data-leisure-filters`.
+  - The first deterministic-fixture implementation used IDs from the migration
+    plan. Because PT and EN records share `_ce_event_key`, that plan's ID can
+    resolve to the translation; it caused `_ce_enabled` to appear on EN and
+    failed the existing Polylang ownership suites. The fixture bootstrap now
+    resolves each key through the repository's canonical-record lookup and
+    verifies canonical language before writing.
 - The theme POT predates the Christmas hero source. The repository documents
   regeneration through `scripts/i18n-make-pot.sh`; `.po`/`.mo` translations
   will not be edited.
