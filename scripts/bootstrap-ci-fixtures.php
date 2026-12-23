@@ -35,10 +35,10 @@
  *   ORDER-INDEPENDENT each step declares its own prerequisites and fails with a
  *                  named error if they are missing, instead of silently
  *                  producing an empty result.
- *   TEARDOWN-SAFE  it writes only committed fixture records and their
- *                  deterministic test state to the ephemeral CI database,
- *                  which `docker compose down -v` destroys. It never writes
- *                  production and never requires a credential.
+ *   TEARDOWN-SAFE  it only ever ADDS committed fixture records to the
+ *                  ephemeral CI database, which `docker compose down -v`
+ *                  destroys. It never writes production and never requires a
+ *                  credential.
  *
  * ── Usage ────────────────────────────────────────────────────────────────
  *
@@ -498,60 +498,6 @@ function conexao_ci_run_script( string $relative, array $args, array &$stats, bo
 	}
 
 	return true;
-}
-
-/**
- * Keep the synthetic site event-free while preserving authenticated previews.
- *
- * Only canonical events recorded as created by the commemorative seed
- * migration are changed. This makes the no-event HTTP baseline independent of
- * the current date without changing the production seeder's enabled defaults.
- *
- * @param array $stats Bootstrap counters, by reference.
- * @return void
- */
-function conexao_ci_disable_seeded_commemorative_fixtures( array &$stats ): void {
-	if ( ! class_exists( 'Conexao_Commemorative_Migration' ) ) {
-		++$stats['errors'];
-		echo "  ERROR: the commemorative migration is not loaded; cannot establish the event-free fixture baseline.\n";
-		return;
-	}
-
-	$expected_keys = array_keys( Conexao_Commemorative_Migration::definitions() );
-	$seeded_keys   = array_intersect( $expected_keys, Conexao_Commemorative_Migration::seeded_keys() );
-	$existing      = array();
-
-	foreach ( $expected_keys as $key ) {
-		$event = Conexao_Commemorative_Repository::find_by_event_key( $key );
-		$id    = is_array( $event ) ? (int) ( $event['id'] ?? 0 ) : 0;
-
-		if ( $id > 0 && Conexao_Commemorative_Repository::is_canonical_language( $id ) ) {
-			$existing[ $key ] = $id;
-		}
-	}
-
-	$missing = array_diff( $expected_keys, array_keys( $existing ) );
-	$unseeded = array_diff( $expected_keys, $seeded_keys );
-
-	if ( $missing || $unseeded ) {
-		++$stats['errors'];
-		echo '  ERROR: the synthetic commemorative records are incomplete or were not created by the seed migration; '
-			. 'missing=' . implode( ',', $missing )
-			. '; unseeded=' . implode( ',', $unseeded ) . ".\n";
-		return;
-	}
-
-	foreach ( $existing as $key => $post_id ) {
-		update_post_meta( $post_id, '_ce_enabled', '0' );
-
-		if ( '0' !== (string) get_post_meta( $post_id, '_ce_enabled', true ) ) {
-			++$stats['errors'];
-			printf( "  ERROR: could not disable seeded commemorative fixture %s (post %d).\n", $key, $post_id );
-		}
-	}
-
-	Conexao_Commemorative_Repository::reset_cache();
-	printf( "  Disabled %d migration-seeded commemorative fixtures for the no-event HTTP baseline.\n", count( $existing ) );
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -2022,7 +1968,6 @@ if ( $apply ) {
 	bootstrap_step_start();
 
 	conexao_ci_run_script( 'seed-commemorative-events.php', array( '--apply' ), $stats );
-	conexao_ci_disable_seeded_commemorative_fixtures( $stats );
 	conexao_ci_run_script( 'seed-commemorative-landing-pages.php', array( '--apply' ), $stats );
 }
 bootstrap_step_end( 'step 5b: commemorative events and landing pages' );
