@@ -384,6 +384,24 @@ add_action(
 	1
 );
 
+// Restore a cleanup timer if Cron lost the single event, and provide a bounded
+// shutdown fail-safe for Docker/loopback environments that cannot dispatch it.
+add_action(
+	'wp_loaded',
+	static function () {
+		Conexao_Event_Importer::instance()->cleanup_runner->rearm_missing();
+	},
+	25
+);
+
+add_action(
+	'shutdown',
+	static function () {
+		Conexao_Event_Importer::instance()->cleanup_runner->run_due();
+	},
+	30
+);
+
 register_activation_hook( __FILE__, array( 'Conexao_Event_Importer', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'Conexao_Event_Importer', 'deactivate' ) );
 /**

@@ -1913,6 +1913,23 @@ The operator-facing statuses are **Queued**, **Running**, **Completed**,
 the server-side import/cleanup log; individual Retry, Dismiss and attachment
 review controls are intentionally not part of the normal screen.
 
+The worker timer has two server-side recovery paths:
+
+- `wp_loaded` re-arms a missing cleanup Cron event from the persisted run
+  state. The run state is authoritative; the Cron event is only a timer.
+- `shutdown` executes at most one due batch through the same fenced batch
+  runner. This is a bounded fallback for local Docker installations where
+  WordPress cannot reach `http://localhost:8080/wp-cron.php` from inside the
+  container. It does not run on every page, does not create a busy loop, and
+  never bypasses the cleanup lock or fence token.
+
+Local Docker therefore does not require browser polling to keep a cleanup
+alive. The host/container Cron route must still be usable for the primary
+WordPress-Cron trigger, and the shutdown fallback is the local loopback
+fail-safe. Production-compatible systems may use WordPress Cron normally or
+configure a real system Cron; no production filesystem, CLI or database action
+is performed by this repository.
+
 The historical `fence_check_failed` condition was caused by the lock acquiring
 code applying `sanitize_key()` to a mixed-case run identifier while the
 run-state retained the original identifier. The destructive transaction then

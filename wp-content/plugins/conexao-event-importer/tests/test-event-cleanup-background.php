@@ -160,6 +160,58 @@ assert_true( ! empty( $duplicate['duplicate'] ), 'second activation is treated a
 assert_equals( $queued['run_id'], $duplicate['run_id'], 'duplicate activation keeps the original run' );
 cleanup_background_teardown( $runner );
 
+test_section( 'Missing Cron event is re-armed from persisted run state' );
+$queued = $runner->queue_background();
+assert_true( false !== wp_next_scheduled( Conexao_Event_Cleanup_Run::HOOK, array( $queued['run_id'] ) ), 'one worker event exists after queueing' );
+wp_clear_scheduled_hook( Conexao_Event_Cleanup_Run::HOOK, array( $queued['run_id'] ) );
+assert_true( false === wp_next_scheduled( Conexao_Event_Cleanup_Run::HOOK, array( $queued['run_id'] ) ), 'missing worker event is observable in the test' );
+assert_equals( 1, $runner->rearm_missing(), 'persisted queued run re-arms exactly one worker event' );
+assert_true( false !== wp_next_scheduled( Conexao_Event_Cleanup_Run::HOOK, array( $queued['run_id'] ) ), 're-armed worker event is scheduled' );
+assert_equals( 0, $runner->rearm_missing(), 're-arm is idempotent after the event exists' );
+cleanup_background_teardown( $runner );
+
+test_section( 'Overdue queued cleanup executes through the due-run recovery path' );
+$queued = $runner->queue_background();
+$state  = $runner->read_run_state();
+$state['next_run_at'] = time() - 1;
+$runner->write_run_state( $state );
+$due = $runner->run_due( $queued['run_id'] );
+assert_true( (bool) ( $due['ok'] ?? false ), 'due cleanup recovery dispatches the existing worker path' );
+assert_equals( 'ran', $due['outcome'], 'due cleanup recovery reports actual dispatch' );
+$terminal = $runner->read_run_state();
+assert_true(
+	in_array( $terminal['status'] ?? '', array( 'completed', 'completed_with_errors', 'failed', 'cancelled' ), true ),
+	'due cleanup recovery reaches a terminal status when no isolated candidates remain'
+);
+cleanup_background_teardown( $runner );
+
+test_section( 'Expired same-owner lock is reclaimed with a new fence' );
+$recovery_id = 'cleanup_same_owner_recovery';
+Conexao_Event_Cleanup_Lock::ensure_row_exists();
+Conexao_Event_Cleanup_Lock::release( $recovery_id );
+$first = Conexao_Event_Cleanup_Lock::acquire( array( 'run_id' => $recovery_id, 'ttl' => 60 ) );
+assert_true( $first['held'], 'same-owner recovery lock is acquired' );
+$raw = Conexao_Event_Cleanup_Lock::read_lock();
+$decoded = Conexao_Event_Cleanup_Lock::decode( $raw );
+$decoded['acquired_at'] = time() - 3600;
+$new_raw = wp_json_encode( $decoded );
+$GLOBALS['wpdb']->query(
+	$GLOBALS['wpdb']->prepare(
+		"UPDATE {$GLOBALS['wpdb']->options} SET option_value = %s WHERE option_name = %s",
+		$new_raw,
+		Conexao_Event_Cleanup_Lock::OPTION
+	)
+);
+wp_cache_delete( Conexao_Event_Cleanup_Lock::OPTION, 'options' );
+$reclaimed = Conexao_Event_Cleanup_Lock::acquire( array( 'run_id' => $recovery_id, 'ttl' => 60 ) );
+assert_true( $reclaimed['held'], 'expired same-owner lock is reclaimed' );
+assert_equals( Conexao_Event_Cleanup_Lock::RECLAIMED, $reclaimed['outcome'], 'same-owner reclaim reports reclaimed_stale' );
+assert_true(
+	(int) $reclaimed['record']['fence_token'] > (int) $first['record']['fence_token'],
+	'stale same-owner reclaim advances the fence token'
+);
+Conexao_Event_Cleanup_Lock::release( $recovery_id );
+
 test_section( 'Background cleanup deletes exclusive media and preserves shared media' );
 $exclusive_event = cleanup_background_event( 'exclusive media' );
 $exclusive_image = cleanup_background_attachment( $exclusive_event, 'exclusive' );

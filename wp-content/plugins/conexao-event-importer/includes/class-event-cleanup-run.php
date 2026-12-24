@@ -381,12 +381,121 @@ final class Conexao_Event_Cleanup_Run {
 			);
 		}
 
+		$state = $this->read_run_state();
+		if ( empty( $state['run_id'] ) || $run_id !== (string) $state['run_id'] ) {
+			return array(
+				'ok'     => false,
+				'reason' => 'run not found',
+			);
+		}
+
+		$next_run_at = (int) ( $state['next_run_at'] ?? 0 );
+		if ( $next_run_at > time() ) {
+			return array(
+				'ok'     => true,
+				'status' => (string) ( $state['status'] ?? self::STATUS_FAILED ),
+				'reason' => 'cooling',
+			);
+		}
+
 		$result = $this->run_background_batch( $run_id );
 		$state  = $this->read_run_state();
 		if ( ! empty( $state['run_id'] ) && $run_id === (string) $state['run_id'] && self::STATUS_RUNNING === ( $state['status'] ?? '' ) ) {
 			$this->schedule_background( $run_id );
 		}
 		return $result;
+	}
+
+	/**
+	 * Re-arm an active cleanup run when its single Cron event went missing.
+	 *
+	 * @return int Number of Cron events re-armed.
+	 */
+	public function rearm_missing(): int {
+		$state = $this->read_run_state();
+		if ( empty( $state['run_id'] ) ) {
+			return 0;
+		}
+
+		if ( ! in_array(
+			(string) ( $state['status'] ?? '' ),
+			array( self::STATUS_QUEUED, self::STATUS_RUNNING ),
+			true
+		) ) {
+			return 0;
+		}
+
+		$run_id = (string) $state['run_id'];
+		if ( false !== wp_next_scheduled( self::HOOK, array( $run_id ) ) ) {
+			return 0;
+		}
+
+		return $this->schedule_background( $run_id ) ? 1 : 0;
+	}
+
+	/**
+	 * Execute one due cleanup batch through the shutdown fail-safe.
+	 *
+	 * This is a bounded check, never a polling loop. It only acts when the
+	 * persisted run is active and its server-clock due time has elapsed.
+	 *
+	 * @param string $run_id Optional run ID; empty means the persisted run.
+	 * @return array<string,string|bool> Outcome.
+	 */
+	public function run_due( string $run_id = '' ): array {
+		$state = $this->read_run_state();
+		if ( empty( $state['run_id'] ) ) {
+			return array(
+				'ok'      => false,
+				'outcome' => 'not-scheduled',
+			);
+		}
+
+		if ( '' !== $run_id && $run_id !== (string) $state['run_id'] ) {
+			return array(
+				'ok'      => false,
+				'outcome' => 'run-not-found',
+			);
+		}
+
+		if ( ! in_array(
+			(string) ( $state['status'] ?? '' ),
+			array( self::STATUS_QUEUED, self::STATUS_RUNNING ),
+			true
+		) ) {
+			return array(
+				'ok'      => false,
+				'outcome' => 'not-active',
+			);
+		}
+
+		$next_run_at = (int) ( $state['next_run_at'] ?? 0 );
+		if ( $next_run_at <= 0 ) {
+			$this->rearm_missing();
+			return array(
+				'ok'      => true,
+				'outcome' => 'rearmed',
+			);
+		}
+
+		if ( time() < $next_run_at ) {
+			return array(
+				'ok'      => true,
+				'outcome' => 'cooling',
+			);
+		}
+
+		$result = $this->run_background_batch( (string) $state['run_id'] );
+		$state  = $this->read_run_state();
+		if ( ! empty( $state['run_id'] ) && self::STATUS_RUNNING === ( $state['status'] ?? '' ) ) {
+			$this->schedule_background( (string) $state['run_id'] );
+		}
+
+		return array(
+			'ok'      => (bool) ( $result['ok'] ?? false ),
+			'outcome' => 'ran',
+			'status'  => (string) ( $state['status'] ?? '' ),
+		);
 	}
 
 	/**
