@@ -49,12 +49,6 @@
   --ce-xmas-motion: 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
   --ce-xmas-radius: 18px;
 
-  /* Enhanced animation tokens. */
-  --ce-xmas-snowfall-duration: 8s;
-  --ce-xmas-snowflake-size-min: 2px;
-  --ce-xmas-snowflake-size-max: 6px;
-  --ce-xmas-twinkle-duration: 3s;
-  --ce-xmas-float-duration: 6s;
 }
 
 :root[data-theme="dark"] .ce-package--christmas,
@@ -504,6 +498,15 @@ body.ce-active.ce-package-christmas.ce-placement-homepage-hero .ce-placement--ho
   background-size: 100% 100%;
 }
 
+.ce-christmas-journey__chapter {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ce-xmas-gold, #e8c273);
+}
+
 .ce-christmas-journey__season {
   margin: 0;
   font-size: 0.74rem;
@@ -594,6 +597,15 @@ body.ce-active.ce-package-christmas.ce-placement-homepage-hero .ce-placement--ho
 
 .ce-christmas-threads__intro {
   max-width: 62ch;
+}
+
+.ce-christmas-threads__kicker {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ce-secondary, #b34a37);
 }
 
 .ce-christmas-threads__title {
@@ -710,6 +722,15 @@ body.ce-active.ce-package-christmas.ce-placement-homepage-hero .ce-placement--ho
   overflow-wrap: break-word;
 }
 
+.ce-christmas-closing__kicker {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ce-secondary, #b34a37);
+}
+
 .ce-christmas-closing__title {
   margin: 0;
   font-size: clamp(1.25rem, 2.6vw, 1.7rem);
@@ -741,6 +762,11 @@ body.ce-active.ce-package-christmas.ce-placement-homepage-hero .ce-placement--ho
 :root[data-theme="dark"] .ce-christmas-threads__item-title,
 :root[data-theme="dark"] .ce-christmas-closing__title {
   color: var(--ce-xmas-ink, #eae4d6);
+}
+
+:root[data-theme="dark"] .ce-christmas-threads__kicker,
+:root[data-theme="dark"] .ce-christmas-closing__kicker {
+  color: var(--ce-xmas-gold, #e8c273);
 }
 
 :root[data-theme="dark"] .ce-christmas-threads__lede,
@@ -830,170 +856,6 @@ body.ce-active.ce-package-christmas.ce-placement-homepage-hero .ce-placement--ho
   }
 }
 
-/* ===== 8b. Enhanced ambient decorations ===== */
-/* Additional decorative motifs for the ambient layer. */
-.ce-package--christmas .ce-ambient-decoration--snowflake {
-  animation: ce-xmas-ambient-snowflake var(--ce-xmas-float-duration, 6s) cubic-bezier(0.22, 0.61, 0.36, 1) 1 both;
-}
-
-.ce-package--christmas .ce-ambient-decoration--holly {
-  animation: ce-xmas-ambient-holly var(--ce-xmas-float-duration, 6s) cubic-bezier(0.22, 0.61, 0.36, 1) 1 both;
-}
-
-.ce-package--christmas .ce-ambient-decoration--bell {
-  animation: ce-xmas-ambient-bell var(--ce-xmas-float-duration, 6s) cubic-bezier(0.22, 0.61, 0.36, 1) 1 both;
-}
-
-.ce-package--christmas .ce-ambient-decoration--gift {
-  animation: ce-xmas-ambient-gift var(--ce-xmas-float-duration, 6s) cubic-bezier(0.22, 0.61, 0.36, 1) 1 both;
-}
-
-@keyframes ce-xmas-ambient-snowflake {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) rotate(-45deg) scale(0.8);
-  }
-  30% {
-    opacity: 0.9;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(20px) rotate(45deg) scale(1);
-  }
-}
-
-@keyframes ce-xmas-ambient-holly {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) rotate(-30deg) scale(0.95);
-  }
-  40% {
-    opacity: 0.85;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(12px) rotate(30deg) scale(1);
-  }
-}
-
-@keyframes ce-xmas-ambient-bell {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.9);
-  }
-  35% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(14px) scale(1.02);
-  }
-}
-
-@keyframes ce-xmas-ambient-gift {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.95);
-  }
-  40% {
-    opacity: 0.9;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(10px) scale(1);
-  }
-}
-
-/* ===== 8c. Hero snowfall overlay ===== */
-/* Subtle snowfall effect for the homepage hero. */
-.ce-christmas-hero__snowfall {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  border-radius: inherit;
-  z-index: 1;
-}
-
-.ce-christmas-hero__snowfall::before,
-.ce-christmas-hero__snowfall::after {
-  content: "";
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  top: -50%;
-  left: -50%;
-  background-image:
-    radial-gradient(2px 2px at 10% 20%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1.5px 1.5px at 30% 40%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%),
-    radial-gradient(2.5px 2.5px at 50% 60%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1px 1px at 70% 80%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%),
-    radial-gradient(3px 3px at 90% 10%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1.5px 1.5px at 20% 90%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%),
-    radial-gradient(2px 2px at 40% 10%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1px 1px at 60% 30%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%),
-    radial-gradient(2.5px 2.5px at 80% 50%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1.5px 1.5px at 10% 70%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%);
-  background-repeat: repeat;
-  animation: ce-xmas-snowfall var(--ce-xmas-snowfall-duration, 8s) linear infinite;
-  opacity: 0.6;
-}
-
-.ce-christmas-hero__snowfall::after {
-  animation-delay: calc(var(--ce-xmas-snowfall-duration, 8s) / 2);
-  opacity: 0.4;
-  background-image:
-    radial-gradient(2px 2px at 15% 15%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1px 1px at 35% 35%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%),
-    radial-gradient(3px 3px at 55% 55%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1.5px 1.5px at 75% 75%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%),
-    radial-gradient(2px 2px at 95% 5%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1px 1px at 25% 85%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%),
-    radial-gradient(2.5px 2.5px at 45% 5%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1.5px 1.5px at 65% 25%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%),
-    radial-gradient(2px 2px at 85% 45%, var(--ce-xmas-gold-soft, #fff6d8) 50%, transparent 52%),
-    radial-gradient(1px 1px at 5% 65%, var(--ce-xmas-on-night, #ece5d6) 50%, transparent 52%);
-}
-
-@keyframes ce-xmas-snowfall {
-  from {
-    transform: translateY(0) translateX(0);
-  }
-  to {
-    transform: translateY(50%) translateX(25%);
-  }
-}
-
-/* ===== 8d. Hero star twinkle ===== */
-/* Subtle twinkle effect for the hero's star. */
-.ce-christmas-hero__star-twinkle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 120%;
-  height: 120%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 2;
-  background:
-    radial-gradient(circle at 30% 30%, var(--ce-xmas-gold-soft, #fff6d8) 0 8px, transparent 10px),
-    radial-gradient(circle at 70% 70%, var(--ce-xmas-gold, #e8c273) 0 6px, transparent 8px),
-    radial-gradient(circle at 50% 50%, var(--ce-xmas-gold-soft, #fff6d8) 0 4px, transparent 6px);
-  opacity: 0;
-  animation: ce-xmas-star-twinkle var(--ce-xmas-twinkle-duration, 3s) ease-in-out infinite;
-}
-
-@keyframes ce-xmas-star-twinkle {
-  0%, 100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8);
-  }
-  50% {
-    opacity: 0.4;
-    transform: translate(-50%, -50%) scale(1.2);
-  }
-}
-
 /* ===== 9. Responsive ===== */
 @media (max-width: 900px) {
   .ce-christmas-hero {
@@ -1074,43 +936,30 @@ body.ce-active.ce-package-christmas.ce-placement-homepage-hero .ce-placement--ho
     transition: none !important;
   }
 
-  .ce-package--christmas .ce-ambient-decoration,
-  .ce-package--christmas .ce-ambient-decoration--snowflake,
-  .ce-package--christmas .ce-ambient-decoration--holly,
-  .ce-package--christmas .ce-ambient-decoration--bell,
-  .ce-package--christmas .ce-ambient-decoration--gift {
+  .ce-package--christmas .ce-ambient-decoration {
     animation: none !important;
-  }
-
-  .ce-christmas-hero__snowfall::before,
-  .ce-christmas-hero__snowfall::after {
-    animation: none !important;
-  }
-
-  .ce-christmas-hero__star-twinkle {
-    animation: none !important;
-    opacity: 0 !important;
   }
 }
 
 
 /* ===== 11. The homepage welcome dialog ===== */
 /*
- * ONE dialog, one fallback, no inline card. The server renders the whole hero once
+ * ONE dialog, one fallback, one compact band. The server renders the whole hero once
  * inside a native <dialog> that ships CLOSED, plus a compact fallback card that is
- * visible BY DEFAULT. `createWelcome()` claims the node and calls showModal(), which
- * moves the same dialog to the browser's top layer (`.is-welcome-open`); from then
- * on the fallback is hidden by the page state. There is no second copy of the art,
- * and the full Natal card never appears as an in-flow banner.
+ * visible BY DEFAULT and a compact band that is hidden by default. `createWelcome()`
+ * claims the node and calls showModal(), which moves the same dialog to the browser's
+ * top layer (`.is-welcome-open`); from then on the fallback is hidden by the page
+ * state. There is no second copy of the art, and the full Natal card never appears
+ * as an in-flow banner.
  *
  * Page states (`data-ce-welcome-state` on <html>, set only by the guard/controller):
  *   - (absent)  → no JavaScript: the fallback card is visible, the dialog stays closed;
  *   - "pending" → the guard owns the page before first paint: nothing visible;
  *   - "open"    → the modal is in the top layer: nothing visible behind it;
- *   - "dismissed" → a public visitor closed it this session: nothing visible, no gap;
+ *   - "dismissed" → a public visitor closed it this session: nothing from the
+ *                  welcome remains visible in the flow;
  *   - "fallback" → the controller could not open (or never arrived): the fallback card;
- *   - "preview"  → authorised signed preview, not auto-opened: the fallback card with
- *                  its hidden-until-wired preview trigger.
+ *   - "preview"  → authorised signed preview, not auto-opened: nothing inline.
  */
 .ce-xmas-welcome {
   display: block;
@@ -1199,14 +1048,66 @@ body.ce-active.ce-package-christmas.ce-placement-homepage-hero .ce-placement--ho
 }
 
 /* The states where the fallback must NOT show: the modal owns the page, the
-   visitor dismissed it this session, or the signed preview is closed and left
-   NOTHING in the flow. Only "fallback" — and a page where JavaScript never ran
-   (no state attribute at all) — keeps the card visible. */
+   visitor dismissed it this session (the compact band takes its place), or the
+   signed preview is closed and left NOTHING in the flow. Only "fallback" — and
+   a page where JavaScript never ran (no state attribute at all) — keeps the
+   card visible. */
 :root[data-ce-welcome-state="pending"] .ce-xmas-welcome__fallback,
 :root[data-ce-welcome-state="open"] .ce-xmas-welcome__fallback,
 :root[data-ce-welcome-state="dismissed"] .ce-xmas-welcome__fallback,
 :root[data-ce-welcome-state="preview"] .ce-xmas-welcome__fallback {
   display: none;
+}
+
+/* --- The dormant compact band -------------------------------------------- */
+/* Keep the existing server-rendered node as inert markup for compatibility,
+   but never show it. The welcome is a single promotion: after dismissal the
+   dialog and fallback both stay closed/hidden, and this duplicate band must not
+   become a second visible title, invitation or CTA. */
+.ce-xmas-welcome__band {
+  display: none;
+}
+
+/* Keep the dismissed state explicit: the existing document-level state remains
+   the source of truth for the whole welcome, without adding another storage
+   flag or DOM-removal path. */
+:root[data-ce-welcome-state="dismissed"] .ce-xmas-welcome__band {
+  display: none;
+}
+
+.ce-xmas-welcome__band-star {
+  flex: 0 0 auto;
+  display: block;
+  width: 26px;
+  line-height: 0;
+}
+
+.ce-xmas-welcome__band-title {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ce-primary, #1b2447);
+}
+
+:root[data-theme="dark"] .ce-xmas-welcome__band-title {
+  color: var(--ce-xmas-on-night-strong, #fdf7ee);
+}
+
+.ce-xmas-welcome__band-copy {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ce-xmas-body, #3a4157);
+}
+
+:root[data-theme="dark"] .ce-xmas-welcome__band-copy {
+  color: var(--ce-xmas-on-night, #ece5d6);
+}
+
+.ce-xmas-welcome__band-cta {
+  margin-inline-start: auto;
 }
 
 /* The preview trigger ships `hidden` and is NEVER revealed automatically: the
@@ -1545,7 +1446,8 @@ body.ce-package-christmas
 /* --- 5.4 Shared-star journey pulse: one-time glow when the journey first ---
    --- becomes visible; glow only, no transform, so it cannot fight the           ---
    --- user-controlled star travel between the two skies.                        --- */
-.ce-christmas-journey__star-svg.ce-xmas-journey-star--pulse .ce-xmas-star__body {
+.ce-christmas-journey__star-svg.ce-xmas-journey-star--pulse .ce-xmas-star__body,
+.ce-christmas-journey__thread-star-svg.ce-xmas-journey-star--pulse .ce-xmas-star__body {
   animation: ce-xmas-journey-star-pulse 1s ease-out 1;
 }
 
@@ -1578,6 +1480,8 @@ body.ce-package-christmas
     transition: none !important;
   }
   .ce-christmas-journey__star-svg.ce-xmas-journey-star--pulse
+    .ce-xmas-star__body,
+  .ce-christmas-journey__thread-star-svg.ce-xmas-journey-star--pulse
     .ce-xmas-star__body {
     animation: none !important;
   }

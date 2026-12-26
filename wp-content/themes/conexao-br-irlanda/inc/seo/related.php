@@ -146,6 +146,7 @@ function conexao_seo_related_sponsors( $post_id = 0, $limit = 3 ) {
 			$query->the_post();
 			$sponsors[] = array(
 				'title' => get_the_title(),
+					'id' => get_the_ID(),
 				'url'   => get_permalink(),
 			);
 		}

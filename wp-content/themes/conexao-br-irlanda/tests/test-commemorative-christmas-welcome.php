@@ -8,8 +8,10 @@
  *
  *   - exactly one welcome component is emitted for the existing `homepage_hero`
  *     placement, and the package keeps its three approved placement identities;
- *   - the hero is rendered ONCE: one dialog, one image, one heading, one paragraph,
- *     one modal CTA — no second, editable copy for the modal;
+ *   - the hero is rendered ONCE: one dialog, one image, one modal heading, one
+ *     modal paragraph, one modal CTA — no second, editable copy for the modal.
+ *     The compact band (star, heading, invitation, CTA — no artwork) is the
+ *     only other node, visible solely in the `dismissed` state;
  *   - the dialog title/description/close ids exist once each and are paired;
  *   - the dialog ships CLOSED (a server-rendered `open` would be the broken
  *     non-modal card this contract forbids) and the compact fallback card covers
@@ -185,11 +187,14 @@ assert_equals( 1, substr_count( $ce_welcome_markup, 'class="ce-xmas-welcome"' ),
 assert_equals( 1, substr_count( $ce_welcome_markup, 'class="ce-christmas-hero ce-hero"' ), 'the hero component itself is emitted once' );
 assert_equals( 1, substr_count( $ce_welcome_markup, '<figure' ), 'one figure only' );
 assert_equals( 1, substr_count( $ce_welcome_markup, '<img' ), 'one image only — the modal is not a second copy' );
-assert_equals( 1, substr_count( $ce_welcome_markup, '<h2' ), 'one heading only (the fallback title is a plain paragraph)' );
-assert_equals( 1, substr_count( $ce_welcome_markup, 'ce-christmas-hero__copy' ), 'one paragraph only' );
-assert_equals( 2, substr_count( $ce_welcome_markup, '<a ' ), 'exactly two links: the modal CTA and the fallback CTA (same destination)' );
+assert_equals( 1, substr_count( $ce_welcome_markup, '<h2' ), 'one heading only (the fallback and band titles are plain paragraphs)' );
+assert_equals( 1, substr_count( $ce_welcome_markup, 'ce-christmas-hero__copy' ), 'one modal paragraph only (the band carries its own invitation line)' );
+assert_equals( 3, substr_count( $ce_welcome_markup, '<a ' ), 'exactly three links: the modal CTA, the fallback CTA and the band CTA (same destination)' );
 assert_equals( 1, substr_count( $ce_welcome_markup, 'ce-christmas-hero__cta' ), 'the modal control is the hero CTA' );
 assert_equals( 1, substr_count( $ce_welcome_markup, 'ce-xmas-welcome__fallback-cta' ), 'the fallback control is its own single CTA' );
+assert_equals( 1, substr_count( $ce_welcome_markup, 'ce-xmas-welcome__band-cta' ), 'the band control is its own single CTA' );
+assert_equals( 1, substr_count( $ce_welcome_markup, 'data-ce-welcome-band' ), 'exactly one compact band is emitted' );
+assert_equals( 2, substr_count( $ce_welcome_markup, 'id="ce-xmas-star-glow-' ), 'the band star gradient id is unique alongside the hero star' );
 
 $ce_welcome_meta_after = isset( $ce_welcome_id ) ? get_post_meta( $ce_welcome_id ) : array();
 
@@ -213,7 +218,9 @@ assert_not_contains( 'aria-modal=', $ce_welcome_markup, 'modality is the engine\
 
 assert_contains( 'aria-hidden="true"', $ce_welcome_markup, 'the shared star stays decorative' );
 assert_contains( 'focusable="false"', $ce_welcome_markup, 'the star can never take the focus' );
-assert_equals( 1, substr_count( $ce_welcome_markup, 'id="ce-xmas-star-glow-hero"' ), 'the star gradient id is unique on the page' );
+assert_equals( 1, substr_count( $ce_welcome_markup, 'id="ce-xmas-star-glow-hero"' ), 'the hero star gradient id is unique on the page' );
+assert_equals( 1, substr_count( $ce_welcome_markup, 'id="ce-xmas-star-glow-band"' ), 'the band star gradient id is unique on the page' );
+assert_contains( 'Céus diferentes, tradições diferentes, um Natal compartilhado', $ce_welcome_markup, 'the band invitation line is server-rendered PT text' );
 
 test_section( 'The dialog ships CLOSED and a compact fallback covers the no-JS path' );
 
@@ -291,6 +298,8 @@ assert_contains( '>Close<', $ce_welcome_markup_en, 'the close control is labelle
 assert_not_contains( '>Fechar<', $ce_welcome_markup_en, 'no Portuguese label leaks into the English rendering' );
 assert_contains( 'Explore both skies', $ce_welcome_markup_en, 'the CTA label is translated' );
 assert_contains( 'One lit Christmas star above a summer beach in Brazil', $ce_welcome_markup_en, 'the alt text is translated' );
+assert_contains( 'Different skies, different traditions, one shared Christmas', $ce_welcome_markup_en, 'the band invitation line is real English' );
+assert_not_contains( 'Céus diferentes, tradições diferentes', $ce_welcome_markup_en, 'no Portuguese band copy leaks into the English rendering' );
 
 $ce_welcome_landing_en = conexao_commemorative_resolve_record( 'page', 'christmas' );
 
@@ -458,11 +467,33 @@ assert_contains( 'min-width: 44px', $ce_welcome_css, 'the close control is a 44 
 assert_contains( 'min-height: 44px', $ce_welcome_css, 'the close control is a 44 px target' );
 assert_contains( 'ce-xmas-welcome-in', $ce_welcome_css, 'the entrance motion is the package\'s own, not a global animation' );
 
-test_section( 'The layout contract: no reserved band, in-flow placement, scoped states' );
+test_section( 'The layout contract: dismissal leaves no compact band, in-flow placement, scoped states' );
 
 assert_true(
 	false === strpos( $ce_welcome_css, 'padding-bottom: clamp(286px' ),
-	'the hero reserves no band height: nothing renders inline, so no gap can remain after dismissal'
+	'the hero reserves no band height: the compact band is its own box, so no gap can remain'
+);
+assert_contains(
+	':root[data-ce-welcome-state="dismissed"] .ce-xmas-welcome__band',
+	$ce_welcome_css,
+	'the dismissed state explicitly keeps the compact band hidden'
+);
+assert_contains(
+	'.ce-xmas-welcome__band {',
+	$ce_welcome_css,
+	'the compact band is hidden by default'
+);
+assert_true(
+	false === strpos( $ce_welcome_css, ':root[data-ce-welcome-state="dismissed"] .ce-xmas-welcome__band {\n  position: relative;' ),
+	'the dismissed state has no visible compact-band presentation'
+);
+assert_true(
+	false === strpos( $ce_welcome_css, 'ce-christmas-hero__snowfall' ),
+	'the hero snowfall overlay is gone: the atmosphere is the shared star only'
+);
+assert_true(
+	false === strpos( $ce_welcome_css, 'ce-christmas-hero__star-twinkle' ),
+	'the hero star-twinkle overlay is gone: no infinite animation on the artwork'
 );
 assert_contains(
 	'body.ce-active.ce-package-christmas.ce-placement-homepage-hero .ce-placement--homepage_hero',
@@ -470,7 +501,7 @@ assert_contains(
 	'the welcome placement is in normal flow at every width (no absolute band inside the hero)'
 );
 assert_contains( 'data-ce-welcome-state="pending"', $ce_welcome_css, 'the guard state hides the fallback before first paint' );
-assert_contains( 'data-ce-welcome-state="dismissed"', $ce_welcome_css, 'the dismissed state leaves nothing visible' );
+assert_contains( 'data-ce-welcome-state="dismissed"', $ce_welcome_css, 'the dismissed state hides the fallback and compact band' );
 assert_contains( '.ce-xmas-welcome__fallback', $ce_welcome_css, 'the fallback card is styled in the package stylesheet' );
 assert_true(
 	1 !== preg_match( '/(^|\n)\s*dialog\s*[,{]/', $ce_welcome_css ),

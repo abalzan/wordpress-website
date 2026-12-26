@@ -93,6 +93,18 @@ class Conexao_Event_Sources {
 				'last_error'         => '',
 				'county'             => 'Kildare',
 			),
+			'iomst' => array(
+				'id'                 => 'iomst',
+				'name'               => 'IOMST — Irish Online Markets & Events',
+				'url'                => 'https://iomst.ie/wp-json/wp/v2/events',
+				'type'               => 'website',
+				'status'             => 'inactive',
+				'last_import'        => '',
+				'last_import_status' => '',
+				'events_imported'    => 0,
+				'last_error'         => '',
+				'county'             => '',
+			),
 		);
 	}
 

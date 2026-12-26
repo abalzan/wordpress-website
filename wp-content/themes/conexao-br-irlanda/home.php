@@ -31,6 +31,8 @@ get_header();
 			'filters'     => '',
 		) ); ?>
 
+		<?php get_template_part( 'template-parts/sponsor-featured-directory' ); ?>
+
 		<?php
 		// Display blog categories filter.
 		//

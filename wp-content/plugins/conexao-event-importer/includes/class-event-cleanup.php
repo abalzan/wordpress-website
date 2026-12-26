@@ -7,8 +7,8 @@
  * importer (identified by the _event_source_url attachment meta) and that is
  * no longer used by any other event, page, post, or WordPress content.
  *
- * Cleanup is triggered manually from the admin "Run Cleanup Now" button or
- * from WP-CLI. There is no scheduled/cron-based cleanup.
+ * Cleanup is queued from the admin and executed by the bounded WP-Cron worker;
+ * the legacy synchronous entry point remains available to existing tooling.
  *
  * @package Conexao_Event_Importer
  */
@@ -40,6 +40,18 @@ class Conexao_Event_Cleanup {
 	 * @var string
 	 */
 	const STATUS_TEST_OPTION_PREFIX = 'conexao_event_cleanup_status__test__';
+
+	/**
+	 * Stable legacy AJAX action and nonce identifier for cleanup status.
+	 *
+	 * This intentionally remains the production status key for compatibility;
+	 * test isolation applies only to option reads and writes.
+	 *
+	 * @return string
+	 */
+	public static function status_ajax_action(): string {
+		return self::STATUS_OPTION;
+	}
 
 	/**
 	 * Prefix of the per-process test store for the history row.
@@ -391,7 +403,7 @@ class Conexao_Event_Cleanup {
 		// Clean up exclusively-owned images.
 		foreach ( $attachment_ids as $attachment_id ) {
 			$result['images_evaluated']++;
-			if ( $this->is_exclusively_owned( $attachment_id ) ) {
+			if ( $this->is_exclusively_owned( $attachment_id, (int) $event_id ) ) {
 				wp_delete_attachment( $attachment_id, true );
 				$result['images_deleted']++;
 			} else {
@@ -411,9 +423,10 @@ class Conexao_Event_Cleanup {
 	 * 5. It is not referenced by any other post meta.
 	 *
 	 * @param int $attachment_id Attachment ID.
+	 * @param int $owner_event_id Event that has just been removed, when known.
 	 * @return bool
 	 */
-	protected function is_exclusively_owned( $attachment_id ) {
+	protected function is_exclusively_owned( $attachment_id, $owner_event_id = 0 ) {
 		// 1. Must have been created by the event importer.
 		$source_url = get_post_meta( $attachment_id, self::ATTACHMENT_SOURCE_META, true );
 		if ( empty( $source_url ) ) {
@@ -421,12 +434,12 @@ class Conexao_Event_Cleanup {
 		}
 
 		// 2. Must not be the featured image of any other post.
-		if ( $this->is_featured_image_elsewhere( $attachment_id ) ) {
+		if ( $this->is_featured_image_elsewhere( $attachment_id, $owner_event_id ) ) {
 			return false;
 		}
 
 		// 3. Must not be referenced by any other event's banner meta.
-		if ( $this->is_event_banner_elsewhere( $attachment_id ) ) {
+		if ( $this->is_event_banner_elsewhere( $attachment_id, $owner_event_id ) ) {
 			return false;
 		}
 
@@ -444,21 +457,70 @@ class Conexao_Event_Cleanup {
 	}
 
 	/**
+	 * Resolve one queued attachment without ever deleting an uncertain file.
+	 *
+	 * The event/relation provenance is recorded in the durable queue before the
+	 * event is deleted. This method applies the same ownership checks again at
+	 * deletion time, so a later edit or reuse of the attachment can only result
+	 * in preservation.
+	 *
+	 * @param int $attachment_id  Attachment ID.
+	 * @param int $owner_event_id Event that owned the attachment, when known.
+	 * @return string One of deleted, preserved, already_gone, or failed.
+	 */
+	public function delete_attachment_if_safe( $attachment_id, $owner_event_id = 0 ) {
+		$attachment_id = (int) $attachment_id;
+		$attachment     = get_post( $attachment_id );
+
+		if ( ! $attachment ) {
+			return 'already_gone';
+		}
+
+		if ( 'attachment' !== $attachment->post_type || ! get_post_meta( $attachment_id, self::ATTACHMENT_SOURCE_META, true ) ) {
+			return 'preserved';
+		}
+
+		if ( ! $this->is_exclusively_owned( $attachment_id, $owner_event_id ) ) {
+			return 'preserved';
+		}
+
+		$deleted = wp_delete_attachment( $attachment_id, true );
+
+		if ( ! $deleted || null !== get_post( $attachment_id ) ) {
+			return 'failed';
+		}
+
+		return 'deleted';
+	}
+
+	/**
 	 * Check whether an attachment is the featured image of any other post.
 	 *
-	 * @param int $attachment_id Attachment ID.
+	 * @param int $attachment_id  Attachment ID.
+	 * @param int $owner_event_id Event that owned the attachment, when known.
 	 * @return bool
 	 */
-	protected function is_featured_image_elsewhere( $attachment_id ) {
+	protected function is_featured_image_elsewhere( $attachment_id, $owner_event_id = 0 ) {
 		global $wpdb;
 
-		$count = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id != %d AND meta_key = '_thumbnail_id' AND meta_value = %d",
-				$attachment_id,
-				$attachment_id
-			)
-		);
+		if ( $owner_event_id > 0 ) {
+			$count = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id != %d AND post_id != %d AND meta_key = '_thumbnail_id' AND meta_value = %d",
+					$attachment_id,
+					$owner_event_id,
+					$attachment_id
+				)
+			);
+		} else {
+			$count = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id != %d AND meta_key = '_thumbnail_id' AND meta_value = %d",
+					$attachment_id,
+					$attachment_id
+				)
+			);
+		}
 
 		return $count > 0;
 	}
@@ -466,20 +528,33 @@ class Conexao_Event_Cleanup {
 	/**
 	 * Check whether an attachment is referenced by any other event's banner meta.
 	 *
-	 * @param int $attachment_id Attachment ID.
+	 * @param int $attachment_id  Attachment ID.
+	 * @param int $owner_event_id Event that owned the attachment, when known.
 	 * @return bool
 	 */
-	protected function is_event_banner_elsewhere( $attachment_id ) {
+	protected function is_event_banner_elsewhere( $attachment_id, $owner_event_id = 0 ) {
 		global $wpdb;
 
-		$count = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id != %d AND meta_key = %s AND meta_value = %d",
-				$attachment_id,
-				self::EVENT_BANNER_META,
-				$attachment_id
-			)
-		);
+		if ( $owner_event_id > 0 ) {
+			$count = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id != %d AND post_id != %d AND meta_key = %s AND meta_value = %d",
+					$attachment_id,
+					$owner_event_id,
+					self::EVENT_BANNER_META,
+					$attachment_id
+				)
+			);
+		} else {
+			$count = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id != %d AND meta_key = %s AND meta_value = %d",
+					$attachment_id,
+					self::EVENT_BANNER_META,
+					$attachment_id
+				)
+			);
+		}
 
 		return $count > 0;
 	}
@@ -567,6 +642,24 @@ class Conexao_Event_Cleanup {
 			return true;
 		}
 
+		// Serialized repeaters and page-builder fields commonly contain an
+		// attachment ID alongside other values. A broad match is deliberately
+		// conservative: a possible reference preserves the attachment rather
+		// than risking a false negative.
+		$count = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id != %d AND meta_key NOT IN (%s, %s) AND meta_value LIKE %s",
+				$attachment_id,
+				self::ATTACHMENT_SOURCE_META,
+				self::EVENT_BANNER_META,
+				'%' . $wpdb->esc_like( (string) $attachment_id ) . '%'
+			)
+		);
+
+		if ( $count > 0 ) {
+			return true;
+		}
+
 		// Check for the attachment URL in any meta value.
 		if ( $attachment_url ) {
 			$count = (int) $wpdb->get_var(
@@ -614,6 +707,42 @@ class Conexao_Event_Cleanup {
 	}
 
 	/**
+	 * Persist the aggregate result produced by the background runner.
+	 *
+	 * @param array $state Durable runner state.
+	 * @return void
+	 */
+	public function persist_runner_summary( array $state ) {
+		$result = array(
+			'time'                  => current_time( 'mysql' ),
+			'events_found'          => (int) ( $state['total_candidates'] ?? 0 ),
+			'events_deleted'        => (int) ( $state['events_deleted'] ?? 0 ),
+			'images_evaluated'      => (int) ( $state['attachments_processed'] ?? 0 ),
+			'images_deleted'        => (int) ( $state['images_deleted'] ?? 0 ),
+			'images_preserved'      => (int) ( $state['images_preserved'] ?? 0 ),
+			'other_records_cleaned' => (int) ( $state['other_records_cleaned'] ?? 0 ),
+			'errors'                => isset( $state['errors'] ) && is_array( $state['errors'] ) ? $state['errors'] : array(),
+		);
+
+		$this->save_status( $result );
+		$this->save_history( $result );
+
+		if ( class_exists( 'Conexao_Import_Log' ) ) {
+			Conexao_Import_Log::add(
+				'cleanup',
+				empty( $result['errors'] ) ? 'info' : 'warning',
+				sprintf(
+					/* translators: %1$d: Events deleted, %2$d: Images deleted, %3$d: Images preserved. */
+					__( 'Complete cleanup finished: %1$d events deleted, %2$d attachments deleted, %3$d preserved.', 'conexao-event-importer' ),
+					$result['events_deleted'],
+					$result['images_deleted'],
+					$result['images_preserved']
+				)
+			);
+		}
+	}
+
+	/**
 	 * Get the last cleanup status.
 	 *
 	 * @return array
@@ -633,13 +762,14 @@ class Conexao_Event_Cleanup {
 
 		// Store only non-sensitive summary data.
 		$entry = array(
-			'time'             => $result['time'],
-			'events_found'     => $result['events_found'],
-			'events_deleted'   => $result['events_deleted'],
-			'images_evaluated' => $result['images_evaluated'],
-			'images_deleted'   => $result['images_deleted'],
-			'images_preserved' => $result['images_preserved'],
-			'error_count'      => count( $result['errors'] ),
+			'time'                  => $result['time'],
+			'events_found'          => $result['events_found'],
+			'events_deleted'        => $result['events_deleted'],
+			'images_evaluated'      => $result['images_evaluated'],
+			'images_deleted'        => $result['images_deleted'],
+			'images_preserved'      => $result['images_preserved'],
+			'other_records_cleaned' => isset( $result['other_records_cleaned'] ) ? $result['other_records_cleaned'] : 0,
+			'error_count'           => count( $result['errors'] ),
 		);
 
 		array_unshift( $history, $entry );

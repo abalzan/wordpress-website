@@ -55,9 +55,11 @@ function conexao_sponsor_image_id( $sponsor_id ) {
  *
  * @param int    $sponsor_id    Sponsor post ID.
  * @param string $sponsor_title Sponsor name (alt-text fallback).
+ * @param bool   $eager         Whether to load the image eagerly.
+ * @param string $sizes         Optional rendered-width hint for the surface.
  * @return string Image HTML, or '' when the sponsor has no usable image.
  */
-function conexao_sponsor_carousel_image( $sponsor_id, $sponsor_title = '', $eager = false ) {
+function conexao_sponsor_carousel_image( $sponsor_id, $sponsor_title = '', $eager = false, $sizes = '' ) {
 	$attachment_id = conexao_sponsor_image_id( $sponsor_id );
 
 	if ( ! $attachment_id ) {
@@ -95,7 +97,10 @@ function conexao_sponsor_carousel_image( $sponsor_id, $sponsor_title = '', $eage
 	// browser on the small candidate instead of the 768/960px originals —
 	// the tile never renders wider than ~350 CSS px, so DPR-2 needs at most
 	// ~700 device px and 512 is the closest adequate candidate.
-	$html .= ' sizes="(min-width: 769px) 30vw, 46vw"';
+	if ( '' === $sizes ) {
+		$sizes = '(min-width: 769px) 30vw, 46vw';
+	}
+	$html .= ' sizes="' . esc_attr( $sizes ) . '"';
 	if ( $dimensions ) {
 		$html .= ' width="' . esc_attr( (string) (int) $dimensions[1] ) . '"'
 			. ' height="' . esc_attr( (string) (int) $dimensions[2] ) . '"';
@@ -330,34 +335,113 @@ function conexao_sponsor_archive_ordered_ids() {
 	// Group 1 — custom order ascending; ties by title ascending (the same
 	// deterministic secondary sort the homepage carousel uses), then by post
 	// ID ascending so duplicate order values can never hide a supporter.
-	usort( $ordered, function( $a, $b ) {
-		$order_a = (int) $a['order'];
-		$order_b = (int) $b['order'];
+	usort(
+		$ordered,
+		function ( $a, $b ) {
+			$order_a = (int) $a['order'];
+			$order_b = (int) $b['order'];
 
-		if ( $order_a === $order_b ) {
-			$title_cmp = strcasecmp( $a['title'], $b['title'] );
-			if ( 0 !== $title_cmp ) {
-				return $title_cmp;
+			if ( $order_a === $order_b ) {
+				$title_cmp = strcasecmp( $a['title'], $b['title'] );
+				if ( 0 !== $title_cmp ) {
+					return $title_cmp;
+				}
+				return $a['ID'] <=> $b['ID'];
 			}
-			return $a['ID'] <=> $b['ID'];
-		}
 
-		return ( $order_a < $order_b ) ? -1 : 1;
-	} );
+			return ( $order_a < $order_b ) ? -1 : 1;
+		}
+	);
 
 	// Group 2 — no custom order: newest published first, post ID DESC as the
 	// final stable tiebreak for identical publication dates.
-	usort( $unordered, function( $a, $b ) {
-		if ( $a['post_date'] !== $b['post_date'] ) {
-			return strcmp( $b['post_date'], $a['post_date'] );
+	usort(
+		$unordered,
+		function ( $a, $b ) {
+			if ( $a['post_date'] !== $b['post_date'] ) {
+				return strcmp( $b['post_date'], $a['post_date'] );
+			}
+			return $b['ID'] <=> $a['ID'];
 		}
-		return $b['ID'] <=> $a['ID'];
-	} );
+	);
 
 	return array_merge(
 		wp_list_pluck( $ordered, 'ID' ),
 		wp_list_pluck( $unordered, 'ID' )
 	);
+}
+
+/**
+ * Published Parceiros for the reusable directory showcase.
+ *
+ * This is the complete published set, not the homepage's featured-only set.
+ * The ID list and ordering come from the same archive helper used by
+ * /apoiadores/, while the English request keeps the existing B2 replacement
+ * rule so a translated PT master is never shown beside its EN translation.
+ *
+ * @return array[] List of normalized sponsor card data arrays.
+ */
+function conexao_get_directory_sponsors() {
+	$sponsor_ids = conexao_sponsor_archive_ordered_ids();
+
+	if ( empty( $sponsor_ids ) ) {
+		return array();
+	}
+
+	$query_args = array(
+		'post_type'              => 'sponsor',
+		'post_status'            => 'publish',
+		'posts_per_page'         => -1,
+		'no_found_rows'          => true,
+		'post__in'               => array_map( 'intval', $sponsor_ids ),
+		'orderby'                => 'post__in',
+		'order'                  => 'ASC',
+		'update_post_meta_cache' => true,
+		'update_post_term_cache' => true,
+	);
+
+	if ( function_exists( 'conexao_polylang_active' ) && conexao_polylang_active() && function_exists( 'conexao_requested_language_slug' ) && 'en' === conexao_requested_language_slug() ) {
+		$query_args['lang'] = 'en,pt';
+
+		if ( function_exists( 'conexao_b2_translation_replaced_pt_ids' ) ) {
+			$replaced_pt_ids = conexao_b2_translation_replaced_pt_ids( array( 'sponsor' ) );
+			if ( ! empty( $replaced_pt_ids ) ) {
+				$query_args['post__in'] = array_values( array_diff( $query_args['post__in'], array_map( 'intval', $replaced_pt_ids ) ) );
+			}
+		}
+	}
+
+	if ( empty( $query_args['post__in'] ) ) {
+		return array();
+	}
+
+	$query    = new WP_Query( $query_args );
+	$sponsors = array();
+
+	foreach ( $query->posts as $sponsor_post ) {
+		$sponsor_id = (int) $sponsor_post->ID;
+		$terms      = get_the_terms( $sponsor_id, 'conexao_category' );
+		$counties   = get_the_terms( $sponsor_id, 'conexao_county' );
+		$excerpt    = trim( (string) $sponsor_post->post_excerpt );
+
+		if ( '' === $excerpt ) {
+			$excerpt = wp_strip_all_tags( $sponsor_post->post_content );
+		}
+
+		$sponsors[] = array(
+			'sponsor_id'    => $sponsor_id,
+			'title'         => $sponsor_post->post_title,
+			'permalink'     => get_permalink( $sponsor_id ),
+			'category'      => ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '',
+			'county'        => ( $counties && ! is_wp_error( $counties ) ) ? $counties[0]->name : '',
+			'description'   => wp_trim_words( $excerpt, 12, '...' ),
+			'image_id'      => conexao_sponsor_image_id( $sponsor_id ),
+			'is_featured'   => '1' === (string) get_post_meta( $sponsor_id, '_sponsor_featured', true ),
+			'display_order' => get_post_meta( $sponsor_id, '_sponsor_display_order', true ),
+		);
+	}
+
+	return $sponsors;
 }
 
 /**

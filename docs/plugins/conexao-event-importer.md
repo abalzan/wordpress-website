@@ -9,14 +9,14 @@
 | **Build** | yes |
 | **Compose mount** | yes |
 | **Dependencies** | `conexao-data-model`, `conexao-event-runtime` |
-| **Version** | 1.10.2 (authoritative source: `wp-content/plugins/conexao-event-importer/conexao-event-importer.php` header) |
+| **Version** | 1.10.3 (authoritative source: `wp-content/plugins/conexao-event-importer/conexao-event-importer.php` header) |
 | **Registry** | [`plugins.json`](../../plugins.json) |
 
 > **Local-only tooling.** Not a production steady-state dependency.
 <!-- END GENERATED PLUGIN REGISTRY: plugin lifecycle metadata -->
 
 - **Path**: `wp-content/plugins/conexao-event-importer/`
-- **Version**: 1.10.0
+- **Version**: 1.10.3
 - **Requires Plugins**: `conexao-data-model`, `conexao-event-runtime`
 - **Purpose**: Local-only event import/export tooling. Fetches events from external sources (Laois Tourism, National Heritage Week, Eventbrite multi-county) into the **local** WordPress installation, downloads all images into the local Media Library, then exports the complete event data as JSON for import into the production WordPress.com site.
 - **Rollout tooling — keep available on production.** All production-critical event behavior (meta/taxonomy registration, `_event_status` public query gate, status admin UI) lives in the separate [Event Runtime](conexao-event-runtime.md) plugin, so this plugin is **not required for runtime event rendering**. However, during the multi-county Events Expansion it is part of the rollout workflow and **must not be deactivated, removed, replaced, or treated as unnecessary production code**. It stays **dormant unless explicitly invoked**: there is no cron, polling, background sync, or frontend fetching, and production never contacts external sources.
@@ -81,13 +81,15 @@ PRODUCTION (WordPress.com):
   Import exported JSON → Event posts + Media Library attachments
 ```
 
-There is no cron, no scheduled importing, no REST trigger, and no automatic
-production-side fetching. Everything is manual/on-demand.
+There is no scheduled importing, no REST trigger, and no automatic
+production-side fetching. Importing remains manual/on-demand. Event Cleanup is
+the exception: its admin action queues a bounded, server-side WP-Cron worker so
+large cleanup runs do not depend on an open browser tab.
 
 ## Responsibilities
 
 - Manage event source configurations (add, edit, toggle, delete)
-- Fetch events from external sources (iCalendar, HTML scraping, Eventbrite discovery/API) — **local only**
+- Fetch events from external sources (iCalendar, HTML scraping, REST, Eventbrite discovery/API) — **local only**
 - Normalize raw event data into structured WP post data
 - Filter out events whose date/time has already passed — past events are never created or updated by an import run
 - Deduplicate events by source + source_id (primary), URL, or content match — re-running never creates duplicates
@@ -98,7 +100,8 @@ production-side fetching. Everything is manual/on-demand.
   90-day retention — see [Import logging](#import-logging))
 - Inspect a run's log inline in the Import History table, matched by `run_id`
   (see [Import History lives on the dashboard](#import-history-lives-on-the-dashboard-v1100))
-- Manual cleanup of expired events and their exclusively-owned images
+- Complete cleanup of expired events, old failed cleanup records, and their
+  explicitly event-owned media through the protected Cleanup screen
 - Auto-expire published events once their end date/time passes — expiry
   marking runs at the end of each import run (no cron; see
   [Expiry execution path](#expiry-execution-path-no-cron) above)
@@ -170,6 +173,7 @@ production and a per-process test row when the shared test harness is loaded
 | `class-county-registry.php` | `Conexao_County_Registry` | Authoritative 26-county registry (EB slugs, region labels, HW `where[]`) |
 | `class-ivvcc-source.php` | `Conexao_Source_Ivvcc` | IVVCC EventON calendar scraping + detail enrichment (ships inactive; see [importers/ivvcc-importer.md](../importers/ivvcc-importer.md)) |
 | `class-motorsport-ireland-source.php` | `Conexao_Source_Motorsport_Ireland` | Motorsport Ireland Squarespace master-calendar scraping + JSON-LD date enrichment (ships inactive; see [importers/motorsport-ireland.md](../importers/motorsport-ireland.md)) |
+| `class-iomst-source.php` | `Conexao_Source_Iomst` | IOMST public Events CPT REST importer; inactive, Republic-only, and read-only dry-run scoped (see [importers/iomst-importer.md](../importers/iomst-importer.md)) |
 | `class-eventbrite-source.php` | `Conexao_Source_Eventbrite` | Eventbrite: official v3 API (when token set) or discovery-page scraping |
 
 ## Default Sources (seeded on activation)
@@ -184,9 +188,9 @@ On activation, the plugin seeds these default sources:
 | `ivvcc` | IVVCC | `website` | inactive |
 | `motorsport_ireland` | Motorsport Ireland | `website` | inactive |
 | `mondello_park` | Mondello Park | `website` | inactive |
+| `iomst` | IOMST — Irish Online Markets & Events | `website` | inactive |
 
-**Full registry size: 136 sources** (measured 2026-10-05 from the live local
-registry) — these 6 legacy defaults, plus 52 county sources, plus the 78
+**Full registry size: 137 sources** — these 7 defaults, plus 52 county sources, plus the 78
 Eventbrite date-window sources added by the G8 expansion
 (`eventbrite_<county>_events_{today,tomorrow,this_week}`, 26 × 3). All three
 halves are declared in code (no operator `wp eval` needed) and merged
@@ -197,7 +201,7 @@ idempotently by `Conexao_Event_Sources::get_all()`.
 The multi-county expansion introduced 52 county source registrations
 (26 Eventbrite + 26 Heritage Week) for the 26 Republic of Ireland counties,
 and the G8 expansion added 78 Eventbrite date-window registrations on top.
-Together with the six legacy defaults above this is a **136-source registry**.
+Together with the seven defaults above this is a **137-source registry**.
 All 130 county/window sources ship **inactive**: registering a source never
 starts an import. Eligibility of a source class is decided by the class itself,
 not by the registry entry.
@@ -1878,11 +1882,60 @@ Submenus:
 - Export Events — JSON download (with embedded images)
 - Import Events — JSON upload/import (creates attachments from embedded data)
 - Image Sync — bulk sideload of remaining external banner images
-- Cleanup — manual trigger + status/history
+- Cleanup — one **Run Complete Cleanup** action with aggregate status/progress
 There is no separate Import History submenu: `admin.php?page=conexao-import-history`
 was retired in v1.10.0 (see below). There is no separate Import Logs submenu
 either: `admin.php?page=conexao-import-log` was retired once run-level log
 inspection moved into the Import History table (see below).
+
+### Complete event cleanup
+
+The protected `conexao-event-cleanup` screen exposes one destructive action:
+**Run Complete Cleanup**. It checks the existing expiry and cleanup-scope rules,
+promotes prior failed event records into the retry queue, and schedules one
+bounded WP-Cron batch at a time. The durable run state, attachment queue and
+site-wide fenced lock are stored in WordPress options, so closing the browser
+does not stop the job and a second click cannot start an overlapping run.
+
+The worker reuses `Conexao_Event_Cleanup_Run` and `Conexao_Event_Cleanup`; it
+does not create a second event-deletion path. Each event transaction enqueues
+its banner, featured image and explicitly parented event attachments before the
+event is deleted. A later bounded worker re-checks importer provenance and
+preserves an attachment if it is featured elsewhere, referenced by another
+event, found in content or metadata, or otherwise uncertain. Eligible files
+are deleted with `wp_delete_attachment( $id, true )`, which also removes
+generated image metadata and sizes. The screen reports only aggregate counts:
+events cleaned, attachments deleted, shared attachments preserved, other
+records cleaned, and technical items needing attention.
+
+The operator-facing statuses are **Queued**, **Running**, **Completed**,
+**Completed with issues**, and **Failed**. Detailed failure reasons remain in
+the server-side import/cleanup log; individual Retry, Dismiss and attachment
+review controls are intentionally not part of the normal screen.
+
+The worker timer has two server-side recovery paths:
+
+- `wp_loaded` re-arms a missing cleanup Cron event from the persisted run
+  state. The run state is authoritative; the Cron event is only a timer.
+- `shutdown` executes at most one due batch through the same fenced batch
+  runner. This is a bounded fallback for local Docker installations where
+  WordPress cannot reach `http://localhost:8080/wp-cron.php` from inside the
+  container. It does not run on every page, does not create a busy loop, and
+  never bypasses the cleanup lock or fence token.
+
+Local Docker therefore does not require browser polling to keep a cleanup
+alive. The host/container Cron route must still be usable for the primary
+WordPress-Cron trigger, and the shutdown fallback is the local loopback
+fail-safe. Production-compatible systems may use WordPress Cron normally or
+configure a real system Cron; no production filesystem, CLI or database action
+is performed by this repository.
+
+The historical `fence_check_failed` condition was caused by the lock acquiring
+code applying `sanitize_key()` to a mixed-case run identifier while the
+run-state retained the original identifier. The destructive transaction then
+correctly rejected the mismatch. The lock now validates allowed characters
+without changing case, and the mixed-case identity is covered by the cleanup
+runner regression test.
 
 ### Import History lives on the dashboard (v1.10.0)
 
@@ -2230,4 +2283,4 @@ meta group deleted, so a withdrawn series can never leave an orphan rule.
 - `includes/class-event-export.php` / `includes/class-event-import.php` — the local→production transfer (UUIDs + embedded images)
 - `includes/class-event-sources.php` — source CRUD + dashboard
 
-_Last verified: 2026-11-27 by the documentation and agent-skill rationalisation (the duplicated Default Sources section was merged and historical report pointers replaced)_
+_Last verified: 2026-12-20 by IOMST Stage B implementation_

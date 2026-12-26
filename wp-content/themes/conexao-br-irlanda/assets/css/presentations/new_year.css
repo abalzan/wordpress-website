@@ -295,7 +295,7 @@ body.ce-active.ce-package-new_year.ce-placement-homepage-hero .ce-placement--hom
 /* Only "pending" hides the dialog here: every other state is covered by the
    closed-dialog rule (the controller always removes `open` when it is not modal),
    and state "open" must of course KEEP the dialog visible. */
-:root[data-ce-welcome-state="pending"] .ce-new-year-welcome__dialog {
+:root[data-ce-welcome-state="pending"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__dialog {
   display: none;
 }
 
@@ -504,10 +504,15 @@ body.ce-package-new_year .ce-new-year-welcome__dialog.is-welcome-open .ce-new-ye
    visitor dismissed it this session, or the signed preview left NOTHING inline.
    Only "fallback" — and a page where JavaScript never ran (no state attribute at
    all) — keeps the card visible. */
-:root[data-ce-welcome-state="pending"] .ce-new-year-welcome__fallback,
-:root[data-ce-welcome-state="open"] .ce-new-year-welcome__fallback,
-:root[data-ce-welcome-state="dismissed"] .ce-new-year-welcome__fallback,
-:root[data-ce-welcome-state="preview"] .ce-new-year-welcome__fallback {
+:root[data-ce-welcome-state="pending"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__fallback,
+:root[data-ce-welcome-state="open"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__fallback,
+:root[data-ce-welcome-state="dismissed"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__fallback,
+:root[data-ce-welcome-state="preview"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__fallback {
+  display: none;
+}
+
+/* A dismissed welcome leaves no wrapper box or layout footprint behind. */
+:root[data-ce-welcome-state="dismissed"] .ce-new-year-welcome[data-ce-welcome] {
   display: none;
 }
 
@@ -570,5 +575,535 @@ body.ce-package-new_year .ce-new-year-welcome__dialog.is-welcome-open .ce-new-ye
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* ===== 6. Landing journey (five chapters) =====
+   Scoped to `.ce-landing` like §3: the landing composition must never restyle
+   the homepage band or the welcome dialog, which reuse some element classes.
+   Each chapter has its own composition inside one midnight-blue/gold identity;
+   nothing here is a stack of identical cards. */
+.ce-landing .ce-new-year-chapter {
+  margin: clamp(28px, 4.5vw, 56px) 0;
+}
+
+.ce-landing .ce-new-year-chapter__head {
+  max-width: 68ch;
+  margin-bottom: clamp(16px, 2.4vw, 28px);
+}
+
+.ce-landing .ce-new-year-chapter__kicker {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ce-secondary, #8a6414);
+}
+
+.ce-landing .ce-new-year-chapter__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ce-primary, #0e1a3a);
+}
+
+.ce-landing .ce-new-year-chapter__lede {
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--ce-ny-body, #3a4157);
+}
+
+:root[data-theme="dark"] .ce-landing .ce-new-year-chapter__title {
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
+}
+
+:root[data-theme="dark"] .ce-landing .ce-new-year-chapter__lede {
+  color: var(--ce-ny-on-night, #ece5d6);
+}
+
+:root[data-theme="dark"] .ce-landing .ce-new-year-chapter__kicker {
+  color: var(--ce-ny-gold, #f59e0b);
+}
+
+/* Chapter 1 — the artwork, full width, with its caption below (never over it). */
+.ce-landing .ce-new-year-chapter__art {
+  margin: 0;
+  border-radius: calc(var(--ce-ny-radius) + 6px);
+  overflow: hidden;
+  border: 1px solid var(--ce-ny-on-night-hairline, rgba(245, 158, 11, 0.26));
+  background: var(--ce-ny-night-deep, #080c18);
+  box-shadow: 0 28px 70px rgba(6, 9, 28, 0.32);
+  line-height: 0;
+}
+
+.ce-landing .ce-new-year-chapter__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ce-landing .ce-new-year-chapter__caption {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ce-ny-on-night, #ece5d6);
+  background: var(--ce-ny-night, #0f172a);
+}
+
+/* Chapter 2 — a vertical timeline of sparks: one editorial line, five beats. */
+.ce-landing .ce-new-year-timeline {
+  position: relative;
+  display: grid;
+  gap: clamp(18px, 2.6vw, 28px);
+  margin: 0;
+  padding: 0 0 0 clamp(44px, 6vw, 64px);
+  list-style: none;
+}
+
+.ce-landing .ce-new-year-timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: clamp(15px, 2vw, 23px);
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--ce-accent, #d4af37) 12%, var(--ce-accent, #d4af37) 88%, transparent);
+  opacity: 0.55;
+}
+
+.ce-landing .ce-new-year-timeline__item {
+  position: relative;
+  max-width: 62ch;
+}
+
+.ce-landing .ce-new-year-timeline__spark {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * clamp(44px, 6vw, 64px));
+  display: block;
+  width: clamp(30px, 4vw, 40px);
+  line-height: 0;
+}
+
+.ce-landing .ce-new-year-timeline__spark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ce-landing .ce-new-year-timeline__title {
+  margin: 0 0 4px;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.3;
+  color: var(--ce-primary, #0e1a3a);
+}
+
+.ce-landing .ce-new-year-timeline__text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ce-ny-body, #3a4157);
+}
+
+:root[data-theme="dark"] .ce-landing .ce-new-year-timeline__title {
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
+}
+
+:root[data-theme="dark"] .ce-landing .ce-new-year-timeline__text {
+  color: var(--ce-ny-on-night, #ece5d6);
+}
+
+/* Chapter 3 — two balanced panels on one midnight ground: summer and winter
+   are equal by construction (same loop, same box, mirrored accents). */
+.ce-landing .ce-new-year-two-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.ce-landing .ce-new-year-two-ways__panel {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: calc(var(--ce-ny-radius) + 4px);
+  border: 1px solid var(--ce-ny-on-night-hairline, rgba(245, 158, 11, 0.26));
+  color: var(--ce-ny-on-night, #ece5d6);
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(251, 191, 36, 0.14), transparent 62%),
+    linear-gradient(180deg, var(--ce-ny-twilight, #1e1b4b) 0%, var(--ce-ny-night, #0f172a) 55%, var(--ce-ny-night-deep, #080c18) 100%);
+  box-shadow: 0 22px 54px rgba(6, 9, 28, 0.3);
+}
+
+.ce-landing .ce-new-year-two-ways__panel--brasil {
+  background:
+    radial-gradient(90% 70% at 12% 0%, rgba(0, 156, 59, 0.28), transparent 60%),
+    radial-gradient(90% 70% at 50% 0%, rgba(251, 191, 36, 0.16), transparent 62%),
+    linear-gradient(180deg, var(--ce-ny-twilight, #1e1b4b) 0%, var(--ce-ny-night, #0f172a) 55%, var(--ce-ny-night-deep, #080c18) 100%);
+}
+
+.ce-landing .ce-new-year-two-ways__panel--irlanda {
+  background:
+    radial-gradient(90% 70% at 88% 0%, rgba(22, 163, 74, 0.3), transparent 60%),
+    radial-gradient(90% 70% at 50% 0%, rgba(195, 202, 214, 0.14), transparent 62%),
+    linear-gradient(180deg, var(--ce-ny-twilight, #1e1b4b) 0%, var(--ce-ny-night, #0f172a) 55%, var(--ce-ny-night-deep, #080c18) 100%);
+}
+
+.ce-landing .ce-new-year-two-ways__season {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ce-ny-gold, #f59e0b);
+}
+
+.ce-landing .ce-new-year-two-ways__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.25;
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
+}
+
+.ce-landing .ce-new-year-two-ways__text {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.ce-landing .ce-new-year-two-ways__details {
+  margin: 0 0 12px;
+  padding-left: 1.2em;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.ce-landing .ce-new-year-two-ways__details li + li {
+  margin-top: 4px;
+}
+
+.ce-landing .ce-new-year-two-ways__note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  font-style: italic;
+  color: rgba(236, 229, 214, 0.82);
+}
+
+/* Chapter 4 — pathways under the shared modules: quiet text links, never a
+   second card grid competing with the records above. */
+.ce-landing .ce-new-year-pathways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: clamp(18px, 2.6vw, 28px);
+}
+
+.ce-landing .ce-new-year-pathways__link {
+  font-weight: 700;
+  color: var(--ce-secondary, #8a6414);
+  text-underline-offset: 3px;
+}
+
+.ce-landing .ce-new-year-pathways__link:hover {
+  color: var(--ce-primary, #0e1a3a);
+}
+
+:root[data-theme="dark"] .ce-landing .ce-new-year-pathways__link {
+  color: var(--ce-ny-gold, #f59e0b);
+}
+
+:root[data-theme="dark"] .ce-landing .ce-new-year-pathways__link:hover {
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
+}
+
+/* Chapter 5 — the close: one spark, one sentence, two doors back in. */
+.ce-landing .ce-new-year-chapter--closing {
+  text-align: center;
+  padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px);
+  border-radius: calc(var(--ce-ny-radius) + 6px);
+  border: 1px solid var(--ce-ny-on-night-hairline, rgba(245, 158, 11, 0.26));
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(251, 191, 36, 0.18), transparent 65%),
+    linear-gradient(180deg, var(--ce-ny-twilight, #1e1b4b) 0%, var(--ce-ny-night, #0f172a) 55%, var(--ce-ny-night-deep, #080c18) 100%);
+  color: var(--ce-ny-on-night, #ece5d6);
+}
+
+.ce-landing .ce-new-year-chapter__closing-spark {
+  display: block;
+  width: clamp(44px, 6vw, 64px);
+  margin: 0 auto clamp(12px, 2vw, 18px);
+  line-height: 0;
+}
+
+.ce-landing .ce-new-year-chapter__closing-spark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ce-landing .ce-new-year-chapter--closing .ce-new-year-chapter__kicker {
+  color: var(--ce-ny-gold, #f59e0b);
+}
+
+.ce-landing .ce-new-year-chapter--closing .ce-new-year-chapter__title {
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
+}
+
+.ce-landing .ce-new-year-chapter__closing-text {
+  max-width: 62ch;
+  margin: 0 auto clamp(18px, 2.6vw, 26px);
+  font-size: clamp(1.02rem, 1.7vw, 1.15rem);
+  line-height: 1.65;
+}
+
+.ce-landing .ce-new-year-chapter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.ce-landing .ce-new-year-chapter__cta-secondary {
+  font-weight: 700;
+  color: var(--ce-ny-gold-soft, #fef3c7);
+  text-underline-offset: 3px;
+}
+
+.ce-landing .ce-new-year-chapter__cta-secondary:hover {
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
+}
+
+/* ===== 7. The Shared Light =====
+   One user-initiated moment on a midnight ground. Unlit, the spark rests dim
+   and the message is hidden by the script (visible without JavaScript — the
+   static fallback). Lit, the halo expands once and a few sparkles burst;
+   nothing loops, nothing autoplays. */
+.ce-landing .ce-new-year-shared-light {
+  margin: clamp(28px, 4.5vw, 56px) 0;
+}
+
+.ce-landing .ce-new-year-shared-light__scene {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(32px, 5vw, 56px) clamp(16px, 3vw, 40px);
+  border-radius: calc(var(--ce-ny-radius) + 6px);
+  border: 1px solid var(--ce-ny-on-night-hairline, rgba(245, 158, 11, 0.26));
+  background:
+    radial-gradient(80% 90% at 50% 0%, rgba(30, 27, 75, 0.9), transparent 70%),
+    linear-gradient(180deg, var(--ce-ny-night, #0f172a) 0%, var(--ce-ny-night-deep, #080c18) 100%);
+  color: var(--ce-ny-on-night, #ece5d6);
+}
+
+.ce-landing .ce-new-year-shared-light__halo {
+  position: absolute;
+  top: clamp(28px, 5vw, 48px);
+  left: 50%;
+  width: clamp(180px, 34vw, 320px);
+  aspect-ratio: 1;
+  transform: translate(-50%, 0) scale(0.55);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 197, 81, 0.5) 0%, rgba(245, 197, 81, 0.16) 45%, transparent 70%);
+  opacity: 0.25;
+  transition: opacity var(--ce-ny-motion, 700ms cubic-bezier(0.22, 0.61, 0.36, 1)), transform var(--ce-ny-motion, 700ms cubic-bezier(0.22, 0.61, 0.36, 1));
+  pointer-events: none;
+}
+
+.ce-landing .ce-new-year-shared-light__scene.is-lit .ce-new-year-shared-light__halo {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.ce-landing .ce-new-year-shared-light__spark {
+  position: relative;
+  display: block;
+  width: clamp(72px, 12vw, 110px);
+  margin: 0 auto clamp(14px, 2.2vw, 22px);
+  line-height: 0;
+  opacity: 0.45;
+  filter: saturate(0.6);
+  transition: opacity var(--ce-ny-motion, 700ms cubic-bezier(0.22, 0.61, 0.36, 1)), filter var(--ce-ny-motion, 700ms cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+
+.ce-landing .ce-new-year-shared-light__scene.is-lit .ce-new-year-shared-light__spark {
+  opacity: 1;
+  filter: none;
+}
+
+.ce-landing .ce-new-year-shared-light__spark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ce-landing .ce-new-year-shared-light__particles {
+  position: absolute;
+  top: clamp(28px, 5vw, 48px);
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ce-landing .ce-new-year-shared-light__particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ce-ny-gold, #f59e0b);
+  opacity: 0;
+  animation: ce-ny-shared-light-particle 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: var(--ce-ny-particle-delay, 0ms);
+}
+
+@keyframes ce-ny-shared-light-particle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--ce-ny-particle-x, 0px), var(--ce-ny-particle-y, 0px)) scale(1);
+  }
+}
+
+.ce-landing .ce-new-year-shared-light__kicker {
+  position: relative;
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ce-ny-gold, #f59e0b);
+}
+
+.ce-landing .ce-new-year-shared-light__title {
+  position: relative;
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--ce-ny-on-night-strong, #fbf9f4);
+}
+
+.ce-landing .ce-new-year-shared-light__intro {
+  position: relative;
+  max-width: 52ch;
+  margin: 0 auto clamp(16px, 2.4vw, 24px);
+  font-size: clamp(0.98rem, 1.5vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.ce-landing .ce-new-year-shared-light__button {
+  position: relative;
+  min-height: 48px;
+  padding: 12px 26px;
+}
+
+.ce-landing .ce-new-year-shared-light__button[disabled] {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.ce-landing .ce-new-year-shared-light__message {
+  position: relative;
+  max-width: 52ch;
+  margin: clamp(14px, 2vw, 20px) auto 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ce-ny-gold-soft, #fef3c7);
+}
+
+.ce-landing .ce-new-year-shared-light__message[hidden] {
+  display: none;
+}
+
+.ce-landing .ce-new-year-shared-light__hint {
+  position: relative;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(236, 229, 214, 0.72);
+}
+
+/* ===== 8. Ambient decoration =====
+   One tiny golden spark near a viewport edge, drifting gently and fading
+   before the shared scheduler removes the node. The scheduler owns the
+   timing, the session cap, the visibility pause and the cleanup; this is
+   only presentation. Never a loop, never over a control (pointer-events
+   none, edge placement in the factory). */
+.ce-placement--site_wide_ambient.ce-package--new_year .ce-ambient-decoration {
+  opacity: 0;
+  animation: ce-ny-ambient-drift 2600ms cubic-bezier(0.22, 0.61, 0.36, 1) 1 both;
+}
+
+.ce-placement--site_wide_ambient.ce-package--new_year .ce-ambient-decoration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes ce-ny-ambient-drift {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.94);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(1);
+  }
+}
+
+/* ===== 9. Small screens ===== */
+@media (max-width: 768px) {
+  .ce-landing .ce-new-year-two-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ce-landing .ce-new-year-timeline {
+    padding-left: 40px;
+  }
+
+  .ce-landing .ce-new-year-timeline__spark {
+    left: -40px;
+    width: 28px;
+  }
+
+  .ce-landing .ce-new-year-timeline::before {
+    left: 13px;
+  }
+}
+
+/* ===== 10. Reduced motion (landing + Shared Light + ambient) ===== */
+@media (prefers-reduced-motion: reduce) {
+  .ce-landing .ce-new-year-shared-light__halo,
+  .ce-landing .ce-new-year-shared-light__spark {
+    transition: none !important;
+  }
+
+  .ce-landing .ce-new-year-shared-light__particle {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .ce-placement--site_wide_ambient.ce-package--new_year .ce-ambient-decoration {
+    animation: none !important;
+    opacity: 0;
   }
 }

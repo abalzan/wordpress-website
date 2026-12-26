@@ -178,7 +178,45 @@ final class Conexao_Event_Cleanup_Lock {
 
 		// --- 3. A live lock held by another run is respected, always. ------
 		if ( $existing['run_id'] === $run_id ) {
-			return self::success( self::ACQUIRED, 'this run already holds the cleanup lock', $existing );
+			$age = $now - (int) $existing['acquired_at'];
+
+			if ( $age <= (int) $existing['ttl'] ) {
+				return self::success( self::ACQUIRED, 'this run already holds the cleanup lock', $existing );
+			}
+
+			$new_fence = (int) $existing['fence_token'] + 1;
+			$new_record = array(
+				'v'           => self::SCHEMA_VERSION,
+				'run_id'      => $run_id,
+				'acquired_at' => $now,
+				'ttl'         => $ttl,
+				'fence_token' => $new_fence,
+			);
+			$new_encoded = (string) wp_json_encode( $new_record );
+
+			if ( true !== self::swap_lock( $raw, $new_encoded ) ) {
+				return self::failure(
+					self::LOCKED,
+					'lost the stale same-owner reclaim race; another process won it',
+					$existing
+				);
+			}
+
+			return array(
+				'held'    => true,
+				'outcome' => self::RECLAIMED,
+				'reason'  => 'reclaimed the expired cleanup lock still owned by this run',
+				'record'  => $new_record,
+				'event'   => array(
+					'outcome'         => self::RECLAIMED,
+					'reason'          => 'reclaimed expired cleanup lock owned by this run',
+					'run_id'          => $run_id,
+					'acquired_at'     => $now,
+					'ttl'             => $ttl,
+					'fence_token'     => $new_fence,
+					'previous_run_id' => $existing['run_id'],
+				),
+			);
 		}
 
 		$age = $now - (int) $existing['acquired_at'];

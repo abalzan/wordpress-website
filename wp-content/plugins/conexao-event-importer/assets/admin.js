@@ -963,6 +963,71 @@
 		}
 	}
 
+	/**
+	 * Poll aggregate cleanup state for display only. The cleanup itself is a
+	 * server-side Cron job, so stopping this timer cannot stop or affect it.
+	 */
+	function initCleanupStatus() {
+		var card = document.querySelector( '[data-conexao-cleanup-status]' );
+		var config = window.conexaoEventImporter && window.conexaoEventImporter.cleanupStatus;
+		if ( ! card || ! config || ! config.url || ! config.nonce ) { return; }
+
+		var root = card.closest( '[data-conexao-cleanup]' );
+		var timer = null;
+		var terminal = [ 'completed', 'completed_with_errors', 'failed', 'cancelled', 'ready' ];
+
+		function setText( selector, value ) {
+			var element = card.querySelector( selector );
+			if ( element ) { element.textContent = value; }
+		}
+
+		function update( payload ) {
+			if ( ! payload ) { return; }
+			setText( '[data-conexao-cleanup-title]', payload.active ? ( window.conexaoEventImporter.i18n.cleanupInProgress || 'Cleanup in progress' ) : payload.status_label );
+			setText( '[data-conexao-cleanup-message]', payload.message || '' );
+			setText( '[data-conexao-cleanup-badge]', payload.status_label || '' );
+			var fieldMap = {
+				events: 'events_cleaned',
+				attachments: 'attachments_deleted',
+				preserved: 'attachments_preserved',
+				other: 'other_records_cleaned',
+				attention: 'technical_attention'
+			};
+			[ 'events', 'attachments', 'preserved', 'other', 'attention' ].forEach( function ( key ) {
+				setText( '[data-conexao-cleanup-stat="' + key + '"]', String( payload[ fieldMap[ key ] ] || '0' ) );
+			} );
+			var wrap = card.querySelector( '[data-conexao-cleanup-progress-wrap]' );
+			var bar = card.querySelector( '[data-conexao-cleanup-progress-bar]' );
+			if ( wrap ) { wrap.hidden = ! payload.active; }
+			if ( bar ) {
+				var progress = Math.max( 0, Math.min( 100, parseInt( payload.progress, 10 ) || 0 ) );
+				bar.style.width = progress + '%';
+				bar.setAttribute( 'aria-valuenow', String( progress ) );
+			}
+			if ( root ) { root.setAttribute( 'data-conexao-cleanup-active', payload.active ? '1' : '0' ); }
+			if ( payload.active || terminal.indexOf( payload.status ) === -1 ) {
+				if ( ! timer ) { timer = window.setTimeout( poll, parseInt( config.interval, 10 ) || 5000 ); }
+			}
+		}
+
+		function poll() {
+			timer = null;
+			var body = new URLSearchParams();
+			body.append( 'action', config.action );
+			body.append( 'nonce', config.nonce );
+			window.fetch( config.url, { method: 'POST', credentials: 'same-origin', body: body } )
+				.then( function ( response ) { return response.json(); } )
+				.then( function ( response ) {
+					if ( response && response.success ) { update( response.data ); }
+					else { timer = window.setTimeout( poll, parseInt( config.interval, 10 ) || 5000 ); }
+				} )
+				.catch( function () { timer = window.setTimeout( poll, parseInt( config.interval, 10 ) || 5000 ); } );
+		}
+
+		if ( root && '1' === root.getAttribute( 'data-conexao-cleanup-active' ) ) { poll(); }
+	}
+
 	initBulkSelection();
 	initLogActions();
+	initCleanupStatus();
 })();

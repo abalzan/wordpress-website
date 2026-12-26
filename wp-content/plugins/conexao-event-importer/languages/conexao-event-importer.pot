@@ -2,182 +2,186 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conexão BR Irlanda — Event Importer (Local Tools) 1.10.2\n"
+"Project-Id-Version: Conexão BR Irlanda — Event Importer (Local Tools) 1.10.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conexao-br-irlanda\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30 20:33+0000\n"
+"POT-Creation-Date: 2026-12-23 22:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 
 
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:112
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:113
 msgid ""
 "Conexão BR Irlanda — Event Importer (Local Tools) requires the \"Conexão BR "
 "Irlanda — Event Runtime\" plugin to be installed and active."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:222
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:229
 msgid "Importing… please wait. Do not close this page."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:223
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:230
 #, php-format
 msgid "Importing file %1$d of %2$d…"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:224
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:231
 #, php-format
 msgid "File %d: completed successfully."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:225
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:232
 #, php-format
 msgid "File %d: failed."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:226
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:233
 msgid "Import completed successfully."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:227
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:234
 msgid "Import stopped after a failure."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:228
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:235
 msgid "All files processed."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:229
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:236
 #, php-format
 msgid "Retrying file %d…"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:230
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:237
 msgid "Could not clean up temporary files."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:231
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:238
 msgid "Network error. Please check your connection and retry."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:232
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:239
 msgid "Server error. Please check the logs."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:237
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:244
 msgid "Import in progress"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:238
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:245
 msgid "Preparing…"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:239
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:246
 msgid "Importing…"
 msgstr ""
 #. translators: %d: file number.
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:241
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:248
 #, php-format
 msgid "File %d"
 msgstr ""
 #. translators: 1: current file number, 2: total file count.
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:243
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:250
 #, php-format
 msgid "File %1$d of %2$d"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:244
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:251
 msgid "Summary"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:245
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:252
 msgid "Events created:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:246
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:253
 msgid "Events updated:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:247
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:254
 msgid "Events skipped:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:248
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:255
 msgid "Media processed:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:249
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:256
 msgid "Errors:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:250
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:257
 msgid "Total duration:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:251
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:258
 msgid "Peak memory:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:252
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:259
 msgid "Try again"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:253
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:260
 msgid "Not processed"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:254
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:261
 msgid "Unknown failure"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:258
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:265
 #: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:957
 msgid "Multi-file import"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:259
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:266
 msgid "Select at least one export file to import."
 msgstr ""
 #. translators: %d: number of selected files.
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:261
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:268
 #, php-format
 msgid "Staging %d file(s)…"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:262
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:269
 msgid "The files could not be staged on the server. Nothing was imported."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:263
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:270
 msgid "Too many files were selected for one batch."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:264
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:271
 msgid "The multipart manifest could not be validated."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:265
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:272
 msgid "Files rejected before import"
 msgstr ""
 #. translators: 1: file name, 2: rejection reason.
 #. translators: 1: file name, 2: failure reason.
 #. translators: 1: file name, 2: reason
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:267
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:275
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:274
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:282
 #: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:902
 #, php-format
 msgid "%1$s — %2$s"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:268
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:275
 msgid "Files processed:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:269
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:276
 msgid "Files imported:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:270
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:277
 msgid "Files unchanged:"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:271
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:278
 msgid "Files failed:"
 msgstr ""
 #. translators: 1: file name, 2: created count, 3: updated count.
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:273
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:280
 #, php-format
 msgid "%1$s — %2$d created, %3$d updated"
 msgstr ""
 #. translators: %d: number of sources to delete.
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:277
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:284
 #, php-format
 msgid ""
 "Delete %d source(s)? This will remove the selected Event Source "
 "configurations. Imported events will remain in the database."
 msgstr ""
 #. translators: Accessible selection feedback (one source).
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:279
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:286
 msgid "1 source selected"
 msgstr ""
 #. translators: %d: number of selected sources.
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:281
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:288
 #, php-format
 msgid "%d sources selected"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:282
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:289
 msgid "Select at least one Event Source before applying a bulk action."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:283
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:290
 msgid "Choose a bulk action before applying it."
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:291
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:120
+msgid "Cleanup in progress"
 msgstr ""
 #. translators: %s: source slug
 #: wp-content/plugins/conexao-event-importer/includes/class-conexao-import-continuation.php:746
@@ -260,235 +264,129 @@ msgstr ""
 #, php-format
 msgid "running — last progress %ds ago"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:54
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:318
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:46
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:94
 msgid "Event Cleanup"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:55
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:46
 msgid "Cleanup"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:67
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:52
 msgid "You do not have permission to run the event cleanup."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:90
-msgid "You do not have permission to continue the event cleanup."
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:76
+msgid "You do not have permission to view cleanup status."
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:86
+msgid "You do not have permission to view event cleanup."
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:95
+msgid ""
+"Complete Cleanup removes obsolete event records and processes their "
+"explicitly event-owned media in the background. Shared or uncertain "
+"attachments are preserved automatically."
+msgstr ""
+#. translators: %s: cleanup status label.
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:99
+#, php-format
+msgid "Cleanup status: %s."
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:104
+msgid "Complete cleanup"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:105
+msgid ""
+"The operation is resumable and continues on the server after you leave this "
+"page. It deletes only expired or obsolete events covered by the existing "
+"cleanup rules."
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:107
+msgid ""
+"Run complete cleanup? This operation will remove obsolete event records and "
+"associated media that are no longer used elsewhere."
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:110
+msgid "Run Complete Cleanup"
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:113
-msgid "You do not have permission to cancel the event cleanup."
+msgid "A cleanup is already running. A second job cannot be started."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:136
-msgid "You do not have permission to mark attachments as reviewed."
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:121
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:175
+msgid "Processing obsolete events and associated media."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:144
-msgid "Invalid attachment ID."
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:127
+msgid "Cleanup progress"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:169
-msgid "You do not have permission to retry failed events."
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:131
+msgid "Events cleaned"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:177
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:240
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:271
-msgid "Invalid event ID."
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:132
+msgid "Attachments deleted"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:232
-msgid "You do not have permission to dismiss failed events."
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:133
+msgid "Shared attachments preserved"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:263
-msgid "You do not have permission to re-enable failed events."
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:134
+msgid "Other records cleaned"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:319
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:135
+msgid "Items needing attention"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:139
 msgid ""
-"Manually deletes past events. Attachments are preserved by default and "
-"recorded for manual review — automatic attachment deletion is disabled to "
-"prevent accidental deletion of shared images."
+"Media is deleted through WordPress only after importer ownership and all "
+"known content, metadata, featured-image, and event-reference checks pass. "
+"Technical details remain in the server-side cleanup log."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:324
-msgid "Cleanup status"
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:175
+msgid "No cleanup is currently running."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:326
-#, php-format
-msgid "Status: %s"
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:194
+msgid "Queued"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:328
-#, php-format
-msgid "Reason: %s"
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:195
+msgid "Running"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:336
-msgid "Run status"
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:196
+msgid "Completed"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:340
-msgid "Events deleted"
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:197
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:198
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:199
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:201
+msgid "Completed with issues"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:344
-msgid "Images preserved"
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:200
+msgid "Failed"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:348
-msgid "Cursor"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:355
-msgid "Failed events (exhausted retries)"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:359
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:384
-#, php-format
-msgid "Event #%d: %s (attempts: %d)"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:364
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:389
-msgid "Retry"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:370
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:395
-msgid "Dismiss"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:380
-msgid "Failed events (retryable)"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:416
-msgid "Events queued for retry"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:417
-msgid "These events will be retried on the next cleanup run."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:421
-#, php-format
-msgid "Event #%d (attempts: %d)"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:439
-msgid "Attachments preserved for manual review"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:440
-msgid ""
-"These attachments were preserved (not deleted) after their event was "
-"deleted. Review them in the Media Library if needed."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:449
-#, php-format
-msgid "Attachment #%d (from event #%d, %s, %s): %s"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:462
-msgid "Mark as reviewed"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:474
-msgid "Continue Cleanup"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:475
-msgid "Process the next batch of events."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:479
-msgid "Continue"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:483
-msgid "Cancel Cleanup"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:484
-msgid "Stop the current run. Pending attachment reviews are preserved."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:488
-msgid "Cancel"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:495
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:500
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:557
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:563
-msgid "Run Cleanup Now"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:496
-msgid ""
-"Deletes past events. Attachments are preserved by default and recorded for "
-"manual review."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:509
-msgid "Last cleanup"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:516
-msgid "Past events found (last run)"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:523
-msgid "Events deleted (last run)"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:530
-msgid "Images deleted (last run)"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:537
-msgid "Images preserved (last run)"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:546
-msgid "Errors from the last cleanup run"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:558
-msgid ""
-"Deletes past events and their exclusively-owned images. Events whose end "
-"date/time has passed are removed; images imported by the event importer are "
-"deleted only when they are no longer used by any other content."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:568
-#: wp-content/plugins/conexao-event-importer/includes/class-event-image-sync-admin.php:192
-msgid "What happens"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:570
-msgid "Events whose end date/time has passed are deleted."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:571
-msgid "Events without an end date are skipped (manual review territory)."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:572
-msgid "Only images imported by the event importer are considered for deletion."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:573
-msgid ""
-"Images still used by another event, page, post, or content are preserved."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:574
-msgid "Manually uploaded media unrelated to the event is never deleted."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:575
-msgid "If there is any uncertainty, the image is kept."
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:581
-msgid "Cleanup History"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:585
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1944
-msgid "Time"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:586
-msgid "Events Found"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:587
-msgid "Events Deleted"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:588
-msgid "Images Evaluated"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:589
-msgid "Images Deleted"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:590
-msgid "Images Preserved"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:591
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1952
-#: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:741
-#: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:985
-msgid "Errors"
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:202
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup-admin.php:205
+msgid "Ready"
 msgstr ""
 #. translators: %1$d: Event ID, %2$s: Error message.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup.php:165
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup.php:177
 #, php-format
 msgid "Event #%1$d: %2$s"
 msgstr ""
 #. translators: %1$d: Events found, %2$d: Events deleted, %3$d: Images deleted, %4$d: Images preserved.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup.php:188
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup.php:200
 #, php-format
 msgid ""
 "Cleanup run: %1$d events found, %2$d deleted, %3$d images deleted, %4$d "
 "preserved."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup.php:385
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup.php:397
 msgid ""
 "Could not delete the event post (the database row is still present after the "
 "delete attempt)."
+msgstr ""
+#. translators: %1$d: Events deleted, %2$d: Images deleted, %3$d: Images preserved.
+#: wp-content/plugins/conexao-event-importer/includes/class-event-cleanup.php:736
+#, php-format
+msgid ""
+"Complete cleanup finished: %1$d events deleted, %2$d attachments deleted, "
+"%3$d preserved."
 msgstr ""
 #. translators: %s: file path
 #: wp-content/plugins/conexao-event-importer/includes/class-event-export.php:317
@@ -585,7 +483,7 @@ msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-image-handler.php:294
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:77
 #: wp-content/plugins/conexao-event-importer/includes/class-event-multi-import.php:66
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:739
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:751
 msgid "Unknown upload error."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-image-handler.php:194
@@ -647,6 +545,9 @@ msgid ""
 "The sync runs in batches of 50 events per request to stay within safe "
 "execution limits. Run it again to process the next batch."
 msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-image-sync-admin.php:192
+msgid "What happens"
+msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-image-sync-admin.php:194
 msgid "Events with an existing local WordPress image are skipped."
 msgstr ""
@@ -677,7 +578,7 @@ msgstr ""
 msgid "Invalid file upload."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:69
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:731
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:743
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:70
@@ -685,26 +586,26 @@ msgid ""
 "The uploaded file exceeds the MAX_FILE_SIZE directive specified in the form."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:71
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:733
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:745
 msgid "The uploaded file was only partially uploaded."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:72
 #: wp-content/plugins/conexao-event-importer/includes/class-event-multi-import.php:56
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:734
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:746
 msgid "No file was uploaded."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:73
 #: wp-content/plugins/conexao-event-importer/includes/class-event-multi-import.php:57
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:735
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:747
 msgid "Missing a temporary folder."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:74
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:736
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:748
 msgid "Failed to write file to disk."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:75
 #: wp-content/plugins/conexao-event-importer/includes/class-event-multi-import.php:59
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:737
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:749
 msgid "A PHP extension stopped the file upload."
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-import.php:82
@@ -754,16 +655,16 @@ msgid ""
 "event(s) skipped, %6$d event error(s), %7$d failed source(s), %8$d source(s) "
 "skipped/deferred."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:464
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:465
 msgid ""
 "Another import for this source is already running; this run was skipped to "
 "avoid duplicate requests."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:585
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:586
 msgid "Event source not found."
 msgstr ""
 #. translators: 1: source name, 2: seconds remaining, 3: reason code
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:635
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:636
 #, php-format
 msgid ""
 "Not attempted: %1$s is in cooldown after a %3$s response. No request was "
@@ -771,100 +672,100 @@ msgid ""
 "this is wrong."
 msgstr ""
 #. translators: %s: source name
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:688
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:689
 #, php-format
 msgid "Import started for %s."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:696
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:697
 msgid "No import handler is registered for this event source."
 msgstr ""
 #. translators: %s: source name
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:726
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:727
 #, php-format
 msgid "Failed to fetch events from %1$s. HTTP status: %2$d."
 msgstr ""
 #. translators: %s: source name
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:771
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:772
 #, php-format
 msgid ""
 "Failed to fetch events from %s. The source may be temporarily unavailable."
 msgstr ""
 #. translators: %s: source name
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:806
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:807
 #, php-format
 msgid "The %s source returned an invalid response. No events were imported."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:862
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:863
 msgid ""
 "Skipped: the event date could not be evaluated (missing, malformed, or "
 "unparseable date)."
 msgstr ""
 #. translators: %s: event title
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:869
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:870
 #, php-format
 msgid "Event skipped (invalid date): %s"
 msgstr ""
 #. translators: %s: event end date/time
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:884
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:885
 #, php-format
 msgid "Skipped: the event has already ended (%s)."
 msgstr ""
 #. translators: 1: event title, 2: event end date/time
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:893
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:894
 #, php-format
 msgid "Event skipped (past): %1$s — ended %2$s."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:910
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1235
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:911
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1236
 msgid "(untitled event)"
 msgstr ""
 #. translators: %s: list of missing/invalid required fields
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:913
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:914
 #, php-format
 msgid "Skipped: missing required data (%s)."
 msgstr ""
 #. translators: 1: event title, 2: validation problems
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:922
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:923
 #, php-format
 msgid "Event skipped (incomplete): %1$s — %2$s."
 msgstr ""
 #. translators: %s: event title
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:949
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:950
 #, php-format
 msgid "Event created: %s"
 msgstr ""
 #. translators: %s: event title
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:967
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:968
 #, php-format
 msgid "Event updated: %s"
 msgstr ""
 #. translators: 1: event title, 2: skip reason
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:991
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:992
 #, php-format
 msgid "Event skipped: %1$s. %2$s"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1004
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1005
 msgid "The event could not be saved to WordPress."
 msgstr ""
 #. translators: 1: event title, 2: error message
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1011
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1012
 #, php-format
 msgid "Failed to import event: %1$s. %2$s"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1025
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1026
 msgid "(unknown event)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1028
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1263
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1029
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1264
 msgid "An unexpected error interrupted this event."
 msgstr ""
 #. translators: 1: event title, 2: error message
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1036
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1037
 #, php-format
 msgid "Unexpected error importing \"%1$s\": %2$s"
 msgstr ""
 #. translators: %s: source name
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1091
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1092
 #, php-format
 msgid ""
 "%s was enumerated to its final page but resumed from a stored checkpoint, so "
@@ -872,7 +773,7 @@ msgid ""
 "were left untouched (not marked source_not_found)."
 msgstr ""
 #. translators: %s: source name
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1101
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1102
 #, php-format
 msgid ""
 "%s resumed from its enumeration checkpoint. Absence-based reconciliation was "
@@ -880,29 +781,29 @@ msgid ""
 "in this run's result set."
 msgstr ""
 #. translators: 1: source name, 2: created count, 3: updated count, 4: total skipped, 5: skipped as past, 6: skipped with invalid date, 7: failed count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1153
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1154
 #, php-format
 msgid ""
 "Import of %1$s completed: %2$d created, %3$d updated, %4$d skipped (%5$d "
 "past, %6$d invalid date), %7$d failed."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1215
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1216
 msgid ""
 "Would skip: the event date could not be evaluated (missing, malformed, or "
 "unparseable date)."
 msgstr ""
 #. translators: %s: event end date/time
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1226
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1227
 #, php-format
 msgid "Would skip: the event has already ended (%s)."
 msgstr ""
 #. translators: %s: list of missing/invalid required fields
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1240
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1241
 #, php-format
 msgid "Would skip: missing required data (%s)."
 msgstr ""
 #. translators: 1: source name, 2: found count, 3: would-create count, 4: would-update count, 5: would-skip count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1283
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1284
 #, php-format
 msgid ""
 "Dry-run of %1$s completed: %2$d found, %3$d would be created, %4$d would be "
@@ -910,146 +811,146 @@ msgid ""
 "Nothing was written."
 msgstr ""
 #. translators: %d: number of failed events
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1397
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1398
 #, php-format
 msgid "%d event(s) failed to import."
 msgstr ""
 #. translators: %d: number of failed events
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1410
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1411
 #, php-format
 msgid "%d event(s) failed but the rest were imported."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1417
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1418
 msgid "Rate limited by the provider; the source was not fully enumerated."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1429
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1430
 msgid "Unknown import failure."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1465
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1786
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1466
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1798
 msgid "time budget exhausted"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1466
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1787
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1467
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1799
 msgid "page cap reached"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1467
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1788
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1468
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1800
 msgid "request budget exhausted"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1468
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1789
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1809
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1469
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1801
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1821
 msgid "rate-limit cooldown"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1469
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1790
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1470
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1802
 msgid "rate-limit cooldown deferred (Retry-After)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1470
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1791
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1471
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1803
 msgid "upstream fetch failure"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1471
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1792
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1472
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1804
 msgid "parsing failure"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1472
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1793
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1473
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1805
 msgid "enumeration incomplete"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1494
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1495
 msgid "Import failed. See details below."
 msgstr ""
 #. translators: %d: number of events found
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1500
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1501
 #, php-format
 msgid "%d events found"
 msgstr ""
 #. translators: %d: number of events created
 #. translators: %d: count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1506
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:817
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1507
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:829
 #, php-format
 msgid "%d created"
 msgstr ""
 #. translators: %d: number of events updated
 #. translators: %d: count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1513
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:820
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1514
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:832
 #, php-format
 msgid "%d updated"
 msgstr ""
 #. translators: %d: number of unchanged events
 #. translators: %d: count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1520
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:823
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1521
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:835
 #, php-format
 msgid "%d unchanged"
 msgstr ""
 #. translators: 1: total skipped, 2: skipped because already ended, 3: skipped with invalid dates
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1531
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:835
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1532
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:847
 #, php-format
 msgid "%1$d skipped (%2$d past, %3$d invalid date)"
 msgstr ""
 #. translators: %d: number of skipped events
 #. translators: %d: count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1539
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:841
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1540
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:853
 #, php-format
 msgid "%d skipped"
 msgstr ""
 #. translators: %d: number of failed events
 #. translators: %d: count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1547
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:845
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1548
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:857
 #, php-format
 msgid "%d failed"
 msgstr ""
 #. translators: 1: event title, 2: comma-separated field names
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1722
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1725
 #, php-format
 msgid ""
 "Partial enrichment for \"%1$s\": could not retrieve %2$s, so the stored "
 "value(s) were preserved."
 msgstr ""
 #. translators: %s: event title
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1766
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1769
 #, php-format
 msgid ""
 "Event skipped (language conflict): %s was matched to a translated record. "
 "The importer only writes to records in the import language."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1779
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:1782
 msgid ""
 "Matched a translated record: the importer never writes to another language."
 msgstr ""
 #. translators: 1: event title, 2: error message
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2016
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2019
 #, php-format
 msgid "The event \"%1$s\" was imported but taxonomy assignment failed: %2$s"
 msgstr ""
 #. translators: 1: event title
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2258
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2261
 #, php-format
 msgid ""
 "The image for \"%1$s\" could not be downloaded. The external Eventbrite "
 "image URL will be used instead."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2626
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2635
 msgid ""
 "The source listing was only partially enumerated. Events absent from this "
 "walk were left untouched (not marked source_not_found); the next run will "
 "pick up the remainder."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2707
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2716
 msgid ""
 "Absence-based reconciliation refused before any candidate query: the source "
 "enumeration is incomplete or resumed from a checkpoint. No event was marked "
 "source_not_found."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2745
+#: wp-content/plugins/conexao-event-importer/includes/class-event-importer.php:2754
 msgid ""
 "Absence-based reconciliation was aborted: the candidate list could not be "
 "enumerated completely. No event was marked source_not_found."
@@ -1195,538 +1096,546 @@ msgstr ""
 #, php-format
 msgid "The uploaded file %s contains an empty event list."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-normalizer.php:144
+#: wp-content/plugins/conexao-event-importer/includes/class-event-normalizer.php:145
 msgid "Título ausente"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-normalizer.php:148
+#: wp-content/plugins/conexao-event-importer/includes/class-event-normalizer.php:149
 msgid "Data de início ausente"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-normalizer.php:152
+#: wp-content/plugins/conexao-event-importer/includes/class-event-normalizer.php:153
 msgid "URL de origem ausente"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-normalizer.php:167
+#: wp-content/plugins/conexao-event-importer/includes/class-event-normalizer.php:168
 msgid "Localização não identificada"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:454
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:455
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1864
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:466
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:467
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1876
 msgid "Event Import"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:465
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:466
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:572
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:477
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:478
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:584
 msgid "Event Sources"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:555
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:567
 msgid "Source status updated."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:573
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:585
 msgid ""
 "Manage the sources from which events are imported. Only active sources are "
 "processed during an import run."
 msgstr ""
 #. translators: %s: Source name.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:590
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:602
 #, php-format
 msgid ""
 "Delete Event Source?\\n\\nAre you sure you want to delete \"%s\"?\\n\\nThis "
 "will remove the Event Source configuration. Imported events will remain in "
 "the database."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:683
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:695
 msgid "Source saved."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:696
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:708
 #, php-format
 msgid "ICS file upload failed: %s"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:703
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:715
 msgid "ICS file is too large. Maximum size is 5MB."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:710
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:722
 msgid "Failed to read uploaded ICS file."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:716
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:728
 msgid "The uploaded file does not appear to be a valid iCalendar (.ics) file."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:732
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:744
 msgid ""
 "The uploaded file exceeds the MAX_FILE_SIZE directive specified in the HTML "
 "form."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:777
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:789
 msgid "The import could not be completed. No result was returned."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:791
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:803
 msgid "Import completed"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:794
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:806
 msgid "Import could not be completed"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:797
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:809
 msgid "Import deferred by rate limiting"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:800
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:812
 msgid "Import completed with errors"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:803
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:815
 msgid "Import completed with warnings"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:806
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:818
 msgid "All sources"
 msgstr ""
 #. translators: %d: count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:826
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:838
 #, php-format
 msgid "%d duplicates"
 msgstr ""
 #. translators: %d: source count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:849
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1973
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:861
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1985
 #, php-format
 msgid "%d source(s) skipped/deferred"
 msgstr ""
 #. translators: %d: source count
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:853
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:865
 #, php-format
 msgid "%d source(s) failed"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:856
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:868
 msgid "No events found"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:885
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:897
 msgid "Technical details"
 msgstr ""
 #. translators: %d: number of failed events
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:900
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:912
 #, php-format
 msgid "View %d failed event(s)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:913
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:925
 msgid "Technical detail"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:920
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:932
 msgid "Additional failures are available in the import history."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:928
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:940
 msgid "The remaining events continued importing normally."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:934
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:946
 msgid "View Import History & Logs"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:952
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:969
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:964
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:981
 msgid "Unable to delete the Event Source. Please try again."
 msgstr ""
 #. translators: %s: Source name.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:965
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:977
 #, php-format
 msgid "Event Source \"%s\" was deleted successfully."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:986
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:998
 msgid "You do not have permission to perform this action."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1219
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1231
 msgid "Invalid bulk action requested."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1224
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1236
 msgid "No sources were selected."
 msgstr ""
 #. translators: %s: comma-separated list of invalid source IDs.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1231
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1243
 #, php-format
 msgid "No valid sources selected. Invalid IDs: %s"
 msgstr ""
 #. translators: %d: number of sources deleted.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1247
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1259
 #, php-format
 msgid "%d source(s) deleted successfully."
 msgstr ""
 #. translators: %d: number of sources that failed.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1254
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1266
 #, php-format
 msgid "%d source(s) could not be deleted."
 msgstr ""
 #. translators: %d: number of sources enabled.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1262
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1274
 #, php-format
 msgid "%d source(s) enabled."
 msgstr ""
 #. translators: %d: number of sources already active.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1269
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1281
 #, php-format
 msgid "%d source(s) were already active."
 msgstr ""
 #. translators: %d: number of sources that failed.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1276
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1288
 #, php-format
 msgid "%d source(s) could not be enabled."
 msgstr ""
 #. translators: %d: number of sources disabled.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1284
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1296
 #, php-format
 msgid "%d source(s) disabled."
 msgstr ""
 #. translators: %d: number of sources already disabled.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1291
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1303
 #, php-format
 msgid "%d source(s) were already disabled."
 msgstr ""
 #. translators: %d: number of sources that failed.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1298
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1310
 #, php-format
 msgid "%d source(s) could not be disabled."
 msgstr ""
 #. translators: %s: comma-separated list of invalid source IDs.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1307
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1319
 #, php-format
 msgid "Invalid IDs ignored: %s."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1313
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1325
 msgid "No sources were changed."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1330
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1603
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1678
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1342
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1615
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1690
 msgid "iCalendar / Webcal"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1331
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1604
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1679
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1343
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1616
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1691
 msgid "Website"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1332
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1605
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1680
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1344
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1617
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1692
 msgid "Facebook"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1333
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1606
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1681
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1345
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1618
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1693
 msgid "Instagram"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1334
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1607
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1682
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1346
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1619
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1694
 msgid "Eventbrite"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1335
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1608
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1683
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1347
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1620
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1695
 msgid "National Heritage Week"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1348
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1360
 msgid "Heritage Week / Website"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1364
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1376
 msgid "Bulk actions for Event Sources"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1366
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1378
 msgid "Select All"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1367
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1379
 msgid "Deselect All"
 msgstr ""
 #. translators: %s: total number of Event Sources, rendered as a live-updated number.
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1382
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1394
 #, php-format
 msgid " of %s selected"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1389
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1401
 msgid "Bulk action"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1390
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1402
 msgid "Enable Selected"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1391
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1403
 msgid "Disable Selected"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1392
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1404
 msgid "Delete Selected"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1394
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1406
 msgid "Apply"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1410
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1422
 msgid "Select all Event Sources"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1411
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1589
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1652
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1423
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1601
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1664
 msgid "Name"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1412
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1424
 msgid "Feed URL"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1413
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1600
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1675
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1425
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1612
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1687
 msgid "Type"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1414
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1953
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1426
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1965
 msgid "Status"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1415
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1427
 msgid "Last Import"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1432
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1444
 msgid "Created (last run)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1434
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1446
 msgid ""
 "Events created by this source during its most recent run only. This is not a "
 "cumulative total."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1436
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1448
 msgid "Actions"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1446
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1458
 msgid "Calendar feed source"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1459
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1471
 msgid "County: Laois · Category: Heritage"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1464
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1621
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1696
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1476
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1633
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1708
 msgid "Active"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1466
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1478
 msgid "Inactive"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1499
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1511
 msgid "Import Now"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1501
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1513
 msgid "Edit"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1506
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1518
 msgid "Disable"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1506
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1518
 msgid "Enable"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1512
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1524
 msgid "Delete"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1579
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1591
 msgid "Add New Source"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1585
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1648
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1597
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1660
 msgid "Source ID"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1593
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1656
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2570
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1605
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1668
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2582
 msgid "URL"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1596
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1608
 msgid "For iCalendar sources, use webcal:// or https:// URLs."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1613
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1688
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1625
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1700
 msgid "County (optional)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1617
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1692
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1629
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1704
 msgid "Category (optional)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1625
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1637
 msgid "Add Source"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1641
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1653
 msgid "Edit Source"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1659
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1671
 msgid ""
 "For iCalendar sources, use webcal:// or https:// URLs. Leave empty if "
 "uploading an ICS file."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1663
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1675
 msgid "Upload ICS File"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1667
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1679
 msgid ""
 "Upload an .ics file to import events from. This overrides the URL above."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1669
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1681
 msgid "A file is currently loaded."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1700
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1712
 msgid "Save Source"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1719
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1731
 msgid "not run yet"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1720
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1759
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1732
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1771
 msgid "success"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1721
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1760
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1733
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1772
 msgid "completed with warnings"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1722
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2006
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1734
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2018
 msgid "incomplete"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1723
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1762
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1735
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1774
 msgid "rate limited — incomplete"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1724
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1763
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1764
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2246
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1736
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1775
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1776
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2258
 msgid "failed"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1757
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1769
 msgid "completed"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1758
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1770
 msgid "completed with errors"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1761
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1773
 msgid "incomplete or partial"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1765
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2240
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1777
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2252
 msgid "queued"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1766
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2242
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1778
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2254
 msgid "running"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1794
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1806
 msgid "resumed from checkpoint"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1868
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1880
 msgid "Last successful import"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1884
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1896
 msgid "Run Import"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1889
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1901
 msgid "Import Events Now"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1894
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1906
 #: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:49
 #: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:50
 #: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:622
 msgid "Export Events"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1931
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1943
 msgid "Import History"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1933
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1945
 msgid ""
 "Each run row opens the log entries recorded for that exact import. Use the "
 "log actions to download the full log or clear it."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1938
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1950
 msgid "No imports yet."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1945
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2259
-msgid "Source"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1946
-msgid "Found"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1947
-msgid "New"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1948
-msgid "Updated"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1949
-msgid "Unchanged"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1950
-msgid "Duplicates"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1951
-msgid "Skipped"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1954
-msgid "Listing"
-msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1955
-msgid "Progress"
-msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1956
-msgid "Cooldown"
+msgid "Time"
 msgstr ""
 #: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1957
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2271
+msgid "Source"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1958
+msgid "Found"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1959
+msgid "New"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1960
+msgid "Updated"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1961
+msgid "Unchanged"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1962
+msgid "Duplicates"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1963
+msgid "Skipped"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1964
+#: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:741
+#: wp-content/plugins/conexao-event-importer/includes/class-event-transfer-admin.php:985
+msgid "Errors"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1966
+msgid "Listing"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1967
+msgid "Progress"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1968
+msgid "Cooldown"
+msgstr ""
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:1969
 msgid "Logs"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2005
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2103
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2017
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2115
 msgid "complete"
 msgstr ""
 #. translators: 1: reason code, 2: seconds remaining
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2021
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2033
 #, php-format
 msgid "cooling down (%1$s) — retry in ~%2$ds"
 msgstr ""
 #. translators: %s: reason code
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2028
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2040
 #, php-format
 msgid "cleared (last: %s)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2032
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2073
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2044
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2085
 msgid "—"
 msgstr ""
 #. translators: 1: last confirmed page, 2: total pages, 3: failure class
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2084
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2096
 #, php-format
 msgid "page %1$d of %2$d (%3$s)"
 msgstr ""
 #. translators: 1: last confirmed page, 2: total pages
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2092
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2283
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2104
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2295
 #, php-format
 msgid "page %1$d of %2$d"
 msgstr ""
 #. translators: %d: seconds since the last recorded progress
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2138
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2150
 #, php-format
 msgid ""
 "NOT progressing — suspected abandoned (no progress for %ds); press Run to "
 "resume"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2144
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2156
 msgid "running, but no progress timestamp is recorded: needs inspection"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2147
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2159
 msgid "resuming — a worker is running it now"
 msgstr ""
 #. translators: %d: whole minutes until the next automatic attempt
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2155
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2167
 #, php-format
 msgid "resumable — next run in %d minute"
 msgid_plural "resumable — next run in %d minutes"
 msgstr[0] ""
 msgstr[1] ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2161
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2173
 msgid "resumable — resume scheduled"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2165
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2177
 msgid "NOT scheduled — the automatic continuation stopped; press Run to resume"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2169
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2181
 msgid "NOT scheduled — the continuation could not be scheduled"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2172
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2184
 msgid "NOT scheduled — no continuation exists"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2233
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2245
 msgid "Continuation diagnostics"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2235
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2247
 msgid ""
 "Read-only view of scheduled and running continuations. These figures are "
 "informational: nothing here resets, retries, deletes or reschedules a "
@@ -1734,151 +1643,151 @@ msgid ""
 "record with no usable timestamp is reported as needing inspection rather "
 "than declared stale."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2241
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2253
 msgid "deferred"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2243
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2255
 msgid "suspected stale"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2244
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2256
 msgid "needs inspection"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2245
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2257
 msgid "exhausted"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2260
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2272
 msgid "State"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2261
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2273
 msgid "Diagnosis"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2262
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2274
 msgid "Position"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2263
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2275
 msgid "Attempts"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2264
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2575
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2276
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2587
 msgid "Reason"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2265
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2277
 msgid "Run correlation"
 msgstr ""
 #. translators: 1: attempts, 2: consecutive no-progress attempts
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2295
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2307
 #, php-format
 msgid "%1$d (%2$d stalled)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2314
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2326
 msgid "legacy — no run correlation recorded"
 msgstr ""
 #. translators: %d: number of additional healthy continuation records not shown
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2327
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2339
 #, php-format
 msgid ""
 "%d further queued/running continuation record(s) are healthy and not listed. "
 "Every stale, indeterminate, exhausted or failed record is always listed."
 msgstr ""
 #. translators: 1: retained rows, 2: row bound, 3: completed groups, 4: group bound, 5: active groups
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2361
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2373
 #, php-format
 msgid ""
 "History retention: %1$d of %2$d rows, %3$d of %4$d completed runs retained; "
 "%5$d active run(s) are protected from eviction."
 msgstr ""
 #. translators: 1: retained entries, 2: entry bound, 3: legacy entries, 4: groups
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2377
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2389
 #, php-format
 msgid ""
 "Log retention: %1$d of %2$d entries across %4$d run group(s), %3$d legacy "
 "entr(y/ies) with no run correlation."
 msgstr ""
 #. translators: %d: number of entries over the bound
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2393
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2405
 #, php-format
 msgid ""
 "Retention pressure: the active runs alone exceed the configured bound by %d "
 "entr(y/ies). Nothing belonging to an active run was discarded; finished runs "
 "will be evicted as they complete."
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2423
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2435
 msgid "Download Import Logs (.log)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2428
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2440
 msgid ""
 "This will permanently delete ALL Event Importer logs. This cannot be undone. "
 "Continue?"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2430
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2442
 msgid "Clear Logs"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2460
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2472
 msgid "Logs unavailable for this historical run"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2467
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2479
 msgid "No logs"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2482
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2494
 #, php-format
 msgid "View logs (%d entry)"
 msgid_plural "View logs (%d entries)"
 msgstr[0] ""
 msgstr[1] ""
 #. translators: 1: number of entries shown, 2: total number of entries
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2512
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2524
 #, php-format
 msgid ""
 "Preview: showing the newest %1$d of %2$d retained entries. This is a "
 "truncated view — download the full run to read all %2$d."
 msgstr ""
 #. translators: 1: number of entries shown, 2: total number of entries
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2521
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2533
 #, php-format
 msgid "Showing all %1$d of %2$d retained entries for this run."
 msgstr ""
 #. translators: %d: total number of retained entries
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2535
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2547
 #, php-format
 msgid "Download the complete run (%d entries)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2536
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2548
 msgid "Download this run"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2571
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2583
 msgid "Source URL"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2572
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2584
 msgid "Attempt"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2573
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2585
 msgid "Post ID"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2574
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2586
 msgid "Page"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2576
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2588
 msgid "Reason code"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2577
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2589
 msgid "Cooldown (s)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2578
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2590
 msgid "Retry after (s)"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2579
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2591
 msgid "Rate-limit hits"
 msgstr ""
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2580
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2592
 msgid "Rate-limit streak"
 msgstr ""
 #. translators: %s: source event ID
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2615
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2627
 #, php-format
 msgid "(ID %s)"
 msgstr ""
 #. translators: %d: HTTP status code
-#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2630
+#: wp-content/plugins/conexao-event-importer/includes/class-event-sources.php:2642
 #, php-format
 msgid "HTTP %d"
 msgstr ""
@@ -2418,5 +2327,5 @@ msgstr ""
 
 #. Version of the plugin
 #: wp-content/plugins/conexao-event-importer/conexao-event-importer.php:1
-msgid "1.10.2"
+msgid "1.10.3"
 msgstr ""

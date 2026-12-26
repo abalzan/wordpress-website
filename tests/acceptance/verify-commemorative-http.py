@@ -3,17 +3,19 @@
 
 Two layers, both read-only and both against the LOCAL WordPress:
 
-  1. The shared matrix (`matrices/commemorative.json`): no-event negative proof,
-     the PT/EN landing page with its canonical/hreflang, the CPT privacy
-     invariants, the sitemap archival policy and the public-query activation
-     negative proof.
+  1. The shared matrix (`matrices/commemorative.json`): the PT/EN landing page
+     with its canonical/hreflang, the CPT privacy invariants, the sitemap
+     archival policy and the public landing-page preview negative proof.
+     Public route asset state and event-query inertness are checked against the
+     live baseline below; the injected-clock PHP gate proves the no-event case.
 
   2. An authenticated layer the matrix schema cannot express, because it needs a
      real login and a nonce derived from THAT session: it logs in as the local
      test administrator, opens the commemorative event editor, takes the signed
      preview link the engine prints, and proves that the preview renders the
      package on the homepage (hero + ambient) and on an internal page (ambient
-     only) while an unauthenticated visitor gets neither.
+     only) while an unauthenticated visitor gets no preview state beyond the
+     ordinary public presentation.
 
 Nothing here writes to WordPress, changes a schedule or contacts production.
 """
@@ -36,6 +38,16 @@ MATRIX = os.path.join(HERE, "matrices", "commemorative.json")
 
 USERNAME = os.environ.get("WP_USERNAME", "test")
 PASSWORD = os.environ.get("WP_TEST_USER_PASSWORD", "test")
+
+# event_key, its homepage hero marker, whether the package uses the shared welcome dialog.
+PREVIEW_PACKAGES = (
+    ("halloween", "seasonal-halloween-presentation", False),
+    ("christmas", "ce-xmas-welcome", False),
+    ("new_year", "ce-new-year-welcome", False),
+    ("st_patricks_day", "ce-shamrock-hero", True),
+    ("valentines_day", "ce-heart-hero", True),
+    ("easter", "ce-easter-hero", True),
+)
 
 
 def login(base):
@@ -145,6 +157,115 @@ def report_sitemap_evidence(base, matrix, results):
         )
 
 
+def report_public_route_state(base, results):
+    """Prove route assets match the actual active package, if any."""
+    anonymous = urllib.request.build_opener()
+    home_status, home_body = get(anonymous, base + "/")
+    guide_status, guide_body = get(anonymous, base + "/guias/")
+
+    results.check(home_status == 200, "the public homepage returns 200", "got %s" % home_status)
+    results.check(guide_status == 200, "the public guide archive returns 200", "got %s" % guide_status)
+
+    known_packages = {event_key for event_key, _marker, _shared_welcome in PREVIEW_PACKAGES}
+    packages_by_route = {}
+
+    for route, body in (("homepage", home_body), ("guide archive", guide_body)):
+        packages = set(re.findall(r"ce-package--([a-z0-9_]+)", body))
+        styles = {
+            event_key
+            for event_key in known_packages
+            if "conexao-ce-css-presentations-" + event_key in body
+        }
+        scripts = {
+            event_key
+            for event_key in known_packages
+            if "conexao-ce-js-presentations-" + event_key in body
+        }
+        packages_by_route[route] = packages
+
+        results.check(
+            packages <= known_packages and len(packages) <= 1,
+            "%s renders at most one supported commemorative package" % route,
+            sorted(packages),
+        )
+        results.check(styles == packages, "%s loads only the active package stylesheet" % route, sorted(styles))
+        results.check(scripts == packages, "%s loads only the active package script" % route, sorted(scripts))
+        results.check(
+            ("conexao-commemorative" in body) == bool(packages),
+            "%s loads shared commemorative assets only with an active package" % route,
+        )
+
+        if not packages:
+            results.check(
+                not any(
+                    marker in body
+                    for marker in ("ce-placement", "ce-active-marker", "conexao-commemorative", "/presentations/")
+                ),
+                "%s emits no commemorative markup or assets when no package is active" % route,
+            )
+        elif len(packages) == 1 and packages <= known_packages:
+            event_key = next(iter(packages))
+            hero_marker = next(
+                marker for key, marker, _shared_welcome in PREVIEW_PACKAGES if key == event_key
+            )
+
+            if route == "homepage":
+                results.check(
+                    "ce-placement--homepage_hero" in body
+                    and "ce-placement--site_wide_ambient" in body
+                    and hero_marker in body,
+                    "the active homepage package renders its hero and ambient placements",
+                )
+            else:
+                results.check(
+                    "ce-placement--site_wide_ambient" in body
+                    and "ce-placement--homepage_hero" not in body,
+                    "the active guide archive renders ambient only, never the homepage hero",
+                )
+
+    results.check(
+        packages_by_route.get("homepage") == packages_by_route.get("guide archive"),
+        "the homepage and site-wide ambient route resolve the same active package",
+        {
+            "homepage": sorted(packages_by_route.get("homepage", set())),
+            "guide_archive": sorted(packages_by_route.get("guide archive", set())),
+        },
+    )
+
+    query_markers = [
+        "data-preview=\"1\"",
+        "conexao-preview-banner",
+        "ce-placement--homepage_hero",
+        "ce-placement--site_wide_ambient",
+        "conexao-commemorative",
+    ]
+    for event_key, hero_marker, _shared_welcome in PREVIEW_PACKAGES:
+        query_markers.extend(
+            (
+                "ce-package--" + event_key,
+                hero_marker,
+                "conexao-ce-css-presentations-" + event_key,
+                "conexao-ce-js-presentations-" + event_key,
+            )
+        )
+
+    public_queries = (
+        ("bogus preview query", "conexao_preview=halloween&_wpnonce=deadbeefdead&_ce_ts=1"),
+        ("package and placement query", "ce_package=halloween&ce_placement=homepage_hero"),
+    )
+    for label, query in public_queries:
+        status, body = get(anonymous, base + "/?" + query)
+        results.check(status == 200, "%s keeps the public homepage available" % label, "got %s" % status)
+
+        for marker in query_markers:
+            results.check(
+                (marker in body) == (marker in home_body),
+                "%s does not change ordinary public output (%s)" % (label, marker),
+            )
+
+    return anonymous, home_body
+
+
 def main():
     base = http_client.assert_local_base(http_client.base_url())
     results = Results("verify-commemorative-http")
@@ -152,6 +273,7 @@ def main():
 
     run_matrix(results, matrix, base)
     report_sitemap_evidence(base, matrix, results)
+    anonymous, baseline_body = report_public_route_state(base, results)
 
     # -- Authenticated preview layer ---------------------------------------
     opener = login(base)
@@ -172,18 +294,7 @@ def main():
     # preview is a shared mechanism and this layer must prove it per package. A
     # package that renders the banner without its own experience (the shipped
     # defect for new_year / st_patricks_day / easter / valentines_day) fails here.
-    preview_packages = (
-        # event_key, its own hero marker, and whether the package renders the SHARED
-        # welcome dialog (so the preview must open a real modal, not an inline card).
-        ("halloween", "seasonal-halloween-presentation", False),
-        ("christmas", "ce-xmas-welcome", False),
-        ("new_year", "ce-new-year-welcome", False),
-        ("st_patricks_day", "ce-shamrock-hero", True),
-        ("valentines_day", "ce-heart-hero", True),
-        ("easter", "ce-easter-hero", True),
-    )
-
-    for event_key, marker, shared_welcome in preview_packages:
+    for event_key, marker, shared_welcome in PREVIEW_PACKAGES:
         preview_url, post_id = find_preview_url(opener, base, event_key)
 
         if not preview_url:
@@ -250,7 +361,7 @@ def main():
 
         other_stylesheets = [
             other
-            for other, _marker, _welcome in preview_packages
+            for other, _marker, _welcome in PREVIEW_PACKAGES
             if other != event_key and "conexao-ce-css-presentations-" + other in body
         ]
 
@@ -274,8 +385,9 @@ def main():
             "%s: the preview is visibly marked on internal pages too" % event_key,
         )
 
-        # The very same URL without the session must activate nothing.
-        anonymous = urllib.request.build_opener()
+        # A public event may be active at the current date. Compare its
+        # ordinary output with the signed URL rather than treating that valid
+        # presentation as evidence that the anonymous preview was activated.
         anonymous_status, anonymous_body = get(anonymous, preview_url)
 
         results.check(
@@ -284,9 +396,19 @@ def main():
             "got %s" % anonymous_status,
         )
         results.check(
-            'data-preview="1"' not in anonymous_body and "ce-package--" + event_key not in anonymous_body,
-            "%s: the same preview URL is inert for an unauthenticated visitor" % event_key,
+            'data-preview="1"' not in anonymous_body and "conexao-preview-banner" not in anonymous_body,
+            "%s: the signed URL adds no preview state for an unauthenticated visitor" % event_key,
         )
+        for package_marker in (
+            "ce-package--" + event_key,
+            marker,
+            "conexao-ce-css-presentations-" + event_key,
+            "conexao-ce-js-presentations-" + event_key,
+        ):
+            results.check(
+                (package_marker in anonymous_body) == (package_marker in baseline_body),
+                "%s: anonymous preview URL does not change ordinary output (%s)" % (event_key, package_marker),
+            )
 
     return results.finish()
 

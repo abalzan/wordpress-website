@@ -1,0 +1,302 @@
+{
+  "base_url": "http://localhost:8080",
+  "phases": {
+    "public": {
+      "initial": {
+        "present": true,
+        "isModal": true,
+        "hasOpen": true,
+        "state": "open",
+        "preview": false,
+        "closeHidden": false,
+        "closeVisible": true,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": true,
+        "bodyPosition": "fixed",
+        "key": null,
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 81,
+          "bottom": 642,
+          "h": 561
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "after_dismissal": {
+        "present": true,
+        "isModal": false,
+        "hasOpen": false,
+        "state": "dismissed",
+        "preview": false,
+        "closeHidden": true,
+        "closeVisible": false,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": false,
+        "bodyPosition": "",
+        "key": "1",
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 81,
+          "bottom": 642,
+          "h": 561
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "after_reload": {
+        "present": true,
+        "isModal": false,
+        "hasOpen": false,
+        "state": "dismissed",
+        "preview": false,
+        "closeHidden": true,
+        "closeVisible": false,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": false,
+        "bodyPosition": "",
+        "key": "1",
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 81,
+          "bottom": 642,
+          "h": 561
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "after_return": {
+        "present": true,
+        "isModal": false,
+        "hasOpen": false,
+        "state": "dismissed",
+        "preview": false,
+        "closeHidden": true,
+        "closeVisible": false,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": false,
+        "bodyPosition": "",
+        "key": "1",
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 81,
+          "bottom": 642,
+          "h": 561
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "errors": {
+        "console": [],
+        "pageerror": [],
+        "requestfailed": []
+      },
+      "fresh_session": true
+    },
+    "mobile_dark": {
+      "initial": {
+        "present": true,
+        "isModal": true,
+        "hasOpen": true,
+        "state": "open",
+        "preview": false,
+        "closeHidden": false,
+        "closeVisible": true,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": true,
+        "bodyPosition": "fixed",
+        "key": null,
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 61,
+          "bottom": 446,
+          "h": 385
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "after_dismissal": {
+        "present": true,
+        "isModal": false,
+        "hasOpen": false,
+        "state": "dismissed",
+        "preview": false,
+        "closeHidden": true,
+        "closeVisible": false,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": false,
+        "bodyPosition": "",
+        "key": "1",
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 61,
+          "bottom": 446,
+          "h": 385
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "after_reload": {
+        "present": true,
+        "isModal": false,
+        "hasOpen": false,
+        "state": "dismissed",
+        "preview": false,
+        "closeHidden": true,
+        "closeVisible": false,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": false,
+        "bodyPosition": "",
+        "key": "1",
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 61,
+          "bottom": 446,
+          "h": 385
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "errors": {
+        "console": [],
+        "pageerror": [],
+        "requestfailed": []
+      }
+    },
+    "preview": {
+      "initial": {
+        "present": true,
+        "isModal": true,
+        "hasOpen": true,
+        "state": "preview",
+        "preview": true,
+        "closeHidden": false,
+        "closeVisible": true,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": true,
+        "bodyPosition": "fixed",
+        "key": null,
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 107,
+          "bottom": 668,
+          "h": 561
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "after_escape": {
+        "present": true,
+        "isModal": false,
+        "hasOpen": false,
+        "state": "preview",
+        "preview": true,
+        "closeHidden": true,
+        "closeVisible": false,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": true,
+        "bodyPosition": "",
+        "key": null,
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 139,
+          "bottom": 700,
+          "h": 561
+        },
+        "heroPaddingBottom": "0px"
+      },
+      "after_reload": {
+        "present": true,
+        "isModal": true,
+        "hasOpen": true,
+        "state": "preview",
+        "preview": true,
+        "closeHidden": false,
+        "closeVisible": true,
+        "bandPresent": false,
+        "bandVisible": false,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": true,
+        "bodyPosition": "fixed",
+        "key": null,
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 107,
+          "bottom": 668,
+          "h": 561
+        },
+        "heroPaddingBottom": "0px"
+      }
+    },
+    "no_javascript": {
+      "no_javascript": {
+        "dialog_visible": false,
+        "fallback_visible": true,
+        "close_visible": false,
+        "band_present": false,
+        "cta_href": "http://localhost:8080/eventos/",
+        "heading": "Dois países, um novo começo"
+      }
+    },
+    "negative_control": {
+      "injected": {
+        "present": true,
+        "isModal": true,
+        "hasOpen": true,
+        "state": "open",
+        "preview": false,
+        "closeHidden": false,
+        "closeVisible": true,
+        "bandPresent": true,
+        "bandVisible": true,
+        "fallbackVisible": false,
+        "triggerVisible": false,
+        "wrapperVisible": true,
+        "bodyPosition": "fixed",
+        "key": null,
+        "title": "Dois países, um novo começo",
+        "ctaHref": "http://localhost:8080/eventos/",
+        "hero": {
+          "y": 81,
+          "bottom": 642,
+          "h": 561
+        },
+        "heroPaddingBottom": "0px"
+      }
+    }
+  },
+  "browser": "chromium 151.0.7922.34",
+  "passed": 69,
+  "failed": 0,
+  "status": "pass"
+}

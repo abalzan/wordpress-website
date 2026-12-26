@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Conexão BR Irlanda — Event Importer (Local Tools)
  * Description: Local-only event import/export tooling. Fetches, normalizes, deduplicates, and imports events from configured external sources into the local WordPress database. Event images are downloaded into the Media Library locally, then the complete event data (with embedded images) is exported to JSON for import into the production WordPress.com site. Production-critical event runtime behavior (meta/taxonomy registration, _event_status, public query filtering, status admin UI) lives in the separate "Conexão BR Irlanda — Event Runtime" plugin.
- * Version: 1.10.2
+ * Version: 1.10.3
  * Requires Plugins: conexao-data-model, conexao-event-runtime
  * Text Domain: conexao-event-importer
  *
@@ -12,7 +12,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'CONEXAO_EVENT_IMPORTER_FILE', __FILE__ );
-define( 'CONEXAO_EVENT_IMPORTER_VERSION', '1.10.2' );
+define( 'CONEXAO_EVENT_IMPORTER_VERSION', '1.10.3' );
 define( 'CONEXAO_EVENT_IMPORTER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CONEXAO_EVENT_IMPORTER_URL', plugin_dir_url( __FILE__ ) );
 
@@ -48,6 +48,7 @@ require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-heritage-week-
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-ivvcc-source.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-motorsport-ireland-source.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-mondello-park-source.php';
+require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/sources/class-iomst-source.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/class-eventbrite-pacing.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/class-eventbrite-client.php';
 require_once CONEXAO_EVENT_IMPORTER_DIR . 'includes/class-eventbrite-parser.php';
@@ -174,7 +175,7 @@ final class Conexao_Event_Importer {
 		$this->transfer  = new Conexao_Event_Transfer_Admin();
 		$this->image_sync = new Conexao_Event_Image_Sync_Admin();
 		$this->cleanup   = new Conexao_Event_Cleanup();
-		$this->cleanup_runner = new Conexao_Event_Cleanup_Run();
+		$this->cleanup_runner = new Conexao_Event_Cleanup_Run( null, $this->cleanup );
 		$this->cleanup_admin = new Conexao_Event_Cleanup_Admin( $this->cleanup, $this->cleanup_runner );
 
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
@@ -217,8 +218,14 @@ final class Conexao_Event_Importer {
 			'conexao-event-importer-admin',
 			'conexaoEventImporter',
 			array(
-				'ajaxUrl'   => admin_url( 'admin-post.php' ),
-				'i18n'      => array(
+				'ajaxUrl'       => admin_url( 'admin-post.php' ),
+				'cleanupStatus' => array(
+					'url'      => admin_url( 'admin-ajax.php' ),
+					'action'   => Conexao_Event_Cleanup::status_ajax_action(),
+					'nonce'    => wp_create_nonce( Conexao_Event_Cleanup::status_ajax_action() ),
+					'interval' => 5000,
+				),
+				'i18n'          => array(
 					'importing'          => __( 'Importing… please wait. Do not close this page.', 'conexao-event-importer' ),
 					'importingFile'      => __( 'Importing file %1$d of %2$d…', 'conexao-event-importer' ),
 					'fileSuccess'        => __( 'File %d: completed successfully.', 'conexao-event-importer' ),
@@ -281,6 +288,7 @@ final class Conexao_Event_Importer {
 					'bulkSelectedMany'    => __( '%d sources selected', 'conexao-event-importer' ),
 					'bulkNoSelection'     => __( 'Select at least one Event Source before applying a bulk action.', 'conexao-event-importer' ),
 					'bulkNoAction'        => __( 'Choose a bulk action before applying it.', 'conexao-event-importer' ),
+					'cleanupInProgress'   => __( 'Cleanup in progress', 'conexao-event-importer' ),
 				),
 				'nonces'    => array(
 					'importFile' => wp_create_nonce( 'conexao_import_events_multi_file' ),
@@ -364,6 +372,35 @@ add_action(
 );
 
 Conexao_Event_Importer::instance();
+
+// Complete cleanup is a server-side Cron worker. The durable run state and
+// lock are the authority; the original admin request is never needed again.
+add_action(
+	Conexao_Event_Cleanup_Run::HOOK,
+	static function ( $run_id ) {
+		Conexao_Event_Importer::instance()->cleanup_runner->handle_background( (string) $run_id );
+	},
+	10,
+	1
+);
+
+// Restore a cleanup timer if Cron lost the single event, and provide a bounded
+// shutdown fail-safe for Docker/loopback environments that cannot dispatch it.
+add_action(
+	'wp_loaded',
+	static function () {
+		Conexao_Event_Importer::instance()->cleanup_runner->rearm_missing();
+	},
+	25
+);
+
+add_action(
+	'shutdown',
+	static function () {
+		Conexao_Event_Importer::instance()->cleanup_runner->run_due();
+	},
+	30
+);
 
 register_activation_hook( __FILE__, array( 'Conexao_Event_Importer', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'Conexao_Event_Importer', 'deactivate' ) );

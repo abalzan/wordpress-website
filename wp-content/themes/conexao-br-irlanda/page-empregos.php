@@ -36,6 +36,8 @@ get_header();
 					<h1 class="entry-title"><?php the_title(); ?></h1>
 				</header>
 
+				<?php get_template_part( 'template-parts/sponsor-featured-directory' ); ?>
+
 				<?php
 				/*
 				 * The two-column layout (portrait beside the text) is reserved

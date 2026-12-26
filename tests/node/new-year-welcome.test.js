@@ -320,7 +320,7 @@ test('the signed preview auto-opens the same modal and never writes the dismissa
 	assert.strictEqual(again.dialog.showModalCount, 1, 'the preview reopens after a reload');
 });
 
-test('a public dismissal is capped to the tab session and leaves nothing inline', () => {
+test('a public dismissal persists for the tab session and leaves no welcome promotion', () => {
 	const store = storage(false);
 	const parts = scene({ store: store });
 	const welcome = controller(parts, { store: store });
@@ -334,7 +334,7 @@ test('a public dismissal is capped to the tab session and leaves nothing inline'
 	assert.strictEqual(parts.closeButton.hasAttribute('hidden'), true, 'the close control hides again');
 	assert.strictEqual(parts.body.style.position, '', 'the background scroll is restored');
 
-	// Same session: a second page view does NOT reopen.
+	// Same session: a second page view does NOT reopen and keeps the promotion hidden.
 	const again = scene({ store: store });
 	const secondWelcome = controller(again, { store: store });
 
@@ -343,6 +343,31 @@ test('a public dismissal is capped to the tab session and leaves nothing inline'
 	assert.strictEqual(again.html.getAttribute('data-ce-welcome-state'), 'dismissed', 'the state is "dismissed" on reload');
 });
 
+
+test('the real browser sessionStorage is used when no storage is injected', () => {
+	const store = storage(false);
+	const parts = scene({ store: store });
+	const welcome = newYear.createWelcome(parts.root, {
+		document: parts.doc,
+		window: parts.view
+	});
+
+	assert.ok(welcome, 'the controller exists without an injected storage object');
+	parts.closeButton.dispatch('click');
+
+	assert.strictEqual(store.getItem(KEY), '1', 'the real sessionStorage receives the dismissal key');
+	assert.strictEqual(parts.html.getAttribute('data-ce-welcome-state'), 'dismissed', 'the state is dismissed');
+
+	const again = scene({ store: store });
+	const secondWelcome = newYear.createWelcome(again.root, {
+		document: again.doc,
+		window: again.view
+	});
+
+	assert.ok(secondWelcome, 'a reload builds a controller again');
+	assert.strictEqual(again.dialog.showModalCount, 0, 'the real sessionStorage prevents reopening on reload');
+	assert.strictEqual(again.html.getAttribute('data-ce-welcome-state'), 'dismissed', 'the reloaded page stays dismissed');
+});
 
 test('the card is pinned below the measured top obstruction, and cleared on close', () => {
 	const parts = scene({ obstructions: { '#wpadminbar': 32, '.conexao-preview-banner': 58, '.site-header': 123 } });

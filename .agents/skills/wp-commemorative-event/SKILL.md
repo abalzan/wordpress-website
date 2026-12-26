@@ -333,6 +333,7 @@ python3 tests/browser/verify-christmas-welcome-browser.py --out DIR
 python3 tests/browser/verify-christmas-landing-dispatch-browser.py --out DIR
 python3 tests/browser/verify-christmas-micro-animations-browser.py --out DIR
 python3 tests/browser/verify-christmas-signature-browser.py --out DIR
+python3 tests/browser/verify-new-year-welcome-browser.py --out DIR
 ```
 
 - The in-process suite must print `N passed, 0 failed` and exit 0.

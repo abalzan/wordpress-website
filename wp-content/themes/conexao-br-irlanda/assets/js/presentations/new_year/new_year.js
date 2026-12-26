@@ -1,13 +1,15 @@
 /**
  * New Year experience package — package behaviour.
  *
- * Two responsibilities, both small and both local to this package:
+ * Three responsibilities, all small and all local to this package:
  *
  *   1. `createWelcome()` — the homepage welcome dialog. The server renders the
  *      whole hero ONCE inside a CLOSED `<dialog>` plus a compact fallback card;
  *      this controller calls `showModal()` on the first eligible homepage view of
  *      a tab session, locks the background scroll, restores focus on close and
- *      records the TAB-SESSION dismissal (never from a signed preview). It
+ *      records the TAB-SESSION dismissal (never from a signed preview). The
+ *      dismissed state leaves the entire welcome promotion hidden; the same
+ *      session key keeps it hidden on later homepage visits in this tab. It
  *      creates no timer, no interval, no `requestAnimationFrame` loop and no
  *      network request, reads no clock and never decides whether the event is
  *      active (the server does that). The card opens at the TOP of the screen,
@@ -17,12 +19,19 @@
  *      while the preview close never writes the dismissal key, so a reload shows
  *      the popup again. Nothing is ever rendered inline: no band, no reserved
  *      hero height.
- *   2. `createAmbientDecoration()` — the ambient decoration factory. The timing,
+ *   2. `createSharedLight()` — the landing page's signature interaction. The
+ *      server renders the spark, the invitation and the message complete
+ *      without JavaScript (the button ships `hidden`); this controller reveals
+ *      the button and, on activation, lights the spark once — a bounded glow
+ *      expansion and a few restrained sparkles — reveals the message and
+ *      disables the button. No autoplay, no countdown, no audio, no loop, no
+ *      clock, no storage, no network. Reduced motion removes the travel and
+ *      the sparkles; the message still appears.
+ *   3. `createAmbientDecoration()` — the ambient decoration factory. The timing,
  *      the per-session cap, the visibility pause and the node cleanup all belong
  *      to the shared framework (`assets/js/commemorative.js`); this file only
- *      supplies the marker lookup, so a second ambient scheduler can never
- *      appear.
- *   3. `boot()` — wires both, in the browser only, welcome first.
+ *      supplies the artwork, so a second ambient scheduler can never appear.
+ *   4. `boot()` — wires all three, in the browser only, welcome first.
  *
  * The controllers take their scope element (and, for the tests, their document,
  * window and storage) as arguments.
@@ -59,6 +68,25 @@
 	var WELCOME_OBSTRUCTION_PROPERTY = '--ce-new-year-welcome-obstruction-top';
 
 	var AMBIENT_MARKER_SELECTOR = '.ce-new-year-ambient-marker';
+
+	var SHARED_LIGHT_SELECTOR = '[data-ce-shared-light]';
+	var SHARED_LIGHT_BUTTON_SELECTOR = '[data-ce-shared-light-button]';
+	var SHARED_LIGHT_MESSAGE_SELECTOR = '[data-ce-shared-light-message]';
+	var SHARED_LIGHT_PARTICLES_SELECTOR = '[data-ce-shared-light-particles]';
+	var SHARED_LIGHT_CLAIMED = 'data-ce-shared-light-claimed';
+	var SHARED_LIGHT_LIT_CLASS = 'is-lit';
+	var SHARED_LIGHT_PARTICLE_COUNT = 8;
+	var SHARED_LIGHT_PARTICLE_MS = 900;
+
+	// A tiny golden spark with a soft halo — the package's ambient motif. Flat
+	// fills only, so it costs nothing to paint and cannot force a filter on a
+	// low-end phone. The geometry mirrors `spark.php` (four long points, four
+	// short diagonals) so the ambient layer and the landing page share one motif.
+	var AMBIENT_SPARK_SVG = '<svg viewBox="0 0 120 120" focusable="false" aria-hidden="true">'
+		+ '<circle cx="60" cy="60" r="58" fill="#f5c451" opacity="0.22"/>'
+		+ '<path d="M60 4 L66 44 L104 24 L76 52 L116 60 L76 68 L104 96 L66 76 L60 116 L54 76 L16 96 L44 68 L4 60 L44 52 L16 24 L54 44 Z" fill="#e8a81c"/>'
+		+ '<circle cx="60" cy="60" r="5" fill="#fffdf4"/>'
+		+ '</svg>';
 
 	/**
 	 * The tab-scoped store, or null when the browser denies it.
@@ -156,9 +184,8 @@
 	 *   - the background scroll position is captured and restored exactly (iOS
 	 *     included, via `position: fixed` + a negative `top`);
 	 *   - `close()` records the TAB-SESSION dismissal (never in a signed preview)
-	 *     and leaves NOTHING inline: the dialog stays closed and the fallback
-	 *     stays hidden, so the hero keeps its exact original geometry — no band,
-	 *     no reserved height, no residue;
+	 *     and leaves the dialog closed; package-scoped CSS keeps the entire
+	 *     welcome promotion hidden in the dismissed state;
 	 *   - everything fails closed: no dialog, no close control or no
 	 *     `showModal()` keeps the dialog closed, hides the close button and
 	 *     leaves the compact fallback card as the usable state;
@@ -320,7 +347,10 @@
 			return null;
 		}
 
-		var flag = createSessionFlag(options.storage || null, options.key || WELCOME_STORAGE_KEY);
+		var flag = createSessionFlag(
+			Object.prototype.hasOwnProperty.call(options, 'storage') ? options.storage : welcomeStorage(view),
+			options.key || WELCOME_STORAGE_KEY
+		);
 		var modal = false;
 		var previousFocus = null;
 		var scroll = null;
@@ -552,11 +582,9 @@
 			}
 		}
 
-		// A dismissal in THIS tab session suppresses the public welcome and leaves
-		// nothing inline: no band, no card, no reserved height. Without this the
-		// page state would stay whatever the parse-time guard set, and the guard's
-		// own timeout would reveal the compact fallback card to a visitor who had
-		// already dismissed the modal — once per page view.
+		// A dismissal in THIS tab session suppresses the public welcome and keeps
+		// the entire promotion hidden. Without this state the parse-time guard
+		// would reveal the fallback card again on every page view in the same tab.
 		if (!isPreview() && flag.read()) {
 			setState('dismissed');
 		}
@@ -579,8 +607,207 @@
 	}
 
 	/**
-	 * The ambient decoration: a small decorative marker node for the shared
-	 * scheduler.
+	 * The shared reduced-motion query for this package.
+	 *
+	 * Delegates to the shared framework when it is on the page (the single
+	 * query the framework owns); falls back to a guarded `matchMedia` read so
+	 * the Shared Light still honours the preference on a page where the
+	 * framework script failed to load.
+	 *
+	 * @param {Object} [view] The window-like object (defaults to the package window).
+	 * @returns {boolean} True when the visitor prefers reduced motion.
+	 */
+	function prefersReducedMotion(view) {
+		var target = view || win;
+		var shared = frameworkFor(target);
+
+		if (shared && typeof shared.prefersReducedMotion === 'function') {
+			try {
+				return !!shared.prefersReducedMotion();
+			} catch (error) {
+				return false;
+			}
+		}
+
+		return !!(target && typeof target.matchMedia === 'function' && target.matchMedia('(prefers-reduced-motion: reduce)').matches);
+	}
+
+	/**
+	 * Build the Shared Light controller for one `[data-ce-shared-light]` scene.
+	 *
+	 * The server renders the spark, the invitation and the message complete
+	 * without JavaScript: the message ships visible (the static fallback) and
+	 * the button ships `hidden`. This controller reveals the button and, on
+	 * activation, lights the spark ONCE — the scene gains `is-lit`, the state
+	 * attribute flips to `lit`, the message is revealed and the button is
+	 * disabled — and, unless the visitor prefers reduced motion, a few
+	 * restrained sparkles burst from the spark and are removed after one
+	 * bounded cycle.
+	 *
+	 * It is NOT a scheduler and NOT a game: no autoplay, no countdown, no
+	 * audio, no perpetual loop, no clock, no storage, no network, no
+	 * analytics. Repeated activation is a no-op. Everything fails closed:
+	 * incomplete markup keeps the plain server-rendered section, where the
+	 * message is already visible and no dead control is offered.
+	 *
+	 * @param {Element} scope The `[data-ce-shared-light]` element.
+	 * @param {Object}  [deps] {window, document} — injected for the runtime tests.
+	 * @returns {Object|null} `{light, isLit}` or null when the markup is incomplete.
+	 */
+	function createSharedLight(scope, deps) {
+		var options = deps || {};
+		var view = options.window || win || null;
+		var doc = options.document || (view && view.document) || (win && win.document) || null;
+
+		if (!scope || typeof scope.querySelector !== 'function') {
+			return null;
+		}
+
+		if (typeof scope.getAttribute === 'function' && '1' === scope.getAttribute(SHARED_LIGHT_CLAIMED)) {
+			return null;
+		}
+
+		var button = scope.querySelector(SHARED_LIGHT_BUTTON_SELECTOR);
+		var message = scope.querySelector(SHARED_LIGHT_MESSAGE_SELECTOR);
+		var particles = scope.querySelector(SHARED_LIGHT_PARTICLES_SELECTOR);
+
+		if (!button || !message) {
+			return null;
+		}
+
+		var lit = false;
+		var particleTimer = null;
+
+		function clearParticles() {
+			if (particleTimer && view && typeof view.clearTimeout === 'function') {
+				view.clearTimeout(particleTimer);
+			}
+
+			particleTimer = null;
+
+			if (particles && typeof particles.replaceChildren === 'function') {
+				particles.replaceChildren();
+			} else if (particles) {
+				while (particles.firstChild) {
+					particles.removeChild(particles.firstChild);
+				}
+			}
+		}
+
+		function burst() {
+			if (!particles || !doc || typeof doc.createElement !== 'function') {
+				return;
+			}
+
+			if (prefersReducedMotion(view)) {
+				return;
+			}
+
+			clearParticles();
+
+			for (var index = 0; index < SHARED_LIGHT_PARTICLE_COUNT; index++) {
+				var particle = doc.createElement('span');
+
+				particle.className = 'ce-new-year-shared-light__particle';
+				particle.setAttribute('aria-hidden', 'true');
+
+				var angle = (index / SHARED_LIGHT_PARTICLE_COUNT) * Math.PI * 2;
+				var distance = 34 + Math.random() * 30;
+
+				particle.style.setProperty('--ce-ny-particle-x', Math.round(Math.cos(angle) * distance) + 'px');
+				particle.style.setProperty('--ce-ny-particle-y', Math.round(Math.sin(angle) * distance) + 'px');
+				particle.style.setProperty('--ce-ny-particle-delay', (index * 35) + 'ms');
+
+				particles.appendChild(particle);
+			}
+
+			if (view && typeof view.setTimeout === 'function') {
+				particleTimer = view.setTimeout(clearParticles, SHARED_LIGHT_PARTICLE_MS + SHARED_LIGHT_PARTICLE_COUNT * 35);
+			}
+		}
+
+		function light() {
+			if (lit) {
+				return true;
+			}
+
+			lit = true;
+
+			if (scope.classList && typeof scope.classList.add === 'function') {
+				scope.classList.add(SHARED_LIGHT_LIT_CLASS);
+			}
+
+			if (typeof scope.setAttribute === 'function') {
+				scope.setAttribute('data-ce-shared-light-state', 'lit');
+			}
+
+			message.removeAttribute('hidden');
+
+			if (typeof button.setAttribute === 'function') {
+				button.setAttribute('disabled', 'disabled');
+			}
+
+			button.setAttribute('aria-disabled', 'true');
+
+			burst();
+
+			return true;
+		}
+
+		if (typeof button.addEventListener === 'function') {
+			button.addEventListener('click', function (event) {
+				if (event && typeof event.preventDefault === 'function') {
+					event.preventDefault();
+				}
+
+				light();
+			});
+		}
+
+		if (typeof scope.setAttribute === 'function') {
+			scope.setAttribute(SHARED_LIGHT_CLAIMED, '1');
+		}
+
+		button.removeAttribute('hidden');
+		message.setAttribute('hidden', 'hidden');
+
+		return {
+			light: light,
+			isLit: function () {
+				return lit;
+			}
+		};
+	}
+
+	/** Upgrade every Shared Light scene on the page. */
+	function bootSharedLights() {
+		if (!win || !win.document || typeof win.document.querySelectorAll !== 'function') {
+			return [];
+		}
+
+		var scopes = win.document.querySelectorAll(SHARED_LIGHT_SELECTOR);
+		var lights = [];
+
+		for (var index = 0; index < scopes.length; index++) {
+			var light = createSharedLight(scopes[index]);
+
+			if (light) {
+				lights.push(light);
+			}
+		}
+
+		return lights;
+	}
+
+	/**
+	 * The ambient decoration: one tiny golden spark for the shared scheduler.
+	 *
+	 * The node carries the spark artwork inline (the same geometry as
+	 * `spark.php`), so the decoration is visible the moment the scheduler
+	 * appends it — before this change the factory returned an empty span with
+	 * no artwork and no CSS, so the ambient layer never appeared at all. The
+	 * timing, the per-session cap, the visibility pause and the node cleanup
+	 * all belong to the shared framework; this factory only supplies the art.
 	 *
 	 * @returns {Element|null} A node for the shared scheduler, or null without a marker.
 	 */
@@ -599,6 +826,7 @@
 
 		node.className = 'ce-ambient-decoration';
 		node.setAttribute('aria-hidden', 'true');
+		node.innerHTML = AMBIENT_SPARK_SVG;
 
 		// Bounded, non-obstructive placement: near an edge, never centred, never
 		// over the header or a fixed control (r10 §7.7).
@@ -607,7 +835,7 @@
 
 		node.style[edge] = (2 + Math.random() * 6).toFixed(2) + '%';
 		node.style.top = top.toFixed(2) + '%';
-		node.style.width = (44 + Math.random() * 26).toFixed(0) + 'px';
+		node.style.width = (30 + Math.random() * 18).toFixed(0) + 'px';
 
 		return node;
 	}
@@ -638,7 +866,7 @@
 	}
 
 	/**
-	 * Boot the package: welcome first, then the ambient layer.
+	 * Boot the package: welcome first, then the Shared Light, then the ambient layer.
 	 *
 	 * @returns {void}
 	 */
@@ -653,11 +881,15 @@
 			createWelcome(root);
 		}
 
+		bootSharedLights();
 		bootAmbient();
 	}
 
 	return {
 		createWelcome: createWelcome,
+		createSharedLight: createSharedLight,
+		bootSharedLights: bootSharedLights,
+		prefersReducedMotion: prefersReducedMotion,
 		createAmbientDecoration: createAmbientDecoration,
 		bootAmbient: bootAmbient,
 		boot: boot

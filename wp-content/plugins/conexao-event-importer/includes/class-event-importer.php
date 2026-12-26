@@ -447,7 +447,8 @@ class Conexao_Event_Importer_Engine {
 		// the same source (a manual "Import Now", a scheduled continuation, or
 		// two overlapping runs must not hammer the same upstream at once).
 		// Taken atomically via add_option(); released in the finally block
-		// below. Dry runs make no requests, so they take no lock.
+		// below. Dry runs fetch and classify without import writes, so they take
+		// no lock.
 		$lock_acquired = false;
 		if ( ! $dry_run && class_exists( 'Conexao_Import_Continuation' ) ) {
 			if ( Conexao_Import_Continuation::is_locked_by_this_process( $source_id ) ) {
@@ -1624,6 +1625,8 @@ class Conexao_Event_Importer_Engine {
 				return new Conexao_Source_Motorsport_Ireland( $source );
 			case 'mondello_park':
 				return new Conexao_Source_Mondello_Park( $source );
+			case 'iomst':
+				return new Conexao_Source_Iomst( $source );
 			case 'eventbrite':
 				return new Conexao_Source_Eventbrite( $source );
 			default:
@@ -2284,18 +2287,20 @@ class Conexao_Event_Importer_Engine {
 		// Map URL: a value the importer did not derive itself (e.g. set
 		// manually) is always preserved. When the stored map URL is empty, a
 		// deterministic one is derived from the strongest available location
-		// data (address → venue + location → location). When the stored map
+		// data (address → venue + location → location), unless the source opts
+		// out. When the stored map
 		// URL is exactly the one previously derived from the previous stored
 		// address/location, it is refreshed so an address change never leaves
 		// a stale map link behind.
 		$existing_map_url = (string) get_post_meta( $post_id, '_event_map_url', true );
 		$map_url          = $existing_map_url;
+		$generate_map_url = ! array_key_exists( 'generate_map_url', $normalized ) || ! empty( $normalized['generate_map_url'] );
 
-		if ( '' === $map_url ) {
+		if ( '' === $map_url && $generate_map_url ) {
 			$map_url = Conexao_Event_Address::map_url(
 				Conexao_Event_Address::map_query( $stored_address, $normalized['venue'], $normalized['event_location'] )
 			);
-		} elseif ( '' !== $existing_address ) {
+		} elseif ( '' !== $existing_address && $generate_map_url ) {
 			$previous_derived = Conexao_Event_Address::map_url(
 				Conexao_Event_Address::map_query(
 					$existing_address,
@@ -2408,6 +2413,10 @@ class Conexao_Event_Importer_Engine {
 	 * @param array $normalized Normalized event data.
 	 */
 	protected function maybe_backfill_map_url( $post_id, $normalized ) {
+		if ( array_key_exists( 'generate_map_url', $normalized ) && empty( $normalized['generate_map_url'] ) ) {
+			return;
+		}
+
 		$existing = (string) get_post_meta( $post_id, '_event_map_url', true );
 
 		if ( '' !== $existing ) {

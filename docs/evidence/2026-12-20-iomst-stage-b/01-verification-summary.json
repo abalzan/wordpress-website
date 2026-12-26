@@ -1,0 +1,103 @@
+{
+  "stage": "IOMST Stage B implementation",
+  "date": "2026-12-20",
+  "repository": {
+    "branch": "comemorative-events",
+    "head": "c0d192c088288fe075ea2c7f700774b37d47c17e",
+    "before_test_baseline_captured": false
+  },
+  "checks": [
+    {
+      "command": "./scripts/run-tests.sh --list",
+      "exit_code": 0,
+      "result": "IOMST importer PHP suite discovered"
+    },
+    {
+      "command": "Focused test-iomst-importer.php through scripts/conexao-test-exec.sh",
+      "exit_code": 0,
+      "passed": 93,
+      "failed": 0,
+      "http_mode": "mocked responses; no provider request sent"
+    },
+    {
+      "command": "Initial direct focused-suite wrapper invocation",
+      "exit_code": 1,
+      "result": "Required shared test DB identifier was omitted; corrected before the successful focused run"
+    },
+    {
+      "command": "./scripts/lint.sh",
+      "exit_code": 0,
+      "php_syntax_files": 617,
+      "phpcs_new_violations": 0,
+      "phpstan_files": 270,
+      "phpstan_errors": 0
+    },
+    {
+      "command": "./scripts/i18n-make-pot.sh conexao-event-importer",
+      "exit_code": 0,
+      "regenerated": 1,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "command": "./scripts/run-tests.sh --scripts",
+      "exit_code": 1,
+      "total": 22,
+      "passed": 20,
+      "failed": 2,
+      "failures": [
+        "Theme translation catalogue stale",
+        "Existing cleanup-option references flagged by operator-log-isolation"
+      ]
+    },
+    {
+      "command": "./scripts/run-tests.sh --only conexao-event-importer",
+      "exit_code": 1,
+      "phase": "intermediate, before the IOMST test isolation correction",
+      "total": 50,
+      "passed": 44,
+      "failed": 5,
+      "wordpress_bootstrap_failures": 1,
+      "assertions_passed": 4469,
+      "assertions_failed": 17
+    },
+    {
+      "command": "php scripts/generate-registry-docs.php --check",
+      "exit_code": 0,
+      "plugins_validated": 11,
+      "generated_regions_current": 20
+    },
+    {
+      "command": "python3 tests/scripts/verify-agent-governance.py",
+      "exit_code": 0,
+      "passed": 390,
+      "failed": 0
+    },
+    {
+      "command": "python3 tests/scripts/verify-documentation-drift.py",
+      "exit_code": 0,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "command": "python3 scripts/verify-permanent-gates.py",
+      "status": "blocked",
+      "blocked_gates": 15,
+      "reason": "CONEXAO_TEST_DB_NAME was unset in the direct invocation"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "No whitespace errors"
+    }
+  ],
+  "safety": {
+    "production_access": false,
+    "production_writes": false,
+    "source_activation": false,
+    "iomst_live_request": false,
+    "iomst_content_import": false,
+    "county_registry_modified": false,
+    "flutter_repository_accessed": false
+  }
+}

@@ -2,9 +2,10 @@
 /**
  * Attachment review queue for the event-cleanup batch runner.
  *
- * The cleanup engine preserves attachments by default (automatic attachment
- * deletion is disabled — see the design note §4.6). This queue durably records
- * preserved attachments so an operator can review them later.
+ * The queue is the durable handoff between event deletion and attachment
+ * cleanup. Older rows may still represent the historical manual-review flow;
+ * complete cleanup resolves only pending rows and never reopens an entry an
+ * operator already reviewed.
  *
  * ## Storage
  *
@@ -17,7 +18,7 @@
  *
  * All read-modify-write operations use SELECT ... FOR UPDATE (InnoDB row lock)
  * + compare-and-swap (WHERE option_value = :old) so that concurrent updates
- * (worker enqueue + operator "Mark as reviewed") cannot overwrite each other.
+ * (worker enqueue + cleanup resolution) cannot overwrite each other.
  * The worker's enqueue runs inside the event-deletion transaction, so the
  * queue update, event deletion, and run-state checkpoint commit or roll back
  * together.
@@ -195,6 +196,157 @@ final class Conexao_Event_Cleanup_Attachment_Review {
 		}
 
 		return $count;
+	}
+
+	/**
+	 * Record a completed background cleanup decision for one attachment.
+	 *
+	 * @param int    $attachment_id Attachment ID.
+	 * @param string $operator      Worker identity.
+	 * @param int    $now           Current timestamp.
+	 * @param string $resolution   deleted|preserved_shared|already_gone.
+	 * @return array { ok: bool, reason: string }
+	 */
+	public static function resolve_cleanup( int $attachment_id, string $operator, int $now, string $resolution ): array {
+		global $wpdb;
+
+		$option = self::option_name();
+		self::ensure_row_exists();
+		$wpdb->query( 'START TRANSACTION' );
+
+		$raw = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s FOR UPDATE",
+				$option
+			)
+		);
+
+		if ( null === $raw ) {
+			$wpdb->query( 'ROLLBACK' );
+			return array(
+				'ok'     => false,
+				'reason' => 'queue row does not exist',
+			);
+		}
+
+		$data = json_decode( (string) $raw, true );
+		if ( ! is_array( $data ) || ! isset( $data['entries'][ $attachment_id ] ) ) {
+			$wpdb->query( 'ROLLBACK' );
+			return array(
+				'ok'     => false,
+				'reason' => 'attachment not in queue',
+			);
+		}
+
+		$data['entries'][ $attachment_id ]['status']      = 'deleted' === $resolution ? 'deleted' : 'preserved';
+		$data['entries'][ $attachment_id ]['resolved_at'] = $now;
+		$data['entries'][ $attachment_id ]['resolved_by'] = $operator;
+		$data['entries'][ $attachment_id ]['resolution']  = $resolution;
+
+		$new_raw  = (string) wp_json_encode( $data );
+		$affected = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s",
+				$new_raw,
+				$option,
+				$raw
+			)
+		);
+
+		if ( false === $affected || 1 !== (int) $affected ) {
+			$wpdb->query( 'ROLLBACK' );
+			return array(
+				'ok'     => false,
+				'reason' => 'cas_conflict',
+			);
+		}
+
+		$wpdb->query( 'COMMIT' );
+		self::flush_option_cache();
+
+		return array(
+			'ok'     => true,
+			'reason' => $resolution,
+		);
+	}
+
+	/**
+	 * Record a bounded technical failure for one background cleanup item.
+	 *
+	 * @param int    $attachment_id Attachment ID.
+	 * @param string $operator      Worker identity.
+	 * @param int    $now           Current timestamp.
+	 * @param string $reason        Sanitised failure reason.
+	 * @param int    $max_attempts  Attempts before the item is terminal.
+	 * @return array { ok: bool, terminal: bool, attempts: int, reason: string }
+	 */
+	public static function record_cleanup_failure( int $attachment_id, string $operator, int $now, string $reason, int $max_attempts = 3 ): array {
+		global $wpdb;
+
+		$option = self::option_name();
+		self::ensure_row_exists();
+		$wpdb->query( 'START TRANSACTION' );
+
+		$raw = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s FOR UPDATE",
+				$option
+			)
+		);
+		$data = null === $raw ? null : json_decode( (string) $raw, true );
+
+		if ( ! is_array( $data ) || ! isset( $data['entries'][ $attachment_id ] ) ) {
+			$wpdb->query( 'ROLLBACK' );
+			return array(
+				'ok'       => false,
+				'terminal' => false,
+				'attempts' => 0,
+				'reason'   => 'attachment not in queue',
+			);
+		}
+
+		$entry                    = $data['entries'][ $attachment_id ];
+		$attempts                 = (int) ( $entry['attempts'] ?? 0 ) + 1;
+		$terminal                 = $attempts >= max( 1, $max_attempts );
+		$entry['attempts']        = $attempts;
+		$entry['last_error']      = sanitize_text_field( $reason );
+		$entry['last_attempt_at'] = $now;
+		$entry['status']          = $terminal ? 'failed' : 'pending';
+		$entry['resolved_at']     = $terminal ? $now : null;
+		$entry['resolved_by']     = $terminal ? $operator : null;
+		$entry['resolution']      = $terminal ? 'technical_failure' : null;
+
+		$data['entries'][ $attachment_id ] = $entry;
+
+		$new_raw  = (string) wp_json_encode( $data );
+		$affected = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s",
+				$new_raw,
+				$option,
+				$raw
+			)
+		);
+
+		if ( false === $affected || 1 !== (int) $affected ) {
+			$wpdb->query( 'ROLLBACK' );
+			return array(
+				'ok'       => false,
+				'terminal' => false,
+				'attempts' => $attempts,
+				'reason'   => 'cas_conflict',
+			);
+		}
+
+		$wpdb->query( 'COMMIT' );
+		self::flush_option_cache();
+
+		return array(
+			'ok'       => true,
+			'terminal' => $terminal,
+			'attempts' => $attempts,
+			'reason'   => sanitize_text_field( $reason ),
+		);
 	}
 
 	/**

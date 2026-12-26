@@ -38,6 +38,19 @@ $ce_locale  = function_exists( 'conexao_current_locale' ) ? conexao_current_loca
 $ce_english = in_array( $ce_locale, array( 'en_US', 'en_GB', 'en' ), true );
 
 $ce_heading = $ce_english ? __( 'Two skies, one star', 'conexao-br-irlanda' ) : __( 'Dois céus, uma mesma estrela', 'conexao-br-irlanda' );
+
+// The five-chapter narrative of the landing experience. Chapter 1 is this
+// journey's introduction; chapters 2 and 3 label the two sky panels; chapter
+// 4 heads the shared-threads section and chapter 5 the closing panel (both in
+// `landing.php`). The labels are server-rendered text, so the story reads in
+// order with or without JavaScript.
+$ce_chapter_intro  = $ce_english ? __( 'Chapter 1 · Two countries, two skies', 'conexao-br-irlanda' ) : __( 'Capítulo 1 · Dois países, dois céus', 'conexao-br-irlanda' );
+$ce_chapter_brazil = $ce_english ? __( 'Chapter 2 · Under the Brazilian sky', 'conexao-br-irlanda' ) : __( 'Capítulo 2 · Sob o céu brasileiro', 'conexao-br-irlanda' );
+$ce_chapter_ireland = $ce_english ? __( 'Chapter 3 · Under the Irish sky', 'conexao-br-irlanda' ) : __( 'Capítulo 3 · Sob o céu irlandês', 'conexao-br-irlanda' );
+$ce_chapters       = array(
+	'brasil'  => $ce_chapter_brazil,
+	'irlanda' => $ce_chapter_ireland,
+);
 $ce_intro   = $ce_english
 	? __( 'The same star appears on both sides of the Atlantic. Choose a sky to light up, and notice what changes — and what stays the same.', 'conexao-br-irlanda' )
 	: __( 'A mesma estrela aparece dos dois lados do Atlântico. Escolha um céu para acender e repare no que muda — e no que continua igual.', 'conexao-br-irlanda' );
@@ -115,7 +128,7 @@ $ce_art_uri = get_template_directory_uri() . '/assets/images/presentations/chris
 ?>
 <section class="ce-christmas-journey" aria-labelledby="ce-christmas-journey-title">
 	<div class="ce-christmas-journey__intro">
-		<p class="ce-christmas-journey__kicker"><?php echo esc_html( $ce_english ? __( 'The journey', 'conexao-br-irlanda' ) : __( 'A viagem', 'conexao-br-irlanda' ) ); ?></p>
+		<p class="ce-christmas-journey__kicker"><?php echo esc_html( $ce_chapter_intro ); ?></p>
 		<h2 class="ce-christmas-journey__title" id="ce-christmas-journey-title"><?php echo esc_html( $ce_heading ); ?></h2>
 		<p class="ce-christmas-journey__lede"><?php echo esc_html( $ce_intro ); ?></p>
 	</div>
@@ -180,6 +193,7 @@ $ce_art_uri = get_template_directory_uri() . '/assets/images/presentations/chris
 						<span class="ce-christmas-journey__sky-dots"></span>
 					</div>
 					<div class="ce-christmas-journey__panel-body">
+						<p class="ce-christmas-journey__chapter"><?php echo esc_html( $ce_chapters[ $ce_key ] ); ?></p>
 						<p class="ce-christmas-journey__season"><?php echo esc_html( $ce_sky['season'] ); ?></p>
 						<h3 class="ce-christmas-journey__panel-title"><?php echo esc_html( $ce_sky['title'] ); ?></h3>
 						<p class="ce-christmas-journey__panel-text"><?php echo esc_html( $ce_sky['body'] ); ?></p>

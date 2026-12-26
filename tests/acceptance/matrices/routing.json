@@ -99,6 +99,138 @@
       "note": "Portuguese URL is canonical and must keep serving 200 (stage2 §1)."
     },
     {
+      "id": "pt-partner-showcase-guias-placement",
+      "url": "/guias/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "events-filter-bar"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the Portuguese Guias page together with its existing category navigation."
+    },
+    {
+      "id": "en-partner-showcase-guias-placement",
+      "url": "/en/guias/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "events-filter-bar"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the English Guias page together with its existing category navigation."
+    },
+    {
+      "id": "pt-partner-showcase-eventos-placement",
+      "url": "/eventos/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "data-event-filters"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the Portuguese Eventos page together with its existing event-filter root."
+    },
+    {
+      "id": "en-partner-showcase-eventos-placement",
+      "url": "/en/eventos/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "data-event-filters"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the English Eventos page together with its existing event-filter root."
+    },
+    {
+      "id": "pt-partner-showcase-cursos-placement",
+      "url": "/cursos/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "providers-filter-bar"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the Portuguese Cursos page before its provider filters and listings."
+    },
+    {
+      "id": "en-partner-showcase-cursos-placement",
+      "url": "/en/cursos/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "providers-filter-bar"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the English Cursos page before its provider filters and listings."
+    },
+    {
+      "id": "pt-partner-showcase-lazer-placement",
+      "url": "/lazer/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "data-leisure-filters"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the Portuguese Lazer page together with its existing leisure-filter root."
+    },
+    {
+      "id": "en-partner-showcase-lazer-placement",
+      "url": "/en/lazer/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "data-leisure-filters"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the English Lazer page together with its existing leisure-filter root."
+    },
+    {
+      "id": "pt-partner-showcase-empregos-placement",
+      "url": "/empregos/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "empregos-landing"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present immediately after the Portuguese Empregos header before the existing landing content."
+    },
+    {
+      "id": "en-partner-showcase-empregos-placement",
+      "url": "/en/empregos/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "empregos-landing"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present immediately after the English Empregos header before the existing landing content."
+    },
+    {
+      "id": "pt-partner-showcase-blog-placement",
+      "url": "/blog/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "archive-grid"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the Portuguese Blog page before the existing article listing."
+    },
+    {
+      "id": "en-partner-showcase-blog-placement",
+      "url": "/en/blog/",
+      "expect_status": 200,
+      "expect_contains": [
+        "sponsor-featured-directory",
+        "archive-grid"
+      ],
+      "expect_absent": [],
+      "note": "The published partner showcase is present on the English Blog page before the existing article listing."
+    },
+    {
       "id": "pt-apoiadores-single-page-no-pagination",
       "url": "/apoiadores/",
       "expect_status": 200,
@@ -116,6 +248,20 @@
         "data-infinite-scroll"
       ],
       "note": "Apoiadores is a SINGLE-PAGE directory: every published Apoiador renders on /apoiadores/ and no pagination is generated — the shared component (template-parts/pagination.php) would emit .conexao-pagination + a.page-numbers + a rel=next/prev pair, and archive.php would tag the grid data-load-more/data-infinite-scroll. This row is the HTTP half of the regression proof (in-process half: theme tests/test-sponsor-archive-single-page.php, which also proves the check can fail); it goes red the moment a page size is reintroduced in inc/archive-query.php. 'Carregar mais' is deliberately NOT asserted absent: it is a global localized JS string, not a control."
+    },
+    {
+      "id": "pt-apoiadores-editorial-featured-presentation",
+      "url": "/apoiadores/",
+      "expect_status": 200,
+      "expect_contains": [
+        "Parceiros que fazem a diferença",
+        "Conheça as pessoas e empresas que acreditam na nossa comunidade e ajudam a construir uma conexão cada vez mais forte entre brasileiros e Irlanda."
+      ],
+      "expect_absent": [
+        "Partners who make a difference",
+        "sponsor-featured-directory"
+      ],
+      "note": "The Portuguese directory keeps its editorial introduction and complete archive, but the additional showcase now belongs only to the six main content pages."
     },
     {
       "id": "pt-apoiadores-page-2-is-not-a-view",
@@ -455,6 +601,20 @@
         "data-infinite-scroll"
       ],
       "note": "The English Apoiadores view is the SAME single-page directory (one query layer serves both languages): the B2 EN set renders in full and no pagination is generated. Same assertions as the PT row, so a language-specific regression cannot hide."
+    },
+    {
+      "id": "en-apoiadores-editorial-featured-presentation",
+      "url": "/en/apoiadores/",
+      "expect_status": 200,
+      "expect_contains": [
+        "Partners who make a difference",
+        "Meet the people and businesses who believe in our community and help build stronger connections between Brazilians and Ireland."
+      ],
+      "expect_absent": [
+        "Parceiros que fazem a diferença",
+        "sponsor-featured-directory"
+      ],
+      "note": "The English directory keeps the translated editorial introduction and complete archive without rendering the additional showcase."
     },
     {
       "id": "en-apoiadores-page-2-is-not-a-view",
