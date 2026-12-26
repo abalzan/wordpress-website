@@ -8,8 +8,8 @@
  *      this controller calls `showModal()` on the first eligible homepage view of
  *      a tab session, locks the background scroll, restores focus on close and
  *      records the TAB-SESSION dismissal (never from a signed preview). The
- *      dismissed state reveals the package's compact homepage band; the same
- *      session key keeps it visible on later homepage visits in this tab. It
+ *      dismissed state leaves the entire welcome promotion hidden; the same
+ *      session key keeps it hidden on later homepage visits in this tab. It
  *      creates no timer, no interval, no `requestAnimationFrame` loop and no
  *      network request, reads no clock and never decides whether the event is
  *      active (the server does that). The card opens at the TOP of the screen,
@@ -184,8 +184,8 @@
 	 *   - the background scroll position is captured and restored exactly (iOS
 	 *     included, via `position: fixed` + a negative `top`);
 	 *   - `close()` records the TAB-SESSION dismissal (never in a signed preview)
-	 *     and leaves the dialog closed; package-scoped CSS reveals the compact
-	 *     homepage band only in the dismissed state;
+	 *     and leaves the dialog closed; package-scoped CSS keeps the entire
+	 *     welcome promotion hidden in the dismissed state;
 	 *   - everything fails closed: no dialog, no close control or no
 	 *     `showModal()` keeps the dialog closed, hides the close button and
 	 *     leaves the compact fallback card as the usable state;
@@ -347,7 +347,10 @@
 			return null;
 		}
 
-		var flag = createSessionFlag(options.storage || null, options.key || WELCOME_STORAGE_KEY);
+		var flag = createSessionFlag(
+			Object.prototype.hasOwnProperty.call(options, 'storage') ? options.storage : welcomeStorage(view),
+			options.key || WELCOME_STORAGE_KEY
+		);
 		var modal = false;
 		var previousFocus = null;
 		var scroll = null;
@@ -579,10 +582,9 @@
 			}
 		}
 
-		// A dismissal in THIS tab session suppresses the public welcome and lets
-		// the package-scoped stylesheet reveal its compact homepage band. Without
-		// this state the parse-time guard would reveal the fallback card again on
-		// every page view in the same tab.
+		// A dismissal in THIS tab session suppresses the public welcome and keeps
+		// the entire promotion hidden. Without this state the parse-time guard
+		// would reveal the fallback card again on every page view in the same tab.
 		if (!isPreview() && flag.read()) {
 			setState('dismissed');
 		}

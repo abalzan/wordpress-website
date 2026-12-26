@@ -133,15 +133,11 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   Without JavaScript — or if `showModal()` is unavailable or throws — a **compact
   fallback card** in the flow under the hero content carries the heading and the
   same CTA; the dialog is never left open as a non-modal inline card. After
-  dismissal the shared-component packages and **`christmas`** render nothing
-  inline; **`new_year`** additionally shows its package-scoped compact band ONLY
-  in the `dismissed` state, so that experience stays reachable on the homepage
-  without reopening the popup. Christmas keeps its dormant band markup hidden
-  in every state to prevent a duplicate welcome promotion. New Year uses a
-  thumbnail of its existing hero artwork, localized copy and a direct link to
-  its own landing page. Both packages reuse their existing tab-session
-  dismissal; neither adds a popup, cookie, option or tracking state. No
-  reserved hero height in any state.
+  dismissal the shared-component packages, **`christmas`** and **`new_year`**
+  render nothing inline: the dialog stays closed, the fallback stays hidden and
+  no replacement band or promotional card appears. Both packages reuse their
+  existing tab-session dismissal; neither adds a popup, cookie, option or
+  tracking state. No reserved hero height in any state.
   The open card is pinned to the **top** of the viewport — horizontally centred,
   below the safe area and below any top obstruction (admin bar, signed-preview
   notice, sticky header) — never vertically centred. The signed private preview
@@ -178,8 +174,7 @@ their own windows, occurrence years and copy (`commemorative-content.md` §1.5/�
   `mothers_day` keep that override because their no-JS fallback card is rendered in
   the flow (the open card is in the browser's top layer and needs no stacking);
   `halloween` keeps the absolute overlay and `christmas` renders its hero only
-  inside a `showModal()` dialog (its post-dismissal band is `position: relative`
-  like the fallback card), so neither needs the override for the hero itself.
+  inside a `showModal()` dialog, so neither needs the override for the hero itself.
   Proven by
   `test-commemorative-packages.php` ("A flow band must stay positioned") and the
   browser review.

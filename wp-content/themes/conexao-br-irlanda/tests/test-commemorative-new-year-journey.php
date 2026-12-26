@@ -65,7 +65,7 @@ assert_contains( 'One night, two cities', $ce_landing_en, 'the English chapter c
 assert_contains( 'May the next chapter be written together.', $ce_landing_en, 'the English static fallback message renders' );
 assert_not_contains( 'Capítulo 1', $ce_landing_en, 'Portuguese chapter copy does not leak into English' );
 
-test_section( 'Homepage band is localized, scoped and links to the landing page' );
+test_section( 'Homepage welcome is localized and has no post-dismissal band' );
 
 $ce_event = (object) array(
 	'heading'    => '',
@@ -80,24 +80,15 @@ $ce_hero = conexao_new_year_test_render(
 );
 remove_filter( 'conexao_current_locale', 'conexao_new_year_test_portuguese_locale' );
 
-assert_contains( 'data-ce-welcome-band', $ce_hero, 'the homepage band is rendered once' );
-assert_equals( 1, substr_count( $ce_hero, '<dialog' ), 'the band does not add a second popup' );
-assert_contains( 'Dois países, um novo começo', $ce_hero, 'the PT band heading is exact' );
-assert_contains( 'new_year-hero-840.webp', $ce_hero, 'the band uses the existing thumbnail artwork' );
-assert_contains( 'alt=""', $ce_hero, 'the thumbnail is decorative and does not repeat the heading to screen readers' );
+assert_not_contains( 'data-ce-welcome-band', $ce_hero, 'the post-dismissal homepage band is not rendered' );
+assert_not_contains( 'ce-new-year-welcome__band', $ce_hero, 'no compact band markup remains in the welcome' );
+assert_equals( 1, substr_count( $ce_hero, '<dialog' ), 'the welcome does not add a second popup' );
+assert_contains( 'Dois países, um novo começo', $ce_hero, 'the PT welcome heading is exact' );
+assert_contains( 'new_year-hero-1200.webp', $ce_hero, 'the welcome uses the approved hero artwork' );
+assert_contains( 'href="' . esc_url( $ce_event->cta_url ) . '"', $ce_hero, 'the welcome keeps the event-specific CTA destination' );
 $ce_css = (string) file_get_contents( get_template_directory() . '/assets/css/presentations/new_year.css' );
-assert_contains( ':root[data-ce-welcome-state="dismissed"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__band', $ce_css, 'the package-scoped band is gated by the existing dismissed state' );
-
-$ce_pt_landing = conexao_commemorative_resolve_record( 'page', 'ano-novo' );
-$ce_expected_band_href = $ce_pt_landing instanceof WP_Post ? get_permalink( $ce_pt_landing ) : conexao_lang_url( '/ano-novo/' );
-$ce_band_offset        = strpos( $ce_hero, '<div class="ce-new-year-welcome__band"' );
-$ce_band_markup        = false !== $ce_band_offset ? substr( $ce_hero, $ce_band_offset ) : '';
-
-assert_not_contains( 'href="' . esc_url( $ce_event->cta_url ) . '"', $ce_band_markup, 'the band ignores an event-specific CTA destination' );
-assert_contains( 'href="' . esc_url( $ce_expected_band_href ) . '"', $ce_band_markup, 'the band always links directly to the PT landing page' );
-if ( $ce_pt_landing instanceof WP_Post ) {
-	assert_contains( 'href="' . esc_url( get_permalink( $ce_pt_landing ) ) . '"', $ce_band_markup, 'the band points to the New Year landing page' );
-}
+assert_not_contains( '.ce-new-year-welcome__band', $ce_css, 'the removed band has no stylesheet rules' );
+assert_not_contains( ':root[data-ce-welcome-state="dismissed"] .ce-new-year-welcome[data-ce-welcome] .ce-new-year-welcome__band', $ce_css, 'the dismissed state does not reveal a band' );
 
 add_filter( 'conexao_current_locale', 'conexao_new_year_test_english_locale' );
 $ce_hero_en = conexao_new_year_test_render(
@@ -105,9 +96,8 @@ $ce_hero_en = conexao_new_year_test_render(
 	array( 'ce' => array( 'event' => $ce_event ) )
 );
 remove_filter( 'conexao_current_locale', 'conexao_new_year_test_english_locale' );
-assert_contains( 'Two Countries, One New Beginning', $ce_hero_en, 'the English band heading is exact' );
-assert_contains( 'Explore the New Year experience', $ce_hero_en, 'the English band CTA is present' );
-assert_contains( 'href="' . esc_url( home_url( '/en/new-year/' ) ) . '"', substr( $ce_hero_en, strpos( $ce_hero_en, '<div class="ce-new-year-welcome__band"' ) ), 'the English band points to the EN landing path' );
+assert_contains( 'Two countries, one new beginning', $ce_hero_en, 'the English welcome heading is exact' );
+assert_not_contains( 'data-ce-welcome-band', $ce_hero_en, 'the English welcome has no post-dismissal band' );
 
 conexao_commemorative_flush_plan();
 test_finish( 'commemorative-new-year-journey' );

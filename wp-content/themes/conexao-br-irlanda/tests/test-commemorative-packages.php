@@ -298,7 +298,7 @@ test_section( 'A flow band must stay positioned so the hero cannot paint over it
  * CLOSED <dialog> plus a fallback card that every wired state hides), so it needs
  * no stacking of its own.
  */
-$flow_band_packages = array( 'new_year', 'st_patricks_day', 'valentines_day', 'easter', 'mothers_day' );
+$flow_band_packages = array( 'st_patricks_day', 'valentines_day', 'easter', 'mothers_day' );
 
 foreach ( $flow_band_packages as $slug ) {
 	$css    = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/presentations/' . $slug . '.css' );
@@ -367,6 +367,8 @@ $ce_ny_hero = (string) file_get_contents( dirname( __DIR__ ) . '/template-parts/
 
 assert_contains( 'data-ce-welcome-dialog', $ce_ny_hero, 'the welcome markup carries the dialog hook the controller looks for' );
 assert_contains( 'data-ce-welcome-close', $ce_ny_hero, 'the welcome markup carries the close hook' );
+assert_not_contains( 'data-ce-welcome-band', $ce_ny_hero, 'the New Year welcome has no post-dismissal band' );
+assert_not_contains( 'ce-new-year-welcome__band', $ce_ny_css, 'the New Year stylesheet has no post-dismissal band rules' );
 assert_equals( 0, preg_match( '/<dialog[^>]*\sopen[\s=>]/i', $ce_ny_hero ), 'the dialog ships CLOSED (never a server-rendered open attribute)' );
 
 test_section( 'The seasonal packages present their hero as the SHARED welcome dialog' );
